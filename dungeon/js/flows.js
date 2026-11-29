@@ -314,6 +314,7 @@ function battleActions() {
     return [
         { label: 'たたかう(命令を選ぶ)', icon: 'icon_attack', cls: 'primary', onClick: battleCommandFlow },
         { label: '全員で攻撃', icon: 'icon_attack', onClick: () => act('attack') },
+        { label: '全員で防御', icon: 'icon_defend', onClick: () => act('defendParty') },
         { label: '自動戦闘', icon: 'icon_wait', onClick: () => act('autoBattle', { stop: G.settings.autoStop }) },
         { label: '逃げる', icon: 'icon_move', onClick: () => act('flee') },
     ];
@@ -627,6 +628,7 @@ async function showMenu() {
     add('spell', '呪文を唱える', 'icon_magic');
     if (s.state === 'Dungeon') { add('map', '全体マップ', 'icon_map'); if (s.dungeon.stairsKnown) add('auto', '出口(階段)へ自動移動', 'icon_stairs'); }
     add('log', 'ログを見る', 'icon_item');
+    add('journal', '冒険手帳', 'icon_map');
     if (s.state !== 'Battle') { add('save', 'セーブする', 'icon_save'); add('load', 'ロードする', 'icon_load'); }
     add('settings', '設定', 'icon_torch');
     if (s.state === 'Town') add('music', '音楽室', 'icon_runes');
@@ -640,6 +642,7 @@ async function showMenu() {
         case 'map': return showMap();
         case 'auto': return act('autoStairs');
         case 'log': return showFullLog();
+        case 'journal': return showExpeditionJournal();
         case 'save': return act('save');
         case 'load': return act('load');
         case 'settings': return showSettings();

@@ -11,3 +11,12 @@
 .detail-l { padding: 2px 12px; font-size: 14px; line-height: 1.5; }
 .detail-l.note { color: #c8aa82; font-size: 12.5px; }
 @media (max-width: 640px) { .inv-cols { grid-template-columns: 1fr; } .inv-list { max-height: 30vh; } }
+.adventure-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.adventure-search { width: min(100%, 22rem); min-height: 40px; padding: 6px 10px; color: var(--fg, #f4ecd6); background: #211526; border: 1px solid #9c7c4d; border-radius: 8px; font: inherit; }
+.adventure-filters .abtn[aria-pressed="true"] { border-color: #f2cf78; background: #624622; }
+.inv-list button.row { width: 100%; text-align: start; color: inherit; font: inherit; }
+.journal { display: grid; gap: 9px; }
+.journal-entries { display: grid; gap: 5px; }
+.journal-entry { background: #241929; border: 1px solid #654b43; border-radius: 6px; padding: 7px 10px; }
+.journal-entry strong { margin-inline-end: 1em; }
+.adventure-search:focus-visible, .journal button:focus-visible, .inv-list button:focus-visible { outline: 2px solid #f2cf78; outline-offset: 2px; }

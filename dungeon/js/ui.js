@@ -208,9 +208,16 @@ function renderLog() {
 }
 
 function showFullLog() {
+    const lines = G.log.slice().reverse();
+    const list = h('div', { class: 'msg' });
+    const filter = input => {
+        const found = lines.filter(line => matchesSearch(input?.value ?? '', [line]));
+        list.textContent = found.length ? found.map(T).join('\n\n') : T('表示するログがありません。');
+    };
+    filter();
     dialog({
         title: 'ログ', wide: true,
-        body: () => { const box = h('div', { class: 'msg' }, T(G.log.slice(-60).join('\n\n'))); setTimeout(() => { box.parentElement && (box.parentElement.scrollTop = 1e9); }, 0); return box; },
+        body: h('div', { class: 'journal' }, searchBox('ログを検索', '', filter), list),
         buttons: [{ text: '閉じる', value: true, cls: 'primary' }],
     });
 }

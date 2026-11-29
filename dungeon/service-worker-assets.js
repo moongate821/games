@@ -33,15 +33,15 @@ self.assetsManifest = {
       "url": "_framework\/dotnet.runtime.8.0.34.nm68240y20.js"
     },
     {
-      "hash": "sha256-VE1\/77yXLsDfePzQd+H28Rwg3Rc\/n2W0uNGMtqx6vig=",
+      "hash": "sha256-aPLVgnatlwfFUo\/Gr4t6X5EQf68kKKE0N866IkoW8Ro=",
       "url": "_framework\/blazor.boot.json"
     },
     {
-      "hash": "sha256-YJcBk7mNXvwCIJfO4WgDqq0DKz0RH9HnqWnj3fVuCUA=",
+      "hash": "sha256-+MUmO9fCSQrP1Fo+67eTytOiVF8VVLLd4XlXdSltH1I=",
       "url": "_framework\/Game.App.wasm"
     },
     {
-      "hash": "sha256-UhkUVP3WI9wmrvY6AQxcTQoBdGpUjEOELVCv2kiP9JU=",
+      "hash": "sha256-xxeA1CO1rdc0a25aiYG+SveszHZ7hF8PMGb9FOLSzak=",
       "url": "_framework\/Game.Content.wasm"
     },
     {
@@ -57,19 +57,19 @@ self.assetsManifest = {
       "url": "_framework\/Game.Definitions.wasm"
     },
     {
-      "hash": "sha256-RCEeCT59LUCbbfIpX4NdgEVUmfurn8BwRpCt1jLnxtk=",
+      "hash": "sha256-VxPOOSZWmKje2L9Cb18UO9H2NmmCu2XQp\/XOmmSOU6U=",
       "url": "_framework\/Game.Entities.wasm"
     },
     {
-      "hash": "sha256-\/bEppz6Mv3ZrOBs2l7GnNUR4F40oYkrNB4ACyd72W7g=",
+      "hash": "sha256-A4CYqa9sZK7OT4G3K0NOr3pI0Xnb6nU9GV+uglC8Q4o=",
       "url": "_framework\/Game.Persistence.wasm"
     },
     {
-      "hash": "sha256-GHTu7csN3BJrfcr1wg1QILPJxm0Oc9Tvx1kymwW6Qt0=",
+      "hash": "sha256-ArACc6MbMC4VhpQsYVasHumfUm7FDJK9ImiWJTlJ1+A=",
       "url": "_framework\/Game.Systems.wasm"
     },
     {
-      "hash": "sha256-sIj28PmxMTADREwGlKkXqQeUS7Gdg6CVmyESS9+cqtg=",
+      "hash": "sha256-Fv7xibrNirS7710ZZa5VZkbbQGdehzQaMey345GzB34=",
       "url": "_framework\/Game.Web.wasm"
     },
     {
@@ -973,7 +973,7 @@ self.assetsManifest = {
       "url": "css\/app.css"
     },
     {
-      "hash": "sha256-lTpYMz3ltMTyfe8SuXv91h1mvJWyjI9orqXoko2SoDk=",
+      "hash": "sha256-rcjvTeeiovUJVK5bON8yNgr4yLGC8zIOw4XCIpsn6F8=",
       "url": "css\/screens.css"
     },
     {
@@ -981,7 +981,7 @@ self.assetsManifest = {
       "url": "css\/slot.css"
     },
     {
-      "hash": "sha256-bhcn7bL6AKs1hwjbPS7LsOF\/ReaeyBQfs8X7wdZalA0=",
+      "hash": "sha256-ejMF7jngFKUJj+knBuuWIhF5YPkF4H+eCsJ7K1XDblI=",
       "url": "data\/localization_en.json"
     },
     {
@@ -5029,7 +5029,7 @@ self.assetsManifest = {
       "url": "js\/assets.js"
     },
     {
-      "hash": "sha256-FHogUzrcszTiLn5rZOWSVd+XUTSZq8tet\/3CHwiIy6s=",
+      "hash": "sha256-s5ASNONDBk4HnOdJkQjrwEfcUmnafVZRs1\/AZCTBpcY=",
       "url": "js\/flows.js"
     },
     {
@@ -5049,7 +5049,7 @@ self.assetsManifest = {
       "url": "js\/scene.js"
     },
     {
-      "hash": "sha256-ZunqLg3GUZSXVAYBwCCRRjuqYvTq4+oAE1OGCOsHpvQ=",
+      "hash": "sha256-rFndRk4o5Zu\/HnlMGe8QEq9zrQiYXQ9k49OARtB+3mE=",
       "url": "js\/screens.js"
     },
     {
@@ -5065,13 +5065,17 @@ self.assetsManifest = {
       "url": "js\/sound.js"
     },
     {
-      "hash": "sha256-Qv+\/Z87fkJD5OU6TUDZDL6W6Qcm7mvOE8eFcnjXWLKs=",
+      "hash": "sha256-qVDZVfgG0dG6TehEzeLv8UIYigm3PIQ3OfLwN4svRu4=",
       "url": "js\/ui.js"
     },
     {
       "hash": "sha256-GKkTwVytOBsq+yYHI0qtZfKWIS8FSqWnUzdvJ57I74g=",
       "url": "manifest.webmanifest"
+    },
+    {
+      "hash": "sha256-Un5iEWO4Y8xZt1VUlN8bjuot1wLJeAQgCcrckHxJXNU=",
+      "url": "改良点300件.txt"
     }
   ],
-  "version": "ladb\/Xvu-4991e308"
+  "version": "CVXhrUh8-4991e308"
 };
