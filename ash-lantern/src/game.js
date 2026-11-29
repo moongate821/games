@@ -19,7 +19,13 @@ const KEYMAP = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight
   W: 'up', S: 'down', A: 'left', D: 'right', z: 'ok', Z: 'ok', Enter: 'ok', ' ': 'ok', x: 'cancel', X: 'cancel', Escape: 'cancel', m: 'cancel', M: 'cancel' };
 addEventListener('keydown', e => { const k = KEYMAP[e.key]; if (k) { e.preventDefault(); if (!e.repeat) setKey('kb', k, true); } });
 addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) { e.preventDefault(); setKey('kb', k, false); } });
-addEventListener('blur', () => src.kb.clear());
+// 別アプリへの切替や端末の画面ロック時は、指やキーを離した通知が届かないことがある。
+function clearTransientInput() {
+  src.kb.clear(); src.tc.clear(); src.gp.clear(); edge.clear();
+  document.querySelectorAll('#pad .b.on').forEach(b => b.classList.remove('on'));
+}
+addEventListener('blur', clearTransientInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTransientInput(); });
 document.querySelectorAll('#pad .b').forEach(b => {
   const k = b.dataset.k;
   const down = e => { e.preventDefault(); b.classList.add('on'); setKey('tc', k, true); };
