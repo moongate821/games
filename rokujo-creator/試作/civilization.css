@@ -21,3 +21,9 @@
 #civilizationScreen.civ-spacing .civ-side p,#civilizationScreen.civ-spacing .civ-side small{line-height:2.3!important}#civilizationScreen.civ-contrast .civ-side p,#civilizationScreen.civ-contrast .civ-side small,#civilizationScreen.civ-contrast .civ-side label{color:#111!important}#civilizationScreen [hidden]{display:none!important}
 
 #civSide input[type=search],#civSide .civ-check input,#civSummaryText{color-scheme:light;background:#fffaf0!important;color:#2b2a22!important;border:1px solid #9c8350}#civSide .civ-check input{accent-color:#2f6a5a}
+
+/* 0.37：大仕事・しおり・点検・報告 */
+.civ-after{display:block;color:#5d5136}.civ-mark{min-height:32px!important;padding:4px 10px!important;margin:4px 0;font-size:13px}.civ-goal{border:1px dashed #8a6d2f;border-radius:6px;padding:6px 10px;font-weight:700}
+.civ-fold{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.civ-fold button{flex:1 1 120px;min-height:36px}#civSide progress{width:100%}#civCityName,#civMemo,#civReplyText{width:100%;box-sizing:border-box;min-height:36px;color-scheme:light;background:#fffaf0!important;color:#2b2a22!important;border:1px solid #9c8350}
+.civ-land-mark:not(.done){animation:civLand 2.8s ease-in-out infinite}@keyframes civLand{50%{opacity:.45}}#civilizationScreen.civ-still .civ-land-mark{animation:none}@media(prefers-reduced-motion:reduce){.civ-land-mark:not(.done){animation:none}}
+#civSide .civ-city-action small,#civSide [data-foreign] small,#civSide .civ-outlook small{color:#4d4632!important}#civSide details[id^=civHistory] small,#civSide #civMemoGroup small{display:block;margin:4px 0}

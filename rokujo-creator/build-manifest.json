@@ -1,11 +1,11 @@
 {
-  "version": "0.36-community-requests",
+  "version": "0.37-thousand",
   "construction": false,
   "pngCount": 0,
   "files": {
     "index.html": {
-      "sha256": "4c78a20ddbc958bc7608cdcbf9a9b2fb45789ab685b0dbb672bf4d09825131b4",
-      "bytes": 4340
+      "sha256": "edcd4b6194ac59d7d75a92b17acfa806320c04f5d696639c2fce38d4472f20b1",
+      "bytes": 4504
     },
     "試作/app.js": {
       "sha256": "77ecca817eca5b2c698bfa51708eff1f9def0f0589d56b844fede7a901d10b3d",
@@ -35,41 +35,57 @@
       "sha256": "8acd89aed3f65c4fc0ca19600cf7332a6a61249bbd4c17e0e01d66367ba3cd9b",
       "bytes": 14924
     },
+    "試作/civilization-abundance-content.js": {
+      "sha256": "e6c4c7e2aa930d0f5ba601549d7b501a901814d19a8a0bfa45718bfbc0ec5862",
+      "bytes": 63556
+    },
+    "試作/civilization-abundance-requests.js": {
+      "sha256": "82dac95fa1b915bc5472a792a6be6e6f7bce2774303b568ea54c176b8d8eb267",
+      "bytes": 35973
+    },
+    "試作/civilization-abundance-ui.js": {
+      "sha256": "576859f764c2016b61054db2ed89b008f308cec28e9ed41a1de62eec736f0b45",
+      "bytes": 30874
+    },
+    "試作/civilization-abundance-wishes.js": {
+      "sha256": "732b48ebecae2aaf36cc1b0daf169ffccdf4aa7288a82645ad8f0959fee7eb36",
+      "bytes": 29551
+    },
     "試作/civilization-community-content.js": {
-      "sha256": "acfbd42037f67b695da6f79a5102b4d57f4d2fc13e34bff056e8eea911470e00",
-      "bytes": 37125
+      "sha256": "2bbc8f45b5d05be50d8eb46bb7ee4d9fe6f35e5e366a944a59e08f04678bfde7",
+      "bytes": 37122
     },
     "試作/civilization-community-requests.js": {
-      "sha256": "26b28d5467afc16e580af52295af91c1ac8438970604ef600e2d77382c849774",
-      "bytes": 23372
+      "sha256": "63ca255e5af361e608025b5b364910c1253f65ebef95f0beffa6abda73bada07",
+      "bytes": 23381
     },
     "試作/civilization-community-ui.js": {
-      "sha256": "cf3698a0f7051d9bbf452bdef020475c4bb53bdbfe3dc604bda150f8c7f8bbbc",
-      "bytes": 23284
+      "sha256": "0b7c413657dcea3fb20786d942f85b38ff6d85ca97ba4cf7dc635b8d85247cc1",
+      "bytes": 23583
     },
     "試作/civilization-expansion.js": {
-      "sha256": "2940224c05a27f03ab4cd4a8795b7c6164d9cdda86eae9c84eb6caeb691d637b",
-      "bytes": 36402
+      "sha256": "9292e2341bbdf94165cf8fc3ae2bfec0ef66923ae1405215c5b856635517c59c",
+      "bytes": 36427
     },
     "試作/civilization-living.js": {
-      "sha256": "d269d1dcdc48a4ab407b06831487744bdac3bcf1f82aecff528f7ba9f2861a49",
-      "bytes": 17854
+      "sha256": "b9044f24b3233fb3ebd4f32cf054f4e7d5cd3c0d4ee7692a7bc5265d62cd6571",
+      "bytes": 22911
     },
     "試作/civilization-story.js": {
       "sha256": "8eb178dcc1fcada7d94f97daa9f105fda4448b7cd45ba1bc82273bc429427c8c",
       "bytes": 294637
     },
     "試作/civilization-ui.js": {
-      "sha256": "af3a484c0d4b664737cc27b660b01eabe675ddc45ef472b2f723720f70cfb6da",
-      "bytes": 66004
+      "sha256": "7b0ee531fa0d8127bfacee174ed558c198a5defcf5a301b923aafa56f8a11c9b",
+      "bytes": 66077
     },
     "試作/civilization-world.js": {
       "sha256": "d5e8d6910c7cd364b5d658ac6cb9e681c75b5d497dc28e1096d8343a62ab8d0e",
       "bytes": 4994
     },
     "試作/civilization.css": {
-      "sha256": "31dbaf6d56558b66953e9cae8ee41dc46479aee2f950a6b96d0a4467aef2f2f6",
-      "bytes": 9810
+      "sha256": "8388dc0982d249eceb86a3fea4b32803fb18934d6e0aa73ad58a0d0bc4a8c314",
+      "bytes": 10858
     },
     "試作/civilization.js": {
       "sha256": "d35a8b6df7ccb75571547a1fe8a790b365a27ce3db0f75e4670128d0b299e8dc",
@@ -112,8 +128,8 @@
       "bytes": 44082
     },
     "試作/index.html": {
-      "sha256": "b46e086652e01ee988429b01e5c6d5d46218852ac4e5044034e02ee0a45a340f",
-      "bytes": 18985
+      "sha256": "aee9f4fda34710fe840596f0d67388befed291f91a235d8bcc9bef9b6e986d9f",
+      "bytes": 19268
     },
     "試作/journal-theme.css": {
       "sha256": "3f1dbe8ea8fbc1654dd6189a44ccf8263ac3ee8a760f5a5c2c3e4dc3c400ba97",
@@ -152,8 +168,8 @@
       "bytes": 4183
     },
     "試作/storage.js": {
-      "sha256": "59b274c5ea33cce74b3b3481e80fe92e079d684301e1ce3a77a5df755bab3efb",
-      "bytes": 3174
+      "sha256": "d19fd17ace34d0860f04363e80f579d627d8f7d32f417d2ae44443a7c5619819",
+      "bytes": 3164
     },
     "試作/storydata.js": {
       "sha256": "0869f662cca9b8170aefaa3b4808da5064aec49c253aa2097120d541a3255805",
@@ -760,7 +776,7 @@
       "bytes": 4388614
     }
   },
-  "bytes": 262697872,
+  "bytes": 262864771,
   "webpCount": 140,
   "publicationImages": "WebP; original production PNG files preserved"
 }

@@ -149,5 +149,5 @@
  const lines=s=>s.trim().split('\n');
  const quests={};for(const [foreign,threads] of [['forest',forest],['hills',hills]])for(const [letter,[thread,body]] of Object.entries(threads))lines(body).forEach((l,i)=>{quests[foreign+'_'+letter+(i+1)]={foreign,thread,extra:true,previous:i?foreign+'_'+letter+i:foreign==='forest'?'forest_seed':'hills_tools',...row(l)};});
  const wishes={};lines(petitions).forEach((l,i)=>{wishes['wish'+String(i+1).padStart(2,'0')]=row(l);});
- return Object.freeze({quests,wishes});
+ return Object.freeze({quests,wishes,row,code});
 });
