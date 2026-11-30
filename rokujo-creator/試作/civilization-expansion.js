@@ -32,7 +32,8 @@
     {title:'道具を持ち寄る日',text:'すり減った道具を直すため、人々が集まりました。交換の場にするか、修繕の資金にするか、使い方を比べるか。',choices:[{key:'share',label:'道具と技を持ち寄る',influence:6,relation:2},{key:'store',label:'修繕の仕事を請け負う',gold:6},{key:'study',label:'道具の違いを試す',science:10,costGold:3}]},
     {title:'次の季節へ残すもの',text:'若い住民が、これまでの工夫を教わりに来ました。祭りの準備、冬の備え、観測の手帖。何を手渡しましょう。',choices:[{key:'share',label:'暮らしの工夫を語り合う',influence:8,relation:2},{key:'store',label:'次の季節の食料を分けておく',food:10},{key:'study',label:'観測の手帖を整理する',science:12,costInfluence:3}]}
    ];
-   const event=copy(variants[(Math.floor(c.event.turn/7)-1+4)%4]);event.choices=event.choices.map(v=>({...v,effect:[v.influence?'文化+'+v.influence:'',v.relation?'発見済み集落の関係+'+v.relation:'',v.food?'各都市の食料+'+v.food:'',v.science?'研究の蓄え+'+v.science:'',v.gold?'金+'+v.gold:'',v.costGold?'費用：金'+v.costGold:'',v.costInfluence?'費用：文化'+v.costInfluence:''].filter(Boolean).join('・'),disabled:c.gold<(v.costGold||0)||c.influence<(v.costInfluence||0)}));return event;
+   // 最初の4回は従来と同じ順。5回目からは、追加した36種を含む40種を巡る。
+   const pool=[...variants,...Living.content.events],index=Math.floor(c.event.turn/7)-1,event=copy(pool[index>=0&&index<4?index:(index*7+11)%pool.length]);event.choices=event.choices.map(v=>({...v,effect:[v.influence?'文化+'+v.influence:'',v.relation?'発見済み集落の関係+'+v.relation:'',v.food?'各都市の食料+'+v.food:'',v.science?'研究の蓄え+'+v.science:'',v.gold?'金+'+v.gold:'',v.costGold?'費用：金'+v.costGold:'',v.costInfluence?'費用：文化'+v.costInfluence:''].filter(Boolean).join('・'),disabled:c.gold<(v.costGold||0)||c.influence<(v.costInfluence||0)}));return event;
   }
   const allOccupied=(c,t)=>c.cities.some(x=>x.tile===t)||c.foreign.some(x=>x.tile===t)||c.expansion?.ai.some(a=>a.cities.slice(1).includes(t));
   function districtInfo(c,kind,tile){const d=districts[kind];if(!d)return null;const near=B.neighbors(tile),count=types=>near.filter(t=>types.includes(terrain(c,t))).length,adj=c.expansion.districts.filter(x=>x.complete&&near.includes(x.tile)).length;return {food:kind==='agriculture'?2+Math.min(2,count(['river','plain'])):0,production:kind==='industry'?2+Math.min(3,count(['hill','forest'])):0,science:kind==='academy'?2+Math.min(3,count(['mountain'])+adj):0,defense:kind==='watch'?3:0};}
@@ -125,7 +126,7 @@
     const before=copy(c),f=B.forecast(c);c=B.command(c,op,p);if(op==='move'&&before.units.find(u=>u.id===p.unit)?.kind==='scout')c.expansion.tutorial.explored=true;if(['gift','pact','trade'].includes(op))c.expansion.tutorial.contacted=true;if(op==='turn')progressTurn(c,before,f);
    }
    for(const f of c.foreign)if(!f.met&&c.expansion.ai.find(a=>a.id===f.id).cities.some(t=>c.seen.includes(t))){f.met=true;f.relation=5;c.bankScience=Math.min(50,c.bankScience+3);note(c,f.name+'の集落を発見し、交流が始まった。');}
-   need(validate(c),'変更後の文明データを確認できません。');return c;
+   Living.settle(c);need(validate(c),'変更後の文明データを確認できません。');return c;
   }
   function status(input){const c=migrate(input||B.initial()),s=B.status(c),late=c.expansion.late.techs;return {...s,era:late.includes('inheritance')?'継承する文明圏':late.includes('outer')?'外界との共同観測':late.includes('worldship')?'世界船の時代':late.includes('navigation')?'外洋への出航':s.era,mapName:maps[c.map],difficultyName:difficulties[c.difficulty].name,lateTechs,districts,fleetTypes,archiveStage:archiveStage(c),tutorialSteps:tutorial,goal:'2都市・共鳴・2協定、その先に航海・知識・文化の達成'};}
   return {...B,initial,migrate,validate,command,status,maps,difficulties,districts,lateTechs,fleetTypes,tutorialSteps:tutorial,districtInfo,seaPath,travelPath,availableEpisode,coastal,foundingReason,communityEvent,knowledgeProgress,cultureProgress:Living.cultureProgress,living:Living};

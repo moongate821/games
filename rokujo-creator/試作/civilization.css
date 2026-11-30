@@ -11,3 +11,13 @@
 
 /* Only actual terrain polygons receive map clicks. Bridges, sprites and labels are decorative. */
 #civMap>*:not([data-tile]){pointer-events:none}
+
+/* 0.36：依頼・願い・節目・手引き・操作の助け */
+#civilizationScreen [data-civ-tab]{position:relative}.civ-badge{position:absolute;top:4px;right:4px;min-width:20px;padding:1px 5px;border-radius:10px;background:#9c3d24;color:#fff;font:700 12px/18px sans-serif;text-align:center;pointer-events:none}
+.civ-advice{margin:8px 0;padding:6px 10px;border:1px solid #bca370;border-radius:6px}.civ-advice summary{cursor:pointer;min-height:24px}.civ-advice button{display:block;width:100%;margin:5px 0;min-height:36px;text-align:left}
+.civ-check{display:block;margin:6px 0;min-height:28px}.civ-check input{width:18px;height:18px;vertical-align:middle}.civ-outlook{margin:8px 0}.civ-voice{border-left:3px solid #a98a4d;padding-left:10px}.civ-warn{color:#8b2f16!important;font-weight:700}
+#civSide input[type=search]{display:block;width:100%;box-sizing:border-box;min-height:36px;margin:4px 0}.civ-table{width:100%;border-collapse:collapse;font-size:12px}.civ-table th,.civ-table td{border:1px solid #bca370;padding:3px 4px;text-align:left}.civ-table button{min-height:28px;padding:2px 6px}
+#civSummaryText{width:100%;box-sizing:border-box}.civ-land-mark{fill:#ffe9a4;stroke:#23423c;stroke-width:3px;paint-order:stroke;font-size:17px}.civ-land-mark.done{opacity:.55}.civ-land-title{font-weight:700}
+#civilizationScreen.civ-spacing .civ-side p,#civilizationScreen.civ-spacing .civ-side small{line-height:2.3!important}#civilizationScreen.civ-contrast .civ-side p,#civilizationScreen.civ-contrast .civ-side small,#civilizationScreen.civ-contrast .civ-side label{color:#111!important}#civilizationScreen [hidden]{display:none!important}
+
+#civSide input[type=search],#civSide .civ-check input,#civSummaryText{color-scheme:light;background:#fffaf0!important;color:#2b2a22!important;border:1px solid #9c8350}#civSide .civ-check input{accent-color:#2f6a5a}

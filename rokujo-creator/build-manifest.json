@@ -1,18 +1,11 @@
 {
-  "version": "0.35-community-and-culture",
+  "version": "0.36-community-requests",
   "construction": false,
   "pngCount": 0,
-  "video": {
-    "version": "0.35",
-    "url": "../videos/rokujo-creator-3min.mp4",
-    "sha256": "5338f24c0a4b65159e6b13909717b694dbb0aa117e7fe6b06d9ec932a1396795",
-    "bytes": 17846130,
-    "durationSeconds": 180
-  },
   "files": {
     "index.html": {
-      "sha256": "de724c1cc1754b6c350a316a31efeac4febd913bb1db99f81be99cffd7f795f2",
-      "bytes": 4801
+      "sha256": "4c78a20ddbc958bc7608cdcbf9a9b2fb45789ab685b0dbb672bf4d09825131b4",
+      "bytes": 4340
     },
     "試作/app.js": {
       "sha256": "77ecca817eca5b2c698bfa51708eff1f9def0f0589d56b844fede7a901d10b3d",
@@ -42,29 +35,41 @@
       "sha256": "8acd89aed3f65c4fc0ca19600cf7332a6a61249bbd4c17e0e01d66367ba3cd9b",
       "bytes": 14924
     },
+    "試作/civilization-community-content.js": {
+      "sha256": "acfbd42037f67b695da6f79a5102b4d57f4d2fc13e34bff056e8eea911470e00",
+      "bytes": 37125
+    },
+    "試作/civilization-community-requests.js": {
+      "sha256": "26b28d5467afc16e580af52295af91c1ac8438970604ef600e2d77382c849774",
+      "bytes": 23372
+    },
+    "試作/civilization-community-ui.js": {
+      "sha256": "cf3698a0f7051d9bbf452bdef020475c4bb53bdbfe3dc604bda150f8c7f8bbbc",
+      "bytes": 23284
+    },
     "試作/civilization-expansion.js": {
-      "sha256": "b885f611a1312107ec7220e37e7d998ff3a3b8a69c1ec2b192cf86d9069d19a7",
-      "bytes": 36189
+      "sha256": "2940224c05a27f03ab4cd4a8795b7c6164d9cdda86eae9c84eb6caeb691d637b",
+      "bytes": 36402
     },
     "試作/civilization-living.js": {
-      "sha256": "5d33774178ebffe148104cadc76c006e10c8eebfaa841ab5f4d32f6a375617c3",
-      "bytes": 10539
+      "sha256": "d269d1dcdc48a4ab407b06831487744bdac3bcf1f82aecff528f7ba9f2861a49",
+      "bytes": 17854
     },
     "試作/civilization-story.js": {
       "sha256": "8eb178dcc1fcada7d94f97daa9f105fda4448b7cd45ba1bc82273bc429427c8c",
       "bytes": 294637
     },
     "試作/civilization-ui.js": {
-      "sha256": "a21ee231cc5957051cc19b39d60757262f08a2dd09fd09068edbb78fbfb1055d",
-      "bytes": 65267
+      "sha256": "af3a484c0d4b664737cc27b660b01eabe675ddc45ef472b2f723720f70cfb6da",
+      "bytes": 66004
     },
     "試作/civilization-world.js": {
       "sha256": "d5e8d6910c7cd364b5d658ac6cb9e681c75b5d497dc28e1096d8343a62ab8d0e",
       "bytes": 4994
     },
     "試作/civilization.css": {
-      "sha256": "98746a9a6c080c1b370ec516f8fbadaa791e96df311605f90f5f9142e7dfb281",
-      "bytes": 7943
+      "sha256": "31dbaf6d56558b66953e9cae8ee41dc46479aee2f950a6b96d0a4467aef2f2f6",
+      "bytes": 9810
     },
     "試作/civilization.js": {
       "sha256": "d35a8b6df7ccb75571547a1fe8a790b365a27ce3db0f75e4670128d0b299e8dc",
@@ -107,8 +112,8 @@
       "bytes": 44082
     },
     "試作/index.html": {
-      "sha256": "6f1fef4b99bba2855488718b7131fdad6b45c3ca13ed6a9d9a50151bbd478d45",
-      "bytes": 18773
+      "sha256": "b46e086652e01ee988429b01e5c6d5d46218852ac4e5044034e02ee0a45a340f",
+      "bytes": 18985
     },
     "試作/journal-theme.css": {
       "sha256": "3f1dbe8ea8fbc1654dd6189a44ccf8263ac3ee8a760f5a5c2c3e4dc3c400ba97",
@@ -147,8 +152,8 @@
       "bytes": 4183
     },
     "試作/storage.js": {
-      "sha256": "16a8a563a4ad100f39f3d8a05b5fcba2abe6abefb3081be9f66150481ccfa216",
-      "bytes": 3177
+      "sha256": "59b274c5ea33cce74b3b3481e80fe92e079d684301e1ce3a77a5df755bab3efb",
+      "bytes": 3174
     },
     "試作/storydata.js": {
       "sha256": "0869f662cca9b8170aefaa3b4808da5064aec49c253aa2097120d541a3255805",
@@ -755,7 +760,7 @@
       "bytes": 4388614
     }
   },
-  "bytes": 262604211,
+  "bytes": 262697872,
   "webpCount": 140,
   "publicationImages": "WebP; original production PNG files preserved"
 }
