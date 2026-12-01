@@ -9,12 +9,19 @@
     try {
       const c = Snd.ctx = new AC();
       master = c.createGain(); master.gain.value = Snd.on ? .5 : 0; master.connect(c.destination);
-      bgmGain = c.createGain(); bgmGain.gain.value = .55; bgmGain.connect(master);
-      seGain = c.createGain(); seGain.gain.value = .8; seGain.connect(master);
+      bgmGain = c.createGain(); bgmGain.gain.value = .55 * bgmVol * duckK; bgmGain.connect(master);
+      seGain = c.createGain(); seGain.gain.value = .8 * seVol; seGain.connect(master);
       noiseBuf = c.createBuffer(1, c.sampleRate * 1, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     } catch (e) { Snd.ctx = null; }
   };
   Snd.setOn = function (v) { Snd.on = v; if (master) master.gain.value = v ? .5 : 0; };
+  let seVol = 1; Snd.setSeVol = function (v) { seVol = v; if (seGain) seGain.gain.value = .8 * v; };   // 効果音だけの音量
+  let bgmVol = 1, duckK = 1;
+  const applyBgm = () => { if (!bgmGain) return; const t = Snd.ctx.currentTime; bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(bgmGain.gain.value, t); bgmGain.gain.linearRampToValueAtTime(.55 * bgmVol * duckK, t + .25); };
+  Snd.setBgmVol = function (v) { bgmVol = v; applyBgm(); };   // 0〜1(タイトル/Nキーで 100%→60%→30%→0%)
+  Snd.duck = function (on) { const k = on ? .3 : 1; if (k === duckK) return; duckK = k; applyBgm(); };   // ポーズ・レベルアップ中は小さく
+  // タブ・アプリを離れたら音を止める(電池・iPhoneで裏で鳴り続けない)
+  document.addEventListener('visibilitychange', () => { const c = Snd.ctx; if (!c) return; try { if (document.hidden) c.suspend(); else c.resume(); } catch (e) { } });
   function tone(dst, f, t, dur, type, vol, slide) {
     const c = Snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, f * slide), t + dur);
@@ -25,7 +32,7 @@
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur); s.connect(f); f.connect(g); g.connect(dst); s.start(t); s.stop(t + dur + .02);
   }
   // 効果音。同じ音が1/30秒以内に重ならないようにする(弾幕で音が割れないように)
-  Snd.se = function (name) {
+  Snd.se = function (name, k) {
     const c = Snd.ctx; if (!c || !Snd.on) return; const t = c.currentTime;
     if (lastSe[name] && t - lastSe[name] < (name === 'shot' ? .09 : .04)) return; lastSe[name] = t;
     switch (name) {
@@ -34,7 +41,10 @@
       case 'kill': noise(seGain, t, .12, .16, 600); tone(seGain, 300, t, .12, 'sawtooth', .07, .3); break;
       case 'big': noise(seGain, t, .6, .3, 200); tone(seGain, 120, t, .6, 'sawtooth', .15, .3); break;
       case 'gem': tone(seGain, 1200, t, .05, 'triangle', .04, 1.4); break;
-      case 'graze': tone(seGain, 1800, t, .03, 'sine', .02, 1); break;
+      case 'graze': tone(seGain, 1500 * Math.pow(1.06, Math.min(20, k || 0)), t, .035, 'sine', .022 + Math.min(20, k || 0) * .0015, 1); break;
+      case 'phase': [392, 523, 784].forEach((f, i) => tone(seGain, f, t + i * .06, .2, 'sawtooth', .07, 1.02)); noise(seGain, t, .3, .12, 900); break;
+      case 'record': [659, 784, 988, 1318, 1568].forEach((f, i) => tone(seGain, f, t + .1 + i * .09, .25, 'triangle', .07)); break;
+      case 'rank': tone(seGain, 1046, t, .3, 'square', .05); tone(seGain, 1568, t + .08, .4, 'square', .05); break;
       case 'level': [523, 659, 784, 1046].forEach((f, i) => tone(seGain, f, t + i * .07, .18, 'square', .06)); break;
       case 'pick': tone(seGain, 660, t, .08, 'square', .06); tone(seGain, 990, t + .06, .12, 'square', .06); break;
       case 'miss': noise(seGain, t, .9, .35, 100); tone(seGain, 200, t, .9, 'sawtooth', .2, .1); break;
@@ -101,6 +111,7 @@
   // 面 → ファイル: 地形ごとに2曲を面で交代 / ボスは面の範囲ごと / 20面は最後の曲。曲は6.音楽の重低音EDM(ツール\make_bgm_tracks.py で軽量化)
   const STAGE_TRK = { M: ['s05', 's02'], O: ['s11', 's04'], A: ['s07', 's01'], R: ['s13', 's06'], C: ['s12', 's16'] };
   const trackFor = (n, boss) => boss ? (n >= 20 ? 'b19' : n >= 16 ? 'b03' : n >= 12 ? 'b18' : n >= 8 ? 'b17' : n >= 4 ? 'b14' : 'b10') : (() => { const t = STERR[n - 1] || 'M'; let k = 0; for (let i = 0; i < n - 1; i++) if (STERR[i] === t) k++; return STAGE_TRK[t][k % 2]; })();
+  const TITLES = { s05: 'ターミナル・ベロシティ', s02: 'ネオン・ライン・ブレイカー', s11: 'アクア・パルス', s04: 'クリスタル・ハートビート', s07: 'スターダスト・ドライブ', s01: 'グラビティ・ゼロ', s13: 'エコー・チャンバー', s06: 'ミッドナイト・コード', s12: 'ルミナス・ゲート', s16: 'オーロラ・オーバードライブ', b10: 'サイレン・ブラスト', b14: 'ストライク・ザ・ゼロ', b17: 'ビート・エクリプス', b18: 'ソニック・ブルーム', b03: 'サブゾーン・オーバーフロー', b19: 'ラスト・シグナル' };
   const bufs = {}; let cur = null, want = 0, curName = '';   // cur={src,g}
   function load(name) {
     if (bufs[name]) return bufs[name];
@@ -125,5 +136,7 @@
     load(trackFor(n, boss)).then(b => { const nm = trackFor(n, boss); if (b && id === want && Snd.ctx) playTrack(b, boss, nm); });
   };
   Snd.stop = function () { song = null; want++; stopTrack(.6); curName = ''; };
-  Snd.track = () => curName;   // 検査用: 今流れているファイル名('' なら合成曲か無音)
+  Snd.track = () => curName;
+  Snd.title = () => TITLES[curName] || '';   // 今流れている曲名(合成曲なら '')
+  Snd.prefetch = function (n, boss) { if (Snd.ctx && n >= 1 && n <= 20) load(trackFor(n, boss)); };   // 次に使う曲を先に読んでおく   // 検査用: 今流れているファイル名('' なら合成曲か無音)
 })();

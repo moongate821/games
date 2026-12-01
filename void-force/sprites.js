@@ -108,7 +108,8 @@
   SP.loadManifest = function () {
     try {
       fetch('assets/sprites.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => {
-        for (const k in j) { const im = new Image(); im.onload = () => { SP.ext[k] = im; SP.cfg[k] = j[k]; }; im.onerror = () => { }; im.src = j[k].file; }
+        SP.total = Object.keys(j).length; SP.done = 0;   // タイトルの「読み込み中」用
+        for (const k in j) { const im = new Image(); im.onload = () => { SP.ext[k] = im; SP.cfg[k] = j[k]; SP.done++; }; im.onerror = () => { SP.done++; }; im.src = j[k].file; }
       }).catch(() => { });
     } catch (e) { }
   };

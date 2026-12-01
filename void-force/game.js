@@ -13,7 +13,7 @@
   const rr = Math.random;
 
   // ---------- 保存・設定 ----------
-  const save = { hi: 0, best: 1, diff: 3, mute: false };
+  const save = { hi: 0, best: 1, diff: 3, mute: false, sel: 1, bgm: 0, fx: 1, hb: 0, sb: {}, rk: {}, mode: 0, se: 0, st: 0, md: {}, bt: {}, rush: {}, one: 0 };   // sel=前回選んだ面 bgm=BGM音量の段(0=100%) fx=演出(1強/0弱) hb=判定を常に表示 sb=面ごとの最高点 rk=面ごとの最高ランク
   try { Object.assign(save, JSON.parse(localStorage.getItem('voidforce_v1') || '{}')); } catch (e) { }
   const store = () => { try { localStorage.setItem('voidforce_v1', JSON.stringify(save)); } catch (e) { } };
   if (val('diff', null) !== null) save.diff = clamp(+val('diff', 3) | 0, 0, 3);
@@ -21,6 +21,26 @@
   const DIFFS = [{ name: 'やさしい', b: .55, s: .85, h: .8 }, { name: 'ふつう', b: .8, s: .95, h: 1 }, { name: 'むずい', b: 1, s: 1, h: 1.1 }, { name: '激ムズ', b: 1.3, s: 1.1, h: 1.2 }];
   const DF = () => DIFFS[save.diff];
   Snd.setOn(!save.mute);
+  const BGMV = [1, .6, .3, 0]; Snd.setBgmVol(BGMV[save.bgm] || 0);
+  save.sb = save.sb || {}; save.rk = save.rk || {}; Snd.setSeVol(BGMV[save.se] || 0);
+  // モード: 0通常 1ボス練習(選んだ面のボスだけ) 2ボスラッシュ(20体を続けて) 3一機(残機0・コンティニューなし)
+  const MODES = [['通常', '20面を順に進む'], ['ボス練習', '選んだ面のボスだけを何度でも'], ['ボスラッシュ', 'ボス20体と連戦。5体ごとに残機+1'], ['一機', '残機なし・やり直しなしで どこまで進めるか']];
+  // ボスを倒す目標秒数: 検査 t_ttk.py(照準固定・激ムズ・標準装備)で測った時間の1.4倍。難しさで体力が変わる分も合わせる
+  const TTK = [51, 48, 42, 34, 45, 52, 51, 35, 34, 52, 48, 36, 46, 45, 35, 34, 69, 49, 55, 52];
+  const parOf = n => Math.round(TTK[n - 1] * 1.4 * (DF().h * .9 + .1) / 1.18);
+  // 勲章(面ごとに6つ・全120): ビットで保存
+  const MEDALS = [['ク', 'クリア'], ['ノ', 'ノーミス'], ['速', 'ボス早撃ち'], ['掠', 'かすり40'], ['激', '激ムズでクリア'], ['一', '一機でクリア']];
+  const medalN = () => { let c = 0; for (const k in save.md) for (let i = 0; i < 6; i++) if (save.md[k] >> i & 1) c++; return c; };
+  const extraLives = () => { const m = medalN(); return (m >= 30 ? 1 : 0) + (m >= 70 ? 1 : 0); };   // 勲章30個・70個で開始時の残機+1
+  const RANKS = ['C', 'B', 'A', 'S'], RANK_C = ['#9ab', '#7dffb0', '#7dc8ff', '#ffe070'];
+  const POP = [];   // 浮かぶ文字(得点など)
+  function pop(x, y, s, c, sz) { if (POP.length < 24) POP.push({ x, y, s, c: c || '#ffe070', t: 0, sz: sz || 9 }); }
+  function rumble(ms, k) {   // 振動: ゲームパッド(対応機種)と Android の振動。iPhone のブラウザは非対応
+    if (!save.fx) return;
+    try { const gp = (navigator.getGamepads && navigator.getGamepads()) || []; for (const g of gp) if (g && g.vibrationActuator) g.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: k, weakMagnitude: k * .6 }); } catch (e) { }
+    try { if (('ontouchstart' in window) && navigator.vibrate) navigator.vibrate(Math.round(ms * k)); } catch (e) { }
+  }
+  function cycleOpt(o) { if (o === 'bgm') { save.bgm = (save.bgm + 1) % 4; Snd.setBgmVol(BGMV[save.bgm]); } else if (o === 'fx') save.fx = save.fx ? 0 : 1; else if (o === 'hb') save.hb = save.hb ? 0 : 1; else if (o === 'se') { save.se = (save.se + 1) % 4; Snd.setSeVol(BGMV[save.se]); Snd.se('pick'); } else if (o === 'st') { save.st = save.st ? 0 : 1; touch.slow = false; } store(); }
 
   // ---------- 面の名前 ----------
   const STAGE_NAMES = ['GLASS CITADEL', 'NEON HARBOR', 'CRYSTAL CAVERN', 'IRON FOREST', 'SOLAR FLARE', 'DROWNED SKY', 'BONE NEBULA', 'MIRROR STATION', 'LAVA CORE', 'STORM BELT',
@@ -93,12 +113,12 @@
   let state = 'title', R = null, S = null, P = null, IN = null;
   const EB = [], PB = [], EN = [], GM = [], PT = [], BEAM = [], FXL = [];
   const fx = (nm, x, y, dur, s0, s1, o) => { if (FXL.length < 80) FXL.push(Object.assign({ nm, x, y, t: 0, dur, s0, s1 }, o || {})); };
-  let time = 0, shake = 0, hitstop = 0, flashA = 0, banner = null, bossB = null, selStage = 1, menuSel = 0;
+  let time = 0, shake = 0, hitstop = 0, flashA = 0, banner = null, bossB = null, selStage = clamp(save.sel || 1, 1, Math.max(1, save.best)), menuSel = 0, npName = '', npT = 0;
   const keys = {}, touch = { sx: 0, sy: 0, on: false, wave: false, slow: false, force: false }, edge = { force: false, ok: false, pause: false, left: false, right: false, up: false, down: false, num: 0 };
   const stars = []; { const r = rngOf(5); for (let i = 0; i < 90; i++) stars.push({ x: r() * W, y: r() * H, z: 1 + Math.floor(r() * 3), c: r() }); }
 
   function newRun(stage) {
-    R = { stage, score: 0, lives: 3, lv: 1, xp: 0, skills: { shot: 1 }, kills: 0, graze: 0, pending: 0, picks: [], t0: performance.now(), bossKills: 0, continues: 0 };
+    R = { stage, score: 0, lives: 3, lv: 1, xp: 0, skills: { shot: 1 }, kills: 0, graze: 0, pending: 0, picks: [], t0: performance.now(), bossKills: 0, continues: 0, miss: 0, newRec: false, mode: 0, rushT: 0, cleared: 0, first: stage };
   }
   const needXp = lv => 6 + 5 * lv + lv * lv * .35;
 
@@ -296,7 +316,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     boom(e.x, e.y, e.type === 'carrier' ? 40 : 10, e.type === 'carrier' ? 2 : 1);
     if (e.type === 'carrier') { fx('fx_boom2', e.x, e.y, .7, .8, 2.4); fx('fx_fire', e.x - 6, e.y + 4, .9, .6, 2.2); } else fx(e.type === 'ringer' || e.type === 'spinner' ? 'fx_boom2' : 'fx_boom1', e.x, e.y, .38, .5, e.type === 'ringer' || e.type === 'spinner' ? 1.5 : 1.1);
     for (let i = 0, n = Math.ceil(e.xp); i < n; i++) GM.push({ x: e.x + (rr() - .5) * 8, y: e.y + (rr() - .5) * 8, vx: -20 + rr() * 30, vy: (rr() - .5) * 40, v: 1 });
-    Snd.se(e.type === 'carrier' ? 'big' : 'kill'); if (e.type === 'carrier') shake = 12;
+    Snd.se(e.type === 'carrier' ? 'big' : 'kill'); if (e.type === 'carrier') { shake = 12; pop(e.x, e.y - 10, '+' + e.sc, '#ffb050', 10); rumble(150, .5); }
     if (e.type === 'splitter') for (let k = 0; k < 3; k++) enemy('drone', e.x, e.y + (k - 1) * 9, { y0: e.y + (k - 1) * 12, amp: 14, vx: -75 - k * 12, hpm: .6 });
     if (e.type === 'rock' && e.big) for (let k = 0; k < 2; k++) enemy('rock', e.x, e.y + (k ? 6 : -6), { vx: e.vx - 10, vy: (k ? 22 : -22) });
     if (e.type === 'mine') ring(e.x, e.y, 10, 50, 'red', 1, 0);
@@ -363,7 +383,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     bossB = { x: W + 70, y: H / 2, hp, max: hp, phase: 0, t: 0, fl: 0, a: 0, r: 34, plan: plan0, dash: { s: 'idle', t: 0 }, timers: [], enter: true, brk: 0, name: BOSS_NAMES[n - 1], arch: STAGE_DEF[n - 1].arch };
     bossB.r = BOSS_R[bossB.arch] || 32;
     const bcf = SP.cfg['boss_' + n]; if (bcf) bossB.r = clamp(Math.round(bcf.w * .28), 22, 36);   // 差し替えた絵の大きさに合わせる
-    S.boss = true; S.warn = 3; S.gim = null;
+    S.boss = true; S.warn = 3; S.gim = null; S.bossT = 0; banner = null;
     Snd.se('warn'); Snd.bgm(n + 100, true);
   }
   function bossPhaseStart(b) {
@@ -414,22 +434,37 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     if (b.plan.hatch && b.t % 8 > 3.5) d *= .3;   // 装甲: コアが開いている間だけ本来のダメージ
     b.hp -= d; if (!(b.flcd > 0)) { b.fl = 2; b.flcd = .2; } R.score += 2;
     const ratio = b.hp / b.max, want = ratio <= .33 ? 2 : ratio <= .66 ? 1 : 0;
-    if (b.hp <= 0) { b.dead = 1; b.dying = 2.2; for (const e of EB) if (GM.length < 400) GM.push({ x: e.x, y: e.y, vx: -10, vy: 0, v: 1 }); EB.length = 0; Snd.se('big'); shake = 14; hitstop = .22; flashA = .9; return; }
-    if (want > b.phase) { b.phase = want; bossPhaseStart(b); Snd.se('big'); shake = 8; }
+    if (b.hp <= 0) { b.dead = 1; b.dying = 2.2; for (const e of EB) if (GM.length < 400) GM.push({ x: e.x, y: e.y, vx: -10, vy: 0, v: 1 }); EB.length = 0; Snd.se('big'); shake = 14; hitstop = .22; flashA = .9; rumble(500, .9); return; }
+    if (want > b.phase) { b.phase = want; bossPhaseStart(b); Snd.se('big'); Snd.se('phase'); shake = 8; banner = { t: 1.6, a: want === 2 ? 'FINAL PHASE' : 'PHASE 2', b: b.name, col: want === 2 ? '#ff6a6a' : '#ffb050' }; }
   }
 
   // ---------- 面の開始・終了 ----------
   function startStage(n, retry) {
     DR.length = 0; FXL.length = 0; R.stage = n; if (!retry) R.snap = { skills: Object.assign({}, R.skills), lv: R.lv, xp: R.xp, score: R.score, lives: R.lives }; EB.length = PB.length = EN.length = GM.length = PT.length = BEAM.length = 0; bossB = null;
-    S = { n, time: 0, scroll: 0, ter: buildTerrain(n), tf: 1, script: buildScript(n), si: 0, later: [], boss: false, warn: 0, guard: guardMax(), buffs: {}, elaser: [], gim: (RECIPES[n] || {}).gim || null, shut: [], cleared: 0, fire: 0, mfire: 0, bitA: 0, hits: 0, spawnT: 0, grazeChain: 0, grazeT: 0 };
+    S = { n, time: 0, scroll: 0, ter: buildTerrain(n), tf: 1, script: buildScript(n), si: 0, later: [], boss: false, warn: 0, guard: guardMax(), buffs: {}, elaser: [], gim: (RECIPES[n] || {}).gim || null, shut: [], cleared: 0, fire: 0, mfire: 0, bitA: 0, hits: 0, spawnT: 0, grazeChain: 0, grazeT: 0, missN: 0, grz: 0, bossT: 0, score0: R.score, pf: 0 };
     if (S.gim === 'shutter') { const rs = rngOf(n * 17); for (let i0 = 36, k = 0; i0 < 560; i0 += 30 + Math.floor(rs() * 12), k++) S.shut.push({ i0, w: 3, top: k % 2 === 0, ph: rs() * 6 }); }
     P = { x: 56, y: H / 2, inv: 1.5, dead: 0, charge: 0, F: { mode: 'front', x: 72, y: H / 2, vx: 0, vy: 0, cd: 0 }, bitCd: 0, anim: 0 };
     banner = { t: 2.6, a: 'STAGE ' + n, b: STAGE_NAMES[n - 1] };
-    state = 'play'; Snd.bgm(n, false);
+    state = 'play';
+    if (R.mode === 1 || R.mode === 2) toBoss(); else Snd.bgm(n, false);   // ボス練習・連戦はすぐボスへ
     if (flag('boss')) { S.time = 66; S.scroll = 66 * 40; }
   }
   const guardMax = () => { const L = lvOf('guard'); return L >= 3 ? 2 : L >= 1 ? 1 : 0; };
-  function retryStage() {   // この面の最初から(スキル・経験値は面の開始時に戻る。残機は2〜3)
+  function startRun(n) {   // タイトルから: 選んだモードで始める
+    const m = save.mode; if (m === 2) n = 1;
+    newRun(n); R.mode = m; giveStarter(m === 2 ? 5 : n);
+    if (m === 3) R.lives = 0; else if (m === 0) R.lives += extraLives();
+    touch.slow = false; startStage(n);
+  }
+  function toBoss() { S.time = 68; S.scroll = 68 * 40; S.si = S.script.length; EN.length = 0; }
+  function nextStage() {   // クリア画面のあと
+    if (R.mode === 1) { const n = S.n; newRun(n); R.mode = 1; giveStarter(n); startStage(n); return; }
+    if (S.n >= STAGES_N) { state = 'ending'; return; }
+    if (R.mode === 2) { R.pending += 2; if (S.n % 5 === 0) R.lives = Math.min(5, R.lives + 1); }
+    startStage(S.n + 1);
+  }
+  function retryStage() {
+    if (R.mode >= 2) { save.mode = R.mode; startRun(R.first); return; }   // 連戦・一機は最初から   // この面の最初から(スキル・経験値は面の開始時に戻る。残機は2〜3)
     const s = R.snap; R.skills = Object.assign({}, s.skills); R.lv = s.lv; R.xp = s.xp; R.score = s.score; R.lives = Math.max(2, s.lives); R.pending = 0; startStage(R.stage, true);
   }
   const STARTER = ['bit', 'spread', 'homing', 'pierce', 'force', 'absorb', 'wave', 'magnet', 'guard', 'speed'];
@@ -439,15 +474,29 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   }
   function stageClear() {
     state = 'clear'; S.clearT = 0; Snd.se('clear'); Snd.stop();
-    const bonus = 2000 * S.n + 1000 * R.lives; R.score += bonus; S.bonus = bonus;
-    if (S.n >= save.best) save.best = Math.min(STAGES_N, S.n + 1); if (R.score > save.hi) save.hi = R.score; store();
+    const n = S.n, k = '' + n, bt = S.bossT || 999, par = parOf(n), fast = bt <= par; S.par = par; R.cleared++;
+    const kb = n + '_' + save.diff; S.newBt = !save.bt[kb] || bt < save.bt[kb]; if (S.newBt) save.bt[kb] = Math.round(bt * 10) / 10;
+    if (R.mode === 1) { S.bonus = 0; S.rank = null; store(); return; }   // 練習: 記録はボスの時間だけ
+    if (R.mode === 2) {   // 連戦: 倒した数 → 同じなら合計時間
+      R.rushT += bt; const r = save.rush[save.diff] || { n: 0, t: 0 }; S.bonus = 0; S.rank = null; R.newRec = R.cleared > r.n || (R.cleared === r.n && R.rushT < r.t);
+      if (R.newRec) save.rush[save.diff] = { n: R.cleared, t: Math.round(R.rushT * 10) / 10 }; store(); Snd.prefetch(n + 1, true); return;
+    }
+    const base = 2000 * n + 1000 * R.lives, nomiss = S.missN === 0 ? 3000 * n : 0, tb = Math.max(0, Math.round(par * 1.5 - bt)) * 40 * n;
+    const bonus = base + nomiss + tb; R.score += bonus; S.bonus = bonus; S.bd = { base, nomiss, tb, bt };
+    const pts = (S.missN === 0 ? 2 : S.missN === 1 ? 1 : 0) + (fast ? 1 : 0) + (S.grz >= 40 ? 1 : 0); S.rank = pts >= 4 ? 3 : pts === 3 ? 2 : pts === 2 ? 1 : 0;
+    const m0 = save.md[k] || 0, m1 = m0 | 1 | (S.missN === 0 ? 2 : 0) | (fast ? 4 : 0) | (S.grz >= 40 ? 8 : 0) | (save.diff === 3 ? 16 : 0) | (R.mode === 3 ? 32 : 0); S.newMd = m1 & ~m0; save.md[k] = m1;
+    const got = R.score - S.score0; S.stBest = got > (save.sb[k] || 0); if (S.stBest) save.sb[k] = got; if (S.rank > (save.rk[k] == null ? -1 : save.rk[k])) save.rk[k] = S.rank;
+    if (R.mode === 3) save.one = Math.max(save.one, R.cleared);
+    R.newRec = R.score > save.hi; setTimeout(() => Snd.se(R.newRec ? 'record' : 'rank'), 800);
+    Snd.prefetch(n + 1, false);
+    if (n >= save.best) save.best = Math.min(STAGES_N, n + 1); if (R.score > save.hi) save.hi = R.score; store();
   }
 
   // ---------- 入力 ----------
   const input = {
     stick(x, y, on) { touch.sx = x; touch.sy = y; touch.on = on; },
-    press(id) { if (id === 'wave') touch.wave = true; else if (id === 'slow') touch.slow = true; else if (id === 'force') edge.force = true; },
-    release(id) { if (id === 'wave') touch.wave = false; else if (id === 'slow') touch.slow = false; },
+    press(id) { if (id === 'wave') touch.wave = true; else if (id === 'slow') touch.slow = save.st ? !touch.slow : true; else if (id === 'force') edge.force = true; },
+    release(id) { if (id === 'wave') touch.wave = false; else if (id === 'slow' && !save.st) touch.slow = false; },
   };
   const GK = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down' };
   addEventListener('keydown', e => {
@@ -458,6 +507,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     if (k === 'x') edge.force = true;
     if (k === 'p' || k === 'Escape') edge.pause = true;
     if (k === 'm') { save.mute = !save.mute; Snd.setOn(!save.mute); store(); }
+    if (k === 'n') cycleOpt('bgm'); if (k === 'v') cycleOpt('fx'); if (k === 'h') cycleOpt('hb'); if (k === 'b') cycleOpt('se'); if (k === 'c' && state === 'title') { save.mode = (save.mode + 1) % 4; store(); }
     if (k === 'Enter' || k === 'z' || k === ' ') edge.ok = true;
     if (k >= '1' && k <= '3') edge.num = +k;
     if (GK[k]) edge[GK[k]] = true;
@@ -473,6 +523,8 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
       if (q.y > 140 && q.y < 168 && ((q.x > 120 && q.x < 195) || (q.x > 285 && q.x < 360))) { selStage = clamp(selStage + (q.x < 240 ? -1 : 1), 1, Math.max(1, save.best)); return; }
       if (q.y > 188 && q.y < 206 && ((q.x > 140 && q.x < 205) || (q.x > 275 && q.x < 340))) { save.diff = clamp(save.diff + (q.x < 240 ? -1 : 1), 0, 3); store(); return; }
       if (q.y > 236 && q.x > W - 70) { save.mute = !save.mute; Snd.setOn(!save.mute); store(); return; }
+      if (q.y > 252 && q.x > 70 && q.x < 410) { cycleOpt(['bgm', 'se', 'fx', 'hb', 'st'][clamp(Math.floor((q.x - 70) / 68), 0, 4)]); return; }
+      if (q.y > 120 && q.y < 140 && q.x > 130 && q.x < 350) { save.mode = (save.mode + (q.x < 240 ? 3 : 1)) % 4; store(); return; }
       edge.ok = true; return;
     }
     if (state === 'levelup') { for (let i = 0; i < 3; i++) { const x = 28 + i * 148; if (q.x > x && q.x < x + 136 && q.y > 70 && q.y < 220) { choosePick(i); return; } } return; }
@@ -580,10 +632,12 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
         if (dx * dx / (rx * rx) + dy * dy / (ry * ry) < 1) { playerHit(); if (EB[i] === b) EB.splice(i, 1); break; }
         const gx = rx + 5, gy = ry + 5;
         if (!b.g && dx * dx / (gx * gx) + dy * dy / (gy * gy) < 1) {
-          b.g = 1; R.graze++; S.grazeChain = Math.min(20, S.grazeChain + 1); S.grazeT = 2.5;
+          b.g = 1; R.graze++; S.grz++; const gc0 = S.grazeChain; S.grazeChain = Math.min(20, S.grazeChain + 1); S.grazeT = 2.5;
+          for (let q = 0; q < 2 && PT.length < 400; q++) PT.push({ x: (b.x + P.x) / 2, y: (b.y + P.y) / 2, vx: (rr() - .5) * 70, vy: (rr() - .5) * 70, l: .18 + rr() * .12, m: .5, c: S.grazeChain >= 10 ? '#ffe070' : '#9ffcff', s: 1 });
+          if (S.grazeChain % 10 === 0 && gc0 < S.grazeChain) pop(P.x, P.y - 12, 'GRAZE x' + S.grazeChain + '!', '#9ffcff', 8);
           R.score += 10 * (1 + Math.floor((S.grazeChain - 1) / 4)); addXp(.12);
           if (P.holding) P.charge = Math.min(1, P.charge + .02);
-          Snd.se('graze');
+          Snd.se('graze', S.grazeChain);
         }
       }
       if (P.inv <= 0) for (const e of EN) { const rx = e.r + hx0, ry = e.r + hy0; const dx = e.x - P.x, dy = e.y - P.y; if (dx * dx / (rx * rx) + dy * dy / (ry * ry) < 1) { playerHit(); break; } }
@@ -642,12 +696,12 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   function playerHit() {
     if (P.inv > 0) return;
     S.grazeChain = 0; S.grazeT = 0;
-    if (S.guard > 0) { S.guard--; P.inv = 1.6; for (let i = EB.length - 1; i >= 0; i--) if (Math.hypot(EB[i].x - P.x, EB[i].y - P.y) < 46) EB.splice(i, 1); Snd.se('big'); boom(P.x, P.y, 14, .6); banner = { t: 1.2, a: 'GUARD!', b: '被弾を防いだ' }; return; }
-    R.lives--; P.dead = 1.6; boom(P.x, P.y, 36, 1.4); fx('fx_boom2', P.x, P.y, .8, 1, 3); fx('fx_fire', P.x, P.y, 1, .8, 2.4); Snd.se('miss'); shake = 10; EB.length = 0;
+    if (S.guard > 0) { S.guard--; P.inv = 1.6; for (let i = EB.length - 1; i >= 0; i--) if (Math.hypot(EB[i].x - P.x, EB[i].y - P.y) < 46) EB.splice(i, 1); Snd.se('big'); rumble(120, .4); boom(P.x, P.y, 14, .6); banner = { t: 1.2, a: 'GUARD!', b: '被弾を防いだ' }; return; }
+    R.lives--; R.miss++; S.missN++; rumble(320, 1); P.dead = 1.6; boom(P.x, P.y, 36, 1.4); fx('fx_boom2', P.x, P.y, .8, 1, 3); fx('fx_fire', P.x, P.y, 1, .8, 2.4); Snd.se('miss'); shake = 10; EB.length = 0;
     if (lvOf('guard') >= 5) S.guard = guardMax();
     const own = Object.keys(R.skills).filter(k => R.skills[k] > (k === 'shot' ? 1 : 0)); if (own.length) { const k = own[Math.floor(rr() * own.length)]; R.skills[k]--; if (R.skills[k] <= 0) delete R.skills[k]; banner = { t: 2, a: 'MISS', b: SK[k].n + ' が1つ下がった' }; }
   }
-  function gameOver() { state = 'gameover'; S.goT = 0; menuSel = 0; if (R.score > save.hi) save.hi = R.score; store(); Snd.stop(); }
+  function gameOver() { state = 'gameover'; S.goT = 0; menuSel = 0; R.newRec = false; if (R.mode === 0 || R.mode === 3) { R.newRec = R.score > save.hi; if (R.newRec) save.hi = R.score; } store(); Snd.stop(); }
 
   // ---------- 経験値とレベルアップ ----------
   function addXp(v) { R.xp += v * (bf('xp') ? 2 : 1); while (R.xp >= needXp(R.lv)) { R.xp -= needXp(R.lv); R.lv++; R.pending++; } }
@@ -661,7 +715,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   }
   function choosePick(i) {
     const p = S.picks[i]; if (!p || S.luT < .25) return;
-    if (p.k === '_life') R.lives = Math.min(5, R.lives + 1); else if (p.k === '_score') R.score += 10000;
+    if (p.k === '_life') { if (R.mode === 3) R.score += 10000; else R.lives = Math.min(5, R.lives + 1); } else if (p.k === '_score') R.score += 10000;
     else { R.skills[p.k] = lvOf(p.k) + 1; if (p.k === 'guard') S.guard = guardMax(); }
     R.picks.push(p.k); R.pending--; Snd.se('pick'); state = 'play';
     if (R.pending > 0) openPick();
@@ -670,8 +724,12 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   // ---------- 更新 ----------
   function update(dt) {
     time += dt; if (shake > 0) shake = Math.max(0, shake - dt * 30); if (flashA > 0) flashA = Math.max(0, flashA - dt * 1.6);
+    Snd.duck(state === 'paused' || state === 'levelup');
+    { const tt = Snd.title(); if (tt && tt !== npName) { npName = tt; npT = 4; } if (!tt) npName = ''; if (npT > 0) npT -= dt; }
+    for (let i = POP.length - 1; i >= 0; i--) { const q = POP[i]; q.t += dt; q.y -= 14 * dt; if (q.t > 1.3) POP.splice(i, 1); }
+    if (state === 'play' && S && !S.pf && S.time > 15) { S.pf = 1; Snd.prefetch(S.n, true); }   // ボス曲を先に読む
     if (hitstop > 0 && state === 'play') { hitstop -= dt; clearEdges(); return; }   // ボスを倒した瞬間の一瞬の静止
-    if (state === 'title') { selStage = clamp(selStage, 1, Math.max(1, save.best)); if (edge.up) selStage = Math.min(save.best, selStage + 1); if (edge.down) selStage = Math.max(1, selStage - 1); if (edge.ok) { edge.ok = false; const n = +val('stage', 0) || selStage; newRun(n); giveStarter(n); startStage(n); Snd.init(); } if (edge.left) save.diff = clamp(save.diff - 1, 0, 3); if (edge.right) save.diff = clamp(save.diff + 1, 0, 3); if (edge.left || edge.right) store(); clearEdges(); return; }
+    if (state === 'title') { selStage = clamp(selStage, 1, Math.max(1, save.best)); if (edge.up) selStage = Math.min(save.best, selStage + 1); if (edge.down) selStage = Math.max(1, selStage - 1); if (edge.ok) { edge.ok = false; const n = +val('stage', 0) || selStage; save.sel = selStage; store(); startRun(n); Snd.init(); clearEdges(); return; } if (edge.force) { save.mode = (save.mode + 1) % 4; store(); } if (edge.left) save.diff = clamp(save.diff - 1, 0, 3); if (edge.right) save.diff = clamp(save.diff + 1, 0, 3); if (edge.left || edge.right) store(); clearEdges(); return; }
     if (state === 'paused') { if (edge.up) menuSel = (menuSel + 2) % 3; if (edge.down) menuSel = (menuSel + 1) % 3; const c = edge.num ? edge.num - 1 : edge.pause ? 0 : edge.ok ? menuSel : -1; if (c === 0) state = 'play'; else if (c === 1) retryStage(); else if (c === 2) { state = 'title'; Snd.stop(); } clearEdges(); return; }
     if (state === 'levelup') {
       S.luT += dt;
@@ -679,9 +737,9 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
       if (flag('bot') && S.luT > .5) choosePick(Math.floor(rr() * 3));
       clearEdges(); return;
     }
-    if (state === 'clear') { S.clearT += dt; if (edge.ok && S.clearT > 1.2) { if (S.n >= STAGES_N) { state = 'ending'; } else startStage(S.n + 1); } clearEdges(); updFx(dt); return; }
+    if (state === 'clear') { S.clearT += dt; if (edge.ok && S.clearT > 1.2) nextStage(); clearEdges(); updFx(dt); return; }
     if (state === 'gameover') { S.goT += dt; if (S.goT > 1) { if (edge.left || edge.right || edge.up || edge.down) menuSel = menuSel ? 0 : 1; const c = edge.num ? edge.num - 1 : edge.ok ? menuSel : -1; if (c === 0) retryStage(); else if (c === 1) { state = 'title'; Snd.stop(); } } clearEdges(); updFx(dt); return; }
-    if (state === 'ending') { if (edge.ok) state = 'title'; clearEdges(); return; }
+    if (state === 'ending') { if (edge.ok) { state = 'title'; Snd.stop(); } clearEdges(); return; }
     if (state !== 'play') return;
     if (edge.pause) { state = 'paused'; menuSel = 0; clearEdges(); return; }
     if (S.grazeT > 0) { S.grazeT = Math.max(0, S.grazeT - dt); if (S.grazeT === 0) S.grazeChain = 0; }
@@ -701,7 +759,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
       if (l.t >= l.w) { shake = Math.max(shake, 1.5); if (P.inv <= 0 && P.dead <= 0 && P.x - hitX(IN.slow) < l.x && Math.abs(P.y - l.y) < l.h / 2 + hitY(IN.slow)) playerHit(); }
     }
     for (const e of EN) updEnemy(e, dt);
-    if (bossB) { if (bossB.dead) { bossB.dying -= dt; if (rr() < .5) { const bx = bossB.x + (rr() - .5) * 70, by = bossB.y + (rr() - .5) * 70; boom(bx, by, 8, 1); if (rr() < .6) fx(rr() < .5 ? 'fx_boom2' : 'fx_fire', bx, by, .6, .8, 2.2); } if (bossB.dying <= 0) { flashA = 1; R.bossKills++; R.score += 10000 * S.n; bossB = null; stageClear(); return; } } else if (S.warn <= 0 || bossB.enter) updBoss(bossB, dt); }
+    if (bossB) { if (bossB.dead) { bossB.dying -= dt; if (rr() < .5) { const bx = bossB.x + (rr() - .5) * 70, by = bossB.y + (rr() - .5) * 70; boom(bx, by, 8, 1); if (rr() < .6) fx(rr() < .5 ? 'fx_boom2' : 'fx_fire', bx, by, .6, .8, 2.2); } if (bossB.dying <= 0) { flashA = 1; R.bossKills++; R.score += 10000 * S.n; pop(bossB.x, bossB.y, '+' + (10000 * S.n), '#ffe070', 14); bossB = null; stageClear(); return; } } else if (S.warn <= 0 || bossB.enter) { if (!bossB.enter) S.bossT += dt; updBoss(bossB, dt); } }   // S.time はボス戦中止まるので別に計る
     // 自機の弾
     for (let i = PB.length - 1; i >= 0; i--) {
       const b = PB[i]; b.life -= dt;
@@ -862,7 +920,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     }
   }
   function render() {
-    ctx.save(); if (shake > 0) ctx.translate(Math.round((rr() - .5) * shake), Math.round((rr() - .5) * shake));
+    ctx.save(); if (shake > 0) { const sk = shake * (save.fx ? 1 : .25); ctx.translate(Math.round((rr() - .5) * sk), Math.round((rr() - .5) * sk)); }
     ctx.imageSmoothingEnabled = false;
     drawBg();
     if (S && state !== 'title') {
@@ -900,7 +958,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
         if (P.charge > .08 && SP.ext.fx_swirl1) SP.drawScaled(ctx, 'fx_swirl1', P.x + 20, P.y, Math.round(10 + P.charge * 26), { rot: time * 10, alpha: .55 + .4 * P.charge });
         if (P.charge > .05) { const n = Math.round(P.charge * 10); ctx.fillStyle = P.charge >= 1 ? '#ffffff' : '#ffe070'; ctx.fillRect(Math.round(P.x - 9), Math.round(P.y + 8), n * 2, 2); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(Math.round(P.x - 9) + n * 2, Math.round(P.y + 8), 20 - n * 2, 2); }
         // 低速時は実際の当たり判定を表示する。
-        if (IN && IN.slow) { ctx.strokeStyle = 'rgba(125,255,234,.75)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(Math.round(P.x), Math.round(P.y), hitX(true), hitY(true), 0, 0, TAU); ctx.stroke(); }
+        if (IN && (IN.slow || save.hb)) { ctx.strokeStyle = 'rgba(125,255,234,.75)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(Math.round(P.x), Math.round(P.y), hitX(IN.slow), hitY(IN.slow), 0, 0, TAU); ctx.stroke(); }
         // 当たり判定の中心
         ctx.fillStyle = '#ffffff'; ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y) - 1, 3, 3); ctx.fillStyle = '#ff2040'; ctx.fillRect(Math.round(P.x), Math.round(P.y), 1, 1);
         if (S.guard > 0) {
@@ -966,14 +1024,42 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
     // ボス体力
     if (bossB && !bossB.enter) { const bw = 200, bx = W - bw - 8; box(bx, 16, bw, 5, 'rgba(0,0,0,.6)', '#ff5a7a'); box(bx, 16, bw * clamp(bossB.hp / bossB.max, 0, 1), 5, bossB.phase === 2 ? '#ff4040' : bossB.phase === 1 ? '#ffb030' : '#ff5a7a'); T(bossB.name, bx, 14, 8, '#ff9ab0'); if (bossB.plan.hatch) { const op = bossB.t % 8 <= 3.5; T(op ? 'CORE OPEN!' : 'ARMOR CLOSED', bx + bw, 14, 8, op ? '#ffee80' : '#9ab', 'right'); } }
     { let by = 18; for (const k of FX_KEYS) { const b = bf(k); if (!b) continue; const c = RAR[b.r].c; box(3, by, 60, 9, 'rgba(0,0,12,.65)', c); box(4, by + 1, 58 * clamp(b.t / (b.max || 10), 0, 1), 7, 'rgba(255,255,255,.18)'); T(FX[k].ic + ' ' + FX[k].n, 6, by + 7.5, 7, c); T(Math.ceil(b.t) + 's', 61, by + 7.5, 7, '#fff', 'right'); by += 11; } }
+    if (bossB && !bossB.enter) { const bw = 200, bx = W - bw - 8; box(bx + Math.round(bw * .66), 15, 1, 7, '#fff'); box(bx + Math.round(bw * .33), 15, 1, 7, '#fff'); }
+    if (state === 'play' && R.lives === 0 && P && P.dead <= 0) { const a = .18 + .12 * Math.sin(time * 5); const g = hx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62); g.addColorStop(0, 'rgba(255,0,40,0)'); g.addColorStop(1, 'rgba(255,0,40,' + a.toFixed(2) + ')'); hx.fillStyle = g; hx.fillRect(0, 13, W, H - 27); }
+    for (const q of POP) { hx.globalAlpha = clamp(1.3 - q.t, 0, 1); T(q.s, q.x, q.y, q.sz, q.c, 'center'); } hx.globalAlpha = 1;
+    if (npT > 0 && npName) { hx.globalAlpha = clamp(npT, 0, 1); T('♪ ' + npName, 6, H - 18, 8, '#cfe', 'left', false); hx.globalAlpha = 1; }
     if (banner) { const a = clamp(banner.t * 2, 0, 1); hx.globalAlpha = a; T(banner.a, W / 2, 110, 22, banner.col || '#fff', 'center'); T(banner.b, W / 2, 128, 11, banner.col ? '#fff' : '#7dffea', 'center'); hx.globalAlpha = 1; }
-    if (flashA > 0) box(0, 0, W, H, 'rgba(255,255,255,' + (flashA * .75).toFixed(2) + ')');
+    if (flashA > 0) box(0, 0, W, H, 'rgba(255,255,255,' + (flashA * (save.fx ? .75 : .25)).toFixed(2) + ')');
     if (S.warn > 0) { const bl = ((time * 4) | 0) % 2; box(0, 100, W, 36, 'rgba(120,0,20,' + (bl ? .5 : .3) + ')'); T('WARNING', W / 2, 124, 22, bl ? '#fff' : '#ff6a6a', 'center'); }
-    if (state === 'paused') { box(0, 0, W, H, 'rgba(0,0,10,.7)'); T('PAUSE', W / 2, 96, 22, '#fff', 'center'); ['つづける', 'この面の最初からやり直す', 'タイトルへ'].forEach((s, i) => { box(150, 118 + i * 24, 180, 20, i === menuSel ? 'rgba(60,80,160,.9)' : 'rgba(20,24,60,.9)', i === menuSel ? '#7dffea' : '#456'); T((i + 1) + '  ' + s, W / 2, 132 + i * 24, 10, '#fff', 'center'); }); T('矢印・WASD=移動  Shift=低速  Z/Space=波動(長押し)  X=FORCE  M=音', W / 2, 205, 7.5, '#9ab', 'center', false); }
+    if (S.warn > 0 && bossB) T(bossB.name, W / 2, 150, 11, '#ffb0b0', 'center');
+    if (state === 'paused') { box(0, 0, W, H, 'rgba(0,0,10,.7)'); T('PAUSE', W / 2, 96, 22, '#fff', 'center'); ['つづける', R.mode >= 2 ? '最初からやり直す' : 'この面の最初からやり直す', 'タイトルへ'].forEach((s, i) => { box(150, 118 + i * 24, 180, 20, i === menuSel ? 'rgba(60,80,160,.9)' : 'rgba(20,24,60,.9)', i === menuSel ? '#7dffea' : '#456'); T((i + 1) + '  ' + s, W / 2, 132 + i * 24, 10, '#fff', 'center'); }); T('矢印・WASD=移動  Shift=低速  Z/Space=波動(長押し)  X=FORCE  M=音', W / 2, 205, 7.5, '#9ab', 'center', false); }
     if (state === 'levelup') drawPick();
-    if (state === 'clear') { box(0, 70, W, 110, 'rgba(0,0,10,.75)'); { const ci = SP.ext.ui_clear; T('STAGE ' + S.n, W / 2, 92, 14, '#ffe070', 'center'); if (ci) { hx.imageSmoothingEnabled = false; hx.drawImage(ci, W / 2 - 48, 96, 96, Math.round(ci.height * 96 / ci.width)); } else T('CLEAR', W / 2, 112, 24, '#ffe070', 'center'); } T('クリアボーナス +' + S.bonus, W / 2, 128, 11, '#fff', 'center'); T('撃破 ' + R.kills + '   かすり ' + R.graze + '   LV ' + R.lv, W / 2, 158, 8, '#9ab', 'center', false); T(S.n >= STAGES_N ? 'ALL CLEAR!' : 'つぎは STAGE ' + (S.n + 1) + '  ' + STAGE_NAMES[S.n], W / 2, 146, 10, '#7dffea', 'center'); if (S.clearT > 1.2) T('タップ / Enter で つづける', W / 2, 174, 10, '#ccc', 'center'); }
-    if (state === 'gameover') { box(0, 60, W, 150, 'rgba(10,0,0,.82)'); { const gi = SP.ext.ui_gameover; if (gi) { hx.imageSmoothingEnabled = false; hx.drawImage(gi, W / 2 - 48, 64, 96, Math.round(gi.height * 96 / gi.width)); } else T('GAME OVER', W / 2, 96, 26, '#ff6a6a', 'center'); } T('STAGE ' + S.n + '  SCORE ' + R.score, W / 2, 118, 11, '#fff', 'center'); T('撃破 ' + R.kills + '   かすり ' + R.graze + '   到達LV ' + R.lv, W / 2, 134, 10, '#cfe', 'center'); if (S.goT > 1) { ['この面の最初から', 'タイトルへ'].forEach((s, i) => { box(60 + i * 180, 150, 160, 24, i === menuSel ? 'rgba(60,80,160,.9)' : 'rgba(20,24,60,.9)', i === menuSel ? '#7dffea' : '#456'); T((i + 1) + '  ' + s, 140 + i * 180, 166, 10, '#fff', 'center'); }); } }
-    if (state === 'ending') { box(0, 0, W, H, 'rgba(0,0,20,.9)'); T('ALL CLEAR!!', W / 2, 110, 28, '#ffe070', 'center'); T('全20面クリア  SCORE ' + R.score, W / 2, 136, 12, '#fff', 'center'); T('タップ / Enter でタイトルへ', W / 2, 170, 10, '#ccc', 'center'); }
+    if (state === 'clear' && (R.mode === 1 || R.mode === 2)) {
+      box(0, 70, W, 110, 'rgba(0,0,10,.78)'); T(R.mode === 1 ? 'ボス練習' : 'ボスラッシュ  ' + R.cleared + ' / 20', W / 2, 92, 12, '#ff9ad0', 'center'); T(BOSS_NAMES[S.n - 1] + ' 撃破', W / 2, 112, 15, '#ffe070', 'center');
+      T('時間 ' + S.bossT.toFixed(1) + '秒   目標 ' + S.par + '秒' + (R.mode === 2 ? '   合計 ' + R.rushT.toFixed(1) + '秒' : ''), W / 2, 130, 10, S.bossT <= S.par ? '#7dffb0' : '#fff', 'center');
+      if (S.newBt || R.newRec) T(S.newBt ? 'このボスの最短記録!' : 'ボスラッシュの最高記録!', W / 2, 147, 10, '#ffe070', 'center');
+      if (S.clearT > 1.2) T(R.mode === 1 ? 'タップ / Enter で もう一度 (タイトルへはポーズから)' : S.n >= STAGES_N ? 'タップ / Enter で つづける' : 'タップ / Enter で 次のボスへ', W / 2, 168, 9, '#ccc', 'center');
+    } else if (state === 'clear') {
+      if (S.newMd) T('勲章 獲得: ' + MEDALS.filter((m, i) => S.newMd >> i & 1).map(m => m[1]).join('・'), W / 2, 220, 9, '#ffe070', 'center');
+      box(0, 56, W, 148, 'rgba(0,0,10,.78)'); const ci = SP.ext.ui_clear, bd = S.bd || { base: S.bonus, nomiss: 0, tb: 0, bt: 0 };
+      T('STAGE ' + S.n, W / 2, 72, 12, '#ffe070', 'center'); if (ci) { hx.imageSmoothingEnabled = false; hx.drawImage(ci, W / 2 - 40, 76, 80, Math.round(ci.height * 80 / ci.width)); } else T('CLEAR', W / 2, 96, 22, '#ffe070', 'center');
+      if (S.rank != null) { const e = clamp((S.clearT - .5) / .3, 0, 1); hx.globalAlpha = e; box(W - 96, 62, 70, 52, 'rgba(10,14,40,.9)', RANK_C[S.rank], 2); T('RANK', W - 61, 74, 8, '#cfe', 'center'); T(RANKS[S.rank], W - 61, 108, 30 + (1 - e) * 20, RANK_C[S.rank], 'center'); hx.globalAlpha = 1; }
+      T('クリア +' + bd.base + '    ノーミス +' + bd.nomiss + '    タイム +' + bd.tb + ' (ボス ' + Math.round(bd.bt) + ' / 目標 ' + S.par + '秒)', W / 2, 116, 8, '#dfe', 'center', false);
+      T('ボーナス合計 +' + S.bonus, W / 2, 130, 11, '#fff', 'center');
+      T(S.n >= STAGES_N ? 'ALL CLEAR!' : 'つぎは STAGE ' + (S.n + 1) + '  ' + STAGE_NAMES[S.n], W / 2, 145, 10, '#7dffea', 'center');
+      T('この面  ミス ' + S.missN + '   かすり ' + S.grz + '   /   合計  撃破 ' + R.kills + '   LV ' + R.lv, W / 2, 158, 8, '#9ab', 'center', false);
+      if (R.newRec || S.stBest) { if (((time * 3) | 0) % 2 === 0 || S.clearT < 1) T(R.newRec ? 'NEW RECORD!' : 'この面の最高点を更新!', W / 2, 174, 11, '#ffe070', 'center'); }
+      if (S.clearT > 1.2) T('タップ / Enter で つづける', W / 2, 194, 10, '#ccc', 'center');
+    }
+    if (state === 'gameover') { box(0, 60, W, 150, 'rgba(10,0,0,.82)'); { const gi = SP.ext.ui_gameover; if (gi) { hx.imageSmoothingEnabled = false; hx.drawImage(gi, W / 2 - 48, 64, 96, Math.round(gi.height * 96 / gi.width)); } else T('GAME OVER', W / 2, 96, 26, '#ff6a6a', 'center'); } T(R.mode === 2 ? 'ボスラッシュ ' + R.cleared + ' 体撃破  ' + R.rushT.toFixed(1) + '秒' : R.mode === 3 ? '一機  ' + R.cleared + ' 面クリア  SCORE ' + R.score : 'STAGE ' + S.n + '  SCORE ' + R.score, W / 2, 118, 11, '#fff', 'center'); T('撃破 ' + R.kills + '   かすり ' + R.graze + '   到達LV ' + R.lv, W / 2, 134, 10, '#cfe', 'center'); if (R.newRec) T('NEW RECORD!', W / 2, 146, 9, '#ffe070', 'center'); if (S.goT > 1) { [R.mode >= 2 ? '最初から' : R.mode === 1 ? 'もう一度' : 'この面の最初から', 'タイトルへ'].forEach((s, i) => { box(60 + i * 180, 150, 160, 24, i === menuSel ? 'rgba(60,80,160,.9)' : 'rgba(20,24,60,.9)', i === menuSel ? '#7dffea' : '#456'); T((i + 1) + '  ' + s, 140 + i * 180, 166, 10, '#fff', 'center'); }); } }
+    if (state === 'ending') {
+      box(0, 0, W, H, 'rgba(0,0,20,.9)'); T('ALL CLEAR!!', W / 2, 84, 28, '#ffe070', 'center'); T(R.mode === 2 ? 'ボスラッシュ制覇  ' + R.rushT.toFixed(1) + '秒' : '全20面クリア  SCORE ' + R.score, W / 2, 108, 12, '#fff', 'center');
+      const mins = Math.floor((performance.now() - R.t0) / 60000); T('プレイ時間 ' + mins + '分   ミス ' + R.miss + '   撃破 ' + R.kills + '   かすり ' + R.graze + '   LV ' + R.lv, W / 2, 128, 9, '#cfe', 'center', false);
+      T('難しさ ' + DF().name + (R.miss === 0 ? '   ノーミス!!' : ''), W / 2, 142, 9, R.miss === 0 ? '#ffe070' : '#9ab', 'center');
+      T('面ごとの最高ランク', W / 2, 162, 8, '#9ab', 'center', false); for (let k = 1; k <= 20; k++) { const r = save.rk['' + k]; T(r == null ? '-' : RANKS[r], 40 + (k - 1) * 21 + 10, 178, 10, r == null ? '#567' : RANK_C[r], 'center'); }
+      if (R.newRec) T('NEW RECORD!', W / 2, 200, 12, '#ffe070', 'center');
+      T('タップ / Enter でタイトルへ', W / 2, 228, 10, '#ccc', 'center');
+    }
   }
   function drawPick() {
     box(0, 0, W, H, 'rgba(0,0,14,.78)'); T('LEVEL UP!', W / 2, 44, 24, '#ffe070', 'center'); T('LV ' + R.lv + '   選ぶと強くなる(1 / 2 / 3 キー・タップ)', W / 2, 60, 9, '#cfe', 'center');
@@ -990,13 +1076,18 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   function wrapT(s, x, y, n, size, col) { for (let i = 0; i * n < s.length && i < 4; i++) T(s.slice(i * n, (i + 1) * n), x, y + i * (size + 3), size, col, 'center', false); }
   function drawTitle() {
     T('弾幕突撃戦闘機', W / 2, 78, 36, '#7dffea', 'center'); T('全20面の横スクロール弾幕シューティング', W / 2, 98, 10, '#cfe', 'center');
-    T('全20面・ボス20体', W / 2, 114, 8, '#ffb050', 'center', false);
-    T('弾をかすめて連続スコア / 波動チャージ加速', W / 2, 131, 8, '#7dffea', 'center', false);
-    T('◀  STAGE ' + selStage + '  ▶', W / 2, 160, 13, '#7dffea', 'center'); T(STAGE_NAMES[selStage - 1] + (selStage > 1 ? '  (標準装備つき)' : ''), W / 2, 171, 7.5, '#9ab', 'center', false);
-    T('◀  ' + DF().name + '  ▶', W / 2, 200, 14, '#ffd84a', 'center'); T('(面: ↑↓ / タップ   難しさ: ←→ / タップ)', W / 2, 212, 7, '#9ab', 'center', false);
+    { const m = MODES[save.mode], rec = save.mode === 1 ? (save.bt[selStage + '_' + save.diff] ? '最短 ' + save.bt[selStage + '_' + save.diff] + '秒' : '') : save.mode === 2 ? (save.rush[save.diff] ? '最高 ' + save.rush[save.diff].n + '体 / ' + save.rush[save.diff].t + '秒' : '') : save.mode === 3 ? (save.one ? '最高 ' + save.one + '面' : '') : '';
+      T(m[1] + (rec ? '   ' + rec : ''), W / 2, 114, 8, '#ffb050', 'center', false); T('◀  モード: ' + m[0] + '  ▶', W / 2, 134, 11, '#ff9ad0', 'center'); }
+    if (SP.total && SP.done < SP.total) T('絵を読み込み中 ' + SP.done + ' / ' + SP.total, W / 2, 222, 7.5, '#ffb050', 'center', false);
+    T(save.mode === 2 ? '1体目から' : '◀  STAGE ' + selStage + '  ▶', W / 2, 160, 13, '#7dffea', 'center'); T(save.mode === 2 ? '20体の連戦' : STAGE_NAMES[selStage - 1] + (selStage > 1 ? '  (標準装備つき)' : ''), W / 2, 171, 7.5, '#9ab', 'center', false);
+    { const r = save.rk['' + selStage], b = save.sb['' + selStage]; if (save.mode !== 2 && (b || r != null)) T('この面の最高  ' + (b || 0) + ' 点   RANK ' + (r == null ? '-' : RANKS[r]), W / 2, 182, 7.5, r == null ? '#9ab' : RANK_C[r], 'center', false); }
+    T('◀  ' + DF().name + '  ▶', W / 2, 200, 14, '#ffd84a', 'center'); T('(面: ↑↓   難しさ: ←→   モード: C / FORCE   タップでも選べる)', W / 2, 212, 7, '#9ab', 'center', false);
     if (((time * 2) | 0) % 2 === 0) T('TAP / Z / Enter でスタート', W / 2, 236, 12, '#fff', 'center');
     T('HI ' + save.hi, 6, H - 6, 8, '#ffd84a'); T((save.mute ? '♪ OFF' : '♪ ON'), W - 6, H - 6, 8, '#cfe', 'right');
-    T('矢印=移動  Shift=低速  Z=波動(長押し)  X=FORCE  P=ポーズ', W / 2, 256, 7.5, '#9ab', 'center', false);
+    { const pc = i => [100, 60, 30, 0][i] + '%'; ['BGM ' + pc(save.bgm) + ' N', '効果音 ' + pc(save.se) + ' B', '演出 ' + (save.fx ? '強' : '弱') + ' V', '判定 ' + (save.hb ? 'ON' : 'OFF') + ' H', '低速 ' + (save.st ? '切替' : '押す間')].forEach((t, i) => { const x = 70 + i * 68; box(x + 1, H - 15, 66, 12, 'rgba(10,20,50,.7)', '#345'); T(t, x + 34, H - 6, 7, '#cfe', 'center', false); }); }
+    { const v = save.md['' + selStage] || 0; if (save.mode !== 2) MEDALS.forEach((m, i) => { const on = v >> i & 1, x = 396 + (i % 3) * 22, y = 148 + Math.floor(i / 3) * 18; box(x, y, 18, 14, on ? 'rgba(120,90,10,.9)' : 'rgba(14,18,40,.8)', on ? '#ffe070' : '#345'); T(m[0], x + 9, y + 11, 9, on ? '#ffe070' : '#567', 'center'); });
+      const x2 = extraLives(); T('勲章 ' + medalN() + '/120', 428, 194, 8, '#ffe070', 'center', false); T(x2 === 2 ? '開始時の残機 +2' : x2 ? '残機+1中  70個で+2' : '30個で 開始時の残機+1', 428, 204, 6.5, '#9ab', 'center', false); }
+    T('矢印=移動  Shift=低速  Z=波動(長押し)  X=FORCE  P=ポーズ', W / 2, 248, 7.5, '#9ab', 'center', false);
   }
 
   // ---------- ループ・大きさ ----------
@@ -1022,6 +1113,7 @@ const cn = n => Math.max(1, Math.round(n * DF().b * DENS));
   window.VF = {
     get state() { return state; }, get R() { return R; }, get S() { return S; }, get P() { return P; }, get boss() { return bossB; }, EB, EN, PB, GM, SK, DIFFS, save,
     input, touchActive: () => state === 'play', audioInit: () => Snd.init(),
+    startRun(n) { startRun(n); }, retryStage, stageClear, parOf, medalN, MODES,
     start(n) { newRun(n || 1); startStage(R.stage); }, start2(n) { startStage(n); },
     step(n) { for (let i = 0; i < n; i++) update(1 / 60); },
     setState(s) { state = s; }, giveSkill(k, L) { R.skills[k] = L; }, setBot(v) { window.__bot = v; },
