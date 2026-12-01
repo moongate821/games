@@ -4,7 +4,7 @@
 <script src="compat.js"></script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DROP PARTY</title>
 <meta name="description" content="素粒子とテラリウムの落ち物パズル。ひとり・2人対戦・CPU対戦。">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,6 +24,9 @@
   #pad button:active{background:#6a4ad0}
   @media (hover:none){body[data-scene=play] #pad{display:flex}}
 </style>
+<link rel="stylesheet" href="quality.css">
+<script>window.DropQualityConfig={"id": "party", "title": "DROP PARTY", "prefixes": ["dropparty_"], "help": {"ja": ["TERRARIUMは種・土・水・光を組み合わせ、森を育てます。", "QUANTUMは着地前に色が決まり、同色4つで消えます。", "←→で移動、↓で加速、↑で回転、Zで逆回転。", "SpaceはTERRARIUMで即落下、QUANTUMで観測です。", "メニューのQで難しさを切り替えます。対戦は各プレイヤーのキー案内を見てください。"], "en": ["TERRARIUM: combine seeds, soil, water and light to grow forests.", "QUANTUM: colors materialize before landing. Connect four matching colors.", "Left/right: move. Down: soft drop. Up: rotate. Z: reverse rotate.", "Space: hard drop in TERRARIUM, observe in QUANTUM.", "Menu: Q changes difficulty. Versus uses the controls shown for each player."]}};</script>
+<script src="quality.js"></script>
 </head>
 <body data-scene="menu">
 <div id="wrap">
@@ -45,6 +48,7 @@
 // オフライン用(https で配るときだけ働く。PC のローカルや http のときは何もしない)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
+<script src="quality-adapter.js"></script>
 <script src="vpad.js"></script><script src="pad.js"></script>
 <script src="shell.js"></script>
 </body>

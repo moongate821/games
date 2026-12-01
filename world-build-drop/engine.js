@@ -414,6 +414,7 @@ function confirm() {
   else if (S.scene === 'result') startGame();
 }
 addEventListener('keydown', e => {
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.closest&&e.target.closest('input,textarea,select,[contenteditable=true]'))return;
   DG.Audio.init();
   const k = e.code;
   if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Space', 'Slash'].includes(k)) e.preventDefault();
@@ -458,7 +459,7 @@ addEventListener('keydown', e => {
   }
   if (k === 'Escape') { toMenu(); return; }
   if (k === 'Enter' && S.scene === 'result') { confirm(); return; }
-  if (k === 'KeyP' && S.scene === 'play') { S.paused = !S.paused; return; }
+  if (k === 'KeyP' && !e.repeat && S.scene === 'play') { S.paused = !S.paused; return; }
   if (S.scene !== 'play' || S.paused) return;
   const a = actionFor(k); if (a && (!e.repeat || /^c[LRUD]$/.test(a[1]))) S.players[a[0]].press(a[1]);
 });
@@ -469,7 +470,7 @@ document.querySelectorAll('#pad button').forEach(b => {
   const a = b.dataset.a;
   b.addEventListener('pointerdown', e => { e.preventDefault(); DG.Audio.init(); if (S.scene === 'play' && !S.paused) S.players[0].press(a); });
   const up = () => S.players[0] && S.players[0].release(a);
-  b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up);
+  b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture',up);
 });
 const MODES = [0, 1, 2, 3].map(i => ({ x: 90 + i * 200, y: 396, w: 190, h: 50 }));
 const STARTBTN = { x: 370, y: 452, w: 220, h: 36 };      // タップで始めるボタン(以前はキーボード Enter かパッドの Start でしか始められなかった)
@@ -562,6 +563,7 @@ function pollPads() {
     const b = i => pad.buttons[i] && pad.buttons[i].pressed, ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
     const cur = { left: b(14) || ax < -.5, right: b(15) || ax > .5, down: b(13) || ay > .5, up: b(12) || ay < -.5, rot: b(0), rotL: b(1), act: b(2) || b(3) || b(5) || b(7), start: b(9) };
     const pv = padPrev[pad.index] || {}; padPrev[pad.index] = cur;
+    if(window.DropQuality?.blocked){if(cur.start&&!pv.start) window.DropQuality.resumeFromPad(); continue;}
     const edge = k => cur[k] && !pv[k];
     if (S.scene === 'rank' || S.scene === 'codex') { if (edge('start') || edge('rot')) toMenu(); continue; }
     if (S.scene === 'menu') {
@@ -577,7 +579,8 @@ function pollPads() {
     if (edge('up') || edge('rot')) p.press('rot'); if (edge('rotL')) p.press('rotL'); if (edge('act')) p.press('act');
     const ax2 = pad.axes[2] || 0, ay2 = pad.axes[3] || 0, c2 = { cL: ax2 < -.5, cR: ax2 > .5, cU: ay2 < -.5, cD: ay2 > .5, sR: b(4), sD: b(6) }, pv2 = padPrev['s' + pad.index] || {}; padPrev['s' + pad.index] = c2;
     for (const k of ['cL', 'cR', 'cU', 'cD', 'sR', 'sD']) if (c2[k] && !pv2[k]) p.press(k);
-    if (edge('start')) S.paused = true;
+    if (edge('start') && window.DropQuality?.pause) window.DropQuality.pause();
+    else if (edge('start')) S.paused = true;
   }
 }
 
@@ -632,11 +635,12 @@ function drawMenu(t) {
 let last = performance.now();
 let dangerT = 0;
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; S.t += dt;
-  pollPads();
+  if(window.DropQuality?.blocked)S.idle=0;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; S.t += dt;
+  if(!document.hidden)pollPads();
   if (S.scene === 'menu') {
     S.idle += dt;
-    if (S.idle > 20 && S.t > 0) { menu.mode = 3; menu.cpu = 1; menu.lv = [Math.floor(Math.random() * 4)]; startGame(); }   // 放置すると自動でデモ
+    if (S.idle > 20 && S.t > 0 && !window.DropQuality?.blocked && !document.hidden) { menu.mode = 3; menu.cpu = 1; menu.lv = [Math.floor(Math.random() * 4)]; startGame(); }   // 放置すると自動でデモ
     else drawMenu(S.t);
   } else if (S.scene === 'rank') {
     DG.Rank.drawRanking(ctx, S.t, 960, H);
@@ -646,11 +650,11 @@ function frame(now) {
     DG.Rank.drawCodex(ctx, S.t, 960, H);
   } else {
     if (S.demo && S.scene === 'result') { S.demoT += dt; if (S.demoT > 4) { menu.lv = [Math.floor(Math.random() * 4)]; startGame(); } }     // デモは終わると次のゲームへ
-    if (!S.paused) for (const p of S.players) { if (S.scene === 'play' || p.fx.length) { if (S.scene === 'play') p.update(dt); else { p.time += dt; if (p.pop) p.pop.t -= dt; for (const f of p.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 300 * dt; f.life -= dt; } p.fx = p.fx.filter(f => f.life > 0); } } }
+    if (!S.paused && !document.hidden && !window.DropQuality?.blocked) for (const p of S.players) { if (S.scene === 'play' || p.fx.length) { if (S.scene === 'play') p.update(dt); else { p.time += dt; if (p.pop) p.pop.t -= dt; for (const f of p.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 300 * dt; f.life -= dt; } p.fx = p.fx.filter(f => f.life > 0); } } }
     checkEnd();
     dangerT -= dt; if (dangerT <= 0) { dangerT = .5; const d = Math.min(...S.players.map(p => p.dangerRow())); Music.speed(S.scene === 'play' && d <= 3 ? 1.12 : 1); }
     S.rules.drawBG(ctx, S.t, cv.width, H);
-    for (const p of S.players) p.draw(ctx, S.t);
+    for (const p of S.players) { if(document.documentElement.dataset.dqEffects!=="normal"){p.shake=0;p.flash=0;} p.draw(ctx, S.t); }
     if (S.players.length === 2) { ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(PW, 0); ctx.lineTo(PW, H); ctx.stroke(); }
     if (S.paused) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, cv.width, H); DG.text(ctx, 'PAUSE', cv.width / 2, 300, 40, '#fff', 'center'); DG.text(ctx, 'P で さいかい', cv.width / 2, 340, 18, '#ffe36b', 'center'); }
     if (S.demo) DG.text(ctx, 'DEMO  ─  AI対AI    キー / タップでメニューへ', cv.width / 2, 17, 14, '#fff', 'center', { stroke: '#000', sw: 4 });

@@ -157,6 +157,7 @@ function schedule(s, t) {
   }
 }
 function pump() {
+  if(document.hidden||window.DropQuality?.blocked)return;
   if (!ac || !M.th) return;
   const dur = 60 / M.th.tempo / 4;
   while (M.next < ac.currentTime + 0.15) { schedule(M.step, M.next); M.step = (M.step + 1) % 128; M.next += dur / (M.speed || 1); }
@@ -172,5 +173,5 @@ const Music = {
   toggleMute() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.85; return muted; },
   get muted() { return muted; },
 };
-DG.Audio = { init, applyVolumes, Sfx, Music, tone, noise, debug: () => ({ state: ac && ac.state, t: ac && ac.currentTime, music: M.name, step: M.step, muted }) };
+DG.Audio = { init, applyVolumes, Sfx, Music, tone, noise, pause: () => { if(ac&&ac.state==='running')ac.suspend().catch(()=>{}); }, resume: () => { if(ac){M.next=ac.currentTime+.1;ac.resume().catch(()=>{});} }, debug: () => ({ state: ac && ac.state, t: ac && ac.currentTime, music: M.name, step: M.step, muted }) };
 })();

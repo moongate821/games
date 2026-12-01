@@ -4,7 +4,7 @@
 <script src="compat.js"></script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WORLD BUILD DROP</title>
 <meta name="description" content="言葉を落として、物語を編む。ワールドビルド・ドロップ。ひとり・2人対戦・CPU対戦。">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,6 +24,9 @@
   #pad button:active{background:#6a4ad0}
   @media (hover:none){body[data-scene=play] #pad{display:flex}}
 </style>
+<link rel="stylesheet" href="quality.css">
+<script>window.DropQualityConfig={"id": "world", "title": "ワールドビルド・ドロップ", "prefixes": ["wbd_"], "help": {"ja": ["言葉をつなげ、合体させて物語の章を完成させます。", "←→で移動、↓で加速、↑で回転、Zで逆回転。", "メニューのTで駒の形、Kで言葉／文字を切り替えます。", "文字モードはIJKLでカーソル移動、U/Oで隣と入れ替え。", "図鑑はメニューでB。入門モードなら合成のヒントが出ます。"], "en": ["Combine words to complete story chapters.", "Left/right: move. Down: soft drop. Up: rotate. Z: reverse rotate.", "Menu: T changes piece style. K switches word/character mode.", "Character mode: IJKL moves the cursor; U/O swaps with neighbors.", "Press B in the menu for the dictionary. Beginner mode shows hints."]}};</script>
+<script src="quality.js"></script>
 </head>
 <body data-scene="menu">
 <div id="wrap">
@@ -45,6 +48,7 @@
 // オフライン用(https で配るときだけ働く。PC のローカルや http のときは何もしない)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
+<script src="quality-adapter.js"></script>
 <script src="vpad.js"></script><script src="pad.js"></script>
 <script src="shell.js"></script>
 </body>

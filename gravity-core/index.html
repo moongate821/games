@@ -9,13 +9,16 @@
 
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GRAVITY CORE</title>
 <style>
 html,body{margin:0;height:100%;background:#05060f;color:#cfe;font-family:"Segoe UI","Yu Gothic",sans-serif;overflow:hidden;touch-action:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 canvas{background:#080a18;border-radius:12px;box-shadow:0 0 40px #5a4cff55;max-height:100vh;max-width:100vw}
 </style>
+<link rel="stylesheet" href="quality.css">
+<script>window.DropQualityConfig={"id": "gravity", "title": "GRAVITY CORE", "prefixes": ["gc_"], "help": {"ja": ["左右で射出方向を変え、↓で球を核へ撃ちます。", "同じ段階のスライムが合体し、大きくなります。", "Spaceまたは反重力ボタンで、外向きの力を発生させます。", "反重力中に合体すると得点が2倍です。再使用には充電が必要。", "20発ごとに核が速くなります。外周の危険線を長く越えると終了。"], "en": ["Left/right: aim. Down: fire towards the core.", "Matching slime levels merge into a larger slime.", "Space or Antigravity pushes slimes away from the core.", "Merges during antigravity score double. Recharge before using again.", "The core speeds up every 20 shots. Stay inside the danger ring."]}};</script>
+<script src="quality.js"></script>
 </head>
 <body>
 <div id="wrap"><canvas id="c" width="600" height="720"></canvas></div>
@@ -27,14 +30,14 @@ const R=[10,14,19,25,32,40,49,59,70,82];
 const PTS=[10,20,40,80,160,320,640,1280,2560,5000];
 const HUE=[350,25,50,100,165,195,225,265,300,330];
 const GRAV=.3,SUB=4,DT=1/SUB;
-let balls,parts,rings,floaters,bag,cur,nxt,ang,cool,chain,score,over,shake,t,freeze,rev,revCd,spin,best=+(localStorage.getItem('gc_best')||0),started=false,mute=false,acc=0,last=0,lastImp=0,maxLv,shots=0,lvl=1,precisionUsed=false;
+let balls,parts,rings,floaters,bag,cur,nxt,ang,cool,chain,score,over,shake,t,freeze,rev,revCd,spin,best=DropQuality.storage.number('gc_best',0),started=false,mute=false,acc=0,last=0,lastImp=0,maxLv,shots=0,lvl=1,precisionUsed=false;
 function mkBag(){const a=[0,0,0,1,1,1,2,2,3,3];for(let i=9;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 function pick(){if(!bag.length)bag=mkBag();return bag.pop();}
-function reset(){balls=[];parts=[];rings=[];floaters=[];bag=mkBag();cur=pick();nxt=pick();ang=-Math.PI/2;cool=0;chain=0;score=0;over=false;shake=0;t=0;freeze=0;rev=0;revCd=0;spin=.012;maxLv=0;shots=0;lvl=1;precisionUsed=false;}
+function reset(){lastImp=0;balls=[];parts=[];rings=[];floaters=[];bag=mkBag();cur=pick();nxt=pick();ang=-Math.PI/2;cool=0;chain=0;score=0;over=false;shake=0;t=0;freeze=0;rev=0;revCd=0;spin=.012;maxLv=0;shots=0;lvl=1;precisionUsed=false;}
 reset();
-let AC;function tone(f,d=.12,type='sine',v=.07,slide=0){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(n+d);}catch(e){}}
+let AC;function tone(f,d=.12,type='sine',v=.07,slide=0){if(mute||DropQuality.blocked||document.hidden)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(n+d);}catch(e){}}
 // 4和音を巡るオリジナルのシンセBGM。最初の操作後にだけAudioContextを起動する。
-const MUSIC={on:localStorage.getItem('gc_bgm')!=='off',master:null,timer:null,next:0,step:0};
+const MUSIC={on:DropQuality.storage.get('gc_bgm',null)!=='off',master:null,timer:null,next:0,step:0};
 const CHORDS=[[45,48,52,55],[41,45,48,52],[48,52,55,59],[43,47,50,55]];
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function musicNote(m,when,dur,vol,type='sine'){
@@ -43,8 +46,10 @@ function musicNote(m,when,dur,vol,type='sine'){
   o.connect(a);a.connect(MUSIC.master);o.start(when);o.stop(when+dur+.02);
 }
 function musicTick(){
+  if(DropQuality.blocked||document.hidden||mute)return;
   if(!MUSIC.on||!started||over||!AC||AC.state!=='running')return;
   const beat=60/96/2;
+  if(MUSIC.next<AC.currentTime-.5)MUSIC.next=AC.currentTime+.08;
   while(MUSIC.next<AC.currentTime+.35){
     const s=MUSIC.step++,ch=CHORDS[Math.floor(s/16)%CHORDS.length],n=s%16,when=MUSIC.next;
     if(n===0){musicNote(ch[0]-12,when,3.6,.16);musicNote(ch[1],when,4.3,.055,'triangle');musicNote(ch[3],when+.03,4.1,.038);}
@@ -56,11 +61,11 @@ function musicTick(){
 }
 function musicStop(){if(MUSIC.timer){clearInterval(MUSIC.timer);MUSIC.timer=null;}if(MUSIC.master&&AC){MUSIC.master.gain.setTargetAtTime(0,AC.currentTime,.08);}MUSIC.next=0;}
 function musicStart(){
-  if(!MUSIC.on||!started||over)return;
+  if(!MUSIC.on||!started||over||mute||document.hidden||DropQuality.blocked)return;
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
     if(!MUSIC.master){MUSIC.master=AC.createGain();MUSIC.master.gain.value=0;MUSIC.master.connect(AC.destination);}
-    AC.resume().then(()=>{if(!MUSIC.on||!started||over)return;MUSIC.master.gain.setTargetAtTime(.42,AC.currentTime,.25);if(!MUSIC.timer){MUSIC.next=AC.currentTime+.08;MUSIC.timer=setInterval(musicTick,100);musicTick();}}).catch(()=>{});
+    AC.resume().then(()=>{if(!MUSIC.on||!started||over||mute||document.hidden||DropQuality.blocked)return;MUSIC.master.gain.setTargetAtTime(.42,AC.currentTime,.25);if(!MUSIC.timer){MUSIC.next=AC.currentTime+.08;MUSIC.timer=setInterval(musicTick,100);musicTick();}}).catch(()=>{});
   }catch(e){}
 }
 function musicToggle(){MUSIC.on=!MUSIC.on;try{localStorage.setItem('gc_bgm',MUSIC.on?'on':'off');}catch(e){}if(MUSIC.on)musicStart();else musicStop();}
@@ -68,7 +73,7 @@ const SC=[0,2,4,7,9,12,14,16,19,21,24,26];
 function mk(x,y,lv){return{x,y,vx:0,vy:0,lv,r:R[lv],m:R[lv]*R[lv],ang:0,touch:-1,over:0,sc:1,scv:0,sq:0,sqv:0,sqa:0,dead:false,wob:.4,ph:Math.random()*6.28,age:0,shotId:0,surf:Array(24).fill(0),surfV:Array(24).fill(0)};}
 function burst(x,y,h,n,sp=3){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1+Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:25+Math.random()*25,h});}}
 function shoot(){
-  if(cool>0||over)return;
+  if(!started||DropQuality.blocked||cool>0||over)return;
   const r=R[cur],px=CX+Math.cos(ang)*(RING-8),py=CY+Math.sin(ang)*(RING-8);
   const b=mk(px,py,cur);b.vx=-Math.cos(ang)*5;b.vy=-Math.sin(ang)*5;b.sq=-.2;b.sqa=ang;b.shotId=shots+1;balls.push(b);precisionUsed=false;
   cur=nxt;nxt=pick();cool=30;chain=0;tone(200,.08,'square',.04,.6);shots++;if(shots%20===0){lvl++;spin*=1.18;shake=Math.max(shake,6);floaters.push({x:CX,y:CY-CORE-24,txt:'LEVEL '+lvl+' — 核が速くなる',life:90});tone(330,.3,'triangle',.1);tone(495,.4,'triangle',.08);}
@@ -117,13 +122,16 @@ function step(){
   }
 }
 function update(){
+  if(window.DropQuality.blocked||document.hidden)return;
+  if(document.documentElement.dataset.dqEffects!=="normal"){shake=0;}
+
   t++;
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.life--;}parts=parts.filter(p=>p.life>0);
   for(const r of rings){r.r+=6;r.life-=.05;}rings=rings.filter(r=>r.life>0);
   for(const f of floaters){f.y-=.8;f.life--;}floaters=floaters.filter(f=>f.life>0);
   for(const b of balls){b.scv+=(1-b.sc)*.18;b.scv*=.88;b.sc+=b.scv;b.sqv+=-b.sq*.13;b.sqv*=.93;b.sq+=b.sqv;b.wob*=.975;
-    const accel=b.surf.map((v,i)=>-v*.075+(b.surf[(i+23)%24]+b.surf[(i+1)%24]-2*v)*.16);
-    for(let i=0;i<24;i++){b.surfV[i]=(b.surfV[i]+accel[i])*.91;b.surf[i]=Math.max(-.3,Math.min(.3,b.surf[i]+b.surfV[i]));}
+    for(let i=0;i<24;i++){const v=b.surf[i],accel=-v*.075+(b.surf[(i+23)%24]+b.surf[(i+1)%24]-2*v)*.16;b.surfV[i]=(b.surfV[i]+accel)*.91;}
+    for(let i=0;i<24;i++)b.surf[i]=Math.max(-.3,Math.min(.3,b.surf[i]+b.surfV[i]));
   }
   shake*=.86;
   if(!started||over)return;
@@ -261,13 +269,33 @@ function toC(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*C
 function onBtn(e){const c=toC(e);return c.x>=BTN.x&&c.x<=BTN.x+BTN.w&&c.y>=BTN.y&&c.y<=BTN.y+BTN.h;}
 function onBgmBtn(e){const c=toC(e);return c.x>=BGM_BTN.x&&c.x<=BGM_BTN.x+BGM_BTN.w&&c.y>=BGM_BTN.y&&c.y<=BGM_BTN.y+BGM_BTN.h;}
 function aimAt(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;ang=Math.atan2(y-CY,x-CX);}
-cv.addEventListener('pointermove',aimAt);
-cv.addEventListener('pointerdown',e=>{if(started&&!over&&onBgmBtn(e)){musicToggle();cv._skip=true;return;}if(started&&!over&&onBtn(e)){skill();cv._skip=true;return;}aimAt(e);if(!started){started=true;musicStart();cv._skip=true;return;}if(over){reset();musicStart();cv._skip=true;}});
-cv.addEventListener('pointerup',e=>{if(cv._skip){cv._skip=false;return;}if(!started||over)return;aimAt(e);shoot();});
-addEventListener('keydown',e=>{if(e.key==='Enter'){if(!started)started=true;else if(over)reset();musicStart();return;}if(!started||over)return;if(e.key==='ArrowLeft')ang-=.08;if(e.key==='ArrowRight')ang+=.08;if(e.key==='ArrowDown'){shoot();e.preventDefault();}if(e.key===' '){skill();e.preventDefault();}if(e.key==='b'||e.key==='B')musicToggle();if(e.key==='m'||e.key==='M')mute=!mute;});
-addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else musicStart();});
+let shotPointer=null;
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===shotPointer)aimAt(e);});
+cv.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||shotPointer!==null)return;
+ e.preventDefault();cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);shotPointer=e.pointerId;cv._skip=false;
+ if(started&&!over&&onBgmBtn(e)){musicToggle();cv._skip=true;return;}
+ if(started&&!over&&onBtn(e)){skill();cv._skip=true;return;}
+ aimAt(e);if(!started){started=true;musicStart();cv._skip=true;return;}if(over){reset();musicStart();cv._skip=true;}
+});
+cv.addEventListener('pointerup',e=>{if(e.pointerId!==shotPointer)return;shotPointer=null;if(cv._skip){cv._skip=false;return;}if(!started||over||window.DropQuality.blocked)return;
+ const r=cv.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;aimAt(e);shoot();});
+for(const ev of ['pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{if(e.pointerId===shotPointer){shotPointer=null;cv._skip=false;}});
+addEventListener('keydown',e=>{if(e.key==='Enter'){if(!started)started=true;else if(over)reset();musicStart();return;}if(!started||over)return;if(e.key==='ArrowLeft')ang-=.08;if(e.key==='ArrowRight')ang+=.08;if(e.key==='ArrowDown'){shoot();e.preventDefault();}if(e.key===' '){skill();e.preventDefault();}if(e.key==='b'||e.key==='B')musicToggle();if(e.key==='m'||e.key==='M'){mute=!mute;if(MUSIC.master&&AC)MUSIC.master.gain.setTargetAtTime(mute?0:.42,AC.currentTime,.05);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else if(!DropQuality.blocked)musicStart();});
 function loop(ts){acc+=Math.min(100,ts-last);last=ts;while(acc>=16.667){update();acc-=16.667;}draw();requestAnimationFrame(loop);}
 requestAnimationFrame(ts=>{last=ts;loop(ts);});
+
+window.DropQualityAdapter={
+ actions: [{"id": "start", "label": "開始"}, {"id": "left", "label": "◀ 照準"}, {"id": "right", "label": "照準 ▶"}, {"id": "fire", "label": "発射"}, {"id": "skill", "label": "反重力"}, {"id": "music", "label": "BGM"}],
+ snapshot(){return {phase:!started?'menu':over?'over':false?'pick':'play',score,detail:'LEVEL '+lvl+' / '+shots+' shots / '+(revCd>0?Math.ceil(revCd/60)+'s':'READY')};},
+ pause(v){if(v){acc=0;last=performance.now();}},
+ release(){shotPointer=null;cv._skip=false;},
+ audio(on){if(!on){if(AC&&AC.state==='running')AC.suspend().catch(()=>{});}else if(AC){AC.resume().catch(()=>{});musicStart();}},
+ restart(){reset();started=true;musicStart();},
+ action(id,down){if(id==='start'){if(!started||over){if(over)reset();started=true;musicStart();}return;}if(!started||over||window.DropQuality.blocked)return;if(id==='left')ang-=.08;if(id==='right')ang+=.08;if(id==='fire')shoot();if(id==='skill')skill();if(id==='music')musicToggle();}
+};
+
 </script>
 <script src="shell.js"></script>
 </body>

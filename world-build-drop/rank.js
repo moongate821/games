@@ -25,7 +25,8 @@ function award(game, P) { const tier = tierOf(P.score); return { game, tier, tit
 
 // ---------- 保存 ----------
 function blank() { return { rank: { worldbuild: [] }, stats: { best: { worldbuild: -1 }, games: { worldbuild: 0 }, cpuWins: [0, 0, 0], vs: 0 }, codex: {}, name: 'EDITOR' }; }
-let DB = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.rank && d.stats) return Object.assign(blank(), d); } catch (e) {} return blank(); })();
+function shape(defaults,d){if(Array.isArray(defaults)){if(defaults.length)return defaults.map((v,i)=>shape(v,Array.isArray(d)?d[i]:undefined));return Array.isArray(d)?d.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.score)&&x.score>=0).slice(0,10):defaults;}if(defaults&&typeof defaults==='object'){if(!Object.keys(defaults).length){const out={};if(d&&typeof d==='object'&&!Array.isArray(d))for(const k of Object.keys(d))if(!['__proto__','constructor','prototype'].includes(k)&&['number','boolean','string'].includes(typeof d[k]))out[k]=d[k];return out;}const out={};for(const k of Object.keys(defaults))out[k]=shape(defaults[k],d&&d[k]);return out;}return typeof d===typeof defaults&&(typeof d!=='number'||Number.isFinite(d))?d:defaults;}
+let DB = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.rank && d.stats) return shape(blank(), d); } catch (e) {} return blank(); })();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
 function qualifies(game, score) { if (score <= 0) return 0; let pos = 1; for (const r of DB.rank[game]) if (r.score >= score) pos++; return pos <= 10 ? pos : 0; }
 function addRecord(game, rec) { const list = DB.rank[game]; let i = 0; while (i < list.length && list[i].score >= rec.score) i++; list.splice(i, 0, rec); DB.rank[game] = list.slice(0, 10); DB.name = rec.name; save(); return i + 1; }

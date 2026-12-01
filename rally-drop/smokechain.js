@@ -202,6 +202,7 @@ function drawCell(ctx, c, x, y, s, scale, t) {
 // 落下中の2台だけを「連結したネオンの駒」として見せる。
 // 輪郭の明るさを脈打たせ、着地済みの車や半透明の着地点と区別する。
 function drawPieceGlow(ctx, P, sx, sy, t) {
+  if(document.documentElement.dataset.dqEffects==='off')t=0;
   const p = P.piece; if (!p) return;
   const pulse = .5 + .5 * Math.sin(t * 10), bright = .12 + .88 * pulse;
   const a = [BX + (p.px + .5) * CELL, BY + (p.py + .5) * CELL];
@@ -525,7 +526,7 @@ const R = DG.smokechain = {
   },
   drawBoardExtra(ctx, P, t) {
     const st = P.stat;
-    if (st.waveT < 2.6 && P.pending === 0 && P.phase !== 'over') { ctx.globalAlpha = .5 + .5 * Math.abs(Math.sin(t * 8)); DG.text(ctx, '▼ 増援が来る! ▼', BX + COLS * CELL / 2, BY + 22, 17, '#ff7a7a', 'center', { stroke: '#300', sw: 4 }); ctx.globalAlpha = 1; }
+    if (st.waveT < 2.6 && P.pending === 0 && P.phase !== 'over') { ctx.globalAlpha = document.documentElement.dataset.dqEffects==='off' ? 1 : .5+.5*Math.abs(Math.sin(t*8)); DG.text(ctx, '▼ 増援が来る! ▼', BX + COLS * CELL / 2, BY + 22, 17, '#ff7a7a', 'center', { stroke: '#300', sw: 4 }); ctx.globalAlpha = 1; }
   },
 };
 DG.smokechainTest = { findMatches, enemies, damageEnemy, THEMES, SK, need, waveSize, waveInterval };

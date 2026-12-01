@@ -6,6 +6,7 @@ const KEY = 'wbd_settings';
 const defaults = { lang: ((navigator.language || 'ja').toLowerCase().startsWith('ja')) ? 'ja' : 'en', music: 6, sfx: 6 };
 let S = Object.assign({}, defaults);
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = Object.assign(S, d); } catch (e) {}
+S.lang=S.lang==='en'?'en':'ja';for(const k of ['music','sfx'])S[k]=Number.isFinite(Number(S[k]))?Math.max(0,Math.min(10,Number(S[k]))):6;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const EN = {
