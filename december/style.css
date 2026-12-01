@@ -9,7 +9,7 @@ body{
   color:var(--fg);
   font-family:'DotGothic16','MS Gothic','Osaka-Mono',monospace;
   font-size:calc(clamp(16px,2.1vw,20px) * var(--fs));
-  line-height:1.55;
+  line-height:var(--lh,1.55);
   -webkit-font-smoothing:none;
   -webkit-text-size-adjust:100%;
 }
@@ -37,7 +37,7 @@ body{
   scrollbar-width:thin; scrollbar-color:var(--gray) var(--bg);
   -webkit-overflow-scrolling:touch;
 }
-.ln{min-height:1.55em; text-wrap:pretty;}
+.ln{min-height:calc(var(--lh,1.55) * 1em); text-wrap:pretty;}
 /* 挿絵: ぼかさず拡大(昔のドット絵の見え方)。出た時に白く光って揺れる */
 canvas.art{display:block; width:100%; max-width:640px; aspect-ratio:2/1; image-rendering:pixelated; image-rendering:crisp-edges; image-rendering:pixelated; border:2px solid var(--gray); margin:.5em 0; background:#000;}
 canvas.art.hide{display:none;}
@@ -96,3 +96,63 @@ body::after{
   content:""; position:fixed; inset:0; pointer-events:none;
   background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.16) 3px);
 }
+
+/* ── 2026-12 改良300(3作共通) ── */
+/* 画面の色 */
+body.th-green{--fg:#33dd66; --white:#b8ffc8; --gray:#1f7a3a; --yellow:#c8ff60; --cyan:#7affb0; --magenta:#80ffd0; --red:#ff6a4a; --green:#55ff88; --blue:#0a3a1a; --brown:#9ad070;}
+body.th-amber{--fg:#ffb000; --white:#ffe0a0; --gray:#8a5a10; --yellow:#ffd060; --cyan:#ffc870; --magenta:#ffa040; --red:#ff6040; --green:#ffd070; --blue:#4a2a00; --brown:#e09040;}
+body.th-white{--bg:#f2efe6; --fg:#222222; --white:#000000; --gray:#777777; --yellow:#8a5a00; --red:#b02020; --cyan:#00607a; --green:#1a6a1a; --magenta:#7a2a7a; --blue:#1a2a7a; --brown:#7a4a10;}
+body.th-white #out{text-shadow:none;}
+body.th-white #foot{background:#c8c2b0;}
+body.th-white .opt:not(.d):hover, body.th-white .opt.sel{background:#d8d2ff;}
+body.th-white canvas.art{border-color:#777;}
+/* くっきり(高コントラスト) */
+body.hc{--fg:#ffffff; --gray:#bbbbbb;}
+body.hc #out{text-shadow:none;}
+body.hc .opt .k{background:#ffffff; color:#000000;}
+body.hc::after{display:none;}
+/* 走査線・にじみ・字の形 */
+body.noscan::after{display:none;}
+body.noglow #out{text-shadow:none;}
+body.sysfont{font-family:ui-monospace,'Consolas','Menlo','MS Gothic',monospace; -webkit-font-smoothing:auto;}
+/* 傷を受けた・回復したとき */
+#status.hurt{animation:hurt .5s steps(2) 1;}
+#status.healed{animation:healed .5s steps(2) 1;}
+@keyframes hurt{0%,100%{background:transparent}50%{background:#5a0000}}
+@keyframes healed{0%,100%{background:transparent}50%{background:#004a10}}
+/* 読み上げソフトだけが読む欄 */
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+/* キーボードで選んでいる場所を、はっきり */
+.opt:focus{outline:none;}
+.opt:focus-visible{outline:2px solid var(--yellow); outline-offset:-2px;}
+#foot button:focus-visible{outline:2px solid var(--yellow); outline-offset:-2px;}
+/* スマホ: 押しやすい大きさ・ダブルタップの拡大を防ぐ・画面の下の丸みをよける */
+#foot button, .opt{touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
+#foot{padding-bottom:env(safe-area-inset-bottom,0px);}
+#screen{padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
+@media (pointer:coarse){ #foot button{min-height:44px; min-width:44px;} }
+/* iPhone で入力欄をさわると画面が拡大されるのを防ぐ(16px 以上) */
+#prompt input{font-size:max(16px, 1em);}
+/* 選んだ文字の色 */
+::selection{background:var(--blue); color:var(--white);}
+/* 動きを減らす設定: カーソルの点滅・光り方も止める */
+@media (prefers-reduced-motion: reduce){ .cursor{animation:none} #status.hurt, #status.healed{animation:none} }
+/* 印刷するときは、文だけ */
+@media print{ #foot, #prompt, body::after{display:none !important} #out{overflow:visible} body{background:#fff; color:#000} }
+/* 後半: 画面の色(パソコン通信の青・白黒)・見た目の設定 */
+body.th-blue{--bg:#0000a8; --fg:#d8d8ff; --white:#ffffff; --gray:#6a6ac8; --blue:#000060; --yellow:#ffff7a;}
+body.th-blue #foot{background:#a8a8ff;}
+body.th-mono{--fg:#c8c8c8; --white:#ffffff; --gray:#6a6a6a; --yellow:#ffffff; --red:#ffffff; --cyan:#dddddd; --green:#eeeeee; --magenta:#cccccc; --brown:#bbbbbb; --blue:#333333;}
+body.th-mono .low{text-decoration:underline;}
+body.noblink .cursor{animation:none;}
+body.compact #status{font-size:.82em; min-height:0; padding:.15em 0;}
+body.compact #status .bar{display:none;}
+body.nofoot #foot{display:none;}
+body.wide #screen{max-width:64em;}
+#status{cursor:pointer;}
+html,body{overscroll-behavior:none;}
+#out{overscroll-behavior:contain;}
+body.hc .opt.d .k{background:#888888; color:#000000;}
+@media (max-width:420px){ #status{font-size:.9em;} }
+/* 横向きのスマホ: 挿絵が画面をふさがないように */
+@media (orientation:landscape) and (max-height:520px){ canvas.art{max-height:42vh; width:auto; max-width:100%; margin-left:auto; margin-right:auto;} }

@@ -72,6 +72,116 @@
     reached: '到達', rooms: r => `通った${r}`, abort: 'Abort  タイトルへ', fail: 'Fail   記録を見る', speedName: ['普通', '速い', '一瞬'], soundName: ['BGM+効果音', '効果音のみ', '音なし'],
     soundNote: n => '[音: ' + n + ']', speedNote: n => '[文字の速さ: ' + n + ']', foot: { I: 'I 持ち物', H: 'H 遊び方', S: 'S 速さ', M: 'M 音' }, stairsHint: '階段が、下へ続いている。',
   };
+  // 2026-12 改良300で増えた言葉(前半)
+  Object.assign(U, EN ? {
+    settings: 'Settings', backlog: 'Log', logTitle: '[ Log ]  (newest at the bottom)', logEmpty: '(Nothing yet.)', on: 'ON', off: 'OFF', speedName4: 'Slow',
+    cfgSpeed: 'Text speed', cfgSound: 'Sound', cfgMusic: 'Music volume', cfgSfx: 'Effects volume', cfgTick: 'Typing clicks', cfgSize: 'Text size', cfgLh: 'Line spacing', lhName: ['Normal', 'Wide', 'Wider'],
+    cfgTheme: 'Colors', themeName: { dos: 'DOS gray', green: 'Green screen', amber: 'Amber', white: 'Paper white' }, cfgFont: 'Font', fontName: { dot: 'Dot', sys: 'Plain' },
+    cfgScan: 'Scan lines', cfgGlow: 'Text glow', cfgFlash: 'Flash and shake on shocking pictures', cfgContrast: 'High contrast', cfgVib: 'Vibrate when hurt (phones)',
+    cfgOdds: 'Show success odds', cfgMarks: 'Mark choices and doors you have seen', cfgPreview: 'Show damage you can expect in combat', cfgConfirm: 'Ask before a red check under 50%',
+    cfgReset: 'Reset all settings', cfgResetDone: 'Settings were reset.', cfgArt: 'Pictures', cfgEnter: 'Tap anywhere to skip text',
+    pickedOk: ' (passed before)', pickedNg: ' (failed before)', pickedY: ' (chosen before)', seenDoor: ' *',
+    yourHit: (a, b, c) => `(Your attack: ${a}-${b} damage, critical ${c}; miss and critical 3% each)`, foeHit: (l, a, b) => `(Record: this move costs ${l} -${a}; -${b} if you guard)`,
+    turnNo: n => `Turn ${n}`, winSum: (t, d, h) => `  (${t} turns, dealt ${d}, took ${h})`,
+    rerollOdds: p => ` [${p}%]`, riskAsk: p => `This check cannot be rerolled. Odds: ${p}%. Really try?`, riskGo: 'Try it', riskBack: 'Think again',
+    kindTag: { weapon: '[Weapon] ', armor: '[Armor] ', heal: '[Heal] ', calm: '[Calm] ', light: '[Light] ', food: '[Food] ', key: '[Key] ' }, equipped: ' <in use>', fullWarn: x => `Your ${x} is already full. Use it anyway?`, useAnyway: 'Use it anyway',
+    shopShort: ' (not enough)', shopBag: (n, m) => `  Items ${n}/${m}`,
+    asked: '(You have asked this word before.)', qLeft: (l, n, c) => `(${l} ${n} left, ${c} per query)`, qWords: '[ Words that answered ]', endingsN: (a, b) => `Endings: ${a}/${b}`,
+    contInfo: (c, f, r, h) => `  Saved: ${c} / ${f} / ${r} / ${h}`, version: 'engine 2026.12', tipLbl: 'Tip: ',
+    tips: ['Press L to read back the text you have already seen.', 'Press O for settings: colors, sound volume, text speed and more.', 'PageUp/PageDown scroll the screen. Esc goes back.', 'Records can be saved to a file from the Records screen.'],
+    soundHint: '(If there is no sound, tap the screen once.)',
+    runSum: s => `This run: ${LB.room}s ${s.rooms}, defeated ${s.kills}, dealt ${s.dealt}, took ${s.taken}, checks ${s.checksOk}/${s.checksOk + s.checksNg}, time ${s.time}`,
+    newBest: () => `New record: the most ${LB.room}s in one run.`, knowRun: n => `Knowledge gained this run: ${n}`,
+    statsTitle: '[ Totals ]', statsLine: s => `  ${LB.room}s ${s.rooms}  Defeated ${s.kills}  Turns ${s.turns}  Dealt ${s.dealt}  Took ${s.taken}`, statsLine2: s => `  Checks ${s.checksOk}/${s.checksOk + s.checksNg}  Items found ${s.items}  Queries ${s.queries}  Most ${LB.room}s ${s.maxRooms}  Fled ${s.flees || 0}  Play time ${s.time}`,
+    causesTitle: '[ Most common ends ]', classTitle: '[ By character ]', classLine: (n, r, d, b) => `  ${n}: ${r} runs, ${d} ends, furthest ${b}`, shelfAll: 'Show the whole shelf', shelfMore: n => `(${n} more on the shelf)`,
+    exportFile: 'Save records to a file', importFile: 'Load records from a file', importPaste: 'Load records by pasting text', undoImport: 'Undo the last import', undone: 'The import was undone.', fileSaved: n => `Saved as ${n}.`,
+    brokenSave: 'The saved run could not be read. It was set aside, and you can start again.', otherTab: '(This game was saved in another tab. Play in one tab only, or one save will overwrite the other.)',
+    fsFail: 'Full screen is not available here.', errMsg: m => `!! Internal error: ${m}  (Esc or 0 returns to the title)`,
+    foot: { I: 'I Items', H: 'H Help', S: 'S Speed', M: 'M Sound', L: 'L Log', O: 'O Settings' },
+  } : {
+    settings: '設定', backlog: '履歴', logTitle: '■ 履歴(いちばん下が新しい)', logEmpty: '(まだ何もない)', on: '入', off: '切', speedName4: 'ゆっくり',
+    cfgSpeed: '文字の速さ', cfgSound: '音', cfgMusic: 'BGMの大きさ', cfgSfx: '効果音の大きさ', cfgTick: '文字送りのカタカタ音', cfgSize: '文字の大きさ', cfgLh: '行の間', lhName: ['ふつう', '広め', 'もっと広く'],
+    cfgTheme: '画面の色', themeName: { dos: 'DOSの灰色', green: '緑の端末', amber: '琥珀色', white: '白い紙' }, cfgFont: '字の形', fontName: { dot: 'ドット', sys: 'ふつうの字' },
+    cfgScan: '走査線', cfgGlow: '文字のにじみ', cfgFlash: '驚かせる絵の閃光と揺れ', cfgContrast: 'くっきり(高コントラスト)', cfgVib: '傷を受けたら震わせる(スマホ)',
+    cfgOdds: '成功率を見せる', cfgMarks: '前に選んだ選択肢・見た扉に印', cfgPreview: '戦闘で、受ける傷・与える傷の目安を見せる', cfgConfirm: '振り直せない赤い判定(50%未満)は確かめる',
+    cfgReset: '設定をすべて元に戻す', cfgResetDone: '設定を元に戻した。', cfgArt: '挿絵', cfgEnter: '画面のどこをタップしても早送り',
+    pickedOk: '(前に成功)', pickedNg: '(前に失敗)', pickedY: '(前に選んだ)', seenDoor: ' ＊',
+    yourHit: (a, b, c) => `(あなたの攻撃: 傷 ${a}〜${b}、会心 ${c}・空振りと会心は各3%)`, foeHit: (l, a, b) => `(記録: この手を受けると ${l} -${a}、防御すれば -${b})`,
+    turnNo: n => `第${n}手`, winSum: (t, d, h) => `  (${t}手・与えた傷 ${d}・受けた傷 ${h})`,
+    rerollOdds: p => `〔${p}%〕`, riskAsk: p => `この判定は振り直せない。成功率 ${p}%。本当に試すか。`, riskGo: '試す', riskBack: '考え直す',
+    kindTag: { weapon: '[武器]', armor: '[防具]', heal: '[回復]', calm: '[鎮静]', light: '[灯り]', food: '[食料]', key: '[大事]' }, equipped: '《使用中》', fullWarn: x => `${x}は、もう満ちている。それでも使うか。`, useAnyway: 'それでも使う',
+    shopShort: '(足りない)', shopBag: (n, m) => `  持ち物 ${n}/${m}`,
+    asked: '(前にも照会した言葉だ)', qLeft: (l, n, c) => `(${l} 残り${n}・1回に${c})`, qWords: '■ 答えのあった言葉', endingsN: (a, b) => `結末 ${a}/${b}`,
+    contInfo: (c, f, r, h) => `  続き: ${c} / ${f} / ${r} / ${h}`, version: 'engine 2026.12', tipLbl: 'ヒント: ',
+    tips: ['L で、これまでに出た文を読み返せる。', 'O で設定。画面の色・音の大きさ・文字の速さなど。', 'PageUp / PageDown で画面を送れる。Esc で戻る。', '記録は「記録と書架」から、ファイルに書き出せる。'],
+    soundHint: '(音が鳴らないときは、画面を一度タップ)',
+    runSum: s => `今回: ${LB.room} ${s.rooms}・倒した数 ${s.kills}・与えた傷 ${s.dealt}・受けた傷 ${s.taken}・判定 ${s.checksOk}/${s.checksOk + s.checksNg}・時間 ${s.time}`,
+    newBest: () => `新記録: 1回でいちばん多くの${LB.room}を通った。`, knowRun: n => `今回ふえた知識: ${n}`,
+    statsTitle: '■ 通算', statsLine: s => `  ${LB.room} ${s.rooms}  倒した数 ${s.kills}  手数 ${s.turns}  与えた傷 ${s.dealt}  受けた傷 ${s.taken}`, statsLine2: s => `  判定 ${s.checksOk}/${s.checksOk + s.checksNg}  拾った物 ${s.items}  照会 ${s.queries}  最多の${LB.room} ${s.maxRooms}  逃げた ${s.flees || 0}  遊んだ時間 ${s.time}`,
+    causesTitle: '■ 多かった終わり方', classTitle: '■ 何者として潜ったか', classLine: (n, r, d, b) => `  ${n}: ${r}回・倒れた ${d}回・最も先 ${b}`, shelfAll: '書架をぜんぶ見る', shelfMore: n => `(書架には、ほかに ${n} 冊)`,
+    exportFile: '記録をファイルに書き出す', importFile: '記録をファイルから読み込む', importPaste: '記録を文字列から読み込む', undoImport: '直前の読み込みを取り消す', undone: '読み込みを取り消した。', fileSaved: n => `${n} として保存した。`,
+    brokenSave: '続きの記録が読めなかった。別に取っておいたので、新しく始められる。', otherTab: '(別のタブでもこのゲームが保存された。どちらかの続きが上書きされるので、ひとつのタブで遊ぶこと)',
+    fsFail: 'ここでは全画面にできない。', errMsg: m => `!! 内部エラー: ${m}(Esc か 0 でタイトルへ)`,
+    foot: { I: 'I 持ち物', H: 'H 遊び方', S: 'S 速さ', M: 'M 音', L: 'L 履歴', O: 'O 設定' },
+  });
+  // 2026-12 改良300(後半)で増えた言葉
+  Object.assign(U, EN ? {
+    cfgBlink: 'Blinking cursor', cfgArtQuick: 'Draw pictures instantly', cfgPause: 'Short pause after each sentence', cfgKeepLog: 'Keep old lines in combat', cfgCompact: 'Compact status',
+    cfgHideFoot: 'Hide the button bar', cfgWide: 'Wide screen', cfgStick: 'Keep the ending picture on top', cfgFollow: 'Scroll down as text appears', cfgPitch: 'Typing click pitch', pitchName: ['Low', 'Normal', 'High'],
+    clearMarks: 'Forget "chosen before" marks', clearQ: 'Forget typed query words', clearStats: 'Reset the totals', cleared: 'Done.',
+    themeName2: { blue: 'BBS blue', mono: 'Monochrome' },
+    margin: d => (d >= 0 ? `(beat the target by ${d})` : `(${-d} short)`), noLuck: () => `(No ${LB.luck} left to roll again.)`, redNote: '(Red checks cannot be rerolled.)', mine: v => ` (you: ${v})`,
+    roomBar: (a, b) => '[' + '#'.repeat(a) + '.'.repeat(Math.max(0, b - a)) + ']', lowHp: () => `Your ${LB.hp} is low`, madNote: () => `(${LB.sp} is at 0: a choice may do something else.)`, toRoom: (n, m) => ` (to ${LB.room} ${n}/${m})`, toBoss: () => ` (to ${LB.boss})`,
+    floorOf: (n, m) => `${LB.floor} ${n} of ${m}`, bossKnown: n => `${LB.boss}: ${n} (you have a record of it)`, nextFloor: n => `Next: ${n}`, floorDone: n => `(This ${LB.floor}: ${n} ${LB.room}s)`,
+    hpInFight: (l, a, b) => `  / you ${l} ${a}/${b}`, defKnown: n => `(Fully read: its guard is ${n})`, bossHalf: 'It is down to half its strength.',
+    invTotals: (w, a) => `  ATK+${w} DEF${a}`, combatUse: '(Using an item spends your turn.)', keyNote: '(Key items do not take a slot.)', drop: 'Throw something away', dropAsk: 'Throw away which? (It will not come back.)', dropped: n => `You threw away <${n}>.`,
+    owned: ' (have)', better: ' (stronger)', termHint: () => `(HELP and CLS cost no ${LB.light}. Esc quits.)`, qKnown: n => `(Words that answered so far: ${n})`,
+    lastPlay: (d, t) => `  Last played ${d} / total ${t}`, classesOpen: (a, b) => ` / characters ${a}/${b}`, newAsk: 'Your saved run will be lost. Start a new one?', newYes: 'Start a new run',
+    sameAgain: n => `Again as ${n}`, keptList: s => `  (Pressed between the pages: ${s})`, copyRes: 'Copy the result', copied: '(Copied.)', endNew: '* A new ending.', endRuns: n => `(Reached on run ${n})`,
+    knowBar: (a, b) => '  [' + '#'.repeat(Math.round(a / Math.max(1, b) * 20)) + '.'.repeat(20 - Math.round(a / Math.max(1, b) * 20)) + ']', kills: n => `  defeated ${n}`, unmet: n => `[ ] ${n} foes not met yet.`, endKnown: '[ Endings found ]',
+    intent: { attack: 'attack', heavy: 'heavy blow', mind: 'mind', drain: 'eats light', steal: 'steals', guard: 'guards' },
+    tip: { hp: () => `${LB.hp}: at 0 it is over.`, sp: () => `${LB.sp}: at 0 you become confused.`, light: () => `${LB.light}: at 0 you cannot see what lies ahead.`, food: () => `${LB.food}: goes down as you move on. At 0 you lose ${LB.hp}.`, luck: () => `${LB.luck}: spend it to reroll a failed check.`, gold: () => `${LB.gold}: spend it at shops.` },
+    storeFail: '(Could not save. Storage may be full or blocked.)', autoRestore: 'Go back to the records as they were when you opened the game', restored: 'Restored.',
+    floorDeaths: () => `  Ends by ${LB.floor}: `, avgRooms: n => `  ${LB.room}s per run: ${n}`, checkRate: n => `  Checks passed: ${n}%`, verLine: (v, k) => `  ${v} / saved data ${k} KB`,
+    impSum: (d, k) => `(Ends ${d}, knowledge ${k})`, wrongGame: 'That is a record of a different game.', wrongLang: 'That record is for the other language version.',
+    helpMarks: ['  * on a door: you have seen what lies behind it before.', '  (chosen before) (passed before) (failed before): what you did last time.'], helpStats: s => `  Stats: ${s}`,
+    padOn: '[Gamepad connected: D-pad to move, A choose, B back, Start settings, Y log]',
+  } : {
+    cfgBlink: 'カーソルの点滅', cfgArtQuick: '挿絵を一瞬で描く', cfgPause: '文の区切りで少し間をあける', cfgKeepLog: '戦闘の古い行を消さない', cfgCompact: '状態表示を小さく',
+    cfgHideFoot: '下の帯を隠す', cfgWide: '画面を横に広く', cfgStick: '結末の絵を上に残す', cfgFollow: '文字が出たら自動で下へ送る', cfgPitch: 'カタカタ音の高さ', pitchName: ['低い', 'ふつう', '高い'],
+    clearMarks: '「前に選んだ」の印を忘れる', clearQ: '打った照会語の履歴を消す', clearStats: '通算の記録をゼロにする', cleared: '消した。',
+    themeName2: { blue: 'パソコン通信の青', mono: '白黒' },
+    margin: d => (d >= 0 ? `(目標を ${d} 上回った)` : `(あと ${-d} 足りなかった)`), noLuck: () => `(${LB.luck}が尽きていて、振り直せない)`, redNote: '(赤い判定は振り直せない)', mine: v => `(あなた ${v})`,
+    roomBar: (a, b) => '［' + '■'.repeat(a) + '□'.repeat(Math.max(0, b - a)) + '］', lowHp: () => `${LB.hp}が少ない`, madNote: () => `(${LB.sp}が0: 選んだものと違う行動をとることがある)`, toRoom: (n, m) => `(${LB.room}${n}/${m}へ)`, toBoss: () => `(${LB.boss}へ)`,
+    floorOf: (n, m) => `${LB.floor} ${n}/${m}`, bossKnown: n => `${LB.boss}: ${n}(記録あり)`, nextFloor: n => `この先: ${n}`, floorDone: n => `(ここで通った${LB.room}: ${n})`,
+    hpInFight: (l, a, b) => `  / あなた ${l} ${a}/${b}`, defKnown: n => `(読み切った相手: 守り ${n})`, bossHalf: '相手の力が、半分を切った。',
+    invTotals: (w, a) => `  攻撃+${w} 防御${a}`, combatUse: '(道具を使うと、相手の番になる)', keyNote: '(大事な物は、持ち物の枠に数えない)', drop: '何かを捨てる', dropAsk: 'どれを捨てるか(捨てた物は戻らない)', dropped: n => `《${n}》を捨てた。`,
+    owned: '(持っている)', better: '(今より強い)', termHint: () => `(HELP・CLS は${LB.light}を使わない。Esc で終わる)`, qKnown: n => `(これまでに答えのあった言葉: ${n})`,
+    lastPlay: (d, t) => `  最後に遊んだ日 ${d} / 遊んだ時間 ${t}`, classesOpen: (a, b) => ` / 職 ${a}/${b}`, newAsk: '今の続きは消える。新しく潜るか。', newYes: '消して新しく潜る',
+    sameAgain: n => `同じ「${n}」でもう一度`, keptList: s => `  (頁に挟んだ物: ${s})`, copyRes: '結果を写す(コピー)', copied: '(写した)', endNew: '■ 新しい結末。', endRuns: n => `(${n} 回目の挑戦で到達)`,
+    knowBar: (a, b) => '  ［' + '■'.repeat(Math.round(a / Math.max(1, b) * 20)) + '□'.repeat(20 - Math.round(a / Math.max(1, b) * 20)) + '］', kills: n => `  倒した ${n}`, unmet: n => `□ まだ出会っていない相手が、${n} いる。`, endKnown: '■ 見つけた結末',
+    intent: { attack: '攻撃', heavy: '渾身の一撃', mind: '心への攻撃', drain: '灯りを喰う', steal: '懐を探る', guard: '身構え' },
+    tip: { hp: () => `${LB.hp}: 0 になると終わり。`, sp: () => `${LB.sp}: 0 で錯乱する。`, light: () => `${LB.light}: 0 だと先が見えない。`, food: () => `${LB.food}: 進むたびに減る。0 だと${LB.hp}が削れる。`, luck: () => `${LB.luck}: 判定に失敗したとき、払って振り直せる。`, gold: () => `${LB.gold}: 店で使う。` },
+    storeFail: '(保存できなかった。記録の置き場がいっぱいか、使えない設定かもしれない)', autoRestore: 'ゲームを開いた時の記録に戻す', restored: '戻した。',
+    floorDeaths: () => `  ${LB.floor}ごとの倒れた数: `, avgRooms: n => `  1回あたりの${LB.room}: ${n}`, checkRate: n => `  判定の成功率: ${n}%`, verLine: (v, k) => `  ${v} / 保存の大きさ ${k} KB`,
+    impSum: (d, k) => `(倒れた数 ${d}・知識 ${k})`, wrongGame: 'ほかの作品の記録だった。', wrongLang: 'もう一方の言語版の記録だった。',
+    helpMarks: ['　扉の ＊ は、前に見たことのある先。', '　(前に選んだ)(前に成功)(前に失敗)は、前の周の結果。'], helpStats: s => `　能力値: ${s}`,
+    padOn: '[ゲームパッド: 十字キーで選ぶ・A 決める・B 戻る・START 設定・Y 履歴]',
+  });
+  // 2026-12 改良300(仕上げ)で増えた言葉
+  Object.assign(U, EN ? {
+    bestFloor: n => `Furthest yet: ${n}.`, allEnds: '* You have found every ending.', allKnow: '* You know everything there is to know.', invFull: '(Your hands are full.)', shopFull: ' (no room)',
+    dangerFight: () => `(${LB.hp} is running out.)`, logCount: n => `(${n} lines. PageUp to go back.)`, shelfCount: n => `  Books on the shelf: ${n}`, floorFell: n => `(You have fallen here ${n} time(s).)`,
+    causeAgain: n => `(The ${n}th time it ended this way.)`, setHint: '(Choose with a number or letter. Esc to go back.)', helpSave: '  Records are kept in this browser on this device. Use Records to copy them elsewhere.',
+    pct: (a, b) => ` (${Math.round(a / Math.max(1, b) * 100)}%)`,
+  } : {
+    bestFloor: n => `これまででいちばん先まで来た: ${n}`, allEnds: '■ すべての結末を見つけた。', allKnow: '■ 知ることは、すべて知った。', invFull: '(持ち物がいっぱい)', shopFull: '(持ちきれない)',
+    dangerFight: () => `(${LB.hp}が危ない)`, logCount: n => `(${n} 行。PageUp で上へ戻れる)`, shelfCount: n => `  書架の本: ${n} 冊`, floorFell: n => `(ここで倒れたのは ${n} 回)`,
+    causeAgain: n => `(この終わり方は ${n} 回目)`, setHint: '(数字か字で選ぶ。Esc で戻る)', helpSave: '　記録はこの端末のブラウザに残る。別の端末へは「記録と書架」から写せる。',
+    pct: (a, b) => `(${Math.round(a / Math.max(1, b) * 100)}%)`,
+  });
+  // 設定画面の頁(選択肢が多いので、字のキーが足りるように頁を分ける)
+  Object.assign(U, EN ? { setPageNo: (n, m) => `(page ${n}/${m})`, setNext: 'Next page of settings' } : { setPageNo: (n, m) => `(${n}/${m} 頁)`, setNext: '設定の次の頁へ' });
   // 同じサイトに複数の作品を置くので、保存の名前は作品ごとに分ける(沈書庫は saveKey なし=従来の名前)。英語版は別の記録
   const NS = (D.saveKey ? 'textrpg_' + D.saveKey : 'textrpg') + (EN ? '_en' : '');
   const SAVE_KEY = NS + '_save_v1';
@@ -115,11 +225,30 @@
   const stName = k => (D.stats && D.stats[k]) || k;
 
   // ---------- 保存 ----------
-  function store(key, val) { try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) { } }
+  let storeWarned = false;
+  function store(key, val) { try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) { if (!storeWarned) { storeWarned = true; setTimeout(() => { try { note(U.storeFail); } catch (x) { } }, 0); } } }
   function load(key) { try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   let M = load(META_KEY) || {};
-  M.flags = M.flags || {}; M.endings = M.endings || {};
-  M.deaths = M.deaths || 0; M.runs = M.runs || 0; M.best = M.best || 0;
+  const CFG0 = { theme: 'dos', scan: true, glow: true, flash: true, tick: true, vib: false, odds: true, marks: true, preview: true, confirmRed: false, lh: 0, font: 'dot', contrast: false, music: 10, sfxv: 10, art: true, tapSkip: true, blink: true, artQuick: false, pause: true, keepLog: false, compact: false, hideFoot: false, wide: false, stick: true, follow: true, tickPitch: 1 };
+  const STAT0 = { rooms: 0, kills: 0, turns: 0, dealt: 0, taken: 0, checksOk: 0, checksNg: 0, queries: 0, items: 0, maxRooms: 0, sec: 0, know: 0 };
+  function normMeta() {
+    if (!M || typeof M !== 'object') M = {};
+    M.flags = M.flags || {}; M.endings = M.endings || {};
+    M.deaths = M.deaths || 0; M.runs = M.runs || 0; M.best = M.best || 0;
+    const c = Object.assign({}, CFG0, M.cfg || {});
+    Object.keys(CFG0).forEach(k => { if (typeof c[k] !== typeof CFG0[k]) c[k] = CFG0[k]; });   // 型のちがう値(壊れた記録など)は元に戻す
+    c.music = Math.max(0, Math.min(10, Math.round(c.music))); c.sfxv = Math.max(0, Math.min(10, Math.round(c.sfxv))); c.lh = Math.max(0, Math.min(2, Math.round(c.lh)));
+    if (!['dos', 'green', 'amber', 'white', 'blue', 'mono'].includes(c.theme)) c.theme = 'dos';
+    c.tickPitch = Math.max(0, Math.min(2, Math.round(c.tickPitch)));
+    if (!['dot', 'sys'].includes(c.font)) c.font = 'dot';
+    M.cfg = c;
+    M.stats = Object.assign({}, STAT0, M.stats || {});
+    M.stats.causes = M.stats.causes || {}; M.stats.byClass = M.stats.byClass || {};
+    M.picked = M.picked || {}; M.evSeen = M.evSeen || {}; M.qhist = Array.isArray(M.qhist) ? M.qhist : []; M.qlog = M.qlog || {}; M.kills = M.kills || {};
+    M.stats.floorDeaths = M.stats.floorDeaths || {};
+    if (![0, 1, 2, 3].includes(M.speed || 0)) M.speed = 0;
+  }
+  normMeta();
   const saveMeta = () => store(META_KEY, M);
   let S = null;
   const save = () => { if (S && !S.over) store(SAVE_KEY, S); };
@@ -161,6 +290,19 @@
   // 音の設定: 0=BGM+効果音 1=効果音のみ 2=音なし(前の版の「音:切」は2に読み替える)
   if (M.sound == null) M.sound = M.mute ? 2 : 0;
   if (SNDOK()) SND.setLevel(M.sound);
+  function applyCfg() {
+    const c = M.cfg, b = document.body;
+    ['green', 'amber', 'white', 'blue', 'mono'].forEach(t => b.classList.toggle('th-' + t, c.theme === t));
+    b.classList.toggle('noscan', !c.scan); b.classList.toggle('noglow', !c.glow);
+    // OS の「コントラストを上げる」も、くっきりに
+    b.classList.toggle('sysfont', c.font === 'sys'); b.classList.toggle('hc', !!c.contrast || !!(window.matchMedia && matchMedia('(prefers-contrast: more)').matches));
+    b.classList.toggle('noblink', !c.blink); b.classList.toggle('compact', !!c.compact); b.classList.toggle('nofoot', !!c.hideFoot); b.classList.toggle('wide', !!c.wide);
+    if (SNDOK() && SND.setTick) SND.setTick([-12, 0, 7][c.tickPitch]);
+    document.documentElement.style.setProperty('--lh', String([1.55, 1.8, 2.05][c.lh] || 1.55));
+    if (SNDOK() && SND.setVol) SND.setVol(c.music / 10, c.sfxv / 10);
+  }
+  applyCfg();
+  function cycleSound() { M.sound = ((M.sound || 0) + 1) % 3; saveMeta(); if (SNDOK()) SND.setLevel(M.sound); }
   const SOUND_NAME = U.soundName;
   // 場面の曲: 候補を順に見て、曲がある最初のものを鳴らす
   const BG = list => { if (SNDOK()) SND.scene(list.filter(Boolean)); };
@@ -177,6 +319,14 @@
 
   // ---------- 出力(1文字ずつ打つ。キーで早送り) ----------
   const queue = [];
+  const LOG = []; let noLog = false;        // 履歴(L)。画面を開きなおしたときの再表示は記録しない
+  // 読み上げソフト向け: 1文字ずつではなく、行が出きってから、まとめて伝える
+  let srBuf = [], srT = 0;
+  function announce(t) {
+    if (!t || !String(t).trim()) return;
+    srBuf.push(String(t).trim()); clearTimeout(srT);
+    srT = setTimeout(() => { const el = document.getElementById('sr'); if (el) el.textContent = srBuf.slice(-12).join(' '); srBuf = []; }, 250);
+  }
   let timer = null;
   let keymap = {};
   let current = null; // 持ち物画面から戻る先
@@ -203,6 +353,7 @@
       // 枠の行(+---+ | や ┌─┐│└┘)は折り返すと崩れるので、折り返さずに幅へ収める
       const box = /^\s*([+|┌│└├┤┐┘─]|-{3,})/.test(line) && /[|│+┐┘┤]\s*$|-{3,}|─{3,}/.test(line);
       el.className = 'ln ' + (c || '') + (box ? ' box' : '');
+      if (!noLog) { LOG.push({ t: line, c: c || '' }); if (LOG.length > 500) LOG.shift(); }
       $out.appendChild(el);
       queue.push({ el, text: line, pos: 0 });
     });
@@ -213,8 +364,8 @@
   const CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   // again: 同じ画面に戻った時(持ち物・遊び方から戻る、続きから)。音も光もなく、一度に出す
   // stick: 結末の絵は、長い文章を読む間も上に残す
-  function showArt(id, again, stick) {
-    if (!window.ART || !ART.has(id)) return;
+  function showArt(id, again, stick, label) {
+    if (!window.ART || !ART.has(id) || !M.cfg.art) return;
     // 驚かせる絵は、初めて見る時だけ閃光と揺れ。2回目からは静かに描く(周回で慣れて効かなくなるのを防ぐ)
     M.artSeen = M.artSeen || {};
     const first = !M.artSeen[id];
@@ -222,42 +373,51 @@
     if (!again && first) { M.artSeen[id] = 1; saveMeta(); }
     const rate = shock ? ART.rate(id) : Math.min(ART.rate(id), 3);
     // 絵の枠は、文字の行と並ぶ順番を保つために先に置く(中身は後で描く)
-    const c = document.createElement('canvas'); c.className = 'art hide' + (stick ? ' stick' : ''); c.width = ART.W; c.height = ART.H; c.setAttribute('role', 'img'); c.setAttribute('aria-label', EN ? 'illustration' : '挿絵');
+    const c = document.createElement('canvas'); c.className = 'art hide' + (stick ? ' stick' : ''); c.width = ART.W; c.height = ART.H; c.setAttribute('role', 'img'); c.setAttribute('aria-label', (EN ? 'illustration' : '挿絵') + (label ? (EN ? ': ' : ': ') + label : ''));
     $out.appendChild(c);
     later(() => {
       c.classList.remove('hide');
-      if (again) { ART.reveal(c, id, { quick: true }); return; }
+      if (again || M.cfg.artQuick) { ART.reveal(c, id, { quick: true }); if (!again && SNDOK()) SND.sfx('reveal'); $out.scrollTop = $out.scrollHeight; return; }
       if (SNDOK()) SND.sfx(shock ? 'shock' : 'reveal');
-      if (shock && !CALM) { document.body.classList.add('flash'); setTimeout(() => document.body.classList.remove('flash'), 110);
+      if (shock && !CALM && M.cfg.flash) { document.body.classList.add('flash'); setTimeout(() => document.body.classList.remove('flash'), 110);
         document.getElementById('screen').classList.add('shake'); setTimeout(() => document.getElementById('screen').classList.remove('shake'), 520); }
       ART.reveal(c, id, { rate });
       $out.scrollTop = $out.scrollHeight;
     });
-    if (!again) queue.push({ wait: Math.ceil(ART.H / rate) * 16 + 200 });
+    if (!again && !M.cfg.artQuick) queue.push({ wait: Math.ceil(ART.H / rate) * 16 + 200 });
   }
   function pump() { if (!timer) timer = setInterval(step, 16); }
-  const SPEEDS = [3, 9, 99999];            // 文字の速さ: 普通 / 速い / 一瞬
-  const SPEED_NAME = U.speedName;
+  let pinned = true, fastHold = false;
+  $out.addEventListener('scroll', () => { pinned = $out.scrollHeight - $out.scrollTop - $out.clientHeight < 40; }, { passive: true });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Shift') fastHold = true; });
+  document.addEventListener('keyup', ev => { if (ev.key === 'Shift') fastHold = false; });
+  window.addEventListener('blur', () => { fastHold = false; });
+  const SPEEDS = [3, 9, 99999, 1];         // 文字の速さ: 普通 / 速い / 一瞬 / ゆっくり
+  const SPEED_NAME = U.speedName.concat([U.speedName4]);
+  const nextSpeed = () => [1, 2, 3, 0][M.speed || 0];
   function step() {
-    let budget = SPEEDS[M.speed || 0];
+    const slow = SPEEDS[M.speed || 0] <= 3 && !fastHold;
+    let budget = fastHold ? 99999 : SPEEDS[M.speed || 0];
     while (queue.length && budget > 0) {
       const q = queue[0];
       if (q.fn) { queue.shift(); q.fn(); continue; }
       if (q.wait != null) { q.wait -= 16; if (q.wait <= 0) queue.shift(); break; }
+      if (q.hold > 0) { if (!slow) q.hold = 0; else { q.hold--; break; } }
       const n = Math.min(budget, q.text.length - q.pos);
       q.el.textContent += q.text.substr(q.pos, n);
       q.pos += n; budget -= n;
-      if (n && SNDOK() && q.text.trim()) SND.tick();
-      if (q.pos >= q.text.length) queue.shift();
+      if (n && SNDOK() && q.text.trim() && M.cfg.tick) SND.tick();
+      if (q.pos >= q.text.length) { queue.shift(); announce(q.text); }
+      else if (slow && M.cfg.pause && /[。！？!?…]/.test(q.text.substr(q.pos - n, n))) { q.hold = 5; break; }
     }
-    $out.scrollTop = $out.scrollHeight;
+    if (M.cfg.follow && pinned) $out.scrollTop = $out.scrollHeight;     // 自分で上へ戻して読んでいる間は、追いかけない
     if (!queue.length) { clearInterval(timer); timer = null; }
   }
   function flush() {
     let guard = 0;
     while (queue.length && guard++ < 5000) {
       const q = queue.shift();
-      if (q.fn) q.fn(); else if (q.wait == null) q.el.textContent = q.text;
+      if (q.fn) q.fn(); else if (q.wait == null) { q.el.textContent = q.text; announce(q.text); }
     }
     if (window.ART) ART.finishAll();
     $out.scrollTop = $out.scrollHeight;
@@ -273,13 +433,18 @@
   }
   function menu(opts, extra) {
     later(() => {
-      keymap = {}; optEls = []; sel = -1;
-      let i = 1;
+      keymap = {}; optEls = []; sel = -1; labels = {}; menuAt = Date.now();
+      // 番号は 1〜9、そのあとは命令の字(I K Q H S M L O F R)と重ならない字
+      const used = new Set(opts.map(o => o.key).filter(Boolean));
+      const AUTO = '123456789ABCDEGJNPTUVWXYZ'.split('').filter(x => !used.has(x));
+      let ai = 0;
       print('');
       opts.forEach(o => {
-        const k = o.key || String(i++);
+        const k = o.key || AUTO[ai++] || String(ai);
         const el = document.createElement('div');
         el.className = 'ln opt ' + (o.disabled ? 'd' : (o.c || ''));
+        el.setAttribute('role', 'button');
+        if (o.disabled) el.setAttribute('aria-disabled', 'true'); else el.tabIndex = 0;
         const key = document.createElement('span');
         key.className = 'k';
         key.textContent = k;
@@ -287,11 +452,12 @@
         el.appendChild(document.createTextNode(' ' + o.label));
         $out.appendChild(el);
         if (!o.disabled && o.fn) {
-          keymap[k] = o.fn;
+          keymap[k] = o.fn; labels[k] = o.label;
           const idx = optEls.length;
           optEls.push(el);
           el.onclick = () => choose(k);
           el.onmouseenter = () => setSel(idx);
+          el.onfocus = () => setSel(idx);
         }
       });
       Object.assign(keymap, extra || {});
@@ -300,14 +466,17 @@
       updateStatus();
     });
   }
+  let labels = {}, menuAt = 0;
   function choose(k) {
     if (queue.length) { flush(); return; }
     const fn = keymap[k];
     if (!fn) return;
+    if (Date.now() - menuAt < 120) return;              // 出た直前のキーの押しすぎで、次の画面を選ばない
+    const lb = String(labels[k] || '');
     keymap = {}; optEls = []; sel = -1;
     sfx.key();
     $promptIn.textContent = k;
-    print('C:\\> ' + k, 'd');
+    print('C:\\> ' + k + (lb ? '  ' + (lb.length > 28 ? lb.slice(0, 27) + '…' : lb) : ''), 'd');
     fn();
   }
   function note(t) { const el = document.createElement('div'); el.className = 'ln d'; el.textContent = t; $out.appendChild(el); $out.scrollTop = $out.scrollHeight; }
@@ -326,28 +495,44 @@
     keymap = {}; optEls = [];
     sfx.key();
     cls();
+    noLog = true;
     // 照会端末の曲のまま戻らないよう、戻ったら探索の曲にする(戦闘中は戦闘の画面が直す)
-    fn(() => { cls(); back(); if (inRun() && !S.combat && SNDOK() && SND.playing === 'terminal') bgField(); });
+    fn(() => { cls(); noLog = true; back(); noLog = false; if (inRun() && !S.combat && SNDOK() && SND.playing === 'terminal') bgField(); });
   }
   const GLOBAL = {
     I: () => { if (!inRun()) return false; if (S.combat) { keymap = {}; return inventory(true); } keymap = {}; inventory(); },
     K: () => overlay(knowledge),
     Q: () => { if (!inRun() || S.combat || !(D.queries || []).length) return false; overlay(terminal); },
     H: () => overlay(help),
+    L: () => overlay(backlog),
+    O: () => overlay(settingsScreen),
   };
+  function toggleFs() {
+    const d = document, el = d.documentElement;
+    try {
+      const p = (d.fullscreenElement || d.webkitFullscreenElement) ? (d.exitFullscreen || d.webkitExitFullscreen).call(d) : (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      if (p && p.catch) p.catch(() => note(U.fsFail));
+    } catch (e) { note(U.fsFail); }
+  }
   function handleKey(k) {
     if (inputMode) return false;
+    if (k === 'PageUp' || k === 'PageDown') { $out.scrollTop += (k === 'PageUp' ? -1 : 1) * $out.clientHeight * 0.85; return true; }   // 画面を送る(文字が流れていても)
+    if (k === 'Home' || k === 'End') { $out.scrollTop = k === 'Home' ? 0 : $out.scrollHeight; return true; }
     if (queue.length) { flush(); return true; }
+    if (k === 'Escape' || k === 'Backspace') { if (keymap['0']) { choose('0'); return true; } return false; }   // 戻る
+    if (k === ' ') { if (optEls[sel]) { optEls[sel].click(); return true; } return false; }
     if (k === 'ArrowUp' || k === 'ArrowDown') {
       if (optEls.length) setSel(sel < 0 ? (k === 'ArrowUp' ? optEls.length - 1 : 0) : (sel + (k === 'ArrowUp' ? -1 : 1) + optEls.length) % optEls.length);
       return true;
     }
-    if (k === 'Enter') { if (optEls[sel]) optEls[sel].click(); return true; }
+    if (k === 'Enter') { if (optEls[sel]) optEls[sel].click(); else if (optEls.length) setSel(0); return true; }
     if (k.length !== 1) return false;
     k = k.toUpperCase();
     if (keymap[k]) { choose(k); return true; }
-    if (k === 'M') { M.sound = ((M.sound || 0) + 1) % 3; saveMeta(); if (SNDOK()) SND.setLevel(M.sound); note(U.soundNote(SOUND_NAME[M.sound])); return true; }
-    if (k === 'S') { M.speed = ((M.speed || 0) + 1) % 3; saveMeta(); note(U.speedNote(SPEED_NAME[M.speed])); return true; }
+    if (k === 'M') { cycleSound(); note(U.soundNote(SOUND_NAME[M.sound])); return true; }
+    if (k === 'S') { M.speed = nextSpeed(); saveMeta(); note(U.speedNote(SPEED_NAME[M.speed])); return true; }
+    if (k === 'F') { toggleFs(); return true; }
+    if (k === '?') k = 'H';
     if (k === '+' || k === ';' || k === '=') { setFs(0.1); return true; }
     if (k === '-') { setFs(-0.1); return true; }
     if (GLOBAL[k] && canCmd()) { if (GLOBAL[k]() !== false) return true; }
@@ -357,7 +542,9 @@
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (handleKey(ev.key)) ev.preventDefault();
   });
-  $out.addEventListener('click', () => { if (queue.length) flush(); });
+  $out.addEventListener('click', () => { if (queue.length && M.cfg.tapSkip) flush(); });
+  // 状態表示をさわると、持ち物(スマホで I キーの代わり)
+  $status.addEventListener('click', () => { if (!queue.length) handleKey('I'); });
   // 帯のボタンの名前も作品に合わせる
   const qb = document.querySelector('#foot [data-k="Q"]'), kb = document.querySelector('#foot [data-k="K"]');
   if (qb) { if (!(D.queries || []).length) qb.style.display = 'none'; else qb.textContent = 'Q ' + (T.terminalShort || (EN ? 'Query' : '照会')); }
@@ -374,20 +561,21 @@
   // 上の帯の右端の時計など(data の clock: {"text":"03:17","after":{"cleared_true":"03:18"}})
   function updateClock() {
     const el = document.getElementById('bar-right');
-    if (!el || !D.clock) return;
+    if (!el) return;
+    if (!D.clock) { el.textContent = S && !S.over && S.st ? fmtTime(S.st.sec) : ''; return; }   // 時計のない作品は、今回の遊んだ時間
     let t = D.clock.text || '';
     Object.entries(D.clock.after || {}).forEach(([m, v]) => { if (M.flags[m]) t = v; });
     el.textContent = t;
   }
   function updateStatus() {
     updateClock();
-    if (!S || S.over) { $status.innerHTML = `<span class="st d">${DEATHWORD()} ${M.deaths}${U.times}</span><span class="st d">${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}</span>`; $promptPath.textContent = 'C:\\>'; return; }
+    if (!S || S.over) { $status.innerHTML = `<span class="st d">${DEATHWORD()} ${M.deaths}${U.times}</span><span class="st d">${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}</span>`; $promptPath.textContent = 'C:\\>'; document.title = D.title; return; }
     const F = D.floors[S.floor];
     const bar = (n, max, c) => {
       const w = 6, f = Math.max(0, Math.min(w, Math.ceil(n / max * w)));
       return `<span class="bar ${c}">${'■'.repeat(f)}</span><span class="bar d">${'□'.repeat(w - f)}</span>`;
     };
-    const num = (n, warn, c) => `<span class="${n <= warn ? 'low' : (c || 'w')}">${n}</span>`;
+    const num = (n, warn, c) => `<span class="${n <= warn ? 'low' : (c || 'w')}">${n}${n <= warn ? '!' : ''}</span>`;
     const st = Object.keys(D.stats).map(k => stName(k) + '<span class="w">' + S.stats[k] + '</span>').join(' ');
     const hpc = S.hp <= S.maxhp / 3 ? 'r' : 'g';
     const sh = k => !HIDE.has(k);
@@ -403,8 +591,29 @@
       `<span class="st">${st}</span>` + (hasW ? `<span class="st">${U.wpn}${wpn()} ${U.arm}${arm()}</span>` : '') + `<span class="st">${U.inv} ${invCount()}/${INV_MAX}</span>` +
       (sh('sp') && S.sp <= 0 ? `<span class="st m">${T.madState || U.madState}</span>` : '') + (sh('light') && S.light <= 0 ? `<span class="st r">${T.darkState || U.darkState}</span>` : '') +
       (sh('food') && S.food <= 0 ? `<span class="st r">${T.starveState || U.starveState}</span>` : '') + '</div>';
-    $promptPath.textContent = 'C:\\B' + (S.floor + 1) + '>';
+    $promptPath.textContent = 'C:\\B' + (S.floor + 1) + '\\R' + Math.min(S.room, F ? F.rooms : 0) + '>';
+    // 体力が減ったら赤く、増えたら緑に光らせる(同じ周の中だけ)
+    if (prevSt && prevSt.seed === S.seed) {
+      const cls2 = S.hp < prevSt.hp ? 'hurt' : S.hp > prevSt.hp ? 'healed' : '';
+      if (cls2) { $status.classList.remove('hurt', 'healed'); void $status.offsetWidth; $status.classList.add(cls2); setTimeout(() => $status.classList.remove(cls2), 600); }
+      if (S.hp < prevSt.hp && M.cfg.vib && navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { } }
+      if (S.hp < prevSt.hp && !HIDE.has('hp')) announce(`${LB.hp} ${S.hp}/${S.maxhp}`);
+    }
+    prevSt = { seed: S.seed, hp: S.hp };
+    $status.querySelectorAll('.st').forEach(sp => { const t = sp.textContent; const k = ['hp', 'sp', 'light', 'food', 'luck', 'gold'].find(x => LB[x] && t.startsWith(LB[x])); if (k && U.tip[k]) sp.title = U.tip[k](); });
+    document.title = (F ? F.name + ' | ' : '') + D.title;
   }
+  let prevSt = null;
+
+  // 通算と今回の記録を数える
+  function bump(k, n) {
+    n = n == null ? 1 : n;
+    if (S && !S.over) { S.st = S.st || {}; S.st[k] = (S.st[k] || 0) + n; }
+    M.stats[k] = (M.stats[k] || 0) + n;
+  }
+  const fmtTime = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}`; };
+  // 遊んでいる時間(画面が見えている間だけ数える)
+  setInterval(() => { if (!document.hidden && S && !S.over) { S.st = S.st || {}; S.st.sec = (S.st.sec || 0) + 1; M.stats.sec = (M.stats.sec || 0) + 1; } }, 1000);
 
   // ---------- 条件 ----------
   function meets(r) {
@@ -425,8 +634,9 @@
   function addItem(id) {
     const it = byId(D.items, id);
     if (!it) return;
-    if (it.kind !== 'key' && invCount() >= INV_MAX) { print(U.notCarry(it.name), 'd'); return; }
+    if (it.kind !== 'key' && invCount() >= INV_MAX) { print(U.notCarry(it.name) + ` ${invCount()}/${INV_MAX}`, 'd'); return; }
     S.inv.push(id);
+    bump('items');
     print(U.got(it.name), 'c');
     later(sfx.item);
   }
@@ -441,7 +651,9 @@
   function gainMeta(m) {
     arr(m).forEach(f => {
       if (M.flags[f]) return;
-      M.flags[f] = true; saveMeta();
+      M.flags[f] = true;
+      if (S) { S.st = S.st || {}; S.st.know = (S.st.know || 0) + 1; }
+      saveMeta();
       later(sfx.meta);
       print(`${T.newKnow}(${T.knowledgeUnit} ${knownCount()}/${ALL_META.size})`, 'y');
     });
@@ -505,6 +717,7 @@
     BG(['title']);
     S = load(SAVE_KEY);
     const hasSave = !!S;
+    const sv = S;
     if (S) S = null;
     keymap = {};
     if (keep !== true) cls();
@@ -514,13 +727,19 @@
     print(rule, 'c');
     if (D.subtitle) print('  ' + D.subtitle, 'd');
     print('');
-    if (M.deaths || M.runs) print(`  ${DEATHWORD()} ${M.deaths}${U.times} / ${U.furthest} ${D.floors[Math.max(0, M.best - 1)].name} / ${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}`, 'd');
+    if (M.deaths || M.runs) print(`  ${DEATHWORD()} ${M.deaths}${U.times} / ${U.furthest} ${D.floors[Math.max(0, M.best - 1)].name} / ${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}` + ((D.endings || []).length ? ' / ' + U.endingsN(Object.keys(M.endings).filter(id => byId(D.endings, id)).length, D.endings.length) : ''), 'd');
+    if (M.lastPlay) print(U.lastPlay(M.lastPlay, fmtTime(M.stats.sec)) + U.classesOpen(D.classes.filter(c => !c.unlock || M.flags[c.unlock]).length, D.classes.length), 'd');
+    try { if (sv) print(U.contInfo(sv.className, (D.floors[sv.floor] || {}).name || '', `${LB.room} ${sv.room}`, HIDE.has('hp') ? '' : `${LB.hp} ${sv.hp}/${sv.maxhp}`), 'g'); } catch (e) { }
+    if ((D.endings || []).length && D.endings.every(e => M.endings[e.id])) print('  ' + U.allEnds, 'y');
+    print('  ' + U.tipLbl + U.tips[Math.floor(Math.random() * U.tips.length)], 'd');
+    if (SNDOK() && M.sound < 2 && SND.peek().state !== 'running') print('  ' + U.soundHint, 'd');
     menu([
       { label: hasSave ? U.cont : T.start, fn: hasSave ? resume : newGame, c: 'w' },
-      hasSave ? { label: T.start + U.contLost, fn: newGame } : { label: U.cont, disabled: true },
+      hasSave ? { label: T.start + U.contLost, fn: () => { print(''); print(U.newAsk, 'r'); menu([{ label: U.newYes, fn: newGame, c: 'r' }, { label: U.back, fn: title, key: '0' }]); } } : { label: U.cont, disabled: true },
       { label: T.knowledge, fn: () => overlay(knowledge) },
       { label: U.recordsAnd + T.shelf, fn: records },
       { label: U.howTo, fn: () => overlay(help) },
+      { label: U.settings, fn: () => overlay(settingsScreen) },
       ...((window.GAME_DATA_EN && window.GAME_DATA) ? [{ label: U.langSwitch, fn: switchLang, c: 'c' }] : []),
     ]);
     current = null;
@@ -538,6 +757,10 @@
       `  I Items / K ${T.knowledge}` + ((D.queries || []).length ? ` / Q ${T.terminal}` : ''),
       '  S Text speed / + - Text size',
       '  M Sound (BGM + SFX -> SFX only -> Silent)',
+      '  L Log (read the text again) / O Settings / F Full screen',
+      '  Esc or Backspace: back  /  PageUp PageDown: scroll  /  ? Help',
+      '  Hold Shift to rush the text. Tap the status area for your items.',
+      ...U.helpMarks, U.helpStats(Object.keys(D.stats || {}).map(stName).join(' ')), U.helpSave, '  ' + U.version,
       '',
     ] : [
       '数字キーか、行をタップして選ぶ。↑↓とEnterでも選べる。',
@@ -547,6 +770,10 @@
       `　I 持ち物 / K ${T.knowledge}` + ((D.queries || []).length ? ` / Q ${T.terminal}` : ''),
       '　S 文字の速さ / ＋− 文字の大きさ',
       '　M 音(BGM+効果音 → 効果音のみ → 音なし)',
+      '　L 履歴(出た文を読み返す) / O 設定 / F 全画面',
+      '　Esc・Backspace 戻る / PageUp・PageDown 画面を送る / ? 遊び方',
+      '　Shift を押している間は、文字を早送り。状態表示をさわると持ち物。',
+      ...U.helpMarks, U.helpStats(Object.keys(D.stats || {}).map(stName).join(' ')), U.helpSave, '　' + U.version,
       '',
     ];
     if (D.help) { print(common.concat(D.help).join('\n')); return menu([{ label: U.back, fn: back, key: '0' }]); }
@@ -591,11 +818,16 @@
   function knowledge(back) {
     print((EN ? '[ ' : '■ ') + T.knowledge + (EN ? ' ]' : ''), 'w');
     print(U.youKnow(knownCount(), ALL_META.size), 'y');
+    print(U.knowBar(knownCount(), ALL_META.size) + U.pct(knownCount(), ALL_META.size), 'y');
+    if (knownCount() === ALL_META.size) print(U.allKnow, 'y');
     print('');
     const info = D.metaInfo || {};
     [...ALL_META].filter(m => M.flags[m]).forEach(m => print((EN ? '* ' : '■ ') + (info[m] || m), 'c'));
     const unknown = ALL_META.size - knownCount();
     if (unknown) print(U.unknown(unknown), 'd');
+    if ((D.endings || []).length) print('  ' + U.endingsN(Object.keys(M.endings).filter(id => byId(D.endings, id)).length, D.endings.length), 'd');
+    const qw = Object.keys(M.qlog || {});
+    if (qw.length) { print(''); print(U.qWords, 'w'); print('  ' + qw.join(EN ? ', ' : '、'), 'g'); }
     const seen = Object.keys(M.seen || {});
     if (seen.length) {
       print('');
@@ -604,9 +836,13 @@
         const s = (M.seen || {})[e.id];
         if (!s) return;
         const n = e.pattern.filter((p, i) => s[i]).length;
-        print(`  ${e.name}  ${U.moves(n, e.pattern.length)}${n === e.pattern.length ? U.allMoves : ''}`, n === e.pattern.length ? 'g' : '');
+        print(`  ${e.name}  ${U.moves(n, e.pattern.length)}${n === e.pattern.length ? U.allMoves : ''}${(M.kills || {})[e.id] ? U.kills(M.kills[e.id]) : ''}`, n === e.pattern.length ? 'g' : '');
+        e.pattern.forEach((pt, i) => { if (s[i]) print(`    ${EN ? '-' : '・'}${pt.tell}(${(U.intent || {})[pt.intent] || pt.intent || ''})`, 'd'); });
       });
     }
+    if ((D.enemies || []).length) { const un = D.enemies.filter(e => !(M.seen || {})[e.id]).length; if (un) print(U.unmet(un), 'd'); }
+    const ek = (D.endings || []).filter(e => M.endings[e.id]);
+    if (ek.length) { print(''); print(U.endKnown, 'w'); ek.forEach(e => print('  ' + e.name, 'y')); }
     menu([{ label: U.back, fn: back, key: '0' }]);
   }
 
@@ -614,20 +850,26 @@
   // 空白・かぎかっこ・句読点(英語の . , ! も)を除く。「?」だけの入力はヘルプなので残す
   const norm = s => (String(s || '').trim() === '?' ? '?' : String(s || '').normalize('NFKC').replace(/[\s「」『』"'“”、。.,!]/g, ''))
     .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).toUpperCase();
-  function ask(label, cb) {
+  function ask(label, cb, opt) {
+    opt = opt || {};
     inputMode = true;
     const $p = document.getElementById('prompt');
     const keep = $p.innerHTML;
     $p.innerHTML = '';
     const lab = document.createElement('span'); lab.textContent = label;
     const inp = document.createElement('input');
-    inp.id = 'cmd'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = 24;
+    inp.id = 'cmd'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = opt.max || 24;
+    inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('enterkeyhint', 'go'); inp.setAttribute('aria-label', label);
+    const hist = opt.hist || []; let hi = hist.length;
     $p.appendChild(lab); $p.appendChild(inp);
     const done = v => { inputMode = false; $p.innerHTML = keep; rebindPrompt(); cb(v); };
     inp.addEventListener('keydown', ev => {
       ev.stopPropagation();
       if (ev.key === 'Enter') { ev.preventDefault(); done(inp.value); }
       if (ev.key === 'Escape') { ev.preventDefault(); done(null); }
+      if ((ev.key === 'ArrowUp' || ev.key === 'ArrowDown') && hist.length) {
+        ev.preventDefault(); hi = Math.max(0, Math.min(hist.length, hi + (ev.key === 'ArrowUp' ? -1 : 1))); inp.value = hist[hi] || '';
+      }
     });
     setTimeout(() => inp.focus(), 0);
   }
@@ -642,14 +884,19 @@
     print('━━━━ ' + T.terminal + ' ━━━━', 'g');
     print('> ' + T.terminalPrompt + (T.terminalCost ? `(${LB.light}${T.terminalCost})` : ''), 'g');
     print(U.emptyQuit, 'd');
+    if (T.terminalCost && !HIDE.has('light')) print(U.qLeft(LB.light, S.light, T.terminalCost), 'd');
+    print(U.termHint(), 'd');
+    if (Object.keys(M.qlog).length) print(U.qKnown(Object.keys(M.qlog).length), 'd');
     later(() => {
       if (T.terminalCost && S.light < T.terminalCost) { print(U.notEnough(LB.light), 'r'); return menu([{ label: U.back, fn: back, key: '0' }]); }
       ask(U.ask, v => {
         const w = norm(v);
         if (!w) return back();
         print(U.query + v.trim(), 'w');
+        M.qhist = M.qhist.filter(x => x !== v.trim()).concat([v.trim()]).slice(-20);
+        if (M.qlog[w]) print(U.asked, 'd');
         const free = ['HELP', '?', 'へるぷ', 'CLS'];
-        if (!free.includes(w)) { S.light = Math.max(0, S.light - (T.terminalCost || 0)); }
+        if (!free.includes(w)) { S.light = Math.max(0, S.light - (T.terminalCost || 0)); bump('queries'); }
         if (w === 'CLS') { cls(); return terminal(back); }
         const q = (D.queries || []).find(x => arr(x.words).some(t => norm(t) === w));
         const r = q && (q.answers || []).find(a => meets(a.need));
@@ -658,13 +905,14 @@
         } else {
           const txt = String(r.text).replace(/\{deaths\}/g, M.deaths).replace(/\{runs\}/g, M.runs).replace(/\{know\}/g, knownCount());
           print(txt, 'g');
+          if (!['HELP', '?', 'へるぷ'].includes(w)) M.qlog[w] = 1;
           const key = '__q_' + (arr(q.words)[0]) + '_' + q.answers.indexOf(r);
           if (r.fx && !S.flags[key]) { S.flags[key] = true; applyFx(r.fx); }
           later(sfx.ok);
         }
-        save();
+        save(); saveMeta();
         menu([{ label: U.again, fn: () => { cls(); terminal(back); } }, { label: U.back, fn: back, key: '0' }]);
-      });
+      }, { hist: M.qhist });
     });
   }
 
@@ -675,30 +923,84 @@
     print(`  ${U.playedTimes} ${M.runs}  ${DEATHWORD()} ${M.deaths}  ${U.furthest} ${D.floors[Math.max(0, M.best - 1)].name}`);
     print(`  ${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}`, 'y');
     const ends = (D.endings || []).map(e => (M.endings[e.id] ? (EN ? '* ' : '■ ') + e.name : (EN ? '[ ] ???' : '□ ？？？'))).join('\n  ');
-    print(U.endingsLbl + '\n  ' + ends);
-    const shelf = (M.shelf || []).slice(-10).reverse();
+    print(U.endingsLbl + U.pct(Object.keys(M.endings).filter(id => byId(D.endings, id)).length, (D.endings || []).length) + '\n  ' + ends);
+    print(U.shelfCount((M.shelf || []).length), 'br');
+    const st = Object.assign({}, M.stats, { time: fmtTime(M.stats.sec) });
+    print('');
+    print(U.statsTitle, 'w');
+    print(U.statsLine(st));
+    print(U.statsLine2(st));
+    print(U.avgRooms((M.stats.rooms / Math.max(1, M.runs)).toFixed(1)) + U.checkRate(Math.round(M.stats.checksOk / Math.max(1, M.stats.checksOk + M.stats.checksNg) * 100)));
+    const fd = M.stats.floorDeaths || {};
+    if (Object.keys(fd).length) print(U.floorDeaths() + D.floors.map((f, i) => fd[i + 1] ? `${f.name} ${fd[i + 1]}` : '').filter(Boolean).join(EN ? ', ' : '、'), 'r');
+    const causes = Object.entries(M.stats.causes || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (causes.length) { print(''); print(U.causesTitle, 'w'); causes.forEach(([k, n]) => print(`  ${n}${U.times}  ${k}`, 'r')); }
+    const bc = M.stats.byClass || {};
+    if (Object.keys(bc).length) {
+      print(''); print(U.classTitle, 'w');
+      D.classes.forEach(c => { const x = bc[c.id]; if (x) print(U.classLine(c.name, x.runs || 0, x.deaths || 0, (D.floors[Math.max(0, (x.best || 1) - 1)] || {}).name || ''), 'c'); });
+    }
+    const all = (M.shelf || []).slice().reverse(), shelf = showAllShelf ? all : all.slice(0, 10);
     if (shelf.length) {
       print('');
       print((EN ? '[ ' : '■ ') + T.shelf + U.newest + (EN ? ' ]' : ''), 'w');
       shelf.forEach(b => print(`  ${T.shelfLine.replace('{n}', b.n)}  ${b.cls}  ${(D.floors[b.floor - 1] || {}).name || ''}  ${b.cause}`, 'br'));
+      if (all.length > shelf.length) print('  ' + U.shelfMore(all.length - shelf.length), 'd');
     }
+    const undo = load(NS + '_undo');
+    let size = 0; try { size = ((localStorage.getItem(META_KEY) || '').length + (localStorage.getItem(SAVE_KEY) || '').length) / 1024; } catch (e) { }
+    print(U.verLine(U.version, size.toFixed(1)), 'd');
+    const auto = load(NS + '_auto');
     menu([
+      ...(all.length > 10 && !showAllShelf ? [{ label: U.shelfAll, fn: () => { showAllShelf = true; records(); } }] : []),
+      { label: U.exportFile, fn: exportFile },
       { label: U.export, fn: exportSave },
-      { label: U.import, fn: importSave },
+      { label: U.importFile, fn: importFile },
+      { label: U.importPaste, fn: importSave },
+      ...(undo ? [{ label: U.undoImport, fn: undoImport, c: 'y' }] : []),
+      ...(auto ? [{ label: U.autoRestore, fn: () => { store(NS + '_undo', { M, S: load(SAVE_KEY) }); M = auto.M || {}; normMeta(); saveMeta(); store(SAVE_KEY, auto.S || null); applyCfg(); print(U.restored, 'g'); menu([{ label: U.back, fn: records, key: '0' }]); } }] : []),
       { label: U.wipe, fn: wipe, c: 'r' },
-      { label: U.back, fn: title, key: '0' },
+      { label: U.back, fn: () => { showAllShelf = false; title(); }, key: '0' },
     ]);
   }
+  let showAllShelf = false;
+  const backupCode = () => btoa(unescape(encodeURIComponent(JSON.stringify({ game: D.saveKey || 'shizumi', lang: LANG, M, S: load(SAVE_KEY) }))));
+  // 記録をファイルに書き出す(コピーが使えない端末でも残せる)
+  function exportFile() {
+    const d = new Date(), stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const name = `${(D.saveKey || 'shizumi')}_${LANG}_${stamp}.txt`;
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([backupCode()], { type: 'text/plain' })); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      print(U.fileSaved(name), 'g');
+    } catch (e) { print(U.importFail, 'r'); }
+    menu([{ label: U.back, fn: records, key: '0' }]);
+  }
+  function importFile() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,text/plain';
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { cls(); importCode(String(r.result || '')); }; r.readAsText(f); };
+    inp.click();
+    menu([{ label: U.back, fn: records, key: '0' }]);
+  }
+  function undoImport() {
+    const u = load(NS + '_undo');
+    if (u) { M = u.M || {}; normMeta(); saveMeta(); store(SAVE_KEY, u.S || null); store(NS + '_undo', null); applyCfg(); print(U.undone, 'g'); }
+    menu([{ label: U.back, fn: records, key: '0' }]);
+  }
   function exportSave() {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify({ game: D.saveKey || 'shizumi', lang: LANG, M, S: load(SAVE_KEY) }))));
+    const code = backupCode();
     try { navigator.clipboard && navigator.clipboard.writeText(code); } catch (e) { }
     print(U.exportNote, 'w');
     print(code, 'd');
     menu([{ label: U.back, fn: records, key: '0' }]);
   }
+  // 貼り付けは、ブラウザの窓(prompt)ではなく、画面の入力欄で(アプリの中の画面でも使える)
   function importSave() {
-    const code = window.prompt(U.importAsk);
-    if (!code) return records();
+    print(U.importAsk, 'w');
+    later(() => ask('> ', v => { if (!v || !v.trim()) return records(); importCode(v); }, { max: 2000000 }));
+  }
+  function importCode(code) {
     try {
       const o = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
       const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -718,16 +1020,25 @@
         (s.combat == null || (obj(s.combat) && !!byId(D.enemies, s.combat.id) && Number.isFinite(s.combat.hp) && count(s.combat.idx))) &&
         ['hp', 'maxhp', 'sp', 'maxsp', 'luck', 'light', 'food', 'gold'].every(k => Number.isFinite(s[k])) &&
         (s.vars == null || obj(s.vars)) && !s.over);
-      if (!validMeta || !validRun || (o.game !== undefined && o.game !== (D.saveKey || 'shizumi')) || (o.lang !== undefined && o.lang !== LANG)) throw new Error('Invalid backup');
-      M = m; saveMeta(); store(SAVE_KEY, s || null);
-      print(U.imported, 'g');
-    } catch (e) { print(U.importFail, 'r'); }
+      if (o.game !== undefined && o.game !== (D.saveKey || 'shizumi')) throw Object.assign(new Error('game'), { why: U.wrongGame });
+      if (o.lang !== undefined && o.lang !== LANG) throw Object.assign(new Error('lang'), { why: U.wrongLang });
+      if (!validMeta || !validRun) throw new Error('Invalid backup');
+      store(NS + '_undo', { M, S: load(SAVE_KEY) });          // 取り消せるように、前の記録を取っておく
+      M = m; normMeta(); saveMeta(); store(SAVE_KEY, s || null); applyCfg();
+      print(U.imported + ' ' + U.impSum(M.deaths, knownCount()), 'g');
+    } catch (e) { print((e && e.why) || U.importFail, 'r'); }
     menu([{ label: U.back, fn: records, key: '0' }]);
   }
   function wipe() {
-    const a = window.prompt(U.wipeAsk);
-    if (a === 'YES') { store(META_KEY, null); store(SAVE_KEY, null); M = { flags: {}, endings: {}, deaths: 0, runs: 0, best: 0 }; print(U.wiped, 'r'); }
-    menu([{ label: U.back, fn: title, key: '0' }]);
+    print(U.wipeAsk, 'r');
+    later(() => ask('> ', a => {
+      if (a && a.trim().toUpperCase() === 'YES') {
+        const cfg = M.cfg;                                   // 画面と音の設定は残す
+        store(NS + '_undo', { M, S: load(SAVE_KEY) });
+        store(META_KEY, null); store(SAVE_KEY, null); M = { flags: {}, endings: {}, deaths: 0, runs: 0, best: 0, cfg }; normMeta(); saveMeta(); print(U.wiped, 'r');
+      }
+      menu([{ label: U.back, fn: title, key: '0' }]);
+    }, { max: 8 }));
   }
 
   // ---------- 開始 ----------
@@ -774,14 +1085,28 @@
       light: c.light, food: c.food, gold: c.gold,
       stats: Object.assign({}, c.stats), inv: c.items.slice(),
       flags: {}, used: {}, vars: Object.fromEntries(VARS.map(v => [v.id, v.start || 0])), floor: 0, room: 0, rooms: 0, doors: null, at: null, combat: null, shop: null,
+      st: Object.assign({}, STAT0),
     };
-    M.runs++; saveMeta();
+    M.runs++; M.lastPlay = new Date().toISOString().slice(0, 10);
+    S.v = 2;
+    const bc = M.stats.byClass[c.id] = M.stats.byClass[c.id] || { runs: 0, deaths: 0, best: 0 }; bc.runs++;
+    noLog = false; LOG.length = 0;
+    saveMeta();
     enterFloor();
   }
   function resume() {
+    try { return resume0(); } catch (e) {
+      store(NS + '_broken', load(SAVE_KEY)); store(SAVE_KEY, null); S = null;
+      cls(); print(U.brokenSave, 'r'); return menu([{ label: U.toTitle, fn: title }]);
+    }
+  }
+  function resume0() {
     S = load(SAVE_KEY);
     if (!S) return title();
+    M.lastPlay = new Date().toISOString().slice(0, 10);
     S.vars = S.vars || {};
+    S.st = Object.assign({}, STAT0, S.st || {});
+    noLog = false;
     const at = S.at || {};
     if (S.combat) { cls(); return combatTurn(); }
     if (at.t === 'event') return runEvent(at.id, false, true);
@@ -797,14 +1122,19 @@
   function enterFloor() {
     const F = D.floors[S.floor];
     S.room = 0; S.doors = null; S.at = { t: 'floor' };
+    if (S.floor + 1 > M.best && M.runs > 1 && S.floor > 0) S.newBest = F.name;
     M.best = Math.max(M.best, S.floor + 1); saveMeta();
     save();
     cls();
     print('━━━━ ' + F.name + ' ━━━━', 'c');
-    if (F.art) showArt(F.art, S.floorArtSeen === S.floor);
+    print(U.floorOf(S.floor + 1, D.floors.length), 'd');
+    { const fd = (M.stats.floorDeaths || {})[String(S.floor + 1)]; if (fd) print(U.floorFell(fd), 'd'); }
+    S.floorRooms0 = S.rooms;
+    if (F.art) showArt(F.art, S.floorArtSeen === S.floor, false, F.name);
     S.floorArtSeen = S.floor;
     print('');
     print(F.intro || '');
+    if (F.boss && (M.seen || {})[F.boss]) { const bz = byId(D.enemies, F.boss); if (bz) print(U.bossKnown(bz.name), 'd'); }
     if (S.floor > 0) sfx.stairs();
     bgField();
     current = enterFloor;
@@ -854,7 +1184,7 @@
     if (d.t === 'fight') return `[${KIND.fight}] ${d.door}`;
     if (d.t === 'remains') return `[${T.remainsTag}] ${REM().door}`;
     const e = byId(D.events, d.id);
-    return `[${KIND[e.kind] || KIND.other}] ${e.door || '……'}`;
+    return `[${KIND[e.kind] || KIND.other}] ${e.door || '……'}` + (M.cfg.marks && M.evSeen[e.id] ? U.seenDoor : '');
   }
   function doorScreen() {
     const F = D.floors[S.floor];
@@ -864,8 +1194,11 @@
     save();
     cls();
     const left = F.rooms - S.room;
+    print(U.roomBar(S.room, F.rooms), 'd');
     print((EN ? `- ${LB.room} ${S.room + 1}/${F.rooms} -  ` : `― ${LB.room} ${S.room + 1}/${F.rooms} ―　`) + (F.boss ? (left === 1 ? U.bossNear(LB.boss) : U.bossLeft(LB.boss, left, LB.room)) : (left === 1 ? T.lastRoom : U.toEndLeft(T.toEnd, left, LB.room))), left === 1 ? 'r' : 'd');
     if ((S.food <= 1 && !HIDE.has('food')) || (S.light <= 2 && !HIDE.has('light'))) print(`(${[S.food <= 1 && !HIDE.has('food') ? (T.lowFood || U.lowFood) : '', S.light <= 2 && !HIDE.has('light') ? (T.lowLight || U.lowLight) : ''].filter(Boolean).join(U.lowJoin)}${U.useI})`, 'y');
+    if (!HIDE.has('hp') && S.hp <= S.maxhp / 3) print(`(${U.lowHp()}${U.useI})`, 'r');
+    if (!HIDE.has('sp') && S.sp <= 0) print(U.madNote(), 'm');
     print(T.doors);
     bgField();
     current = doorScreen;
@@ -873,7 +1206,7 @@
   }
   function openDoor(d) {
     S.doors = null;
-    S.room++; S.rooms++;
+    S.room++; S.rooms++; bump('rooms');
     cls();
     sfx.door();
     // 時が進む
@@ -919,10 +1252,11 @@
     const ev = byId(D.events, id);
     if (!ev) { print(U.evMissing(id), 'r'); return afterRoom(); }
     if (ev.once) S.used[id] = true;
+    if (!M.evSeen[id]) { M.evSeen[id] = 1; saveMeta(); }
     S.at = { t: 'event', id };
     save();
     if (keep) print(''); else cls();
-    if (ev.art) showArt(ev.art, again);
+    if (ev.art) showArt(ev.art, again, false, ev.door || '');
     print(ev.text || '');
     { const n = S.floor + 1, c = ['ev:' + id, SNDOK() && SND.evScene(id), ev.kind + n, ev.kind].filter(Boolean); if (c.some(HAS)) BG(c); else bgField(); }
     current = () => runEvent(id, false, true);
@@ -935,12 +1269,17 @@
       if (!meets(c.need)) return { label: c.label + U.lacking, disabled: true };
       let label = c.label;
       let col = '';
+      let p = 100;
       if (c.check) {
-        const p = chance(S.stats[c.check.stat] || 0, c.check.target);
-        label += U.checkTag(stName(c.check.stat), c.check.target, p);
-        col = c.check.red ? 'r' : 'w';
+        p = chance(S.stats[c.check.stat] || 0, c.check.target);
+        if (M.cfg.odds) label += U.checkTag(stName(c.check.stat), c.check.target, p) + U.mine(S.stats[c.check.stat] || 0);
+        col = c.check.red ? 'r' : (p < 40 ? 'y' : 'w');
       }
-      return { label, c: col, fn: () => resolve(ev, c) };
+      const pk = M.cfg.marks && (M.picked[id] || {})[(ev.choices || []).indexOf(c)];
+      if (pk) label += pk === 'ok' ? U.pickedOk : pk === 'ng' ? U.pickedNg : U.pickedY;
+      const go = () => resolve(ev, c);
+      const risky = c.check && c.check.red && p < 50 && M.cfg.confirmRed;
+      return { label, c: col, fn: risky ? () => { print(''); print(U.riskAsk(p), 'r'); menu([{ label: U.riskGo, fn: go, c: 'r' }, { label: U.riskBack, fn: () => runEvent(id, false, true), key: '0' }]); } : go };
     });
     // 錯乱: 二つの選択肢の中身が入れ替わる
     const live = opts.map((o, i) => (o.fn ? i : -1)).filter(i => i >= 0);
@@ -954,18 +1293,23 @@
   }
 
   function resolve(ev, c) {
-    if (!c.check) return outcome(ev, c.ok);
+    const ci = (ev.choices || []).indexOf(c);
+    const mark = v => { (M.picked[ev.id] = M.picked[ev.id] || {})[ci] = (M.picked[ev.id][ci] === 'ok' ? 'ok' : v); saveMeta(); };
+    if (!c.check) { mark('y'); return outcome(ev, c.ok); }
     const stat = S.stats[c.check.stat] || 0;
     const roll = () => {
       const a = d6(), b = d6(), tot = a + b + stat;
       const ok = tot >= c.check.target;
+      bump(ok ? 'checksOk' : 'checksNg'); mark(ok ? 'ok' : 'ng');
       print(U.check(stName(c.check.stat), a, b, stat, tot, c.check.target, ok), ok ? 'g' : 'r');
+      print(U.margin(tot - c.check.target), 'd');
       later(ok ? sfx.ok : sfx.ng);
       if (ok) return outcome(ev, c.ok);
+      if (c.check.red) print(U.redNote, 'd'); else if (S.luck <= 0) print(U.noLuck(), 'd');
       if (!c.check.red && S.luck > 0) {
         current = null; // 振り直しの最中は、他の画面へ逃げられないようにする
         return menu([
-          { label: U.reroll(LB.luck, S.luck, S.luck - 1), c: 'y', fn: () => { S.luck--; roll(); } },
+          { label: U.reroll(LB.luck, S.luck, S.luck - 1) + (M.cfg.odds ? U.rerollOdds(chance(stat, c.check.target)) : ''), c: 'y', fn: () => { S.luck--; roll(); } },
           { label: U.accept, fn: () => outcome(ev, c.ng) },
         ]);
       }
@@ -988,7 +1332,8 @@
     S.at = { t: 'after' };
     save();
     current = afterRoom;
-    menu([{ label: U.next, fn: doorScreen }], { I: () => inventory() });
+    const F = D.floors[S.floor];
+    menu([{ label: U.next + (F && S.room < F.rooms ? U.toRoom(S.room + 1, F.rooms) : F && F.boss ? U.toBoss() : ''), fn: doorScreen }], { I: () => inventory() });
   }
 
   // ---------- 店 ----------
@@ -1005,11 +1350,12 @@
     save();
     if (HAS('shop' + (S.floor + 1)) || HAS('shop')) BG(['shop' + (S.floor + 1), 'shop']);
     print('');
-    print(U.menu(S.gold), 'y');
+    print(U.menu(S.gold) + U.shopBag(invCount(), INV_MAX), 'y');
     current = () => { cls(); shopScreen(); };
-    menu(S.shop.map(id => {
+    menu(S.shop.slice().sort((a, b) => (byId(D.items, a).price || 0) - (byId(D.items, b).price || 0)).map(id => {
       const it = byId(D.items, id);
-      return { label: `${it.name}  ${U.price(it.price, LB.gold)} ${EN ? '-' : '―'} ${it.desc}`, disabled: S.gold < it.price, fn: () => buy(it) };
+      const mk = (S.inv.includes(id) ? U.owned : '') + ((it.kind === 'weapon' && it.value > wpn()) || (it.kind === 'armor' && it.value > arm()) ? U.better : '');
+      return { label: `${it.name}${mk}  ${U.price(it.price, LB.gold)}${S.gold < it.price ? U.shopShort : ''}${it.kind !== 'key' && invCount() >= INV_MAX ? U.shopFull : ''} ${EN ? '-' : '―'} ${it.desc}`, disabled: S.gold < it.price, fn: () => buy(it) };
     }).concat([{ label: U.leave, key: '0', fn: () => { S.shop = null; afterRoom(); } }]), { I: () => inventory() });
   }
   function buy(it) {
@@ -1026,38 +1372,64 @@
   function inventory(inCombat) {
     const back = current || doorScreen;
     print('');
-    print(U.invTitle, 'w');
+    print(`${U.invTitle}  ${invCount()}/${INV_MAX}` + (D.items.some(i => i.kind === 'weapon' || i.kind === 'armor') ? U.invTotals(wpn(), arm()) : ''), 'w');
     if (!S.inv.length) print(U.carryNothing, 'd');
-    const opts = S.inv.map((id, idx) => {
+    if (inCombat) print(U.combatUse, 'd');
+    if (invCount() >= INV_MAX) print(U.invFull, 'r');
+    if (S.inv.some(id => (byId(D.items, id) || {}).kind === 'key')) print(U.keyNote, 'd');
+    const bestW = wpn(), bestA = arm(); let wDone = false, aDone = false;
+    // 種類の順に並べ、同じ物は「×2」とまとめる(使うのは最初の1つ)
+    const ORD = ['heal', 'calm', 'food', 'light', 'weapon', 'armor', 'key'];
+    const groups = [];
+    S.inv.forEach((id, idx) => { const g = groups.find(x => x.id === id); if (g) g.n++; else groups.push({ id, idx, n: 1 }); });
+    groups.sort((a, b) => { const ka = ORD.indexOf((byId(D.items, a.id) || {}).kind), kb = ORD.indexOf((byId(D.items, b.id) || {}).kind); return (ka < 0 ? 99 : ka) - (kb < 0 ? 99 : kb); });
+    const opts = groups.map(({ id, idx, n }) => {
       const it = byId(D.items, id) || { name: id, desc: '' };
       const usable = !!USE[it.kind];
-      return { label: `${it.name}${usable ? '' : U.unusable} ${EN ? '-' : '―'} ${it.desc}`, c: usable ? '' : 'd', fn: () => useItem(idx, inCombat, back) };
+      const tag = (U.kindTag || {})[it.kind] || '';
+      const eff = usable && it.value && !HIDE.has(USE[it.kind]) ? (EN ? ` (+${it.value} ${LABEL[USE[it.kind]]})` : `(${LABEL[USE[it.kind]]}+${it.value})`) : '';
+      let inUse = '';
+      if (it.kind === 'weapon' && it.value === bestW && !wDone) { wDone = true; inUse = U.equipped; }
+      if (it.kind === 'armor' && it.value === bestA && !aDone) { aDone = true; inUse = U.equipped; }
+      return { label: `${tag}${it.name}${n > 1 ? '×' + n : ''}${eff}${inUse}${usable ? '' : U.unusable} ${EN ? '-' : '―'} ${it.desc}`, c: usable ? '' : 'd', fn: () => useItem(idx, inCombat, back) };
     });
+    if (!inCombat && S.inv.some(id => (byId(D.items, id) || {}).kind !== 'key')) opts.push({ label: U.drop, fn: () => dropMenu(back) });
     opts.push({ label: U.back, key: '0', fn: inCombat ? combatTurn : back });
     menu(opts);
   }
-  function useItem(idx, inCombat, back) {
+  function useItem(idx, inCombat, back, sure) {
     const it = byId(D.items, S.inv[idx]);
     if (!it || !USE[it.kind]) { print(U.noUse, 'd'); return inventory(inCombat); }
+    const full = (it.kind === 'heal' && S.hp >= S.maxhp) || (it.kind === 'calm' && S.sp >= S.maxsp);
+    if (full && !sure) { print(U.fullWarn(LABEL[USE[it.kind]]), 'y'); return menu([{ label: U.useAnyway, fn: () => useItem(idx, inCombat, back, true) }, { label: U.back, key: '0', fn: () => inventory(inCombat) }]); }
     S.inv.splice(idx, 1);
     print(U.used(it.name), 'c');
     sfx.heal();
     applyFx({ [USE[it.kind]]: it.value });
     save();
     if (inCombat) return enemyAct(false);
-    menu([{ label: U.back, key: '0', fn: back }]);
+    inventory();                                          // 続けて使えるように、持ち物へ戻る
+  }
+  // 持ち物を捨てて枠を空ける(大事な物は捨てられない)
+  function dropMenu(back) {
+    print('');
+    print(U.dropAsk, 'y');
+    const opts = S.inv.map((id, idx) => ({ id, idx, it: byId(D.items, id) })).filter(x => x.it && x.it.kind !== 'key')
+      .map(x => ({ label: x.it.name, fn: () => { S.inv.splice(x.idx, 1); print(U.dropped(x.it.name), 'r'); sfx.lose(); save(); inventory(); } }));
+    opts.push({ label: U.back, key: '0', fn: () => inventory() });
+    menu(opts);
   }
 
   // ---------- 戦闘 ----------
   function startCombat(id, opt) {
     const e = byId(D.enemies, id);
     if (!e) { print(U.enemyMissing(id), 'r'); return afterRoom(); }
-    S.combat = { id, hp: e.hp, idx: 0, boss: !!opt.boss, next: opt.next || null };
+    S.combat = { id, hp: e.hp, idx: 0, boss: !!opt.boss, next: opt.next || null, turn: 1, dealt: 0, taken: 0 };
     sfx.hurt();
     save();
     print('');
     print(U.appears(e.name), 'r');
-    if (e.art) showArt(e.art);
+    if (e.art) showArt(e.art, false, false, e.name);
     if (e.desc) print(e.desc);
     combatTurn();
   }
@@ -1070,10 +1442,10 @@
       else BG(S.hp <= S.maxhp / 3 ? ['battleDanger', 'enemy:' + C.id, 'battle' + n, 'battle'] : ['enemy:' + C.id, 'battle' + n, 'battle']); }
     current = () => { cls(); if (S.combat) combatTurn(); else afterRoom(); };
     // 戦闘が長引いても画面が流れすぎないよう、古い行を間引く
-    while ($out.children.length > 16) $out.removeChild($out.firstChild);
+    if (!M.cfg.keepLog) while ($out.children.length > 16) $out.removeChild($out.firstChild);
     print('');
     const eb = Math.max(0, Math.ceil(Math.max(0, C.hp) / e.hp * 10));
-    print(`${e.name}  ${T.enemyHp ? T.enemyHp + ' ' : ''}${'■'.repeat(eb)}${'□'.repeat(10 - eb)} ${Math.max(0, C.hp)}/${e.hp}`, 'r');
+    print(`${U.turnNo(C.turn || 1)}  ${e.name}  ${T.enemyHp ? T.enemyHp + ' ' : ''}${'■'.repeat(eb)}${'□'.repeat(10 - eb)} ${Math.max(0, C.hp)}/${e.hp}` + (HIDE.has('hp') ? '' : U.hpInFight(LB.hp, S.hp, S.maxhp)), 'r');
     print(U.omen + p.tell, 'y');
     // 前の周までに見た行動は、記録から先読みできる
     const seen = (M.seen || {})[e.id] || [];
@@ -1081,14 +1453,36 @@
     if (seen[n1]) print(U.next1 + e.pattern[n1].tell, 'c');
     if (seen[n1] && seen[n2] && e.pattern.length > 2) print(U.next2 + e.pattern[n2].tell, 'c');
     if (!seen.length) print(T.seenNone, 'd');
+    if (e.def && e.pattern.every((_, i) => seen[i])) print(U.defKnown(e.def), 'd');
+    if (!HIDE.has('hp') && S.hp <= S.maxhp / 3) print(U.dangerFight(), 'r');
+    // 目安: 自分の攻撃の傷(いつでも)と、記録にある手なら受ける傷
+    if (M.cfg.preview) {
+      const base = (S.stats[(byId(D.classes, S.cls) || {}).atkStat || 'str'] || 0) + wpn() - 8 - (e.def || 0);
+      const g = p.intent === 'guard', half = x => (g ? Math.max(1, Math.floor(x / 2)) : x);
+      print(U.yourHit(half(Math.max(1, 3 + base)), half(Math.max(1, 11 + base)), half(2 * Math.max(1, 12 + base))), 'd');
+      if (seen[C.idx % e.pattern.length]) { const x = foeHit(p); if (x) print(x, 'd'); }
+    }
     const flee = e.flee >= 99 ? null : chance(S.stats.dex || 0, e.flee);
     const FC = T.fightCmds || U.fight;
     menu([
       { label: FC[0], fn: () => act('attack') },
       { label: FC[1], fn: () => act('guard') },
       { label: FC[2], fn: () => inventory(true) },
-      flee === null ? { label: `${FC[3]}${U.noEscape}`, disabled: true } : { label: `${FC[3]}${U.checkTag(stName('dex'), e.flee, flee)}`, fn: () => act('flee') },
+      flee === null ? { label: `${FC[3]}${U.noEscape}`, disabled: true } : { label: `${FC[3]}${M.cfg.odds ? U.checkTag(stName('dex'), e.flee, flee) : ''}`, fn: () => act('flee') },
     ]);
+  }
+  // 記録にある敵の手を受けたときの傷(防御したとき・しないとき)
+  function foeHit(p) {
+    const d = p.dmg || 0, a = arm();
+    const L = k => (HIDE.has(k) ? null : LB[k]);
+    switch (p.intent) {
+      case 'attack': return L('hp') && U.foeHit(L('hp'), Math.max(1, d - a), Math.floor(Math.max(0, d - a) / 2));
+      case 'heavy': return L('hp') && U.foeHit(L('hp'), Math.max(0, d - a), Math.floor(Math.max(0, d - a) / 4));
+      case 'mind': return L('sp') && U.foeHit(L('sp'), d, Math.floor(d / 2));
+      case 'drain': return L('light') && U.foeHit(L('light'), d, Math.floor(d / 2));
+      case 'steal': return L('gold') && U.foeHit(L('gold'), Math.min(S.gold, d), Math.min(S.gold, d));
+      default: return null;
+    }
   }
   function act(kind) {
     const C = S.combat, e = byId(D.enemies, C.id);
@@ -1104,8 +1498,9 @@
         print(`[${a}][${b}] ${a + b === 12 ? U.crit : ''}${U.dmg(e.name, dmg)}${p.intent === 'guard' ? U.blocked : ''}`, 'w');
         later(sfx.hit);
       }
-      C.hp -= dmg;
+      C.hp -= dmg; C.dealt = (C.dealt || 0) + dmg; bump('dealt', dmg);
       if (C.hp <= 0) return win();
+      if (C.boss && !C.halfSaid && C.hp <= e.hp / 2) { C.halfSaid = 1; print(U.bossHalf, 'y'); }
       return enemyAct(false);
     }
     if (kind === 'guard') { print(U.brace, 'w'); sfx.guard(); return enemyAct(true); }
@@ -1113,6 +1508,7 @@
       const a = d6(), b = d6(), tot = a + b + (S.stats.dex || 0);
       if (tot >= e.flee) {
         print(`[${a}][${b}] ${U.fled}`, 'g');
+        bump('flees');
         sfx.flee();
         S.combat = null;
         return afterRoom();
@@ -1128,6 +1524,8 @@
     (M.seen[e.id] = M.seen[e.id] || [])[C.idx % e.pattern.length] = 1;
     saveMeta();
     C.idx = (C.idx + 1) % e.pattern.length;
+    C.turn = (C.turn || 1) + 1; bump('turns');
+    const hp0 = S.hp;
     let d = p.dmg || 0;
     const cause = T.fightDeath ? T.fightDeath.replace('{enemy}', e.name) : (T.hpDeath || U.killedBy(e.name));
     switch (p.intent) {
@@ -1160,6 +1558,7 @@
       default:
         print(U.braces(e.name), 'd');
     }
+    if (S.hp < hp0) { C.taken = (C.taken || 0) + (hp0 - S.hp); bump('taken', hp0 - S.hp); }
     if (S.hp <= 0) return die(cause);
     combatTurn();
   }
@@ -1170,6 +1569,9 @@
     sfx.win();
     print('');
     print(e.defeat || U.stilled(e.name), 'w');
+    print(U.winSum(C.turn || 1, C.dealt || 0, C.taken || 0), 'd');
+    bump('kills');
+    M.kills[e.id] = (M.kills[e.id] || 0) + 1;
     later(sfx.ok);
     if (e.gold) { S.gold += e.gold; print(`  ${LB.gold} +${e.gold}`, 'y'); }
     arr(e.loot).forEach(addItem);
@@ -1196,11 +1598,12 @@
   function afterBoss() {
     const F = D.floors[S.floor];
     if (F.bossOutro) { print(''); print(F.bossOutro); }
+    if (S.floorRooms0 != null) print(U.floorDone(S.rooms - S.floorRooms0), 'd');
     S.floor++;
     if (S.floor >= D.floors.length) return endingCheck();
     S.at = { t: 'floor' };
     save();
-    const stairs = () => menu([{ label: T.descend, fn: enterFloor }], { I: () => inventory() });
+    const stairs = () => { print(U.nextFloor(D.floors[S.floor].name), 'd'); menu([{ label: T.descend, fn: enterFloor }], { I: () => inventory() }); };
     current = () => { cls(); print(T.stairs || U.stairs); stairs(); };
     stairs();
   }
@@ -1215,6 +1618,7 @@
   }
   function ending(id) {
     const e = byId(D.endings, id) || { id: 'none', name: EN ? 'The End' : '終わり', text: '...' };
+    const fresh = !M.endings[e.id];
     S.over = true;
     store(SAVE_KEY, null);
     M.endings[e.id] = true;
@@ -1223,19 +1627,39 @@
       cls();
       BG(['ending:' + e.id, 'ending']);
       print('━━━━ ' + e.name + ' ━━━━', 'y');
-      if (e.art) showArt(e.art, false, true);
+      if (e.art) showArt(e.art, false, M.cfg.stick, e.name);
       print('');
       print(e.text);
       print('');
       print(U.theEnd, 'w');
       if (e.meta) gainMeta(e.meta);
-      menu([{ label: U.toTitle, fn: title }]);
+      if (fresh) print(U.endNew, 'y');
+      if ((D.endings || []).length) print('  ' + U.endingsN(Object.keys(M.endings).filter(x => byId(D.endings, x)).length, D.endings.length) + ' ' + U.endRuns(M.runs), 'd');
+      runSummary();
+      const em = () => menu([{ label: U.toTitle, fn: title }, { label: U.copyRes, fn: () => { copyText(`${D.title} - ${e.name}`); note(U.copied); em(); } }]);
+      em();
     } }]);
+  }
+  // 今回のまとめ(死・結末のあと)。いちばん多く部屋を通ったら知らせる
+  function runSummary() {
+    const s = Object.assign({}, STAT0, S.st || {}, { rooms: S.rooms || 0 });
+    s.time = fmtTime(s.sec);
+    print('');
+    print(U.runSum(s), 'd');
+    if (s.know) print(U.knowRun(s.know), 'y');
+    if (S.newBest) print(U.bestFloor(S.newBest), 'y');
+    if ((S.rooms || 0) > (M.stats.maxRooms || 0)) { M.stats.maxRooms = S.rooms; if (M.runs > 1) print(U.newBest(), 'y'); }
+    const bc = M.stats.byClass[S.cls] = M.stats.byClass[S.cls] || { runs: 0, deaths: 0, best: 0 };
+    bc.best = Math.max(bc.best || 0, Math.min(S.floor + 1, D.floors.length));
+    saveMeta();
   }
   function die(cause) {
     S.over = true;
     store(SAVE_KEY, null);
     M.deaths++;
+    { const k = String(cause || U.unknownCause).slice(0, 60); M.stats.causes[k] = (M.stats.causes[k] || 0) + 1; }
+    { const bc = M.stats.byClass[S.cls] = M.stats.byClass[S.cls] || { runs: 0, deaths: 0, best: 0 }; bc.deaths = (bc.deaths || 0) + 1; }
+    { const fk = String(Math.min(S.floor + 1, D.floors.length)); M.stats.floorDeaths[fk] = (M.stats.floorDeaths[fk] || 0) + 1; }
     // 書架に並べ、次の周のために持ち物を本に挟んでおく
     M.shelf = (M.shelf || []).concat([{ n: M.deaths, cls: S.className, floor: Math.min(S.floor + 1, D.floors.length), cause: cause || U.unknownCause }]).slice(-50);
     M.lastDeath = { floor: Math.min(S.floor, D.floors.length - 1), cls: S.className, cause: cause || U.unknownCause,
@@ -1249,22 +1673,134 @@
     if (D.deathMeta) gainMeta(D.deathMeta);
     if (D.deathMetaFloor) gainMeta(D.deathMetaFloor + Math.min(S.floor + 1, D.floors.length));
     print(T.causeLabel + ': ' + (cause || U.unknownCause), 'w');
+    { const n = M.stats.causes[String(cause || U.unknownCause).slice(0, 60)] || 0; if (n > 1) print(U.causeAgain(n), 'd'); }
     if ((D.deathTexts || []).length) print(pick(D.deathTexts));
     print(`${T.reached || U.reached}: ${D.floors[Math.min(S.floor, D.floors.length - 1)].name}  ${U.rooms(LB.room)} ${S.rooms}`, 'd');
     print('');
     if ((D.hints || []).length) print((EN ? '"' : '「') + D.hints[Math.floor(Math.random() * D.hints.length)] + (EN ? '"' : '」'), 'c');
     print('');
+    runSummary();
+    print('');
     print(T.deathLine.replace('{n}', M.deaths), 'br');
-    if (M.lastDeath.items.length && D.remains !== false) print(T.itemsKept, 'd');
+    if (M.lastDeath.items.length && D.remains !== false) { print(T.itemsKept, 'd'); print(U.keptList(M.lastDeath.items.map(i => (byId(D.items, i) || {}).name).filter(Boolean).join(EN ? ', ' : '、')), 'd'); }
+    print(`  ${T.knowledgeUnit} ${knownCount()}/${ALL_META.size}`, 'y');
     print('');
     print('Abort, Retry, Fail?', 'w');
-    menu([
+    const dead = S, resTxt = `${D.title} - ${T.causeLabel}: ${cause || U.unknownCause} / ${D.floors[Math.min(S.floor, D.floors.length - 1)].name} / ${LB.room} ${S.rooms}`;
+    const cls0 = byId(D.classes, dead.cls);
+    const dm = () => menu([
       { label: 'Retry  ' + T.retry, key: 'R', fn: newGame },
+      ...(cls0 && (!cls0.unlock || M.flags[cls0.unlock]) ? [{ label: 'Retry  ' + U.sameAgain(cls0.name), key: 'C', fn: () => startRun(cls0) }] : []),
       { label: U.abort, key: 'A', fn: title },
       { label: U.fail, key: 'F', fn: records },
+      { label: U.copyRes, fn: () => { copyText(resTxt); note(U.copied); dm(); } },
     ]);
+    dm();
     updateStatus();
   }
+
+  // ---------- 2026-12 改良300: 設定・履歴・守り ----------
+  function settingsScreen(back) {
+    const c = M.cfg, oo = v => (v ? U.on : U.off), bar = n => '■'.repeat(n / 2) + '□'.repeat(5 - n / 2) + ' ' + n;
+    const redo = () => { cls(); settingsScreen(back); };
+    const tg = k => () => { c[k] = !c[k]; saveMeta(); applyCfg(); redo(); };
+    const cyc = (k, list) => () => { c[k] = list[(list.indexOf(c[k]) + 1) % list.length]; saveMeta(); applyCfg(); redo(); };
+    print((EN ? '[ ' : '■ ') + U.settings + (EN ? ' ]' : ''), 'w');
+    print(U.setHint, 'd');
+    const all = [
+      { label: `${U.cfgSpeed}: ${SPEED_NAME[M.speed || 0]}`, fn: () => { M.speed = nextSpeed(); saveMeta(); redo(); } },
+      { label: `${U.cfgSound}: ${SOUND_NAME[M.sound || 0]}`, fn: () => { cycleSound(); redo(); } },
+      { label: `${U.cfgMusic}: ${bar(c.music)}`, fn: () => { c.music = c.music >= 10 ? 0 : c.music + 2; saveMeta(); applyCfg(); redo(); } },
+      { label: `${U.cfgSfx}: ${bar(c.sfxv)}`, fn: () => { c.sfxv = c.sfxv >= 10 ? 0 : c.sfxv + 2; saveMeta(); applyCfg(); sfx.ok(); redo(); } },
+      { label: `${U.cfgTick}: ${oo(c.tick)}`, fn: tg('tick') },
+      { label: `${U.cfgPitch}: ${U.pitchName[c.tickPitch]}`, fn: () => { c.tickPitch = (c.tickPitch + 1) % 3; saveMeta(); applyCfg(); if (SNDOK()) SND.tick(); redo(); } },
+      { label: `${U.cfgPause}: ${oo(c.pause)}`, fn: tg('pause') },
+      { label: `${U.cfgFollow}: ${oo(c.follow)}`, fn: tg('follow') },
+      { label: `${U.cfgSize}: ${(M.fs || 1).toFixed(1)}`, fn: () => { const f = M.fs || 1; setFs(f >= 1.6 ? 0.8 - f : 0.1); redo(); } },
+      { label: `${U.cfgLh}: ${U.lhName[c.lh]}`, fn: () => { c.lh = (c.lh + 1) % 3; saveMeta(); applyCfg(); redo(); } },
+      { label: `${U.cfgTheme}: ${U.themeName[c.theme] || U.themeName2[c.theme]}`, fn: cyc('theme', ['dos', 'green', 'amber', 'white', 'blue', 'mono']) },
+      { label: `${U.cfgFont}: ${U.fontName[c.font]}`, fn: cyc('font', ['dot', 'sys']) },
+      { label: `${U.cfgContrast}: ${oo(c.contrast)}`, fn: tg('contrast') },
+      { label: `${U.cfgScan}: ${oo(c.scan)}`, fn: tg('scan') },
+      { label: `${U.cfgGlow}: ${oo(c.glow)}`, fn: tg('glow') },
+      { label: `${U.cfgBlink}: ${oo(c.blink)}`, fn: tg('blink') },
+      { label: `${U.cfgCompact}: ${oo(c.compact)}`, fn: tg('compact') },
+      { label: `${U.cfgHideFoot}: ${oo(c.hideFoot)}`, fn: tg('hideFoot') },
+      { label: `${U.cfgWide}: ${oo(c.wide)}`, fn: tg('wide') },
+      { label: `${U.cfgArt}: ${oo(c.art)}`, fn: tg('art') },
+      { label: `${U.cfgArtQuick}: ${oo(c.artQuick)}`, fn: tg('artQuick') },
+      { label: `${U.cfgStick}: ${oo(c.stick)}`, fn: tg('stick') },
+      { label: `${U.cfgKeepLog}: ${oo(c.keepLog)}`, fn: tg('keepLog') },
+      { label: `${U.cfgFlash}: ${oo(c.flash)}`, fn: tg('flash') },
+      { label: `${U.cfgEnter}: ${oo(c.tapSkip)}`, fn: tg('tapSkip') },
+      { label: `${U.cfgVib}: ${oo(c.vib)}`, fn: () => { c.vib = !c.vib; saveMeta(); if (c.vib && navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { } } redo(); } },
+      { label: `${U.cfgOdds}: ${oo(c.odds)}`, fn: tg('odds') },
+      { label: `${U.cfgMarks}: ${oo(c.marks)}`, fn: tg('marks') },
+      { label: `${U.cfgPreview}: ${oo(c.preview)}`, fn: tg('preview') },
+      { label: `${U.cfgConfirm}: ${oo(c.confirmRed)}`, fn: tg('confirmRed') },
+      ...((window.GAME_DATA_EN && window.GAME_DATA) ? [{ label: U.langSwitch, fn: switchLang, c: 'c' }] : []),
+      { label: U.clearMarks, fn: () => { M.picked = {}; M.evSeen = {}; saveMeta(); cls(); note(U.cleared); settingsScreen(back); } },
+      { label: U.clearQ, fn: () => { M.qhist = []; saveMeta(); cls(); note(U.cleared); settingsScreen(back); } },
+      { label: U.clearStats, c: 'r', fn: () => { M.stats = {}; M.kills = {}; normMeta(); saveMeta(); cls(); note(U.cleared); settingsScreen(back); } },
+      { label: U.cfgReset, c: 'r', fn: () => { M.cfg = Object.assign({}, CFG0); M.speed = 0; M.fs = 1; document.documentElement.style.setProperty('--fs', 1); saveMeta(); applyCfg(); cls(); note(U.cfgResetDone); settingsScreen(back); } },
+    ];
+    const per = 18, pages = Math.ceil(all.length / per);
+    if (setPage >= pages) setPage = 0;
+    print(U.setPageNo(setPage + 1, pages), 'd');
+    menu(all.slice(setPage * per, setPage * per + per).concat([
+      { label: U.setNext, key: 'N', fn: () => { setPage = (setPage + 1) % pages; redo(); } },
+      { label: U.back, fn: () => { setPage = 0; back(); }, key: '0' },
+    ]));
+  }
+  let setPage = 0;
+  // 履歴: これまでに出た文を、色もそのままで読み返す
+  function backlog(back) {
+    const lines = LOG.slice(-400);
+    noLog = true;
+    print(U.logTitle, 'w');
+    if (!lines.length) print(U.logEmpty, 'd'); else print(U.logCount(lines.length), 'd');
+    lines.forEach(l => print(l.t, l.c));
+    flush();
+    menu([{ label: U.back, fn: back, key: '0' }]);
+  }
+  // 結果を写す(コピー)。使えない端末では、選んで写せる文字として出す
+  function copyText(t) { try { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => print(t, 'd')); else print(t, 'd'); } catch (e) { print(t, 'd'); } }
+  // ゲームパッド: 十字キー・左スティックで選び、A で決め、B で戻る。START で設定、Y で履歴
+  let padOn = false, padPrev = {};
+  function padLoop() {
+    const gps = navigator.getGamepads ? [...navigator.getGamepads()] : [];
+    const g = gps.find(Boolean);
+    if (g) {
+      const b = i => !!(g.buttons[i] && g.buttons[i].pressed), ay = g.axes[1] || 0;
+      const now = { up: b(12) || ay < -0.6, down: b(13) || ay > 0.6, a: b(0), b: b(1), start: b(9), y: b(3) };
+      const hit = k => now[k] && !padPrev[k];
+      if (hit('up')) handleKey('ArrowUp');
+      if (hit('down')) handleKey('ArrowDown');
+      if (hit('a')) { if (queue.length) flush(); else if (sel < 0 && optEls.length) setSel(0); else handleKey('Enter'); }
+      if (hit('b')) handleKey('Escape');
+      if (hit('start')) handleKey('O');
+      if (hit('y')) handleKey('L');
+      padPrev = now;
+    }
+    requestAnimationFrame(padLoop);
+  }
+  window.addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; note(U.padOn); requestAnimationFrame(padLoop); } });
+  // 起動した時の記録を、控えとして取っておく(記録と書架から戻せる)
+  try { const m0 = localStorage.getItem(META_KEY); if (m0) store(NS + '_auto', { M: JSON.parse(m0), S: load(SAVE_KEY), t: Date.now() }); } catch (e) { }
+  // 画面を消したり、ほかのアプリへ行ったら、音を止めて記録を残す
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { save(); saveMeta(); if (SNDOK() && SND.pause) SND.pause(); }
+    else if (SNDOK() && SND.resume) SND.resume();
+  });
+  window.addEventListener('pagehide', () => { save(); saveMeta(); });
+  // 別のタブで同じゲームが保存されたら、知らせる(続きが上書きされるのを防ぐ)
+  window.addEventListener('storage', ev => { if (ev.key === SAVE_KEY && inRun()) note(U.otherTab); });
+  // 思わぬ不具合で止まったときも、タイトルへ戻れるようにする
+  let errN = 0;
+  window.addEventListener('error', ev => {
+    if (errN++ > 2) return;
+    try { M.lastErr = new Date().toISOString().slice(0, 16) + ' ' + String(ev.message || '').slice(0, 160); saveMeta(); note(U.errMsg(String(ev.message || '').slice(0, 120))); if (!keymap['0']) keymap['0'] = () => { S = null; title(); }; } catch (e) { }
+  });
 
   // 公開サイトの共通ボタン(⌂ホーム・⛶全画面。左上に固定)がある時は、上の帯に余白をとる
   [300, 1200, 3000].forEach(ms => setTimeout(() => { if (document.getElementById('shl-home')) document.body.classList.add('shell'); }, ms));

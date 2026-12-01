@@ -15,6 +15,8 @@
   }
   // 音の設定: 0=BGM+効果音 1=効果音のみ 2=音なし(保存はエンジンの記録 M.sound)
   let level = 0;
+  let mulM = 1, mulS = 1;         // 設定の音量(0〜1)
+  let tickOff = 0;                // カタカタ音の高さ(半音)
 
   function init() {
     if (ctx) return true;
@@ -44,8 +46,8 @@
   function apply() {
     if (!ctx) return;
     const t = ctx.currentTime;
-    musicBus.gain.setTargetAtTime(level === 0 ? (GM.musicVol || 0.32) : 0, t, 0.2);
-    sfxBus.gain.setTargetAtTime(level <= 1 ? (GM.sfxVol || 0.5) : 0, t, 0.05);
+    musicBus.gain.setTargetAtTime(level === 0 ? (GM.musicVol || 0.32) * mulM : 0, t, 0.2);
+    sfxBus.gain.setTargetAtTime(level <= 1 ? (GM.sfxVol || 0.5) * mulS : 0, t, 0.05);
   }
 
   // ---------- 音色 ----------
@@ -333,7 +335,7 @@
     const now = ctx.currentTime;
     if (now - lastTick < 0.055) return;
     lastTick = now;
-    note(sfxBus, (GM.tickPitch || 96) + Math.floor(Math.random() * 3), now, 0.008, 'square', 0.018, { atk: 0.001, rel: 0.01, lp: 5000 });
+    note(sfxBus, (GM.tickPitch || 96) + tickOff + Math.floor(Math.random() * 3), now, 0.008, 'square', 0.018, { atk: 0.001, rel: 0.01, lp: 5000 });
   }
   // 短い節(死・BAD END など)。曲を止めて一回だけ鳴らす
   function jingle(name) {
@@ -362,5 +364,11 @@
   function evScene(id) { const r = (GM.eventScenes || []).find(x => new RegExp(x.match).test(id)); return r ? r.scene : null; }
   // 数値(同化など)が上がった時の探索の曲(GM.varScenes: [{"var":"doka","min":5,"scene":"doka"}])。高い条件を先に書く
   function varScene(vars) { const r = (GM.varScenes || []).find(x => (vars[x.var] || 0) >= x.min && has(x.scene)); return r ? r.scene : null; }
-  window.SND = { peek, music, scene, has, evScene, varScene, sfx, tick, jingle, setLevel, get level() { return level; }, get playing() { return cur; } };
+  // 2026-12: 音量の設定 / 画面を消したら止め、もどったら再開
+  function setVol(m, s) { mulM = Math.max(0, Math.min(1, m)); mulS = Math.max(0, Math.min(1, s)); apply(); }
+  function setTick(o) { tickOff = o || 0; }
+  let paused = false;
+  function pause() { if (ctx && ctx.state === 'running') { paused = true; try { ctx.suspend(); } catch (e) { } } }
+  function resume() { if (ctx && paused) { paused = false; try { ctx.resume(); } catch (e) { } } }
+  window.SND = { peek, music, scene, has, evScene, varScene, sfx, tick, jingle, setLevel, setVol, setTick, pause, resume, get level() { return level; }, get playing() { return cur; } };
 })();

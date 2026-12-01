@@ -9,30 +9,33 @@
 
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>テキスト型RPG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261020b">
+<link rel="stylesheet" href="style.css?v=20261201d">
 </head>
 <body>
+<noscript><p style="color:#aaa;font-family:monospace;padding:1em">JavaScript を有効にすると遊べます。 / Please enable JavaScript to play.</p></noscript>
 <div id="screen">
   <div id="bar"><span id="bar-title">RPG</span><span id="bar-right"></span></div>
   <div id="status"></div>
-  <div id="out" aria-live="polite"></div>
+  <div id="out"></div>
+  <div id="sr" class="sr" aria-live="polite"></div>
   <div id="prompt"><span id="prompt-path">C:\&gt;</span><span id="prompt-in"></span><span class="cursor">_</span></div>
   <div id="foot">
-    <button data-k="I">I 持ち物</button><button data-k="K">K 知識</button><button data-k="Q">Q 照会</button><button data-k="H">H 遊び方</button><button data-k="S">S 速さ</button><button data-k="M">M 音</button><button data-k="-" aria-label="文字を小さく">A−</button><button data-k="+" aria-label="文字を大きく">A＋</button>
+    <button data-k="I">I 持ち物</button><button data-k="K">K 知識</button><button data-k="Q">Q 照会</button><button data-k="L">L 履歴</button><button data-k="H">H 遊び方</button><button data-k="O">O 設定</button><button data-k="S">S 速さ</button><button data-k="M">M 音</button><button data-k="-" aria-label="文字を小さく">A−</button><button data-k="+" aria-label="文字を大きく">A＋</button>
   </div>
 </div>
 <!-- ?v= は直したら上げる(古いファイルがキャッシュに残るのを防ぐ) -->
 <script src="data.js?v=20261020b"></script>
 <script src="data_en.js?v=20261020b"></script>
 <script src="music.js?v=20261020b"></script>
-<script src="sound.js?v=20261020b"></script>
+<script src="sound.js?v=20261201d"></script>
 <script src="art.js?v=20261020b"></script>
 <script src="art_scenes.js?v=20261020c"></script>
-<script src="engine.js?v=20261020c"></script>
+<script src="engine.js?v=20261201d"></script>
 <script src="shell.js"></script>
 </body>
 </html>
