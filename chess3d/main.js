@@ -69,7 +69,9 @@ const THEMES={
   crown:{preview:'assets/crown-pieces/preview-fit.png',alt:'MeshyのCrown Jewels Chess Set',title:'Crown Jewels · 王宮の宝石',desc:'金と宝石をあしらった駒(Meshy・CC0)。盤は銀の飾り枠つきの大理石の盤(Meshy・CC0)から質感を取りました。',href:'https://www.meshy.ai/ja/3d-models/Crown-Jewels-Chess-Set-019f6dc3-8fd1-7f81-8c97-e1f58cd713ed',link:'Meshyの駒セットを見る ↗'}
 };
 let pieceTheme=THEMES[localStorage.getItem('threeLayerChess.theme')]?localStorage.getItem('threeLayerChess.theme'):'druid';
-let viewMode='2d', camera={tilt:58,yaw:-30,zoom:1}, drag=null;
+function savedCamera(){try{const c=JSON.parse(localStorage.getItem('threeLayerChess.camera')||'null');if(Number.isFinite(c?.tilt)&&Number.isFinite(c?.yaw))return {tilt:Math.max(0,Math.min(85,c.tilt)),yaw:c.yaw,zoom:1};}catch{}return {tilt:58,yaw:-30,zoom:1};}
+let viewMode='2d', camera=savedCamera(), drag=null;
+function saveCamera(){try{localStorage.setItem('threeLayerChess.camera',JSON.stringify({tilt:camera.tilt,yaw:camera.yaw}));}catch{}}
 const current=()=>states.at(-1);
 const humanTurn=()=>els.mode.value==='human'||(els.mode.value==='bot'&&current().turn==='w');
 const botTurn=()=>els.mode.value==='auto'||(els.mode.value==='bot'&&current().turn==='b');
@@ -80,28 +82,54 @@ function updateClock(){
   els.gameTime.dateTime=`PT${total}S`;
 }
 function stopClock(){if(clockStartedAt!==null){elapsedMs+=Date.now()-clockStartedAt;clockStartedAt=null;}updateClock();}
-const SAVE_KEY='threeLayerChess.match.v1';
+const SAVE_PREFIX='threeLayerChess.match.v2.';
+const PREVIOUS_PREFIX='threeLayerChess.previous.v1.';
+const LEGACY_SAVE_KEY='threeLayerChess.match.v1';
+const matchMode=()=>fantasyMode?'fantasy':fleetMode?'fleet':'chess';
+const previousKey=()=>PREVIOUS_PREFIX+matchMode();
+const modeLabel=mode=>({chess:'三次元チェス',fleet:'艦隊',fantasy:'異世界'})[mode]||mode;
+const saveStatus=document.getElementById('saveStatus');
+function snapshot(){
+  const elapsed=elapsedMs+(clockStartedAt===null?0:Date.now()-clockStartedAt);
+  return {version:2,savedAt:new Date().toISOString(),gameMode:matchMode(),opponentMode:els.mode.value,fleetTactics,states,log,lastMove,elapsedMs:Math.max(0,elapsed),autoPaused};
+}
+function validSnapshot(saved){
+  if(!saved||![1,2].includes(saved.version)||!['chess','fleet','fantasy'].includes(saved.gameMode)||!['human','bot','auto'].includes(saved.opponentMode)||typeof saved.fleetTactics!=='boolean')return false;
+  if(!Array.isArray(saved.states)||saved.states.length<1||saved.states.length>2002||!Array.isArray(saved.log)||saved.log.length>2000)return false;
+  if(saved.states.length!==saved.log.length+1&&saved.states.length!==saved.log.length+2)return false;
+  if(!Number.isFinite(saved.elapsedMs)||saved.elapsedMs<0||saved.elapsedMs>1e12)return false;
+  if(!saved.states.every(s=>s&&Array.isArray(s.board)&&s.board.length===192&&s.board.every(p=>typeof p==='string'&&/^[.KQRBNPkqrbnp]$/.test(p))&&['w','b'].includes(s.turn)&&Number.isInteger(s.fullmove)&&s.fullmove>=1&&Number.isInteger(s.halfmove)&&s.halfmove>=0&&Number.isInteger(s.ep)&&s.ep>=-1&&s.ep<192&&typeof s.castle==='string'&&(s.result===null||typeof s.result==='string')&&s.repetition&&typeof s.repetition==='object'&&(
+    saved.gameMode==='chess'||(Array.isArray(s.hp)&&s.hp.length===192&&s.hp.every(h=>Number.isInteger(h)&&h>=0&&h<=3)&&s.orders?.w&&s.orders?.b&&s.hits?.w>=0&&s.hits?.b>=0)
+  )&&(saved.gameMode!=='fantasy'||(s.powers?.w&&s.powers?.b&&s.circleStreak?.w>=0&&s.circleStreak?.b>=0))))return false;
+  if(!saved.log.every(x=>x&&['w','b'].includes(x.side)&&typeof x.text==='string'&&x.text.length<200&&(x.captured==null||/^[kqrbnp]$/.test(x.captured))))return false;
+  return true;
+}
 function saveGame(){
   try{
-    const elapsed=elapsedMs+(clockStartedAt===null?0:Date.now()-clockStartedAt);
-    localStorage.setItem(SAVE_KEY,JSON.stringify({version:1,gameMode:fantasyMode?'fantasy':fleetMode?'fleet':'chess',opponentMode:els.mode.value,fleetTactics,states,log,lastMove,elapsedMs:Math.max(0,elapsed),autoPaused}));
-  }catch{document.getElementById('saveStatus').textContent='このブラウザでは対局を保存できません。';}
+    const saved=snapshot();
+    localStorage.setItem(SAVE_PREFIX+saved.gameMode,JSON.stringify(saved));
+    saveStatus.textContent=`${modeLabel(saved.gameMode)}を自動保存 · ${new Date(saved.savedAt).toLocaleTimeString('ja-JP')}`;
+  }catch{saveStatus.textContent='このブラウザでは対局を保存できません。';}
+}
+function applySnapshot(saved){
+  if(!validSnapshot(saved))return false;
+  cancelBot();clearFleetFx();clearFantasyFx();
+  fleetMode=saved.gameMode==='fleet';fantasyMode=saved.gameMode==='fantasy';fleetTactics=saved.fleetTactics;
+  localStorage.setItem('threeLayerChess.gameMode',saved.gameMode);
+  localStorage.setItem('threeLayerChess.fleetTactics',fleetTactics?'on':'off');
+  states=saved.states;log=saved.log;lastMove=saved.lastMove||null;selected=-1;
+  elapsedMs=saved.elapsedMs;clockStartedAt=null;
+  els.mode.value=saved.opponentMode;
+  autoPaused=saved.opponentMode==='auto'||!!saved.autoPaused;
+  if(states.length>1&&!current().result&&!autoPaused)clockStartedAt=Date.now();
+  applyMode();
+  return true;
 }
 function restoreGame(){
   try{
-    const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
-    if(!saved||saved.version!==1||saved.gameMode!==(fantasyMode?'fantasy':fleetMode?'fleet':'chess')||saved.fleetTactics!==fleetTactics)return false;
-    if(!Array.isArray(saved.states)||!saved.states.length||saved.states.length>502||!Array.isArray(saved.log)||saved.log.length>500)return false;
-    if(saved.states.length!==saved.log.length+1&&saved.states.length!==saved.log.length+2)return false;
-    if(!saved.states.every(s=>Array.isArray(s.board)&&s.board.length===192&&['w','b'].includes(s.turn)))return false;
-    if(!['human','bot','auto'].includes(saved.opponentMode))return false;
-    states=saved.states;log=saved.log;lastMove=saved.lastMove||null;
-    elapsedMs=Number.isFinite(saved.elapsedMs)?Math.max(0,saved.elapsedMs):0;
-    els.mode.value=saved.opponentMode;
-    autoPaused=saved.opponentMode==='auto'||!!saved.autoPaused;
-    if(states.length>1&&!current().result&&!autoPaused)clockStartedAt=Date.now();
-    if(states.length>1)document.getElementById('saveStatus').textContent='前回の対局を復元しました。以後も自動保存されます。';
-    return true;
+    const raw=localStorage.getItem(SAVE_PREFIX+matchMode())||localStorage.getItem(LEGACY_SAVE_KEY);
+    const saved=JSON.parse(raw||'null');
+    return saved?.gameMode===matchMode()&&applySnapshot(saved);
   }catch{return false;}
 }
 
@@ -188,16 +216,20 @@ function showView(mode){
   viewMode=mode;els.boards.hidden=mode==='3d';els.viewer.hidden=mode==='2d';
   els.view2d.classList.toggle('active',mode==='2d');els.view3d.classList.toggle('active',mode==='3d');
   els.view2d.setAttribute('aria-pressed',mode==='2d');els.view3d.setAttribute('aria-pressed',mode==='3d');
-  els.topView.hidden=mode==='2d';els.resetView.hidden=mode==='2d';els.layerFocusWrap.hidden=mode==='2d';
+  for(const id of ['whiteView','blackView','sideView','topView','resetView'])document.getElementById(id).hidden=mode==='2d';
+  els.layerFocusWrap.hidden=mode==='2d';
   if(mode==='3d')draw3D();else drawBoards();
 }
 function render(){
   const s=current(), check=R().inCheck(s,s.turn), who=fantasyMode?FANTASY_FACTION[s.turn]:fleetMode?FACTION_NAME[s.turn]:s.turn==='w'?'白':'黒';
+  const selectedPiece=selected>=0?s.board[selected]:'.';
+  const selectedName=selectedPiece==='.'?'':fantasyMode?FANTASY_NAME[selectedPiece.toLowerCase()]:fleetMode?SHIP_NAME[selectedPiece.toLowerCase()]:TYPES[selectedPiece.toLowerCase()];
+  const selectedCount=selectedName?new Set(visibleMoves(s).filter(m=>m.from===selected).map(m=>m.to)).size:0;
   updateClock();
   els.status.textContent=s.result||`${who}の手番${check?' · チェック':''}`;
   if(fleetMode&&!s.result){const pip=n=>'●'.repeat(n)+'○'.repeat(FLAG_HP-n);els.status.textContent+=`  旗艦 帝国${pip(flagshipHp(s,'w'))} 共和${pip(flagshipHp(s,'b'))}`;}
   if(fantasyMode&&!s.result){const pip=n=>'●'.repeat(n)+'○'.repeat(3-n);els.status.textContent+=`  王 光${pip(kingHp(s,'w'))} 影${pip(kingHp(s,'b'))}${s.fullmove>=MANA_SURGE_TURN?' · 魔力奔流':''}`;}
-  els.detail.textContent=s.result?'対局終了。新しい対局を始めるか、1手戻せます。':els.mode.value==='auto'&&autoPaused?'AI同士の対局を一時停止しています。':thinking?`${who}AIが考えています…`:fantasyMode&&activeSpell()==='summon'?'召喚士を選び、緑の空きマスに精霊を呼び出してください。':fantasyMode&&activeSpell()==='fire'?'ドラゴンか魔法使いを選び、敵に竜炎を放ってください。':fleetMode&&activeOrder()==='repair'?'傷ついた味方艦を選び、もう一度同じマスを押すと修理します。':fleetMode&&activeOrder()==='salvo'?'攻撃する艦を選び、赤い敵艦のマスを押してください。':selected>=0?(showLegalMoves?'青いマスを選ぶと移動します。':'移動先表示はOFFです。移動先のマスを選んでください。'):`${who}の駒を選択してください。`;
+  els.detail.textContent=s.result?'対局終了。新しい対局を始めるか、1手戻せます。':els.mode.value==='auto'&&autoPaused?'AI同士の対局を一時停止しています。':thinking?`${who}AIが考えています…`:selectedName?`選択中: ${selectedName} · 行動先 ${selectedCount}マス。${showLegalMoves?'光るマスを選んでください。':'移動先表示はOFFです。'}`:fantasyMode&&activeSpell()==='summon'?'召喚士を選び、緑の空きマスに精霊を呼び出してください。':fantasyMode&&activeSpell()==='fire'?'ドラゴンか魔法使いを選び、敵に竜炎を放ってください。':fleetMode&&activeOrder()==='repair'?'傷ついた味方艦を選び、もう一度同じマスを押すと修理します。':fleetMode&&activeOrder()==='salvo'?'攻撃する艦を選び、赤い敵艦のマスを押してください。':`${who}の駒を選択してください。`;
   if(fleetMode){
     const remaining=s.orders?.[s.turn]||{salvo:0,repair:0};
     els.fleetOrdersRemaining.textContent=`${who}: 集中砲火 ${remaining.salvo||0}回 · 応急修理 ${remaining.repair||0}回`;
@@ -270,6 +302,7 @@ function onSquare(index){
       if(options.some(m=>m.promotion)){choosePromotion(options);return;}
       commit(options[0]);return;
     }
+    if(selected===index){selected=-1;render();return;}
   }
   selected=side(s.board[index])===s.turn?index:-1;render();
 }
@@ -319,7 +352,10 @@ function cancelBot(){
   if(botWorker){botWorker.terminate();botWorker=null;}
   botRun++;thinking=false;
 }
-function reset(){cancelBot();clearFleetFx();clearFantasyFx();states=[R().initial()];log=[];selected=-1;lastMove=null;clockStartedAt=null;elapsedMs=0;autoPaused=false;els.fleetOrder.value='normal';els.fantasySpell.value='normal';render();if(botTurn())scheduleBot();}
+function reset(archive=true){
+  if(archive&&log.length){try{localStorage.setItem(previousKey(),JSON.stringify(snapshot()));}catch{}}
+  cancelBot();clearFleetFx();clearFantasyFx();states=[R().initial()];log=[];selected=-1;lastMove=null;clockStartedAt=null;elapsedMs=0;autoPaused=false;els.fleetOrder.value='normal';els.fantasySpell.value='normal';render();updatePreviousButton();if(botTurn())scheduleBot();
+}
 els.newGame.addEventListener('click',reset);
 els.mode.addEventListener('change',reset);
 els.theme.addEventListener('change',()=>{pieceTheme=els.theme.value;localStorage.setItem('threeLayerChess.theme',pieceTheme);applyTheme();render();});
@@ -333,8 +369,11 @@ els.view2d.addEventListener('click',()=>showView('2d'));
 els.view3d.addEventListener('click',()=>showView('3d'));
 els.layerFocus.addEventListener('change',draw3D);
 els.showAllLayers.addEventListener('click',()=>{els.layerFocus.value='all';draw3D();});
-els.topView.addEventListener('click',()=>{camera={tilt:0,yaw:0,zoom:1};cameraUpdate();});
-els.resetView.addEventListener('click',()=>{camera={tilt:58,yaw:-30,zoom:1};els.layerFocus.value='all';draw3D();});
+document.getElementById('whiteView').addEventListener('click',()=>{camera={tilt:58,yaw:0,zoom:1};cameraUpdate();saveCamera();});
+document.getElementById('blackView').addEventListener('click',()=>{camera={tilt:58,yaw:180,zoom:1};cameraUpdate();saveCamera();});
+document.getElementById('sideView').addEventListener('click',()=>{camera={tilt:78,yaw:90,zoom:1};cameraUpdate();saveCamera();});
+els.topView.addEventListener('click',()=>{camera={tilt:0,yaw:0,zoom:1};cameraUpdate();saveCamera();});
+els.resetView.addEventListener('click',()=>{camera={tilt:58,yaw:-30,zoom:1};els.layerFocus.value='all';draw3D();saveCamera();});
 els.viewport.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};});
 els.viewport.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
@@ -356,6 +395,7 @@ els.viewport.addEventListener('pointerup',e=>{
     }
     if(nearest)onSquare(Number(nearest.dataset.index));
   }
+  if(drag?.moved)saveCamera();
   drag=null;
 });
 els.viewport.addEventListener('pointercancel',()=>{drag=null;});
@@ -374,6 +414,83 @@ els.undo.addEventListener('click',()=>{
   if(botTurn())scheduleBot();
 });
 els.claimDraw.addEventListener('click',()=>{if(!R().canClaimDraw(current()))return;const s={...current(),result:'引き分け（申告）'};states.push(s);selected=-1;stopClock();render();});
+document.getElementById('exportGame').addEventListener('click',()=>{
+  const saved=snapshot(),blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`three-layer-chess-${saved.gameMode}-${saved.savedAt.slice(0,10)}.json`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  saveStatus.textContent=`対局ファイルを書き出しました（${Math.ceil(blob.size/1024)} KB）。`;
+});
+const importFile=document.getElementById('importFile');
+document.getElementById('importGame').addEventListener('click',()=>importFile.click());
+importFile.addEventListener('change',async()=>{
+  const file=importFile.files?.[0];importFile.value='';if(!file)return;
+  if(file.size>2_000_000){saveStatus.textContent='ファイルが大きすぎます（上限2 MB）。';return;}
+  try{
+    const saved=JSON.parse(await file.text());
+    if(!validSnapshot(saved)){saveStatus.textContent='対局ファイルの形式が正しくありません。';return;}
+    if(!applySnapshot(saved)){saveStatus.textContent='対局を読み込めませんでした。';return;}
+    deletedSlot=null;undoSlotDelete.hidden=true;
+    render();
+    refreshSlot();
+    saveStatus.textContent=`${file.name} を読み込みました。`;
+    if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
+  }catch{saveStatus.textContent='対局ファイルを読み込めませんでした。';}
+});
+const slotIndex=document.getElementById('slotIndex'),slotName=document.getElementById('slotName'),slotStatus=document.getElementById('slotStatus'),undoSlotDelete=document.getElementById('undoSlotDelete');
+const restorePreviousButton=document.getElementById('restorePrevious');
+const slotKey=()=>`threeLayerChess.slot.v1.${matchMode()}.${slotIndex.value}`;
+let deletedSlot=null;
+function updatePreviousButton(){try{restorePreviousButton.hidden=!localStorage.getItem(previousKey());}catch{restorePreviousButton.hidden=true;}}
+function refreshSlot(){
+  try{
+    const raw=localStorage.getItem(slotKey());
+    if(!raw){slotName.value='';slotStatus.textContent=`${modeLabel(matchMode())}の保存枠${slotIndex.value}は空です。`;return;}
+    const saved=JSON.parse(raw);
+    if(!validSnapshot(saved)){slotName.value='';slotStatus.textContent='この保存枠のデータは読み込めません。';return;}
+    slotName.value=typeof saved.slotName==='string'?saved.slotName.slice(0,24):'';
+    const time=saved.savedAt?new Date(saved.savedAt).toLocaleString('ja-JP'):'日時不明';
+    slotStatus.textContent=`${slotName.value||'名前なし'} · ${time} · ${saved.log.length}手 · ${Math.ceil(new Blob([raw]).size/1024)} KB`;
+  }catch{slotStatus.textContent='保存枠を読み取れません。';}
+}
+slotIndex.addEventListener('change',refreshSlot);
+document.getElementById('saveSlot').addEventListener('click',()=>{
+  try{
+    const saved={...snapshot(),slotName:slotName.value.trim().slice(0,24)};
+    localStorage.setItem(slotKey(),JSON.stringify(saved));
+    if(deletedSlot?.key===slotKey()){deletedSlot=null;undoSlotDelete.hidden=true;}
+    refreshSlot();slotStatus.textContent+=' · 保存しました。';
+  }catch{slotStatus.textContent='保存枠に保存できません。';}
+});
+document.getElementById('loadSlot').addEventListener('click',()=>{
+  try{
+    const saved=JSON.parse(localStorage.getItem(slotKey())||'null');
+    if(!validSnapshot(saved)||saved.gameMode!==matchMode()){slotStatus.textContent='この保存枠からは読み込めません。';return;}
+    saveGame();applySnapshot(saved);render();refreshSlot();slotStatus.textContent+=' · 読み込みました。';
+    if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
+  }catch{slotStatus.textContent='保存枠を読み込めません。';}
+});
+document.getElementById('deleteSlot').addEventListener('click',()=>{
+  try{
+    const key=slotKey(),raw=localStorage.getItem(key);
+    if(!raw){slotStatus.textContent='この保存枠は空です。';return;}
+    deletedSlot={key,raw};localStorage.removeItem(key);undoSlotDelete.hidden=false;refreshSlot();slotStatus.textContent+=' · 削除しました。';
+  }catch{slotStatus.textContent='保存枠を削除できません。';}
+});
+undoSlotDelete.addEventListener('click',()=>{
+  if(!deletedSlot)return;
+  try{localStorage.setItem(deletedSlot.key,deletedSlot.raw);deletedSlot=null;undoSlotDelete.hidden=true;refreshSlot();slotStatus.textContent+=' · 削除を取り消しました。';}
+  catch{slotStatus.textContent='削除を取り消せません。';}
+});
+restorePreviousButton.addEventListener('click',()=>{
+  try{
+    const saved=JSON.parse(localStorage.getItem(previousKey())||'null');
+    if(!validSnapshot(saved)||saved.gameMode!==matchMode()){slotStatus.textContent='前の対局を戻せません。';return;}
+    applySnapshot(saved);localStorage.removeItem(previousKey());render();updatePreviousButton();
+    slotStatus.textContent='前の対局に戻しました。';
+    if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
+  }catch{slotStatus.textContent='前の対局を戻せません。';}
+});
 addEventListener('keydown',event=>{
   if(event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"],dialog'))return;
   if(event.key==='Escape'&&selected>=0){selected=-1;render();}
@@ -407,21 +524,30 @@ function applyMode(){
   setPieceTheme(fantasyMode?fantasyPieceTheme():fleetMode?'fleet':pieceTheme);
 }
 els.gameMode.addEventListener('change',()=>{
+  saveGame();cancelBot();clearFleetFx();clearFantasyFx();
+  deletedSlot=null;undoSlotDelete.hidden=true;
   fleetMode=els.gameMode.value==='fleet';fantasyMode=els.gameMode.value==='fantasy';localStorage.setItem('threeLayerChess.gameMode',els.gameMode.value);
+  states=[R().initial()];log=[];selected=-1;lastMove=null;clockStartedAt=null;elapsedMs=0;autoPaused=false;
   applyMode();
   if(els.bgmSelect.value!=='off'){const want=fleetMode?'fleet-battle':fantasyMode?'castle':'forest';els.bgmSelect.value=want;setBgm(want);}
-  reset();
+  restoreGame();render();refreshSlot();updatePreviousButton();if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
 });
 els.fleetSe.addEventListener('change',()=>setFleetSe(els.fleetSe.checked));
-els.fleetTactics.addEventListener('change',()=>{fleetTactics=els.fleetTactics.checked;localStorage.setItem('threeLayerChess.fleetTactics',fleetTactics?'on':'off');applyMode();reset();});
+els.fleetTactics.addEventListener('change',()=>{
+  if(log.length){try{localStorage.setItem(previousKey(),JSON.stringify(snapshot()));}catch{}}
+  fleetTactics=els.fleetTactics.checked;localStorage.setItem('threeLayerChess.fleetTactics',fleetTactics?'on':'off');applyMode();reset(false);
+});
 els.fleetOrder.addEventListener('change',()=>{selected=-1;render();});
 els.fantasySpell.addEventListener('change',()=>{selected=-1;render();});
 els.fantasyStyle.addEventListener('change',()=>{fantasyStyle=els.fantasyStyle.value;localStorage.setItem('threeLayerChess.fantasyStyle',fantasyStyle);setPieceTheme(fantasyPieceTheme());render();});
 applyTheme();
 applyMode();
 initPieceModels(els.viewport,els.viewer);
-restoreGame();
+const wasRestored=restoreGame();
 render();
+refreshSlot();
+updatePreviousButton();
+if(wasRestored&&states.length>1)saveStatus.textContent='前回の対局を復元しました。';
 if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
 
 {

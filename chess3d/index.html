@@ -12,14 +12,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1427">
   <title>三次元チェス 実験版</title>
-  <link rel="stylesheet" href="style.css?v=20261201a">
+  <link rel="stylesheet" href="style.css?v=20261201b">
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div><p class="eyebrow">THREE LAYER CHESS · PROTOTYPE 0.14</p><h1>三次元チェス</h1><p class="subtitle">中央の戦場から、上下の盤へ。立体の攻防を試す実験版。</p><p id="saveStatus" class="save-status" role="status" aria-live="polite">対局はこのブラウザに自動保存されます。</p></div>
-      <div class="top-actions"><div class="game-clock"><span>対局時間</span><time id="gameTime" datetime="PT0S">00:00</time></div><button id="newGame" class="primary">新しい対局</button><button id="undo">1手戻す</button></div>
+      <div><p class="eyebrow">THREE LAYER CHESS · PROTOTYPE 0.15</p><h1>三次元チェス</h1><p class="subtitle">中央の戦場から、上下の盤へ。立体の攻防を試す実験版。</p><p id="saveStatus" class="save-status" role="status" aria-live="polite">対局はこのブラウザに自動保存されます。</p></div>
+      <div class="top-actions"><div class="game-clock"><span>対局時間</span><time id="gameTime" datetime="PT0S">00:00</time></div><button id="newGame" class="primary">新しい対局</button><button id="undo">1手戻す</button><button id="exportGame" type="button">対局を保存</button><button id="importGame" type="button">対局を読み込む</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
     </header>
+    <details class="save-slots"><summary>保存枠を管理</summary><div class="save-slot-controls"><label>保存枠 <select id="slotIndex"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label><label>名前 <input id="slotName" type="text" maxlength="24" placeholder="例: 異世界の一戦"></label><button id="saveSlot" type="button">この対局を保存</button><button id="loadSlot" type="button">枠から読み込む</button><button id="deleteSlot" type="button">枠を削除</button><button id="undoSlotDelete" type="button" hidden>削除を取り消す</button><button id="restorePrevious" type="button" hidden>前の対局に戻す</button></div><p id="slotStatus" role="status" aria-live="polite">モードごとに3つの保存枠を使えます。</p></details>
     <section class="controlbar" aria-label="対局設定">
       <label>ゲーム <select id="gameMode"><option value="chess">三次元チェス</option><option value="fleet">艦隊運用モード</option><option value="fantasy">異世界モード</option></select></label>
       <label class="move-toggle" id="fleetTacticsWrap" hidden><input id="fleetTactics" type="checkbox" checked><span>戦術命令</span></label>
@@ -42,8 +43,8 @@
     </section>
     <section class="viewbar" aria-label="盤面の表示方法">
       <div class="segmented"><button id="view2d" class="active" aria-pressed="true">平面表示</button><button id="view3d" aria-pressed="false">立体表示</button></div>
-      <span id="viewHint">立体表示ではドラッグで回転できます。倍率は100%固定です。</span><details class="key-help"><summary>操作ガイド</summary><p>駒を選んで移動先を押す。Escで選択解除、Ctrl+Zで1手戻す。立体盤はドラッグで回転し、表示層で上下の盤を切り替えられます。対局は自動保存され、再読み込み後に続きから遊べます。</p></details>
-      <div class="view-actions"><label id="layerFocusWrap" hidden>表示層 <select id="layerFocus"><option value="all">全層</option><option value="2">上段</option><option value="1">中央</option><option value="0">下段</option></select></label><button id="topView" hidden>真上から</button><button id="resetView" hidden>視点を戻す</button></div>
+      <span id="viewHint">立体表示ではドラッグで回転できます。倍率は100%固定です。</span><details class="key-help"><summary>操作ガイド</summary><p>駒を選んで移動先を押す。Escで選択解除、Ctrl+Zで1手戻す。同じ駒を再クリックすると選択解除。立体盤はドラッグで回転し、表示層で上下の盤を切り替えられます。対局はモード別に自動保存されます。新しい対局を誤って始めたときは「保存枠を管理」から前の対局に戻せます。別端末へ移すときは「対局を保存」でJSONを出し、ファイルを別端末へ移して「対局を読み込む」を押してください。</p></details>
+      <div class="view-actions"><label id="layerFocusWrap" hidden>表示層 <select id="layerFocus"><option value="all">全層</option><option value="2">上段</option><option value="1">中央</option><option value="0">下段</option></select></label><button id="whiteView" hidden>白側</button><button id="blackView" hidden>黒側</button><button id="sideView" hidden>横から</button><button id="topView" hidden>真上から</button><button id="resetView" hidden>視点を戻す</button></div>
     </section>
     <section class="game">
       <div class="boards" id="boards" aria-label="三層のチェス盤"></div>
@@ -74,7 +75,7 @@
   </main>
   <dialog id="promotionDialog"><form method="dialog"><h2>ポーンを昇格</h2><p>変更する駒を選んでください。</p><div id="promotionChoices" class="promotion-choices"></div></form></dialog>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-  <script type="module" src="main.js?v=20261201a"></script>
+  <script type="module" src="main.js?v=20261201b"></script>
 <script src="shell.js"></script>
 </body>
 </html>
