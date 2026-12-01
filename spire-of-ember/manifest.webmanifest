@@ -1,0 +1,25 @@
+{
+ "name": "灯火の螺旋塔 SPIRE OF EMBER",
+ "short_name": "灯火の螺旋塔 SPIRE",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#12142c",
+ "theme_color": "#12142c",
+ "icons": [
+  {
+   "src": "icons/shell-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/shell-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/shell-192.png">
+
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>灯火の螺旋塔</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #08080e; color: #f8f0d8; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-family: monospace; }
+  body { display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  #screen { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #cv { image-rendering: pixelated; display: block; }
+  #ctrl { display: none; height: 262px; padding: 12px 16px; align-items: center; justify-content: space-between; }
+  #pad { position: relative; width: 150px; height: 150px; background: radial-gradient(circle, #303038 14%, transparent 15%), linear-gradient(#303038, #303038) center/34% 100% no-repeat, linear-gradient(#303038, #303038) center/100% 34% no-repeat; border-radius: 12px; }
+  .btns { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .ab { display: flex; gap: 16px; align-items: center; }
+  .ab button { width: 68px; height: 68px; border-radius: 50%; border: 3px solid #101018; background: #b83030; color: #f8f0d8; font: bold 22px monospace; }
+  .ab button:first-child { background: #304878; margin-top: 24px; }
+  .ab button.sq, .ab button.sq:first-child { width: 62px; height: 50px; border-radius: 14px; margin: 0; background: #385838; font-size: 18px; }
+  .ab button.sq.g, .ab button.sq.g:first-child { background: #505458; }
+  .ab button.on { filter: brightness(1.5); }
+  .ab button:active { filter: brightness(1.4); }
+  .sub { display: flex; gap: 8px; }
+  .sub button { border: 1px solid #505060; background: #202840; color: #f8f0d8; border-radius: 8px; padding: 10px 9px; font: 12px monospace; white-space: nowrap; min-height: 44px; }
+  @media (pointer: coarse), (max-width: 600px) { #ctrl { display: flex; } }
+  @media (orientation: landscape) and (pointer: coarse) { #ctrl { position: fixed; inset: auto 0 0 0; background: none; pointer-events: none; opacity: .75; } #ctrl > * { pointer-events: auto; } }
+</style>
+</head>
+<body>
+<div id="screen"><canvas id="cv" width="256" height="240"></canvas></div>
+<div id="ctrl">
+  <div id="pad" aria-label="十字キー"></div>
+  <div class="btns">
+    <div class="ab"><button data-h="r" class="sq">走</button><button data-h="g" class="sq g">盾</button></div>
+    <div class="ab"><button data-k="b">B</button><button data-k="a">A</button></div>
+    <div class="sub"><button data-k="t">替</button><button data-k="p">休む</button><button data-k="r">やり直す</button><button data-k="m">音</button></div>
+  </div>
+</div>
+<script src="assets/manifest.js?v=ae6755e44a35"></script>
+<script src="js/sfx_data.js?v=1977aeb1c07b"></script>
+<script src="js/bgm_data.js?v=6f1d9b0c7837"></script>
+<script src="js/bgm_data2.js?v=8a39f0aba619"></script>
+<script src="js/audio.js?v=246ba9fafc1e"></script>
+<script src="js/sprites.js?v=157e9d483b50"></script>
+<script src="js/levels.js?v=e08f1cf3729c"></script>
+<script src="js/levels2.js?v=b2f9acbc2e3f"></script>
+<script src="js/levels_3to10.js?v=b3f6bbbcda58"></script>
+<script src="js/goods_data.js?v=997940b3f247"></script>
+<script src="js/game.js?v=43e9ada69dfb"></script>
+<script src="shell.js?v=e2458a1ce9bd"></script>
+</body>
+</html>
