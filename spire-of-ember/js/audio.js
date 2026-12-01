@@ -13,7 +13,7 @@ window.Sound = (() => {
     master = ac.createGain(); master.gain.value = muted ? 0 : .7;
     const lim = ac.createDynamicsCompressor(); master.connect(lim); lim.connect(ac.destination);
     sfxBus = ac.createGain(); sfxBus.gain.value = .8; sfxBus.connect(master);
-    bgmBus = ac.createGain(); bgmBus.gain.value = .55; bgmBus.connect(master);
+    bgmBus = ac.createGain(); bgmBus.connect(master); setVol();
     waves = { pulse12: pulse(.125), pulse25: pulse(.25), pulse50: pulse(.5) };
     noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
     const d = noiseBuf.getChannelData(0); let v = 0;
@@ -85,7 +85,7 @@ window.Sound = (() => {
   // 録音の歌(assets/theme.mp3)。あれば theme の代わりに流す。無ければチップ音源版
   const FILES = { theme: 'assets/theme.mp3', ending: 'assets/ending.mp3' }, missing = {}; let rec = null;
   function playFile(name) {
-    const a = new Audio(FILES[name]); rec = { a, name }; a.volume = .8; a.muted = muted;
+    const a = new Audio(FILES[name]); rec = { a, name }; a.volume = Math.min(1, .8 * vb * dk); a.muted = muted;
     const fail = () => { missing[name] = true; if (rec && rec.a === a) { rec = null; bgm(name); } };
     a.onerror = fail; a.onended = () => { if (rec && rec.a === a) rec = null; }; const p = a.play(); if (p) p.catch(e => { if (e.name !== 'AbortError' && e.name !== 'NotAllowedError') fail(); });
   }
@@ -103,7 +103,9 @@ window.Sound = (() => {
     cur = { name, ev: p.ev, len: p.len, loop: song.loop, u: 60 / song.bpm / 4, t0: ac.currentTime + .06, i: 0, nodes: [], bus };
     timer = setInterval(tick, 40); tick();
   }
+  let vb = 1, vs = 1, dk = 1; const setVol = () => { if (ac) { bgmBus.gain.value = .55 * vb * dk; sfxBus.gain.value = .8 * vs; } if (rec) rec.a.volume = Math.min(1, .8 * vb * dk); };
+  function vol(b, s) { vb = b; vs = s; setVol(); } function duck(k) { if (dk === k) return; dk = k; setVol(); }
   function mute(v) { muted = v; if (rec) rec.a.muted = v; if (master) master.gain.value = v ? 0 : .7; }
   function pause(v) { if (rec) { if (v) rec.a.pause(); else rec.a.play().catch(() => { }); } if (ac) { if (v) ac.suspend(); else ac.resume(); } }
-  return { init, play, bgm, stop, mute, pause, parse, hz, get muted() { return muted; }, get now() { return rec ? rec.name : cur && cur.name; }, get recorded() { return !!rec; }, get state() { return ac ? ac.state : 'none'; }, get ctx() { return ac; }, get master() { return master; } };
+  return { init, play, vol, duck, bgm, stop, mute, pause, parse, hz, get muted() { return muted; }, get now() { return rec ? rec.name : cur && cur.name; }, get recorded() { return !!rec; }, get state() { return ac ? ac.state : 'none'; }, get ctx() { return ac; }, get master() { return master; } };
 })();
