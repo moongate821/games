@@ -80,6 +80,30 @@ function updateClock(){
   els.gameTime.dateTime=`PT${total}S`;
 }
 function stopClock(){if(clockStartedAt!==null){elapsedMs+=Date.now()-clockStartedAt;clockStartedAt=null;}updateClock();}
+const SAVE_KEY='threeLayerChess.match.v1';
+function saveGame(){
+  try{
+    const elapsed=elapsedMs+(clockStartedAt===null?0:Date.now()-clockStartedAt);
+    localStorage.setItem(SAVE_KEY,JSON.stringify({version:1,gameMode:fantasyMode?'fantasy':fleetMode?'fleet':'chess',opponentMode:els.mode.value,fleetTactics,states,log,lastMove,elapsedMs:Math.max(0,elapsed),autoPaused}));
+  }catch{document.getElementById('saveStatus').textContent='このブラウザでは対局を保存できません。';}
+}
+function restoreGame(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
+    if(!saved||saved.version!==1||saved.gameMode!==(fantasyMode?'fantasy':fleetMode?'fleet':'chess')||saved.fleetTactics!==fleetTactics)return false;
+    if(!Array.isArray(saved.states)||!saved.states.length||saved.states.length>502||!Array.isArray(saved.log)||saved.log.length>500)return false;
+    if(saved.states.length!==saved.log.length+1&&saved.states.length!==saved.log.length+2)return false;
+    if(!saved.states.every(s=>Array.isArray(s.board)&&s.board.length===192&&['w','b'].includes(s.turn)))return false;
+    if(!['human','bot','auto'].includes(saved.opponentMode))return false;
+    states=saved.states;log=saved.log;lastMove=saved.lastMove||null;
+    elapsedMs=Number.isFinite(saved.elapsedMs)?Math.max(0,saved.elapsedMs):0;
+    els.mode.value=saved.opponentMode;
+    autoPaused=saved.opponentMode==='auto'||!!saved.autoPaused;
+    if(states.length>1&&!current().result&&!autoPaused)clockStartedAt=Date.now();
+    if(states.length>1)document.getElementById('saveStatus').textContent='前回の対局を復元しました。以後も自動保存されます。';
+    return true;
+  }catch{return false;}
+}
 
 function drawBoards(){
   const s=current(), moves=!showLegalMoves||selected<0?[]:visibleMoves(s).filter(m=>m.from===selected);
@@ -216,6 +240,7 @@ function render(){
   else for(const entry of log){const li=document.createElement('li');li.textContent=`${fantasyMode?FANTASY_FACTION[entry.side]:entry.side==='w'?'白':'黒'} ${entry.text}${entry.check&&!combatMode()?' ＋':''}`;els.history.append(li);}
   els.history.scrollTop=els.history.scrollHeight;
   if(viewMode==='3d')draw3D();else drawBoards();
+  saveGame();
 }
 function commit(m){
   if(clockStartedAt===null)clockStartedAt=Date.now();
@@ -349,6 +374,13 @@ els.undo.addEventListener('click',()=>{
   if(botTurn())scheduleBot();
 });
 els.claimDraw.addEventListener('click',()=>{if(!R().canClaimDraw(current()))return;const s={...current(),result:'引き分け（申告）'};states.push(s);selected=-1;stopClock();render();});
+addEventListener('keydown',event=>{
+  if(event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"],dialog'))return;
+  if(event.key==='Escape'&&selected>=0){selected=-1;render();}
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'&&!event.shiftKey&&states.length>1){event.preventDefault();els.undo.click();}
+});
+addEventListener('pagehide',saveGame);
+setInterval(()=>{if(clockStartedAt!==null)saveGame();},5000);
 els.copyLog.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(log.map((x,i)=>`${i+1}. ${x.side==='w'?'白':'黒'} ${x.text}`).join('\n'));els.copyLog.textContent='コピーしました';setTimeout(()=>els.copyLog.textContent='コピー',1800);}catch{els.copyLog.textContent='コピー不可';}});
 setInterval(updateClock,1000);
 window.addEventListener('piece-models-ready',()=>syncPieceModels(camera));
@@ -388,7 +420,9 @@ els.fantasyStyle.addEventListener('change',()=>{fantasyStyle=els.fantasyStyle.va
 applyTheme();
 applyMode();
 initPieceModels(els.viewport,els.viewer);
+restoreGame();
 render();
+if(botTurn()&&!current().result&&!autoPaused)scheduleBot();
 
 {
   const saved=getSaved();

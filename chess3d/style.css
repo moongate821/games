@@ -152,6 +152,13 @@ body[data-mode="fleet"] .square.repair:after,body[data-mode="fleet"] .cell3d.rep
 /* Experimental fantasy mode: magic circles remain part of the clickable grid. */
 body[data-mode="fantasy"]{background:radial-gradient(ellipse at 50% -20%,#694b85 0,transparent 55%),radial-gradient(circle at 15% 80%,#244e50 0,transparent 40%),#140f23}
 body[data-mode="fantasy"] .layer-card,body[data-mode="fantasy"] .viewer,body[data-mode="fantasy"] .card,body[data-mode="fantasy"] .status-card,body[data-mode="fantasy"] .controlbar,body[data-mode="fantasy"] .viewbar{background:linear-gradient(155deg,#302443ed,#161a2deb)!important;border-color:#a887cb!important}
+
+.save-status{margin:8px 0 0;color:#b5d9bc;font-size:12px;line-height:1.4}
+.key-help{position:relative;margin-left:auto;color:#bdd4ee;font-size:12px}
+.key-help summary{cursor:pointer;padding:7px 10px;border:1px solid #496688;border-radius:8px;list-style:none;white-space:nowrap}
+.key-help summary::-webkit-details-marker{display:none}
+.key-help[open] p{position:absolute;right:0;z-index:10;width:min(340px,80vw);margin:6px 0 0;padding:13px 15px;background:#112139;border:1px solid #6986a5;border-radius:9px;box-shadow:0 12px 30px #0008;line-height:1.7}
+@media(max-width:650px){.key-help{margin-left:0}.key-help[open] p{left:0;right:auto}}
 body[data-mode="fantasy"] .inspiration-card{display:none}
 body[data-mode="fantasy"] .square.light,body[data-mode="fantasy"] .plane .cell3d.light{background:linear-gradient(145deg,#cec0e5e8,#a9a2c6de)!important}
 body[data-mode="fantasy"] .square.dark,body[data-mode="fantasy"] .plane .cell3d.dark{background:linear-gradient(145deg,#514171ee,#382f62e8)!important}

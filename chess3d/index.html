@@ -12,12 +12,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1427">
   <title>三次元チェス 実験版</title>
-  <link rel="stylesheet" href="style.css?v=20261026a">
+  <link rel="stylesheet" href="style.css?v=20261201a">
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div><p class="eyebrow">THREE LAYER CHESS · PROTOTYPE 0.13</p><h1>三次元チェス</h1><p class="subtitle">中央の戦場から、上下の盤へ。立体の攻防を試す実験版。</p></div>
+      <div><p class="eyebrow">THREE LAYER CHESS · PROTOTYPE 0.14</p><h1>三次元チェス</h1><p class="subtitle">中央の戦場から、上下の盤へ。立体の攻防を試す実験版。</p><p id="saveStatus" class="save-status" role="status" aria-live="polite">対局はこのブラウザに自動保存されます。</p></div>
       <div class="top-actions"><div class="game-clock"><span>対局時間</span><time id="gameTime" datetime="PT0S">00:00</time></div><button id="newGame" class="primary">新しい対局</button><button id="undo">1手戻す</button></div>
     </header>
     <section class="controlbar" aria-label="対局設定">
@@ -42,7 +42,7 @@
     </section>
     <section class="viewbar" aria-label="盤面の表示方法">
       <div class="segmented"><button id="view2d" class="active" aria-pressed="true">平面表示</button><button id="view3d" aria-pressed="false">立体表示</button></div>
-      <span id="viewHint">立体表示ではドラッグで回転できます。倍率は100%固定です。</span>
+      <span id="viewHint">立体表示ではドラッグで回転できます。倍率は100%固定です。</span><details class="key-help"><summary>操作ガイド</summary><p>駒を選んで移動先を押す。Escで選択解除、Ctrl+Zで1手戻す。立体盤はドラッグで回転し、表示層で上下の盤を切り替えられます。対局は自動保存され、再読み込み後に続きから遊べます。</p></details>
       <div class="view-actions"><label id="layerFocusWrap" hidden>表示層 <select id="layerFocus"><option value="all">全層</option><option value="2">上段</option><option value="1">中央</option><option value="0">下段</option></select></label><button id="topView" hidden>真上から</button><button id="resetView" hidden>視点を戻す</button></div>
     </section>
     <section class="game">
@@ -74,7 +74,7 @@
   </main>
   <dialog id="promotionDialog"><form method="dialog"><h2>ポーンを昇格</h2><p>変更する駒を選んでください。</p><div id="promotionChoices" class="promotion-choices"></div></form></dialog>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-  <script type="module" src="main.js?v=20261026d"></script>
+  <script type="module" src="main.js?v=20261201a"></script>
 <script src="shell.js"></script>
 </body>
 </html>
