@@ -215,7 +215,7 @@ function bossDefeated() {
   say(['> 階層管理プログラムを停止。', '> 次の階層への経路を開きます。']);
   [523, 659, 784, 1047, 1319].forEach((f, i) => sfx(f, .25, 'square', .06, 0, i * .1)); sfx(1568, .8, 'triangle', .05, 0, .5);
   G.boss = null; G.clearT = G.stage===20?0:3; G.freeze = .25; G.shake = .8; G.shakeA = 14; G.bossKills = (G.bossKills || 0) + 1;
-  if(G.stage===20){state='win';G.log=['> ゼロ・アークのコアを停止。','> 全20体の管理体を突破しました。',`> 最終スコア ${G.score} / 生存 ${Math.floor(G.t)}秒`,'> [R / タップ]で新しい観測サイクルへ'];}
+  if(G.stage===20){state='win';const best=recordRun('win');G.log=['> ゼロ・アークのコアを停止。','> 全20体の管理体を突破しました。',`> 最終スコア ${G.score} / 生存 ${Math.floor(G.t)}秒`,best?'> 自己ベスト更新！':`> 自己ベスト ${personalBest()}`,'> [R / タップ]で新しい観測サイクルへ'];}
 }
 
 // ---- 描画 ----
@@ -274,6 +274,7 @@ function drawBossHUD() {
   const b = G.boss; if (!b) return;
   const w = 420, x = VW / 2 - w / 2, y = 80;
   txt(`${G.stage}/20  ${b.profile.name}`, VW / 2, y - 4, 14, b.profile.color, 'center');
+  txt(`${Math.ceil(b.hp)}/${Math.ceil(b.max)}`, x + w + 10, y + 10, 12, '#ffffff');
   if(G.stage===20&&!allEquippedMax())txt(`封印解除: 装備 ${equippedSkills().length}/8 を全てLv10へ`, VW/2,y+29,13,'#fff3a0','center');
   ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(x - 3, y - 1, w + 6, 12);
   ctx.fillStyle = b.phase === 3 ? `hsl(${(G.t * 300) % 360},90%,55%)` : '#e02828'; ctx.fillRect(x, y + 1, w * b.hp / b.max, 8);

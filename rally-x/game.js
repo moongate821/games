@@ -5,6 +5,23 @@ const WORLD = GW * T;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const HASH = new URLSearchParams(location.hash.replace(/^#/, '').replace(/&/g, '&'));
 let DEMO = HASH.has('bot'), demoIdle = 0; const BOT = HASH.has('bot'), FF = +(HASH.get('ff') || 0), DEV = HASH.has('dev');
+const PREF_KEY = 'rallyx_preferences_v1', RECORD_KEY = 'rallyx_records_v1';
+function savedJson(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value && typeof value === 'object' ? value : fallback; } catch (e) { return fallback; } }
+function saveJson(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { } }
+const preferences = savedJson(PREF_KEY, {});
+BGM.on = preferences.bgm !== false;
+const reducedMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const records = (Array.isArray(savedJson(RECORD_KEY, [])) ? savedJson(RECORD_KEY, []) : []).filter(r => r && Number.isFinite(r.score) && Number.isFinite(r.stage) && Number.isFinite(r.seconds)).slice(0, 10);
+const personalBest = () => records.reduce((best, r) => Math.max(best, r.score), 0);
+const scoreText = n => Math.max(0, Math.floor(n)).toLocaleString('ja-JP');
+function recordRun(result) {
+  if (!G || G.recorded || DEMO || BOT || DEV) return false;
+  G.recorded = true;
+  const oldBest = personalBest();
+  records.unshift({ result, score: Math.max(0, Math.floor(G.score)), stage: G.stage, seconds: Math.floor(G.t), kills: G.kills, chain: G.best, nearMisses: G.nearMisses });
+  records.length = Math.min(records.length, 10); saveJson(RECORD_KEY, records);
+  return G.score > oldBest;
+}
 let view = { s: 1, ox: 0, oy: 0 };
 function resize() {
   const dpr = devicePixelRatio || 1;
@@ -221,7 +238,7 @@ function newGame() {
   const p0 = randNode(0);
   G = {
     t: 0, stage: 1, score: 0, kills: 0, level: 1, xp: 0, need: 4, fever: 0, flags: 0, shake: 0, shakeA: 5, log: [], msg: '', msgT: 0,
-    chain: 0, chainT: 0, best: 0, crashes: 0, pops: [], freeze: 0, lastPop: -9, lastKillSfx: -9,
+    chain: 0, chainT: 0, best: 0, crashes: 0, nearMisses: 0, pops: [], freeze: 0, lastPop: -9, lastNearPop: -9, lastKillSfx: -9, recorded: false,
     parts: [], nums: [], ghosts: [], flash: null, rocks: [], xpGlow: 0, chainBump: 0, luAt: 0,
     p: { x: p0.x, y: p0.y, hp: 100, maxhp: 100, fuel: 100, ang: -Math.PI / 2, tang: -Math.PI / 2, inv: 0, dir: { x: 0, y: -1 }, want: null, wantT: 0, smokeCD: 0, brake: 100, braking: false, lane: -16, lx: -16, ly: 0, cx: p0.x - 16, cy: p0.y },
     boss: null, bossWarn: 0, clearT: 0, hunter:null, camp:{x:p0.x,y:p0.y,t:0},
@@ -270,7 +287,7 @@ function spawnEnemy(pos0, type0) {
   const T0 = ETYPES[type], hpm = 1 + t0 / 100 + (t0 / 240) ** 2 + (G.stage - 1) * .15;
   G.enemies.push({
     x: pos.x, y: pos.y, r: { x: pos.x, y: pos.y, dir: outs[ri(outs.length)] || DIRS[0], want: null }, lane: rnd() < .5 ? -16 : 16, lx: 0, ly: 0, ox: 0, oy: 0, node: -1,
-    type, hp: T0.hp * hpm, maxhp: T0.hp * hpm, ang: 0, vx: 0, vy: 0, flash: 0, swT: 0, spin: 0, gen: 0, imm: 0, crashCD: 0,
+    type, hp: T0.hp * hpm, maxhp: T0.hp * hpm, ang: 0, vx: 0, vy: 0, flash: 0, swT: 0, spin: 0, gen: 0, imm: 0, crashCD: 0, nearMissed: false,
   });
 }
 function enemySteer(e) { // 次の交差点で、自機までの道のりが一番短い方へ曲がる(Uターンはしない。12%は気まぐれ)
@@ -305,7 +322,7 @@ function burst(x, y, col, n, spd, k) {
 }
 function glowFx(x, y, r, col, l) { if (G.parts.length < 1500) G.parts.push({ x, y, vx: 0, vy: 0, l, m: l, c: col, k: 'glow', r }); }
 function ring(x, y, r, l, c, w) { G.fx.push({ x, y, r, l, m: l, c: c || '#ffb43c', w: w || 4, k: 'ring' }); }
-function flash(a, c) { if (!G.flash || G.flash.a < a) G.flash = { a, c: c || '#ffffff' }; }
+function flash(a, c) { if (reducedMotion) return; if (!G.flash || G.flash.a < a) G.flash = { a, c: c || '#ffffff' }; }
 function boom(x, y, col, n) { burst(x, y, col, n, 200, 'shard'); burst(x, y, '#ffffff', n >> 1, 300, 'spark'); }
 const ECOL = { red: '#ff4a4a', yellow: '#ffd400', green: '#3fdf5f', purple: '#c070ff' };
 
@@ -489,6 +506,11 @@ function step(dt) {
       if (T0.kami) { e.hp = 0; }
       else { const L2 = Math.hypot(e.x - p.cx, e.y - p.cy) || 1; e.vx += (e.x - p.cx) / L2 * 150; e.vy += (e.y - p.cy) / L2 * 150; }
     }
+    // 衝突の一歩手前でかわした時だけ小さな得点。同じ相手からは一度だけ
+    if (e.hp > 0 && !e.nearMissed && d2 >= 26 * 26 && d2 < 43 * 43 && p.inv <= 0 && !p.braking && e.spin <= 0) {
+      e.nearMissed = true; G.nearMisses++; G.score += 25;
+      if (G.t - G.lastNearPop > .4) { G.lastNearPop = G.t; pop(p.cx, p.cy - 34, 'NEAR MISS +25', '#9fe8ff', 14); }
+    }
     if (e.hp <= 0) killEnemy(e, i);
   }
   // 岩: 敵がぶつかるとスピン(後続が玉突き)、自機は大ダメージ。車線を変えてよける
@@ -651,7 +673,8 @@ function weapons(wdt, dt) {
 }
 function die() {
   state = 'dead'; G.deadAt = performance.now();
-  G.log = ['> 特異点(Blue)の反応が消失。', `> 観測サイクル終了。到達階層 ${G.stage} / 撃破 ${G.kills} / 生存 ${Math.floor(G.t)}秒`, `> 最大連鎖 ${G.best} / 玉突き ${G.crashes}回 / スコア ${G.score}`, '> 次のサイクルを準備中… [R / タップ]で再開'];
+  const best = recordRun('dead');
+  G.log = ['> 特異点(Blue)の反応が消失。', `> 観測サイクル終了。到達階層 ${G.stage} / 撃破 ${G.kills} / 生存 ${Math.floor(G.t)}秒`, `> 最大連鎖 ${G.best} / 玉突き ${G.crashes}回 / ニアミス ${G.nearMisses}回 / スコア ${G.score}`, best ? '> 自己ベスト更新！' : `> 自己ベスト ${personalBest()}`, '> 次のサイクルを準備中… [R / タップ]で再開'];
   sfx(300, .8, 'sawtooth', .08, 40);
 }
 function stageClear() {
@@ -702,7 +725,7 @@ function draw() {
   ctx.setTransform(view.s, 0, 0, view.s, view.ox, view.oy); ctx.imageSmoothingEnabled = false;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
   if (!G) { ctx.restore(); return; }
-  const p = G.p, shk = G.shake > 0 ? G.shakeA : 0;
+  const p = G.p, shk = !reducedMotion && G.shake > 0 ? G.shakeA : 0;
   const cx = Math.min(WORLD - VW, Math.max(0, p.x - VW / 2)) + (shk ? rr(-shk, shk) : 0), cy = Math.min(WORLD - VH, Math.max(0, p.y - VH / 2)) + (shk ? rr(-shk, shk) : 0);
   ctx.drawImage(wallCv, cx, cy, VW, VH, 0, 0, VW, VH);
   ctx.save(); ctx.translate(-cx | 0, -cy | 0);
@@ -792,7 +815,7 @@ function draw() {
     ctx.fillStyle = `rgba(255,60,200,${.07 + .04 * Math.sin(G.t * 10)})`; ctx.fillRect(0, 0, VW, VH);
     // フィーバーの集中線
     ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 3;
-    for (let i = 0; i < 26; i++) { const a = i * .2417 + G.t * .6, r0 = 330 + 60 * Math.sin(G.t * 13 + i * 7); ctx.strokeStyle = `hsla(${(G.t * 300 + i * 40) % 360},100%,65%,.35)`; ctx.beginPath(); ctx.moveTo(VW / 2 + Math.cos(a) * r0, VH / 2 + Math.sin(a) * r0); ctx.lineTo(VW / 2 + Math.cos(a) * 700, VH / 2 + Math.sin(a) * 700); ctx.stroke(); }
+    if (!reducedMotion) for (let i = 0; i < 26; i++) { const a = i * .2417 + G.t * .6, r0 = 330 + 60 * Math.sin(G.t * 13 + i * 7); ctx.strokeStyle = `hsla(${(G.t * 300 + i * 40) % 360},100%,65%,.35)`; ctx.beginPath(); ctx.moveTo(VW / 2 + Math.cos(a) * r0, VH / 2 + Math.sin(a) * r0); ctx.lineTo(VW / 2 + Math.cos(a) * 700, VH / 2 + Math.sin(a) * 700); ctx.stroke(); }
     ctx.globalCompositeOperation = 'source-over';
   }
   if (G.flash && G.flash.a > 0) { ctx.globalAlpha = G.flash.a; ctx.fillStyle = G.flash.c; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
@@ -806,14 +829,20 @@ function bar(x, y, w, h, v, col, label) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.
 function drawHUD() {
   const p = G.p;
   txt(`LEVEL ${G.level}`, 12, 24, 20, G.level >= INFL ? `hsl(${(G.t * 300) % 360},100%,70%)` : '#ffe14a');
-  txt(G.level >= INFL ? `インフレ 攻撃×${pw().toFixed(1)}` : `Lv${INFL}でインフレ解禁`, 140, 24, 12, G.level >= INFL ? '#ff8cff' : '#8a90b8'); txt(`FLAGS ${G.flags}/10`, 12, 48, 16, '#ffd400'); txt(`SCORE ${G.score}`, 12, 70, 14);
+  txt(G.level >= INFL ? `インフレ 攻撃×${pw().toFixed(1)}` : `Lv${INFL}でインフレ解禁`, 140, 24, 12, G.level >= INFL ? '#ff8cff' : '#8a90b8'); txt(`FLAGS ${G.flags}/10`, 12, 48, 16, '#ffd400'); txt(`SCORE ${scoreText(G.score)}`, 12, 70, 14);
   txt(`階層 ${G.stage}/20  ${activeField.name}`, 12, 90, 13, activeField.shine);
   txt(`装備 ${equippedSkills().length}/${SKILL_SLOTS}`, 12, 108, 12, '#ffffff');
+  if (G.nearMisses) txt(`ニアミス ${G.nearMisses}回`, 12, 181, 12, '#9fe8ff');
+  if (p.hp <= p.maxhp * .25 && state === 'play') txt('HP危険！ 回復アイテムを探そう', 12, 200, 13, '#ff7777');
+  else if (p.fuel <= 15 && state === 'play') txt('燃料不足：煙幕を離して回復', 12, 200, 13, '#8edaff');
   if(G.camp.t>10&&!G.hunter)txt(`停滞警報 ${Math.ceil(20-G.camp.t)}秒`,12,126,13,'#ff9a58');
   if(G.hunter)txt(`破壊者追跡中 ${G.hunter.leave>=0?G.hunter.leave.toFixed(1)+'秒':''}`,12,126,13,'#ff6a36');
   txt(`${Math.floor(G.t / 60)}:${String(Math.floor(G.t % 60)).padStart(2, '0')}`, VW / 2, 34, 28, '#ffffff', 'center');
   txt(`撃破 ${G.kills}`, VW / 2, 54, 13, '#ffb0b0', 'center');
   bar(12, VH - 22, 200, 10, p.hp / p.maxhp, '#e03a3a', 'HP'); bar(220, VH - 22, 200, 10, p.fuel / (p.maxfuel || 100), '#3ab0ff', 'FUEL'); bar(428, VH - 22, 120, 10, p.brake / 100, p.braking ? '#ffffff' : '#ff9a3a', 'BRAKE');
+  txt(`${Math.ceil(p.hp)}/${p.maxhp}`, 208, VH - 26, 11, '#ffffff', 'right');
+  txt(`${Math.ceil(p.fuel)}/${p.maxfuel || 100}`, 416, VH - 26, 11, '#ffffff', 'right');
+  txt(`${Math.ceil(p.brake)}/100`, 546, VH - 26, 11, '#ffffff', 'right');
   bar(0, VH - 6, VW, 6, G.xp / G.need, '#ffd400');
   { const w = VW * Math.min(1, G.xp / G.need), sx = (G.t * 400) % (VW + 200) - 100; ctx.globalCompositeOperation = 'lighter';
     if (sx < w) { ctx.globalAlpha = .7; ctx.fillStyle = '#fff6c0'; ctx.fillRect(sx, VH - 6, Math.min(60, w - sx), 6); }
@@ -830,10 +859,15 @@ function drawHUD() {
   ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(rx - 3, ry - 3, rs + 6, rs + 6); ctx.globalAlpha = .9; ctx.drawImage(mapCv, rx, ry, rs, rs); ctx.globalAlpha = 1;
   const k = rs / WORLD; ctx.fillStyle = '#ff4040'; for (const e of G.enemies) ctx.fillRect(rx + e.x * k - 1, ry + e.y * k - 1, 2, 2);
   ctx.fillStyle = '#ffd400'; for (const f of G.flagsList) ctx.fillRect(rx + f.x * k - 2, ry + f.y * k - 2, 4, 4);
+  ctx.fillStyle = '#bcb5a9'; for (const rock of G.rocks) ctx.fillRect(rx + rock.x * k - 1, ry + rock.y * k - 1, 3, 3);
   if (G.sFlag && ((G.t * 4) | 0) % 2) { ctx.fillStyle = '#ff40ff'; ctx.fillRect(rx + G.sFlag.x * k - 3, ry + G.sFlag.y * k - 3, 6, 6); }
   drawBossRadar(rx, ry, k);
   ctx.fillStyle = '#4af'; ctx.fillRect(rx + p.x * k - 2, ry + p.y * k - 2, 5, 5);
+  const cameraX = Math.min(WORLD - VW, Math.max(0, p.x - VW / 2)), cameraY = Math.min(WORLD - VH, Math.max(0, p.y - VH / 2));
+  ctx.strokeStyle = '#b5e8ff'; ctx.lineWidth = 1; ctx.strokeRect(rx + cameraX * k, ry + cameraY * k, VW * k, VH * k);
   txt('RADAR', rx, ry + rs + 16, 11, '#7dff9a');
+  if (state === 'play' && !DEMO) { ctx.fillStyle = 'rgba(3,18,38,.9)'; ctx.fillRect(rx, ry + rs + 23, rs, 30); ctx.strokeStyle = '#5ab8ff'; ctx.strokeRect(rx, ry + rs + 23, rs, 30); txt('Ⅱ PAUSE / P', rx + rs / 2, ry + rs + 44, 14, '#ffffff', 'center'); }
+  txt('黄:旗  赤:敵  青:自機  灰:岩', rx, ry + rs + 71, 10, '#c0c8d8');
   drawSkillHud();
   drawBossHUD();
   if (G.msgT > 0 && state === 'play') { G.log.forEach((l, i) => txt(l, VW / 2, 140 + i * 22, 15, '#58ff7a', 'center')); }
@@ -844,12 +878,22 @@ function drawHUD() {
     txt('車は止まらずに直進。曲がりたい方向を先に押すと次の角で曲がる(逆方向は即反転)', VW / 2, 234, 15, '#fff', 'center');
     txt('止まれるのはブレーキだけ: X(長押し・ゲージ制)', VW / 2, 264, 15, '#ff9a3a', 'center');
     txt('煙幕(スペース長押し)で敵をスピン → 後ろの車が突っ込んで玉突き事故!', VW / 2, 294, 15, '#fff', 'center');
-    txt('スピン中の車は体当たりで弾ける。玉突きで倒し続けると連鎖で経験値が最大2倍', VW / 2, 320, 15, '#fff', 'center');
+    txt('スピン中の車は体当たりで弾ける。ニアミスや玉突きでも得点を狙おう', VW / 2, 320, 15, '#fff', 'center');
     txt('S旗は画面の敵が多いほど大爆発。ギリギリまで引きつけてから取れ', VW / 2, 346, 15, '#ffd400', 'center');
     txt('道は2車線。曲がる方向を先に押すと、その側の車線へ(すれ違いで敵をよけられる)', VW / 2, 372, 14, '#9fe8ff', 'center');
     txt('全20体のボス。8枠のスキルを合成し、最後は全装備Lv10で撃破', VW / 2, 396, 14, '#ff8080', 'center');
-    txt('[ キー / タップでスタート ]', VW / 2, 440, 22, '#ffd400', 'center');
-    txt('[ D ] AIデモ(放っておいても8秒で始まります)   [ M ] BGM ' + (BGM.on ? 'ON' : 'OFF'), VW / 2, 470, 15, '#7dff9a', 'center');
+    txt(`自己ベスト ${scoreText(personalBest())}  ・  記録 ${records.length}回`, VW / 2, 422, 15, '#9fe8ff', 'center');
+    txt('[ キー / タップでスタート ]', VW / 2, 450, 22, '#ffd400', 'center');
+    txt('[ D ] AIデモ(15秒後に自動開始)   [ M ] BGM ' + (BGM.on ? 'ON' : 'OFF'), VW / 2, 480, 15, '#7dff9a', 'center');
+    txt('[ H ] 記録を見る', VW / 2, 508, 15, '#9fe8ff', 'center');
+  }
+  if (state === 'records') {
+    ctx.fillStyle = 'rgba(0,4,16,.9)'; ctx.fillRect(0, 0, VW, VH);
+    txt('走行記録', VW / 2, 59, 36, '#9fe8ff', 'center');
+    txt(`自己ベスト ${scoreText(personalBest())}  /  記録 ${records.length}回`, VW / 2, 86, 16, '#ffffff', 'center');
+    if (!records.length) txt('まだ記録がありません', VW / 2, 230, 20, '#ffffff', 'center');
+    records.forEach((r, i) => txt(`${String(i + 1).padStart(2, '0')}. ${r.result === 'win' ? '全クリア' : '走行終了'}  階層${r.stage}  ${Math.floor(r.seconds)}秒  ${scoreText(r.score)}点  撃破${Math.floor(r.kills || 0)}`, 100, 118 + i * 31, 15, i === 0 ? '#ffe080' : '#d5eaff'));
+    txt('Esc / H / Enter / タップでタイトルへ', VW / 2, 505, 17, '#9fe8ff', 'center');
   }
   if (state === 'levelup') {
     const tm = (performance.now() - G.luAt) / 1000;
@@ -868,6 +912,13 @@ function drawHUD() {
     if(state==='win')txt('ALL CLEAR!',VW/2,130,54,'#ffe081','center');
     G.log.forEach((l, i) => txt(l, 90, 190 + i * 30, 18, '#58ff7a'));
   }
+  if (state === 'pause') {
+    ctx.fillStyle = 'rgba(0,4,16,.82)'; ctx.fillRect(0, 0, VW, VH);
+    txt('PAUSED', VW / 2, 205, 52, '#80d9ff', 'center');
+    txt('プレイは停止中です', VW / 2, 246, 18, '#ffffff', 'center');
+    txt('P / Esc / タップで再開', VW / 2, 294, 22, '#ffe080', 'center');
+    txt(`現在 階層 ${G.stage}  ・  スコア ${G.score}`, VW / 2, 337, 16, '#9fb4ff', 'center');
+  }
 }
 function wrapText(s, x, y, w, size) {
   ctx.font = `bold ${size}px ${FONT}`; let line = '', yy = y;
@@ -877,11 +928,20 @@ function wrapText(s, x, y, w, size) {
 
 // ---- 入力 ----
 const touch = { on: false, dx: 0, dy: 0, smoke: false, id: null, sx: 0, sy: 0 };
+function clearHeldInput() { for (const key of Object.keys(KEYS)) KEYS[key] = false; touch.on = touch.smoke = touch.brake = false; touch.id = touch.sid = touch.bid = null; touch.dx = touch.dy = 0; }
+function togglePause() { if (state === 'play') { state = 'pause'; clearHeldInput(); acc = 0; } else if (state === 'pause') { state = 'play'; last = performance.now(); acc = 0; } }
+addEventListener('blur', () => { if (state === 'play' && !DEMO) togglePause(); else clearHeldInput(); });
+addEventListener('orientationchange', clearHeldInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !DEMO) togglePause(); });
 function startDemo() { initAudio(); newGame(); DEMO = true; state = 'play'; }
 function leaveDemo() { DEMO = false; demoIdle = 0; newGame(); state = 'title'; }
 function startOrRestart() { initAudio(); if (state === 'title' || state === 'dead' || state === 'win') { newGame(); state = 'play'; } }
 addEventListener('keydown', e => {
-  if (e.key === 'm' || e.key === 'M') { BGM.on = !BGM.on; initAudio(); return; } // BGMの消音
+  if (e.key === 'm' || e.key === 'M') { BGM.on = !BGM.on; preferences.bgm = BGM.on; saveJson(PREF_KEY, preferences); initAudio(); return; } // BGMの消音
+  if (state === 'records') { if (['Escape', 'h', 'H', 'Enter', ' '].includes(e.key)) { state = 'title'; demoIdle = 0; } e.preventDefault(); return; }
+  if (state === 'title' && (e.key === 'h' || e.key === 'H')) { state = 'records'; e.preventDefault(); return; }
+  if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && (state === 'play' || state === 'pause') && !DEMO) { e.preventDefault(); togglePause(); return; }
+  if (state === 'pause') { e.preventDefault(); return; }
   demoIdle = 0; if (DEMO && !BOT) { leaveDemo(); return; }
   if (state === 'title' && (e.key === 'd' || e.key === 'D')) { startDemo(); return; }
   KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key] = true; initAudio();
@@ -899,8 +959,12 @@ function toLogical(ev) { return { x: (ev.clientX * (devicePixelRatio || 1) - vie
 cv.addEventListener('pointerdown', ev => {
   demoIdle = 0; if (DEMO && !BOT) { leaveDemo(); return; }
   initAudio(); const q = toLogical(ev);
+  if (state === 'records') { state = 'title'; return; }
+  if (state === 'pause') { togglePause(); return; }
+  if (state === 'title' && q.y >= 488) { state = 'records'; return; }
   if (state === 'title' || state === 'dead' || state==='win') return startOrRestart();
   if (state === 'levelup') { G.opts.forEach((k, i) => { const x = 90 + i * 270; if (q.x > x && q.x < x + 250 && q.y > 160 && q.y < 400) pick(i); }); return; }
+  if (state === 'play' && !DEMO && q.x >= VW - 172 && q.x <= VW - 12 && q.y >= 193 && q.y <= 223) { togglePause(); return; }
   if (ev.pointerType === 'touch' && q.x > VW - 150 && q.y > VH - 150) { touch.smoke = true; touch.sid = ev.pointerId; return; }
   if (ev.pointerType === 'touch' && q.x < 150 && q.y > VH - 150) { touch.brake = true; touch.bid = ev.pointerId; return; }
   touch.on = true; touch.id = ev.pointerId; touch.sx = ev.clientX; touch.sy = ev.clientY; touch.dx = touch.dy = 0;
@@ -913,9 +977,14 @@ const up = ev => { if (ev.pointerId === touch.id) { touch.on = false; touch.id =
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
 // ---- ループ ----
-let last = performance.now(), acc = 0;
+let last = performance.now(), acc = 0, gamepadPauseHeld = false;
 function frame(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
+  document.body.classList.toggle('playing', state !== 'title');
+  const gp = navigator.getGamepads ? navigator.getGamepads()[0] : null;
+  const pauseDown = !!(gp && gp.buttons[9] && gp.buttons[9].pressed);
+  if (pauseDown && !gamepadPauseHeld && !DEMO && (state === 'play' || state === 'pause')) togglePause();
+  gamepadPauseHeld = pauseDown;
   if (G && G.flash && G.flash.a > 0) G.flash.a = Math.max(0, G.flash.a - dt * 2.8);
   if (state === 'play') {
     if (G.freeze > 0) { G.freeze -= dt; acc = 0; } // ヒットストップ
@@ -924,7 +993,7 @@ function frame(now) {
   if (DEMO) {
     if (state === 'levelup') pick(G.opts.findIndex(k => !WEAPONS[k].passive) >= 0 && rnd() < .7 ? G.opts.findIndex(k => !WEAPONS[k].passive) : ri(G.opts.length));
     if (state === 'dead' && performance.now() - G.deadAt > 2500) { console.log('BOTDEAD ' + JSON.stringify(stats())); newGame(); state = 'play'; }
-  } else if (state === 'title') { demoIdle += dt; if (demoIdle > 8) startDemo(); }
+  } else if (state === 'title') { demoIdle += dt; if (demoIdle > 15) startDemo(); }
   draw(); requestAnimationFrame(frame);
 }
 function stats() { return G ? { t: +G.t.toFixed(1), lv: G.level, kills: G.kills, flags: G.flags, stage: G.stage, hp: Math.round(G.p.hp), n: G.enemies.length, fever: +G.fever.toFixed(1), best: G.best, crash: G.crashes, hits: G.hits || 0, smk: Math.round(G.smokeT || 0), spinNear: G.enemies.filter(e => Math.hypot(e.x - G.p.x, e.y - G.p.y) < 200).map(e => e.spin > 0 ? 1 : 0).join(''), w: G.w, stk: G.stk || 0, state, boss: G.boss ? Math.round(G.boss.hp) + '/' + Math.round(G.boss.max) + ' p' + G.boss.phase : (G.bossKills || 0) + 'k' } : {}; }
