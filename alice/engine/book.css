@@ -322,3 +322,66 @@
 /* よみあげボタン(2026-10-12) */
 .sb-read { white-space: nowrap; }
 .sb-read.on { color: var(--accent, #b04a2a); font-weight: bold; }
+
+/* ── 2026-12 改良(全作品共通) ── */
+/* スマホ・タブレット: 引っぱって再読み込み・長押しの選択・タップの影・ダブルタップの拡大を防ぐ */
+.sb-root { overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+.sb-root button, .sb-hs, .sb-slot, .sb-curl, .sb-cameo { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.sb-art, .sb-cover-art, .sb-pocket, .sb-stage { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* iPhone の切りかき・角の丸みをよける */
+.sb-menubtn, .sb-menu { margin-top: env(safe-area-inset-top, 0px); margin-right: env(safe-area-inset-right, 0px); }
+.sb-cover { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.sb-menu { max-height: calc(100vh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+.sb-modal-body { overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cdb78a transparent; }
+/* 押しやすい大きさ・押した手ごたえ */
+.sb-turnbtn { min-height: 44px; min-width: 44px; }
+.sb-choice { min-height: 44px; }
+.sb-choice:active, .sb-btn:active, .sb-menubtn:active { transform: scale(.97); }
+.sb-choice.chosen { background: #fff2b8; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 210, 90, .45); }
+.sb-btn.danger { border-color: #c0503f; color: #fff; background: #b4421f; }
+/* キーボードの人に、いまどこにいるかを、はっきり見せる */
+.sb-root :focus-visible { outline: 3px solid #e8a83a; outline-offset: 2px; }
+.sb-hs:focus-visible, .sb-title:focus { outline: none; }
+.kbd .sb-choices { counter-reset: sbch; }
+.kbd .sb-choices .sb-choice::after { counter-increment: sbch; content: counter(sbch); margin-left: auto; flex: none; min-width: 1.6em; text-align: center; font-size: .8em; color: var(--ink2); border: 1px solid currentColor; border-radius: 6px; padding: 0 .3em; opacity: .75; }
+/* さいごのページで、さらにめくろうとしたとき */
+.sb-choices.nudge .sb-choice, .sb-hs.nudge .sb-hsbody { animation: sb-attn .8s ease-in-out 1; }
+@keyframes sb-attn { 0%, 100% { transform: none; } 30% { transform: translateX(6px); } 60% { transform: translateX(-3px); } }
+/* よみあげ中の段落 */
+.sb-reading { background: linear-gradient(transparent 55%, rgba(255, 226, 120, .5) 55%); border-radius: 2px; }
+.sb-read[aria-pressed="true"] { color: var(--accent, #b04a2a); font-weight: bold; }
+/* ポケットの中身・ふせんは、さわれる */
+.sb-slot { cursor: pointer; }
+.sb-note.show { pointer-events: auto; cursor: pointer; }
+/* 表紙・本棚 */
+.sb-btn-sub { display: block; font-size: .72em; opacity: .8; letter-spacing: .05em; margin-top: 2px; font-weight: normal; }
+.sb-new { display: inline-block; margin-left: .6em; padding: 0 .55em; border-radius: 999px; background: #d9564b; color: #fff; font-size: .72em; letter-spacing: .1em; vertical-align: middle; animation: sb-pop .5s ease-out both; }
+.sb-cover-warn { margin: 10px 0 0; font-size: .78rem; color: #ffd0a0; letter-spacing: .05em; }
+.sb-shelf-sec li.new .nm::after { content: " NEW"; color: #d9564b; font-size: .72em; letter-spacing: .1em; }
+.sb-shelf-done { margin: 0 0 12px; text-align: center; font-weight: 700; color: #b4421f; letter-spacing: .08em; }
+.sb-endstat { margin: 0 0 8px; text-align: center; color: var(--ink2); font-size: calc(.82rem * var(--fs)); letter-spacing: .08em; }
+/* スマホで、文がまだ下へ続くとき */
+.sb-body.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); }
+/* 夜よみ・ゴシック体・行間ひろめ */
+.night-on .sb-page::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(60, 35, 10, .22); mix-blend-mode: multiply; pointer-events: none; z-index: 30; }
+.night-on .sb-cover-card, .night-on .sb-modal-card { filter: brightness(.86); }
+.gothic-on .sb-text, .gothic-on .sb-title, .gothic-on .sb-choice, .gothic-on .sb-note { font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Meiryo", "Yu Gothic", "Noto Sans JP", sans-serif; }
+.wide-on .sb-text p { line-height: 2.5; }
+@media (max-width: 900px) {
+  .wide-on .sb-text p { line-height: 2.25; }
+  /* スマホ: アドレスバーの出入りで、高さがぶれないように */
+  .sb-body { height: 58dvh; }
+  .sb-right { min-height: 56dvh; }
+}
+/* 見やすさの設定(OSの「コントラストを上げる」「ハイコントラスト」) */
+@media (prefers-contrast: more) { .sb-text p { color: #1a120c; } .sb-choice { border-width: 3px; } .sb-tag text { font-weight: 700; } }
+@media (forced-colors: active) { .sb-choice, .sb-btn, .sb-turnbtn, .sb-menubtn { border: 2px solid ButtonText; } .sb-tag { opacity: 1; } }
+/* 印刷するときは、本のページだけ */
+@media print {
+  .sb-menubtn, .sb-menu, .sb-turn, .sb-curl, .sb-modal, .sb-stage, .sb-fxbox, .sb-fxlayer, .sb-note, .sb-cameo { display: none !important; }
+  .sb-root { position: static; overflow: visible; background: #fff; }
+}
+/* ページの下の段(まえ・よむ・●・めくる)が、せまい画面でも折れないように */
+.sb-turnbtn { white-space: nowrap; flex: none; }
+.sb-dots { flex: 1 1 auto; min-width: 0; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+@media (max-width: 480px) { .sb-dots { letter-spacing: .08em; font-size: .7rem; } .sb-turnbtn { padding: 6px 6px; letter-spacing: .06em; } }

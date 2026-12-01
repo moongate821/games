@@ -250,6 +250,10 @@
     A.setMusic = function (v) { A.music = v; if (musicBus && A.ctx) musicBus.gain.value = 0.34 * v * curMul; if (v <= 0) { stopMusic(0.3); themeName = ""; theme = null; } else if (A.cur && !theme && A.started) playTheme(A.cur); };
     A.setSfx = function (v) { A.sfxVol = v; if (sfxBus) sfxBus.gain.value = 0.8 * v; };
     A.setSongs = function (v) { A.songs = !!v; if (A.cur && A.started && A.on) { themeName = ""; theme = null; playTheme(A.cur); } };
+    // 2026-12: よみあげ中はBGMを小さく / 画面を消したら音を止め、もどったら再開
+    A.duck = function (on) { if (!A.ctx || !master) return; const t = A.ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(on ? 0.9 * 0.35 : 0.9, t, 0.25); } catch (e) { /* 無視 */ } };
+    A.pause = function () { try { if (A.ctx && A.ctx.state === "running" && A.ctx.suspend) A.ctx.suspend(); } catch (e) { /* 無視 */ } };
+    A.resume = function () { try { if (A.ctx && A.started && A.on && A.ctx.state === "suspended") A.ctx.resume(); } catch (e) { /* 無視 */ } };
     A.names = Object.keys(SFX);
     A.scales = SCALES;
     return A;

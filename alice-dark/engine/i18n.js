@@ -37,12 +37,28 @@
     "いまは、うまくいかないようだ。": "That doesn't seem to work right now.",
     "メモ": "Notes", "メモ帳": "Notebook", "ここに、気づいたことを、書いておけます(この端末に保存されます)。": "Write down what you notice. (Saved on this device.)",
     "English": "English", "日本語": "日本語", "言語 / Language": "Language / 言語",
-    "時刻": "Time", "午後": "PM ", "ヒント: ": "Hint: "
+    "時刻": "Time", "午後": "PM ", "ヒント: ": "Hint: ",
+    // 2026-12 改良(全作品共通)で増えた言葉
+    "まえのページへ": "Previous page", "ここで おしまい。下の ボタンから、つぎを えらべます。": "This is the end. Choose what to do next below.",
+    "このページで、つぎに することを えらんでね。": "Choose what to do next on this page.", "全画面に できませんでした。": "Could not switch to full screen.",
+    "せっていを はじめに もどしました。": "Settings restored to their defaults.", "はじめから 読みますか?": "Start from the beginning?",
+    "いま読んでいる ところの しおりは、はじめに もどります。(あつめた結末は、そのまま のこります)": "Your bookmark goes back to the beginning. (The endings you found stay.)",
+    "はじめから 読みなおしますか?": "Read again from the beginning?",
+    "いま読んでいる ところから、はじめに もどります。(あつめた結末は、そのまま のこります)": "You will go back to the beginning. (The endings you found stay.)",
+    "記録を 消しますか?": "Erase your records?", "読み進めた記録と、集めた結末を、すべて消します。もとには もどせません。": "This erases your progress and all the endings you found. It cannot be undone.",
+    "消す": "Erase", "この ブラウザでは、しおりや 結末の記録が のこりません。": "This browser cannot keep your bookmark or endings.",
+    "ここまでに えらんだ回数: ": "Choices made so far: ", "⛶ 全画面を やめる": "⛶ Exit full screen", "⛶ 全画面で 読む": "⛶ Full screen",
+    "✦ すべての結末に出会いました。さいごまで 読んでくれて、ありがとう。": "✦ You have met every ending. Thank you for reading to the very end.",
+    "夜よみ: 紙の色を おちつかせて、まぶしさを へらす": "Night reading: softer paper, less glare", "まるい 読みやすい字(ゴシック体)にする": "Use a rounder, easier-to-read typeface",
+    "行と行のあいだを、ひろくする": "Wider line spacing", "ページを めくる動きを はぶいて、すぐに かわる": "Skip the page-turn animation",
+    "よみあげたら、つぎのページも つづけて よむ": "Keep reading aloud onto the next page", "さいごのページでは、えらべることも よみあげる": "On the last page, also read out the choices",
+    "せっていを はじめに もどす": "Restore default settings"
   };
   const P = [
     [/^結末の本棚\s+(\d+) \/ (\d+)$/, (m) => `Shelf of Endings  ${m[1]} / ${m[2]}`],
     [/^✦ はじめて出会った結末です\((\d+) \/ (\d+)\)$/, (m) => `✦ A new ending! (${m[1]} / ${m[2]})`],
     [/^✦ もう一度、出会った結末です\((\d+) \/ (\d+)\)$/, (m) => `✦ An ending you have met before. (${m[1]} / ${m[2]})`],
+    [/^これまでに (\d+) \/ (\d+) の結末に出会いました\((\d+)%\)。$/, (m) => `Endings met so far: ${m[1]} / ${m[2]} (${m[3]}%).`],
     [/^これまでに (\d+) \/ (\d+) の午後に出会いました。$/, (m) => `Afternoons met so far: ${m[1]} / ${m[2]}.`],
     [/^「(.*)」を えらぶと、この お話は ここで おわります。すすみますか\?$/, (m) => `If you choose "${m[1]}", the tale ends here. Go on?`],
     [/^「(.*)」をポケットに入れました。$/, (m) => `You put "${m[1]}" in your pocket.`],

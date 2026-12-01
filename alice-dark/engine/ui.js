@@ -40,7 +40,8 @@
       set(k, v) { try { localStorage.setItem(K(k), JSON.stringify(v)); } catch (e) { /* 保存できなくても遊べる */ } }
     };
     eng.endings = store.get("endings", {});
-    const settings = Object.assign({ size: 1, labels: false, sparkle: true, sound: true, music: 0.7, sfx: 0.8, idleFx: true, cameo: true, songs: true, hard: false }, game.defaults || {}, store.get("settings", {}));
+    const settings = Object.assign({ size: 1, labels: false, sparkle: true, sound: true, music: 0.7, sfx: 0.8, idleFx: true, cameo: true, autoRead: false, readChoices: true, night: false, gothic: false, wide: false, fastTurn: false, songs: true, hard: false }, game.defaults || {}, store.get("settings", {}));
+    const settingDefaults = Object.assign({ size: 1, labels: false, sparkle: true, sound: true, music: 0.7, sfx: 0.8, idleFx: true, cameo: true, autoRead: false, readChoices: true, night: false, gothic: false, wide: false, fastTurn: false, songs: true, hard: false }, game.defaults || {});   // 「せっていを はじめに もどす」用
     const audio = (game.audio && root.BookAudio) ? root.BookAudio.create(game) : null;
     if (audio) { audio.on = !!settings.sound; audio.music = settings.music; audio.sfxVol = settings.sfx; audio.songs = settings.songs !== false; }
     const snd = (n) => { if (audio) audio.sfx(n); };
@@ -111,11 +112,109 @@
       rootEl.style.setProperty("--fs", String(settings.size));
       rootEl.classList.toggle("labels-on", !!settings.labels);
       rootEl.classList.toggle("sparkle-on", !!settings.sparkle);
+      rootEl.classList.toggle("night-on", !!settings.night);
+      rootEl.classList.toggle("gothic-on", !!settings.gothic);
+      rootEl.classList.toggle("wide-on", !!settings.wide);
+      if (ui.book && !ui.book.hidden) relayout();
+    }
+
+    // ── 2026-12 改良(全作品共通) ─────────────────────────────
+    const TT = (s) => (root.BookI18n ? root.BookI18n.T(s) : s);
+    // 記録が残せるか(プライベートモードなど)を、はじめに確かめる
+    const storageOk = (() => { try { const k = K("__t"); localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } })();
+    const rawSave = () => { try { return localStorage.getItem(K("save")); } catch (e) { return null; } };
+    function saveTitle() { try { const d = JSON.parse(rawSave() || "null"); const s = d && d.state && game.scenes[d.state.scene]; return s && !s.ending ? s.title : ""; } catch (e) { return ""; } }
+    function savePage() { if (ui.book.hidden || !eng.state) return; store.set("page", { scene: eng.state.scene, page: pageIdx }); }
+    // 結末の本棚の「NEW」(まだ本棚で見ていない結末)。前からの記録は、見たことにする
+    const shelfSeen = store.get("shelfSeen", null) || Object.assign({}, eng.endings);
+    store.set("shelfSeen", shelfSeen);
+    const newShelf = () => endingIds.some((id) => eng.endings[id] && !shelfSeen[id]);
+    // キーボードで操作しているか(フォーカスの移動や、選択肢の番号の表示に使う)
+    let kbd = false;
+    window.addEventListener("keydown", (ev) => { const k = String(ev.key || ""); if (k === "Tab" || k.startsWith("Arrow")) { kbd = true; rootEl.classList.add("kbd"); } }, true);
+    window.addEventListener("pointerdown", () => { kbd = false; rootEl.classList.remove("kbd"); }, true);
+    const focusFirst = (el) => { const b = el && el.querySelector("button:not([disabled]), [tabindex='0'], input, textarea"); if (b) b.focus({ preventScroll: true }); };
+    // しおりボタン・音ボタンの状態を、読み上げソフトにも伝える
+    ui.menuBtn.setAttribute("aria-haspopup", "true"); ui.menuBtn.setAttribute("aria-expanded", "false");
+    function syncSoundBtn() { if (ui.soundBtn) { ui.soundBtn.textContent = settings.sound ? "🔊" : "🔇"; ui.soundBtn.setAttribute("aria-pressed", settings.sound ? "true" : "false"); } }
+    if (ui.soundBtn) ui.soundBtn.addEventListener("click", syncSoundBtn);
+    ui.modal.addEventListener("change", syncSoundBtn);
+    syncSoundBtn();
+    ui.prev.setAttribute("aria-label", TT("まえのページへ"));
+    ui.next.setAttribute("aria-label", TT("つぎのページへ"));
+    if (ui.read) ui.read.setAttribute("aria-pressed", "false");
+    // 画面を消したり、ほかのアプリへ行ったら: 音とよみあげを止め、文字の虫を戻し、しおりをはさむ
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopRead(); if (audio && audio.pause) audio.pause();
+        clearFloaters(true); idleTimers.forEach(clearTimeout); idleTimers = []; hideCameo(true);
+        if (!ui.book.hidden) { persist(); savePage(); }
+      } else {
+        if (audio && audio.resume) audio.resume();
+        if (!ui.book.hidden) idleReset(true);
+      }
+    });
+    window.addEventListener("pagehide", () => { stopRead(); if (!ui.book.hidden) { persist(); savePage(); } });
+    // メニューの外をさわったら、メニューを閉じる
+    document.addEventListener("pointerdown", (ev) => { if (!ui.menu.hidden && !ui.menu.contains(ev.target) && !ui.menuBtn.contains(ev.target)) toggleMenu(false); });
+    // ふせんは、さわると閉じる
+    ui.note.addEventListener("click", () => { clearTimeout(noteTimer); ui.note.classList.remove("show"); });
+    // スマホで、文がまだ下へ続くときは、下のはしをぼかして知らせる
+    function updMore() { ui.body.classList.toggle("more", ui.body.scrollHeight - ui.body.scrollTop - ui.body.clientHeight > 6); }
+    ui.body.addEventListener("scroll", updMore, { passive: true });
+    // さいごのページで、さらにめくろうとしたら、選ぶところを知らせる
+    const nudged = {};
+    function nudgeChoices() {
+      const els = [ui.body.querySelector(".sb-choices"), ...ui.svgHost.querySelectorAll(".sb-hs:not(.is-locked)")].filter(Boolean);
+      els.forEach((e) => { e.classList.remove("nudge"); void e.getBoundingClientRect(); e.classList.add("nudge"); setTimeout(() => e.classList.remove("nudge"), 900); });
+      const id = eng.state && eng.state.scene;
+      if (id && !nudged[id]) { nudged[id] = 1; toast(eng.scene().ending ? "ここで おしまい。下の ボタンから、つぎを えらべます。" : "このページで、つぎに することを えらんでね。"); }
+    }
+    // 全画面(タブレットで、本だけを大きく)
+    const fsEl = document.documentElement;
+    const fsOk = !!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen);
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    function toggleFullscreen() {
+      try {
+        const p = isFs() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+        if (p && p.catch) p.catch(() => toast("全画面に できませんでした。"));
+      } catch (e) { toast("全画面に できませんでした。"); }
+    }
+    // 読んでいるところが消える操作は、ひとこと確かめる
+    function askYes(title, lead, yes, go, danger) {
+      modal(title, [h("p", { class: "sb-shelf-lead" }, lead),
+        h("div", { class: "sb-cover-buttons" },
+          h("button", { class: "sb-btn" + (danger ? " danger" : " primary"), type: "button", onclick: () => { closeModal(); go(); } }, yes),
+          h("button", { class: "sb-btn", type: "button", onclick: () => closeModal() }, "やめておく"))]);
+    }
+    function askNewGame() {
+      if (!rawSave()) { newGame(); return; }
+      askYes("はじめから 読みますか?", "いま読んでいる ところの しおりは、はじめに もどります。(あつめた結末は、そのまま のこります)", "はじめから読む", newGame);
+    }
+    function askRestart() { askYes("はじめから 読みなおしますか?", "いま読んでいる ところから、はじめに もどります。(あつめた結末は、そのまま のこります)", "はじめから読む", doRestart); }
+    function askWipe(go) { askYes("記録を 消しますか?", "読み進めた記録と、集めた結末を、すべて消します。もとには もどせません。", "消す", go, true); }
+    function resetSettings() {
+      Object.keys(settings).forEach((k) => { delete settings[k]; });
+      Object.assign(settings, settingDefaults);
+      saveSettings(); applySettings();
+      if (typeof applyHard === "function") applyHard();
+      if (audio) { audio.setOn(settings.sound); audio.setMusic(settings.music); audio.setSfx(settings.sfx); if (audio.setSongs) audio.setSongs(settings.songs !== false); }
+      syncSoundBtn(); openSettings(); toast("せっていを はじめに もどしました。");
+    }
+    // 画面の大きさや、字の設定が変わったら、ページ分けをやり直す(読んでいた位置は、なるべく そのまま)
+    function relayout() {
+      if (ui.book.hidden || busy) return;
+      const oldLen = pgs.length, oldIdx = pageIdx, old = pgsKey;
+      layout(true);
+      if (old === pgsKey) return;
+      if (oldLen > 1 && pgs.length !== oldLen) pageIdx = Math.min(pgs.length - 1, Math.round(oldIdx / (oldLen - 1) * Math.max(0, pgs.length - 1)));
+      renderText(); renderArt(false);
     }
 
     // ── 表紙 ─────────────────────────────
     function showCover() {
-      const hasSave = !!localStorage.getItem(K("save"));
+      const hasSave = !!rawSave();
+      stopRead();
       const got = Object.keys(eng.endings).length;
       ui.book.hidden = true; ui.cover.hidden = false; ui.menuBtn.hidden = true; ui.memoBtn.hidden = true;
       document.title = game.title;
@@ -127,18 +226,22 @@
           h("p", { class: "sb-cover-sub" }, game.subtitle || ""),
           h("div", { class: "sb-cover-art", html: art.cover ? art.cover() : "" }),
           h("div", { class: "sb-cover-buttons" },
-            h("button", { class: "sb-btn primary", type: "button", onclick: () => newGame() }, "はじめから読む"),
-            hasSave ? h("button", { class: "sb-btn", type: "button", onclick: () => continueGame() }, "つづきから読む") : null,
-            h("button", { class: "sb-btn", type: "button", onclick: () => openShelf() }, `結末の本棚  ${got} / ${endingIds.length}`),
+            h("button", { class: "sb-btn primary", type: "button", onclick: () => askNewGame() }, "はじめから読む"),
+            hasSave ? h("button", { class: "sb-btn", type: "button", onclick: () => continueGame() }, "つづきから読む", saveTitle() ? h("span", { class: "sb-btn-sub" }, "― " + saveTitle()) : null) : null,
+            h("button", { class: "sb-btn", type: "button", onclick: () => openShelf() }, `結末の本棚  ${got} / ${endingIds.length}`, newShelf() ? h("span", { class: "sb-new" }, "NEW") : null),
             h("button", { class: "sb-btn ghost", type: "button", onclick: () => openSettings() }, "せってい"),
             root.BookI18n ? h("button", { class: "sb-btn ghost", type: "button", onclick: () => root.BookI18n.setLang(LANG === "en" ? "ja" : "en") }, LANG === "en" ? "日本語" : "English") : null),
-          h("p", { class: "sb-cover-foot" }, game.credit || "")));
+          h("p", { class: "sb-cover-foot" }, game.credit || ""),
+          storageOk ? null : h("p", { class: "sb-cover-warn" }, "この ブラウザでは、しおりや 結末の記録が のこりません。")));
+      if (kbd) setTimeout(() => focusFirst(ui.cover), 0);
     }
     function newGame() { eng.start(); persist(); openBook(); }
     function continueGame() {
-      if (!eng.load(localStorage.getItem(K("save")))) eng.start();
+      if (!eng.load(rawSave())) eng.start();
       else if (eng.scene() && eng.scene().ending && eng.canBack()) eng.back();   // 以前の版で結末のまま保存されていた記録は、ひとつ前の分かれ道へ戻す
+      const sp = store.get("page", null);   // 前に読んでいたページ(同じ場面のときだけ、そこへ)
       openBook();
+      if (sp && eng.state && sp.scene === eng.state.scene && sp.page > 0) { pageIdx = Math.min(sp.page, pgs.length - 1); renderText(); renderArt(false); }
     }
     function openBook() {
       ui.cover.hidden = true; ui.book.hidden = false; ui.menuBtn.hidden = false; ui.memoBtn.hidden = false;
@@ -449,7 +552,7 @@
       const hs = entries.map((e) => {
         const at = e.opt.at;
         const sc = at[3] == null ? 1 : at[3];
-        return `<g class="sb-hs${e.enabled ? "" : " is-locked"}${mot[at[0]] ? " has-actor" : ""}" data-id="${esc(e.id)}" tabindex="0" role="button" aria-label="${esc(e.opt.label)}">` +
+        return `<g class="sb-hs${e.enabled ? "" : " is-locked"}${mot[at[0]] ? " has-actor" : ""}" data-id="${esc(e.id)}" tabindex="0" role="button"${e.enabled ? "" : ' aria-disabled="true"'} aria-label="${esc(e.opt.label)}">` +
           `<g class="sb-hsbody" filter="url(#sb-wc)">${propG(at)}</g>` +
           `<rect class="sb-hit" fill="transparent"/>` +
           `<g class="sb-tag"><rect rx="7"/><text>${esc(e.opt.label)}</text></g></g>`;
@@ -499,6 +602,10 @@
         const it = game.items[id]; if (!it) return;
         const slot = h("span", { class: "sb-slot", tabindex: "0", title: it.name, "aria-label": it.name + (it.desc ? "。" + it.desc : "") });
         slot.innerHTML = `<svg viewBox="-50 -60 100 70"><g transform="translate(0 0)">${art.prop(it.prop)}</g></svg><span class="sb-slot-name">${esc(it.name)}</span>`;
+        const tell = () => { toast(it.name + (it.desc ? " ― " + it.desc : "")); snd("pick"); };
+        slot.setAttribute("role", "button");
+        slot.addEventListener("click", tell);
+        slot.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tell(); } });
         ui.pocket.append(slot);
         const svg = slot.querySelector("svg"), g = svg.firstChild, bb = g.getBBox();
         const m = 6, side = Math.max(bb.width, bb.height) + m * 2;
@@ -528,7 +635,7 @@
       const kids = [];
       if (first) {
         if (sc.ending) {
-          const kd = game.endingKinds[sc.ending.kind];
+          const kd = game.endingKinds[sc.ending.kind] || { name: "結末", color: "#8a6a3a" };
           if (kd.banner) kids.push(h("p", { class: "sb-congrats", "aria-label": kd.banner }, kd.banner));
           kids.push(h("p", { class: "sb-ribbon" + (kd.rainbow ? " rb" : ""), style: `--rc:${kd.color}` }, (kd.rank ? T("ランク") + " " + kd.rank + "　" : "") + kd.name));
         } else if (z.kicker) kids.push(h("p", { class: "sb-kicker" }, z.kicker));
@@ -615,7 +722,7 @@
 
     function layout(force) {
       const sc = eng.scene();
-      const key = [sc.id, eng.pages().length, eng.pages().join("").length, eng.options().map((e) => e.id).join(","), settings.size, ui.body.clientWidth, ui.body.clientHeight].join("|");
+      const key = [sc.id, eng.pages().length, eng.pages().join("").length, eng.options().map((e) => e.id).join(","), settings.size, settings.gothic, settings.wide, ui.body.clientWidth, ui.body.clientHeight].join("|");
       if (!force && key === pgsKey) return;
       pgsKey = key;
       pgs = paginate();
@@ -658,7 +765,7 @@
       const last = pageIdx >= pgs.length - 1;
       const z = (game.zones && game.zones[sc.zone]) || {};
       ui.left.style.setProperty("--hue", ((game.zones && game.zones[sc.zone] && game.zones[sc.zone].hue) || 0) + "deg");
-      ui.right.style.setProperty("--accent", z.color || (sc.ending && game.endingKinds[sc.ending.kind].color) || "#8a6a3a");
+      ui.right.style.setProperty("--accent", z.color || (sc.ending && (game.endingKinds[sc.ending.kind] || {}).color) || "#8a6a3a");
       ui.zone.textContent = sc.ending ? T("― 結末 ―") : (z.name || "");
       ui.caption.textContent = sc.ending ? "― " + sc.ending.name + " ―" : T("挿絵 ― ") + sc.title;
       duskUpdate(sc);
@@ -673,6 +780,7 @@
       ui.curl.hidden = last;
       ui.dots.textContent = pgs.length > 1 ? pgs.map((_, i) => (i === pageIdx ? "●" : "○")).join(" ") : "";
       ui.right.classList.toggle("is-last", last);
+      savePage(); setTimeout(updMore, 0);
     }
 
     function choiceNodes() {
@@ -683,6 +791,7 @@
         const got = Object.keys(eng.endings).length;
         out.push(h("p", { class: "sb-endmark" + (fresh ? " is-new" : "") },
           fresh ? `✦ はじめて出会った結末です(${got} / ${endingIds.length})` : `✦ もう一度、出会った結末です(${got} / ${endingIds.length})`));
+        out.push(h("p", { class: "sb-endstat" }, "ここまでに えらんだ回数: ", String(eng.history.length)));
         if (eng.canBack()) out.push(h("button", { class: "sb-choice", type: "button", onclick: () => doBack() }, h("span", { class: "sb-bullet" }, "☞"), "ひとつ前の分かれ道へもどる"));
         out.push(h("button", { class: "sb-choice", type: "button", onclick: () => doRestart() }, h("span", { class: "sb-bullet" }, "☞"), "はじめから読みなおす"));
         out.push(h("button", { class: "sb-choice", type: "button", onclick: () => openShelf() }, h("span", { class: "sb-bullet" }, "☞"), "結末の本棚をひらく"));
@@ -692,7 +801,7 @@
       const texts = entries.filter((e) => !e.opt.at);
       const objs = entries.filter((e) => e.opt.at);
       texts.forEach((e) => {
-        out.push(h("button", { class: "sb-choice" + (e.enabled ? "" : " is-locked"), type: "button", onclick: () => pick(e.id) },
+        out.push(h("button", { class: "sb-choice" + (e.enabled ? "" : " is-locked"), type: "button", "data-id": e.id, "aria-disabled": e.enabled ? null : "true", onclick: () => pick(e.id) },
           h("span", { class: "sb-bullet" }, e.enabled ? "☞" : "✕"), e.opt.label));
       });
       if (objs.length) out.push(h("p", { class: "sb-hinttext" }, texts.length ? "絵の中のものも、えらべます。" : "絵の中のものを、さわってみましょう。"));
@@ -709,6 +818,7 @@
       renderText();
       if (audio) audio.scene(sc, lastIsNew);
       afterRender(sc);
+      if (kbd) { const tl = ui.body.querySelector(".sb-title"); if (tl) { tl.tabIndex = -1; tl.focus({ preventScroll: true }); } }
     }
 
     // ── ページをめくる ─────────────────────────────
@@ -717,7 +827,7 @@
       busy = true;
       idleReset(true);
       snd("page");
-      const instant = reduceMotion();
+      const instant = reduceMotion() || settings.fastTurn || document.hidden;
       if (instant) { update(); busy = false; return; }
       if (dir === "prev") {
         ui.right.classList.add("fade");
@@ -738,19 +848,86 @@
     }
 
     // ── よみあげ(ことばが まだ よめない子や、目を休めたい人のために。ブラウザの音声を使う) ──
-    let reading = false;
-    function stopRead() { if (TTS) { try { window.speechSynthesis.cancel(); } catch (e) { /* 無視 */ } } reading = false; if (ui.read) ui.read.classList.remove("on"); }
+    // 2026-12: 段落ごとに読む(長い文をいちどに渡すと、とちゅうで止まるブラウザがある)。読んでいる段落に色。つづけて次のページも読める
+    let reading = false, readQ = [], readGen = 0, voiceCache = null, wake = null, continuing = false;
+    const readLang = () => (/^en/i.test(document.documentElement.lang || "") ? "en" : "ja");
+    function pickVoice() {
+      if (!TTS) return null;
+      try {
+        const L = readLang(), vs = window.speechSynthesis.getVoices().filter((v) => new RegExp("^" + L, "i").test(v.lang));
+        if (!vs.length) return null;
+        // 聞きとりやすい声を先に(端末にあれば)
+        const pref = L === "ja" ? [/Kyoko/i, /O-ren/i, /Nanami/i, /Haruka/i, /Google/i, /Ayumi/i] : [/Samantha/i, /Google US/i, /Aria/i, /Jenny/i, /Zira/i];
+        for (const re of pref) { const v = vs.find((x) => re.test(x.name)); if (v) return v; }
+        return vs.find((v) => v.localService) || vs[0];
+      } catch (e) { return null; }
+    }
+    if (TTS) { try { voiceCache = pickVoice(); window.speechSynthesis.addEventListener("voiceschanged", () => { voiceCache = pickVoice(); }); } catch (e) { /* 無視 */ } }
+    async function holdWake() { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) { wake = null; } }
+    function releaseWake() { try { if (wake) wake.release(); } catch (e) { /* 無視 */ } wake = null; }
+    function readMarks(on) { if (ui.read) { ui.read.classList.toggle("on", on); ui.read.setAttribute("aria-pressed", on ? "true" : "false"); } }
+    function stopRead() {
+      readGen++; readQ = [];
+      if (TTS) { try { window.speechSynthesis.cancel(); } catch (e) { /* 無視 */ } }
+      reading = false; readMarks(false);
+      ui.body.querySelectorAll(".sb-reading").forEach((p) => p.classList.remove("sb-reading"));
+      if (audio && audio.duck) audio.duck(false);
+      if (!continuing) releaseWake();
+    }
+    function readUnits() {
+      const units = [];
+      const title = pageIdx === 0 ? ui.body.querySelector(".sb-title") : null;
+      if (title) units.push({ el: title, t: title.innerText });
+      ui.body.querySelectorAll(".sb-text p").forEach((p) => units.push({ el: p, t: p.innerText }));
+      if (settings.readChoices !== false && pageIdx >= pgs.length - 1) {
+        const cs = [...ui.body.querySelectorAll(".sb-choices .sb-choice:not(.is-locked)")].map((b) => b.innerText.replace(/[☞✕]/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+        if (cs.length) units.push({ el: ui.body.querySelector(".sb-choices"), t: (readLang() === "en" ? "You can choose: " : "えらべるのは、") + cs.join(readLang() === "en" ? ", " : "、") + (readLang() === "en" ? "." : "。") });
+      }
+      const out = [];
+      units.forEach((u) => {
+        const t = String(u.t || "").replace(/[❦☞✕✦]/g, "").replace(/\s+/g, " ").trim(); if (!t) return;
+        const parts = t.length > 160 ? (t.match(/[^。！？!?]+[。！？!?」』]*/g) || [t]) : [t];
+        parts.forEach((x) => out.push({ el: u.el, t: x }));
+      });
+      return out;
+    }
+    function speakNext(gen) {
+      if (gen !== readGen) return;
+      const u0 = readQ.shift();
+      ui.body.querySelectorAll(".sb-reading").forEach((p) => p.classList.remove("sb-reading"));
+      if (!u0) {
+        reading = false; readMarks(false);
+        if (audio && audio.duck) audio.duck(false);
+        if (settings.autoRead && pageIdx < pgs.length - 1 && !ui.book.hidden && ui.modal.hidden && !document.hidden) {
+          const pg0 = pageIdx; continuing = true; nextPage(); const tok = readGen;
+          setTimeout(() => { continuing = false; if (readGen === tok && pageIdx !== pg0 && !ui.book.hidden && ui.modal.hidden) startRead(); else releaseWake(); }, 950);
+        } else releaseWake();
+        return;
+      }
+      if (u0.el && u0.el.isConnected) u0.el.classList.add("sb-reading");
+      const u = new window.SpeechSynthesisUtterance(u0.t);
+      u.lang = readLang() === "en" ? "en-US" : "ja-JP"; u.rate = settings.readRate || 0.9; u.pitch = 1.05;
+      if (voiceCache) u.voice = voiceCache;
+      u.onend = () => speakNext(gen);
+      u.onerror = () => { if (gen === readGen) stopRead(); };
+      try { window.speechSynthesis.speak(u); } catch (e) { stopRead(); }
+    }
+    function startRead() {
+      if (!TTS || ui.book.hidden) return;
+      continuing = true; stopRead(); continuing = false;
+      readQ = readUnits(); if (!readQ.length) return;
+      reading = true; readMarks(true);
+      if (audio && audio.duck) audio.duck(true);
+      if (settings.autoRead) holdWake();
+      speakNext(readGen);
+    }
     function toggleRead() {
       if (reading) { stopRead(); return; }
       if (!TTS) { toast("この ブラウザでは、よみあげが つかえません。"); return; }
-      const t = ui.body.querySelector(".sb-text"); const txt = t ? t.innerText.replace(/\s+/g, " ").trim() : ""; if (!txt) return;
-      const u = new window.SpeechSynthesisUtterance(txt); u.lang = "ja-JP"; u.rate = settings.readRate || 0.9; u.pitch = 1.05;
-      try { const vs = window.speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang)); if (vs.length) u.voice = vs[0]; } catch (e) { /* 無視 */ }
-      u.onend = u.onerror = () => { reading = false; ui.read.classList.remove("on"); };
-      reading = true; ui.read.classList.add("on"); window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      startRead();
     }
     function nextPage() {
-      if (pageIdx >= pgs.length - 1) return;
+      if (pageIdx >= pgs.length - 1) { nudgeChoices(); return; }
       turn(() => { pageIdx++; renderText(); renderArt(false); }, "next");
     }
     function prevPage() {
@@ -768,8 +945,10 @@
           h("button", { class: "sb-btn", type: "button", onclick: () => closeModal() }, "やめておく"))
       ]);
     }
+    let lastPickAt = 0;
     function pick(id, confirmed) {
       if (busy) return;
+      const nowT = Date.now(); if (!confirmed && nowT - lastPickAt < 350) return; lastPickAt = nowT;   // 二度押し防止
       const entry = eng.options().find((e) => e.id === id);
       if (!entry) return;
       if (!readyHotspots() && entry.opt.at) { toast("ページをさいごまで めくってから えらんでね。"); return; }
@@ -777,6 +956,7 @@
       const before = eng.state.items.slice();
       if (entry.enabled && entry.opt.next) {
         let res;
+        const cb = ui.body.querySelector(`.sb-choice[data-id="${CSS.escape(id)}"]`); if (cb) cb.classList.add("chosen");
         turn(() => {
           res = eng.choose(id);
           lastIsNew = !!res.isNew;
@@ -809,7 +989,7 @@
       ui.note.textContent = T(msg);
       ui.note.classList.remove("show"); void ui.note.offsetWidth; ui.note.classList.add("show");
       clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => ui.note.classList.remove("show"), 4200);
+      noteTimer = setTimeout(() => ui.note.classList.remove("show"), Math.min(9000, 3200 + String(msg).length * 90));
     }
     function doBack() {
       if (!eng.canBack()) return;
@@ -823,15 +1003,18 @@
     function toggleMenu(force) {
       const open = force != null ? force : ui.menu.hidden;
       ui.menu.hidden = !open;
-      if (!open) return;
+      ui.menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) { if (kbd && ui.menu.contains(document.activeElement)) ui.menuBtn.focus(); return; }
       ui.menu.replaceChildren(
         h("button", { type: "button", disabled: !eng.canBack(), onclick: () => { toggleMenu(false); doBack(); } }, "↩ ひとつ前の分かれ道へ"),
-        h("button", { type: "button", onclick: () => { toggleMenu(false); doRestart(); } }, "⟲ はじめから"),
+        h("button", { type: "button", onclick: () => { toggleMenu(false); askRestart(); } }, "⟲ はじめから"),
         ...((game.hints && game.hints.length) ? [h("button", { type: "button", onclick: () => { toggleMenu(false); useHint(); } }, "💡 ヒント(時間が3すすむ)")] : []),
         h("button", { type: "button", onclick: () => { toggleMenu(false); openMemo(); } }, "📝 メモ"),
         h("button", { type: "button", onclick: () => { toggleMenu(false); openShelf(); } }, "📚 結末の本棚"),
         h("button", { type: "button", onclick: () => { toggleMenu(false); openSettings(); } }, "⚙ せってい"),
+        ...(fsOk ? [h("button", { type: "button", onclick: () => { toggleMenu(false); toggleFullscreen(); } }, isFs() ? "⛶ 全画面を やめる" : "⛶ 全画面で 読む")] : []),
         h("button", { type: "button", onclick: () => { toggleMenu(false); persist(); showCover(); } }, "📖 表紙へ"));
+      if (kbd) focusFirst(ui.menu);
     }
     // ヒント: いまの場面に合う謎のヒントを出す。見るたびに、時計が3進む
     function useHint() {
@@ -851,13 +1034,22 @@
       modal("メモ帳", [h("p", { class: "sb-shelf-lead" }, "ここに、気づいたことを、書いておけます(この端末に保存されます)。"), ta]);
       setTimeout(() => ta.focus(), 50);
     }
-    function closeModal() { ui.modal.hidden = true; ui.modal.replaceChildren(); }
+    let modalReturn = null, modalSeq = 0;
+    function closeModal() {
+      ui.modal.hidden = true; ui.modal.replaceChildren();
+      const r = modalReturn; modalReturn = null;
+      if (r && r.isConnected && kbd) r.focus({ preventScroll: true });      // 閉じたら、もとの場所へフォーカスを返す
+    }
     function modal(title, content, wide) {
+      if (ui.modal.hidden) modalReturn = document.activeElement;
+      stopRead();
       ui.modal.hidden = false;
+      const hid = "sb-mt-" + (++modalSeq);
       ui.modal.replaceChildren(h("div", { class: "sb-modal-bg", onclick: closeModal }),
-        h("div", { class: "sb-modal-card" + (wide ? " wide" : ""), role: "dialog", "aria-label": title },
-          h("div", { class: "sb-modal-head" }, h("h3", null, title), h("button", { type: "button", class: "sb-x", "aria-label": "閉じる", onclick: closeModal }, "✕")),
+        h("div", { class: "sb-modal-card" + (wide ? " wide" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": hid },
+          h("div", { class: "sb-modal-head" }, h("h3", { id: hid }, title), h("button", { type: "button", class: "sb-x", "aria-label": "閉じる", onclick: closeModal }, "✕")),
           h("div", { class: "sb-modal-body" }, content)));
+      if (kbd) setTimeout(() => { const x = ui.modal.querySelector(".sb-x"); if (x && !ui.modal.hidden && !ui.modal.contains(document.activeElement)) x.focus({ preventScroll: true }); }, 30);
     }
     function openShelf() {
       const got = Object.keys(eng.endings).length;
@@ -870,14 +1062,17 @@
           h("h4", null, h("span", { class: "sb-chip" }, (kd.rank ? kd.rank + "　" : "") + kd.name), h("span", { class: "sb-count" }, `${have} / ${ids.length}`)),
           h("ol", null, ids.map((id) => {
             const e = game.scenes[id].ending, has = !!eng.endings[id];
-            return h("li", { class: has ? "got" : "lock" },
+            return h("li", { class: (has ? "got" : "lock") + (has && !shelfSeen[id] ? " new" : "") },
               h("span", { class: "no" }, String(endingNo(id)).padStart(2, "0")),
               h("span", { class: "nm" }, has ? e.name : "？？？？？"),
               h("span", { class: "ht" }, has ? (e.summary || "") : (e.hint ? "ヒント: " + e.hint : "")));
           })));
       });
+      endingIds.forEach((id) => { if (eng.endings[id]) shelfSeen[id] = 1; }); store.set("shelfSeen", shelfSeen);
+      rootEl.querySelectorAll(".sb-cover .sb-new").forEach((n) => n.remove());
       modal("結末の本棚", [
-        h("p", { class: "sb-shelf-lead" }, `これまでに ${got} / ${endingIds.length} の午後に出会いました。`),
+        h("p", { class: "sb-shelf-lead" }, `これまでに ${got} / ${endingIds.length} の結末に出会いました(${Math.round(got / Math.max(1, endingIds.length) * 100)}%)。`),
+        got === endingIds.length ? h("p", { class: "sb-shelf-done" }, "✦ すべての結末に出会いました。さいごまで 読んでくれて、ありがとう。") : null,
         h("div", { class: "sb-bar", "aria-hidden": "true" }, h("i", { style: `width:${Math.round(got / endingIds.length * 100)}%` })),
         ...sections,
         ...(game.puzzles && game.puzzles.length ? [h("section", { class: "sb-shelf-sec", style: "--rc:#8a6a3a" },
@@ -896,6 +1091,11 @@
         h("div", { class: "sb-set" }, tog("sparkle", "さわれるものに、きらきらを付ける")),
         h("div", { class: "sb-set" }, tog("idleFx", "しばらく考えていると、文字が浮かんで虫になる")),
         h("div", { class: "sb-set" }, tog("cameo", "ときどき、特別なキャラクターが、ひとこと言いに来る")),
+        h("div", { class: "sb-set" }, tog("night", "夜よみ: 紙の色を おちつかせて、まぶしさを へらす")),
+        h("div", { class: "sb-set" }, tog("gothic", "まるい 読みやすい字(ゴシック体)にする")),
+        h("div", { class: "sb-set" }, tog("wide", "行と行のあいだを、ひろくする")),
+        h("div", { class: "sb-set" }, tog("fastTurn", "ページを めくる動きを はぶいて、すぐに かわる")),
+        ...(TTS ? [h("div", { class: "sb-set" }, tog("autoRead", "よみあげたら、つぎのページも つづけて よむ")), h("div", { class: "sb-set" }, tog("readChoices", "さいごのページでは、えらべることも よみあげる"))] : []),
         ...(audio ? [
           h("div", { class: "sb-set" }, tog("sound", "音を出す(BGMと効果音)")),
           ...((game.audio && game.audio.themes && Object.values(game.audio.themes).some((t) => t.file)) ? [h("div", { class: "sb-set" }, tog("songs", "場面によって、歌入りの曲を流す(切ると、自動作曲のBGM)"))] : []),
@@ -903,19 +1103,55 @@
           h("div", { class: "sb-set" }, h("b", null, "効果音の大きさ"), h("input", { type: "range", min: "0", max: "100", value: String(Math.round(settings.sfx * 100)), oninput: (ev) => { settings.sfx = ev.target.value / 100; saveSettings(); audio.setSfx(settings.sfx); }, onchange: () => snd("pick") }))
         ] : []),
         h("div", { class: "sb-set" }, h("button", { type: "button", class: "sb-btn ghost", onclick: () => {
-          if (confirm(T("読み進めた記録と、集めた結末をすべて消します。よろしいですか?"))) {
-            eng.endings = {}; try { localStorage.removeItem(K("save")); localStorage.removeItem(K("endings")); } catch (e) { /* 無視 */ }
+          askWipe(() => {
+            eng.endings = {}; Object.keys(shelfSeen).forEach((k) => { delete shelfSeen[k]; }); try { localStorage.removeItem(K("save")); localStorage.removeItem(K("endings")); localStorage.removeItem(K("page")); localStorage.removeItem(K("shelfSeen")); } catch (e) { /* 無視 */ }
             closeModal(); showCover();
-          }
-        } }, "記録をぜんぶ消す"))]);
+          });
+        } }, "記録をぜんぶ消す")),
+        h("div", { class: "sb-set" }, h("button", { type: "button", class: "sb-btn ghost", onclick: () => resetSettings() }, "せっていを はじめに もどす"))]);
     }
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") { if (!ui.modal.hidden) closeModal(); else if (!ui.menu.hidden) toggleMenu(false); return; }
+      // ダイアログの中では、Tab がダイアログの外へ出ないようにする
+      if (ev.key === "Tab" && !ui.modal.hidden) {
+        const f = [...ui.modal.querySelectorAll("button, input, textarea, select, [tabindex='0']")].filter((x) => !x.disabled && x.offsetParent !== null);
+        if (f.length) { const i = f.indexOf(document.activeElement); if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && (i === f.length - 1 || i < 0)) { ev.preventDefault(); f[0].focus(); } }
+        return;
+      }
       if (ui.book.hidden || !ui.modal.hidden) return;
-      if (ev.key === "ArrowRight") nextPage();
-      else if (ev.key === "ArrowLeft") prevPage();
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;                       // ブラウザのショートカットは、じゃましない
+      const tg = ev.target;
+      if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;   // 字を書いているときは、じゃましない
+      const onBtn = tg && tg.closest && tg.closest("button, [role='button'], .sb-hs");
+      if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); nextPage(); }
+      else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); prevPage(); }
+      else if (ev.key === " " && !onBtn) { ev.preventDefault(); if (ev.shiftKey) prevPage(); else nextPage(); }
+      else if (ev.key === "Home" && pageIdx > 0) { ev.preventDefault(); turn(() => { pageIdx = 0; renderText(); renderArt(false); }, "prev"); }
+      else if (ev.key === "End" && pageIdx < pgs.length - 1) { ev.preventDefault(); turn(() => { pageIdx = pgs.length - 1; renderText(); renderArt(false); }, "next"); }
+      else if (/^[1-9]$/.test(ev.key) && pageIdx >= pgs.length - 1) { const b = [...ui.body.querySelectorAll(".sb-choices .sb-choice")][+ev.key - 1]; if (b) { ev.preventDefault(); b.click(); } }
+      else if ((ev.key === "r" || ev.key === "R") && TTS) toggleRead();
+      else if (ev.key === "m" || ev.key === "M") toggleMenu();
     });
+
+    // スマホ・タブレット: 左右に指でなぞって、ページをめくる(左へ=つぎ、右へ=まえ)。たて方向のスクロールや、タップでの選択はじゃましない
+    let sw = null;
+    ui.book.addEventListener("touchstart", (ev) => {
+      sw = null;
+      if (ev.touches.length !== 1 || !ui.modal.hidden || !ui.menu.hidden) return;
+      if (ev.target.closest && ev.target.closest("input, select, textarea, .sb-modal, .sb-menu")) return;
+      const t = ev.touches[0];
+      sw = { x: t.clientX, y: t.clientY, t: Date.now() };
+    }, { passive: true });
+    ui.book.addEventListener("touchend", (ev) => {
+      if (!sw || ev.changedTouches.length !== 1) { sw = null; return; }
+      const t = ev.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, dt = Date.now() - sw.t;
+      sw = null;
+      if (dt > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+      if (ui.book.hidden || !ui.modal.hidden) return;
+      if (dx < 0) nextPage(); else prevPage();
+    }, { passive: true });
+    ui.book.addEventListener("touchcancel", () => { sw = null; }, { passive: true });
 
     // 検証・撮影用の入口: #scene=ID&items=a,b&flags=x,y&page=1
     function hashStart() {
@@ -940,10 +1176,10 @@
 
     buildStage();
     let rz = 0;
-    window.addEventListener("resize", () => {
-      clearTimeout(rz);
-      rz = setTimeout(() => { if (ui.book.hidden) return; const old = pgsKey; layout(true); if (old !== pgsKey) { renderText(); renderArt(false); } }, 200);
-    });
+    const relayoutSoon = () => { clearTimeout(rz); rz = setTimeout(relayout, 200); };
+    window.addEventListener("resize", relayoutSoon);
+    if (window.ResizeObserver) new ResizeObserver(relayoutSoon).observe(ui.body);                   // 画面の向き・アドレスバーの出入りなど
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => relayout());          // 字の形が読みこまれたら、ページ分けをやり直す
     if (!hashStart()) showCover();
     // 撮影・検査用: 好きな場面へ(ページをめくって)移る
     function jump(id, o) {
