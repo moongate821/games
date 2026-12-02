@@ -18,7 +18,7 @@
   #screen { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
   #cv { image-rendering: pixelated; display: block; }
   #ctrl { display: none; height: 262px; padding: 12px 16px; align-items: center; justify-content: space-between; }
-  #pad { position: relative; width: 150px; height: 150px; background: radial-gradient(circle, #303038 14%, transparent 15%), linear-gradient(#303038, #303038) center/34% 100% no-repeat, linear-gradient(#303038, #303038) center/100% 34% no-repeat; border-radius: 12px; }
+  #pad { position: relative; width: clamp(108px, calc(100vw - 232px), 150px); height: auto; aspect-ratio: 1; flex-shrink: 0; background: radial-gradient(circle, #303038 14%, transparent 15%), linear-gradient(#303038, #303038) center/34% 100% no-repeat, linear-gradient(#303038, #303038) center/100% 34% no-repeat; border-radius: 12px; }
   .btns { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
   .ab { display: flex; gap: 16px; align-items: center; }
   .ab button { width: 68px; height: 68px; border-radius: 50%; border: 3px solid #101018; background: #b83030; color: #f8f0d8; font: bold 22px monospace; }
@@ -30,6 +30,7 @@
   .sub { display: flex; gap: 8px; }
   .sub button { border: 1px solid #505060; background: #202840; color: #f8f0d8; border-radius: 8px; padding: 10px 9px; font: 12px monospace; white-space: nowrap; min-height: 44px; }
   @media (pointer: coarse), (max-width: 600px) { #ctrl { display: flex; } }
+  @media (max-width: 360px) { #ctrl { padding: 8px; } .sub { gap: 4px; } .sub button { padding: 10px 6px; } }
   @media (orientation: landscape) and (pointer: coarse) { #ctrl { position: fixed; inset: auto 0 0 0; background: none; pointer-events: none; opacity: .75; } #ctrl > * { pointer-events: auto; } }
 </style>
 </head>
@@ -43,19 +44,19 @@
     <div class="sub"><button data-k="t">替</button><button data-k="p">休む</button><button data-k="r">やり直す</button><button data-k="m">音</button></div>
   </div>
 </div>
-<script src="assets/manifest.js?v=ae6755e44a35"></script>
+<script src="assets/manifest.js?v=258ab15b7de4"></script>
 <script src="js/sfx_data.js?v=1977aeb1c07b"></script>
 <script src="js/bgm_data.js?v=6f1d9b0c7837"></script>
 <script src="js/bgm_data2.js?v=8a39f0aba619"></script>
 <script src="js/audio.js?v=acf942952fa8"></script>
-<script src="js/sprites.js?v=48b9490abd6b"></script>
+<script src="js/sprites.js?v=677a1a2ab0eb"></script>
 <script src="js/levels.js?v=e08f1cf3729c"></script>
 <script src="js/levels2.js?v=b2f9acbc2e3f"></script>
 <script src="js/levels_3to10.js?v=b3f6bbbcda58"></script>
 <script src="js/goods_data.js?v=997940b3f247"></script>
 <script src="js/plus_data.js?v=909425fb4c48"></script>
 <script src="js/field_data.js?v=8a38e2e5cd0e"></script>
-<script src="js/game.js?v=1351de0670e4"></script>
+<script src="js/game.js?v=2582649614c3"></script>
 <script src="shell.js?v=e2458a1ce9bd"></script>
 </body>
 </html>

@@ -132,12 +132,22 @@ window.Sprites = (() => {
   function drawStairs(x, l, ox, oy) { drawFloor(x, l, ox, oy, 0); const e = WALL[Math.max(1, l)]; for (let s = 0; s < 5; s++) { R(x, e[2], ox + 1 + s, oy + 13 - s * 3, 14 - s * 2, 2); R(x, '#0c0c14', ox + 1 + s, oy + 15 - s * 3, 14 - s * 2, 1); } }
   const tiles = { drawFloor, drawFace, drawCrack, wallCell, drawDoor, drawStairs, IX, FLOOR, WALL, setChapter }; void tileCv;
   // ---- 採用済みPNG(file:// でも動くように <img>。失敗したら仮の絵のまま) ----
-  (window.ART_MANIFEST || []).forEach(m => { if (!m.use) return; const im = new Image(); im.onload = () => { if (im.width === m.w && im.height === m.h) { sheets[m.name] = { img: im, fw: m.fw, fh: m.fh, png: true }; if (window.__mapDirty) window.__mapDirty(); } else console.warn('寸法違い', m.file, im.width, im.height); }; im.src = 'assets/' + m.file; });
+  (window.ART_MANIFEST || []).forEach(m => { if (!m.use) return; const im = new Image(); im.onload = () => { if (im.width === m.w && im.height === m.h) { sheets[m.name] = { img: im, fw: m.fw, fh: m.fh, png: true, bounds: m.bounds }; if (window.__mapDirty) window.__mapDirty(); } else console.warn('寸法違い', m.file, im.width, im.height); }; im.src = 'assets/' + m.file; });
   const tmp = mk(64, 64), tx = tmp.getContext('2d');
   function draw(g, name, col, row, x, y, white, flip) {
     const s = sheets[name]; if (!s) return; x = Math.round(x); y = Math.round(y); let img = s.img, sx = col * s.fw, sy = row * s.fh;
     if (white) { tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, 64, 64); tx.drawImage(img, sx, sy, s.fw, s.fh, 0, 0, s.fw, s.fh); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = white === true ? '#fff' : white; tx.fillRect(0, 0, s.fw, s.fh); img = tmp; sx = sy = 0; }
     if (flip) { g.save(); g.translate(x + s.fw, y); g.scale(-1, 1); g.drawImage(img, sx, sy, s.fw, s.fh, 0, 0, s.fw, s.fh); g.restore(); } else g.drawImage(img, sx, sy, s.fw, s.fh, x, y, s.fw, s.fh);
+  }
+  // 全コマで同じ切り出し範囲を使い、透明な余白による中心ずれと大きさの差を防ぐ。
+  function drawFit(g, name, col, row, cx, cy, size, white, flip) {
+    const s = sheets[name];
+    if (!s) { const z = Math.max(12, size * .7); g.fillStyle = '#362819'; g.fillRect(Math.round(cx - z / 2), Math.round(cy - z / 2), z, z); g.fillStyle = '#c8a050'; g.fillRect(Math.round(cx - z / 2 + 2), Math.round(cy - z / 2 + 2), z - 4, z - 4); g.fillStyle = '#f8f0d8'; g.fillRect(Math.round(cx - 5), Math.round(cy - 3), 3, 3); g.fillRect(Math.round(cx + 2), Math.round(cy - 3), 3, 3); return; }
+    if (!s.bounds) return draw(g, name, col, row, cx - s.fw / 2, cy - s.fh / 2, white, flip);
+    const [bx, by, w, h] = s.bounds, scale = Math.min(size / w, size / h), dw = w * scale, dh = h * scale;
+    let img = s.img, sx = (col || 0) * s.fw + bx, sy = (row || 0) * s.fh + by;
+    if (white) { tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, 64, 64); tx.drawImage(img, sx, sy, w, h, 0, 0, w, h); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = white === true ? '#fff' : white; tx.fillRect(0, 0, w, h); img = tmp; sx = sy = 0; }
+    g.save(); g.imageSmoothingEnabled = false; g.translate(Math.round(cx), Math.round(cy)); if (flip) g.scale(-1, 1); g.drawImage(img, sx, sy, w, h, -dw / 2, -dh / 2, dw, dh); g.restore();
   }
   function icon(g, i, x, y, sz) { const s = sheets.icons; g.drawImage(s.img, i * 16, 0, 16, 16, x, y, sz || 12, sz || 12); }
   const cache = new Map(), tc = mk(320, 24), tt = tc.getContext('2d', { willReadFrequently: true });
@@ -167,5 +177,5 @@ window.Sprites = (() => {
   }
   let hi = false; const setHi = v => { hi = v; };
   function width(str, size) { tt.font = hi ? FONT2(size || 12) : (size || 12) + FONT; return tt.measureText(str).width; }
-  return { PAL, draw, icon, text, width, setHi, sheets, tiles, mk };
+  return { PAL, draw, drawFit, icon, text, width, setHi, sheets, tiles, mk };
 })();

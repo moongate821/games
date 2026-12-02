@@ -72,3 +72,7 @@ window.ART_MANIFEST = [
   { name: 'blade', file: 'blade.png', w: 16, h: 16, fw: 16, fh: 16, use: true },
   { name: 'title', file: 'title.png', w: 256, h: 240, fw: 256, fh: 240, use: false }
 ];
+
+// 共通の透明余白を除いた全コマ共通の描画範囲。元の画像と当たり判定は変更しない。
+const BOSS_ART_BOUNDS = {"boss20":[9,18,30,29],"boss25":[2,4,28,27],"boss30":[11,18,27,29],"boss40":[10,21,29,26],"boss45":[17,38,30,25],"boss50":[17,33,30,30],"boss60":[10,20,28,27],"boss65":[2,4,28,27],"boss70":[9,29,30,18],"boss80":[9,22,30,25],"boss85":[1,5,30,26],"boss90":[19,33,26,30],"boss100":[17,36,30,27]};
+ART_MANIFEST.forEach(m => { if (m.use && BOSS_ART_BOUNDS[m.name]) m.bounds = BOSS_ART_BOUNDS[m.name]; });

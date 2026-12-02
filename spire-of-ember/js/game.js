@@ -3,7 +3,15 @@
   const W = 256, H = 240, T = 16, VX = 0, VY = 24, VW = 256, VH = 184, DT = 1 / 60, SAVEKEY = 'spire_ember_v1' + (location.search.includes('test') ? '_test' : ''); // ?test を付けて開くと、ふだんの記録に触らない
   const PX = window.PLUS, METAKEY = SAVEKEY + '_meta', OPT0 = { bgm: 8, sfx: 8, hard: 1, shake: 0, flash: 0, bright: 2, num: 0, foehp: 0, timer: 1, arrow: 1, prompt: 0, runT: 0, grdT: 0, msg: 0, side: 0, size: 1, alpha: 1, vib: 0 };
   const OPTV = { bgm: 11, sfx: 11, hard: ['やさしい', 'ふつう', 'きびしい'], shake: ['あり', 'よわい', 'なし'], flash: ['ふつう', 'ひかえめ'], bright: ['くらい', 'やや暗い', 'ふつう', 'やや明るい', 'あかるい'], num: ['あり', 'なし'], foehp: ['あり', 'なし'], timer: ['あり', 'なし'], arrow: ['あり', 'なし'], prompt: ['あり', 'なし'], runT: ['押す間', '切替'], grdT: ['押す間', '切替'], msg: ['ふつう', '長い'], side: ['右きき', '左きき'], size: ['小', '中', '大'], alpha: ['うすい', 'ふつう'], vib: ['あり', 'なし'] };
-  const meta = (() => { let m = {}; try { m = JSON.parse(localStorage.getItem(METAKEY)) || {}; } catch (e) { } return Object.assign({ st: {}, md: {}, tries: {}, rec: {}, slot: 0, tut: {} }, m, { opt: Object.assign({}, OPT0, m.opt) }); })();
+  const object = v => v && typeof v === 'object' && !Array.isArray(v);
+  const meta = (() => {
+    let m = {}; try { const raw = JSON.parse(localStorage.getItem(METAKEY)); if (object(raw)) m = raw; } catch (e) { }
+    const options = {}; for (const k in OPT0) { const max = Array.isArray(OPTV[k]) ? OPTV[k].length : OPTV[k], v = m.opt && m.opt[k]; options[k] = Number.isInteger(v) && v >= 0 && v < max ? v : OPT0[k]; }
+    const cleanMap = v => object(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => /^\d+$/.test(k) && +k < LEVELS.length && Number.isFinite(x) && x >= 0)) : {};
+    const stats = {}; if (object(m.st)) for (const [k, v] of Object.entries(m.st)) { if (Number.isFinite(v) && v >= 0) stats[k] = v; else if (object(v)) stats[k] = Object.fromEntries(Object.entries(v).filter(([, n]) => Number.isFinite(n) && n >= 0)); }
+    const rec = {}; if (object(m.rec)) for (const [k, v] of Object.entries(m.rec)) if (/^\d+$/.test(k) && +k < LEVELS.length && object(v) && Number.isFinite(v.t) && v.t >= 0 && ['C', 'B', 'A', 'S'].includes(v.r)) rec[k] = { t: v.t, r: v.r, nd: !!v.nd };
+    return { st: stats, md: cleanMap(m.md), tries: cleanMap(m.tries), rec, slot: [0, 1, 2].includes(m.slot) ? m.slot : 0, tut: object(m.tut) ? m.tut : {}, opt: options };
+  })();
   const opt = k => meta.opt[k], saveMeta = () => { try { localStorage.setItem(METAKEY, JSON.stringify(meta)); } catch (e) { } };
   const st = (k, n) => { meta.st[k] = (meta.st[k] || 0) + (n === undefined ? 1 : n); return meta.st[k]; };
   const cv = document.getElementById('cv'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
@@ -36,7 +44,16 @@
   const SOLID = '#%SDLlT~XZvGgMNFU;', solid = c => SOLID.includes(c) || (c === 'w' && S.tideHi) || (c === 'I' && !S.iron) || (c === 'j' && !dark()), sfx = n => Sound.play(n);
   function say(lines, t) { S.msg = [].concat(lines); S.msgT = (t || 2.5) * (opt('msg') ? 1.6 : 1); }
   // ---- 保存(階の始めの状態だけ) ----
-  function readSave() { try { return JSON.parse(localStorage.getItem(SAVEKEY + (meta.slot ? '_s' + meta.slot : ''))); } catch (e) { return null; } }
+  function readSave() {
+    try {
+      const data = JSON.parse(localStorage.getItem(SAVEKEY + (meta.slot ? '_s' + meta.slot : '')));
+      if (!data) return null;
+      const v = data.save;
+      if (!Number.isInteger(data.n) || !LEVELS[data.n] || !object(v) || !object(v.got) || !Number.isFinite(v.mhp) || v.mhp <= 0 || v.mhp > 9999 || !Number.isFinite(v.hp) || v.hp < 0 || v.hp > v.mhp || !Number.isFinite(v.oil) || v.oil < 0 || v.oil > 1000) return null;
+      const normal = Object.assign({}, v, { got: Object.fromEntries(Object.entries(v.got).filter(([k, n]) => Object.prototype.hasOwnProperty.call(GOODS, k) && (n === true || Number.isFinite(n) && n > 0))), sx: Number.isFinite(v.sx) && v.sx >= 0 ? v.sx : 0, gx: Number.isFinite(v.gx) && v.gx >= 0 ? v.gx : 0, reach: Number.isInteger(v.reach) && LEVELS[v.reach] ? Math.max(data.n, v.reach) : data.n, read: object(v.read) ? v.read : {}, doors: object(v.doors) ? v.doors : {} });
+      return { n: data.n, save: normal };
+    } catch (e) { return null; }
+  }
   function writeSave(n) { try { localStorage.setItem(SAVEKEY + (meta.slot ? '_s' + meta.slot : ''), JSON.stringify({ n, save })); } catch (e) { } }
 
   const FD = window.FIELD, floorCol = () => Sprites.tiles.FLOOR[2][2], wallCol = k => Sprites.tiles.WALL[3][k], stain = (x, y, k) => S.stain.set(x + ',' + y, k);
@@ -87,8 +104,11 @@
   pad.addEventListener('pointermove', e => { if (e.pointerId === padId) padMove(e); });
   const padEnd = e => { if (e.pointerId === padId) { padId = null; padD = -1; held.length = 0; } };
   pad.addEventListener('pointerup', padEnd); pad.addEventListener('pointercancel', padEnd);
-  document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); Sound.init(); press[b.dataset.k] = true; if (b.dataset.k === 'b') btn.b = true; }));
-  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, e => { const t = e.target; if (t && t.dataset && t.dataset.k === 'b') btn.b = false; }));
+  const toolPointers = new Set(), releaseTool = e => { if (toolPointers.delete(e.pointerId)) btn.b = toolPointers.size > 0; };
+  document.querySelectorAll('[data-k]').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); Sound.init(); press[b.dataset.k] = true; if (b.dataset.k === 'b') { toolPointers.add(e.pointerId); btn.b = true; try { b.setPointerCapture(e.pointerId); } catch (_) { } } }); b.addEventListener('lostpointercapture', releaseTool); });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, releaseTool));
+  const clearTouch = () => { toolPointers.clear(); btn.b = false; document.querySelectorAll('[data-h]').forEach(b => b.classList.remove('on')); };
+  addEventListener('blur', clearTouch); document.addEventListener('visibilitychange', () => { if (document.hidden) clearTouch(); });
   document.querySelectorAll('[data-h]').forEach(b => { const k = b.dataset.h, on = e => { e.preventDefault(); Sound.init(); btn[k] = opt(k === 'r' ? 'runT' : 'grdT') ? !btn[k] : true; b.classList.toggle('on', btn[k]); try { b.setPointerCapture(e.pointerId); } catch (_) { } }, off = () => { if (opt(k === 'r' ? 'runT' : 'grdT')) return; btn[k] = false; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off); });
   cv.addEventListener('pointerdown', () => { Sound.init(); if (S.mode !== 'play' || S.paused || S.beat) press.a = true; });
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
@@ -904,14 +924,14 @@
   function drawBoss(x, b) {
     const j = b.mode === 'ready' ? rnd(3) - 1 : 0;
     if (b.t === 'A') { shadow(x, b.x, b.y + 15, 38); const i = { idle: 0, ready: 1, charge: 2, stun: 3, dead: 4 }[b.mode]; Sprites.draw(x, Sprites.sheets.boss05 ? 'boss05' : 'boss10', i, 0, b.x - (Sprites.sheets.boss05 ? 32 : 24) + j, b.y - (Sprites.sheets.boss05 ? 40 : 28) + (b.mode === 'idle' ? Math.floor(b.anim * 4) % 2 : 0), b.flash > 0, b.mode === 'charge' && b.dx ? b.dx > 0 : b.face > 0); if (b.mode === 'stun') for (let k = 0; k < 3; k++) { const a = b.anim * 5 + k * 2.1; x.fillStyle = '#f8c850'; x.fillRect(Math.round(b.x + Math.cos(a) * 14), Math.round(b.y - 34 + Math.sin(a) * 4), 3, 3); } return; }
-    if (b.t === 'W') { Sprites.draw(x, 'boss20', { suck: 1, wave: 2, lull: 0, open: 3, dead: 4 }[b.mode], 0, b.x - 24, b.y - 24 + (b.mode === 'lull' ? Math.floor(b.anim * 3) % 2 : 0), b.flash > 0); return; }
+    if (b.t === 'W') { Sprites.drawFit(x, 'boss20', { suck: 1, wave: 2, lull: 0, open: 3, dead: 4 }[b.mode], 0, b.x, b.y + (b.mode === 'lull' ? Math.floor(b.anim * 3) % 2 : 0), 48, b.flash > 0); return; }
     const v = valve(b), dv = () => { const on = b.mode === 'open', can = b.mode === 'lull'; x.fillStyle = '#0c0c14'; x.fillRect(Math.round(v.x) - 7, Math.round(v.y) - 7, 14, 14); x.fillStyle = b.mode === 'dead' ? '#545860' : on ? '#f8c850' : can && Math.floor(b.anim * 8) % 2 ? '#f8f0d8' : '#c8a050'; x.fillRect(Math.round(v.x) - 5, Math.round(v.y) - 5, 10, 10); x.fillStyle = on ? '#f04838' : '#806028'; x.fillRect(Math.round(v.x) - 2, Math.round(v.y) - 5, 4, 10); x.fillRect(Math.round(v.x) - 5, Math.round(v.y) - 2, 10, 4); };
     if (b.d === 0) dv(); const i = b.mode === 'wind' && b.shot > .75 ? 2 : { wind: 1, lull: 0, open: 3, dead: 4 }[b.mode]; Sprites.draw(x, 'boss10', i, 0, b.x - 24, b.y - 26, b.flash > 0, P.x > b.x); if (b.d !== 0) dv();
   }
   function drawBoss2(x, b) {
     const d = BOSS[b.t], z = d[2], j = b.mode === 'ready' && b.t !== 'F' && b.t !== 'X' ? rnd(3) - 1 : 0, bob = b.mode === 'idle' ? Math.floor(b.anim * 3) % 2 : 0;
     const f = b.mode === 'dead' ? 4 : isOpen(b) ? 3 : { idle: 0, ready: 1, charge: 2, shot: 2, wind: 1, lull: 0 }[b.mode] || 0, fr = b.t === 'K' ? ({ wind: 1, lull: 2, dead: 4 }[b.mode] || 0) : b.t === 'X' && b.mode === 'lull' ? 3 : f;
-    const sprite = (X, Y, i, white) => { if (b.mode !== 'dead' && 'HNSYKa'.includes(b.t)) shadow(x, X, Y + z / 2 - (b.t === 'a' ? 16 : 7), Math.round(z * .33) * 2); Sprites.draw(x, d[1], i, 0, X - z / 2 + j, Y - z / 2 + bob - (z > 48 && b.t === 'a' ? 8 : 0), white, 'HaSYK'.includes(b.t) && b.face > 0); };
+    const sprite = (X, Y, i, white) => { const size = Math.min(z, (b.r || 18) * 2 + 8); if (b.mode !== 'dead' && 'HNSYKa'.includes(b.t)) shadow(x, X, Y + size / 2 - 3, Math.round(size * .33) * 2); Sprites.drawFit(x, d[1], i, 0, X + j, Y + bob, size, white, 'HaSYK'.includes(b.t) && b.face > 0); };
     if (b.t === 'F' && b.spots && b.mode !== 'dead') { b.spots.forEach((p, i) => { if (i === b.real || b.mode === 'open') { if (i === b.real) { x.fillStyle = has('I31') ? 'rgba(0,0,0,.95)' : 'rgba(5,5,8,.7)'; x.fillRect(Math.round(p.x) - 22, Math.round(p.y) + 18, 44, 7); } } if (b.mode === 'open' ? i === b.real : true) sprite(p.x, p.y, b.mode === 'open' ? 3 : b.mode === 'ready' ? (Math.floor(b.anim * 3) % 2 ? 1 : 0) : 0, b.flash > 0 && i === b.real); }); return; }
     if (b.t === 'M' && b.mode === 'ready') { x.strokeStyle = Math.floor(b.anim * 12) % 2 ? '#58e8f8' : '#2f5a94'; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(P.x, P.y); x.stroke(); }
     sprite(b.x, b.y, fr, b.flash > 0);
