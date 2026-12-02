@@ -730,7 +730,7 @@
   }
 
   // ---- 描画 ----
-  const R = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const R = (c, x, y, w, h) => { g.fillStyle = c; const a = Math.round(Math.round(x) * RES) / RES, b = Math.round(Math.round(y) * RES) / RES; g.fillRect(a, b, Math.round((Math.round(x) + Math.round(w)) * RES) / RES - a, Math.round((Math.round(y) + Math.round(h)) * RES) / RES - b); }; // 絵は1点単位のまま(画面だけ細かい)
   const center = (s, y, c, z) => Sprites.text(g, s, (W - Sprites.width(s, z)) / 2, y, c, z);
   function bar(x, y, w, v, m, c) { R('#f8f0d8', x - 1, y - 1, w + 2, 8); R('#101018', x, y, w, 6); R(c, x, y, Math.ceil(w * Math.max(0, v) / m), 6); }
   // 地図を光の段ごとに描いておく(変わった時だけ描き直す)
@@ -942,7 +942,7 @@
   function backdrop() { const t = Sprites.sheets.title; if (t) g.drawImage(t.img, 0, 0); const f = Math.floor(S.t * 8) % 3; R('#f8c850', 213, 13 - (f === 1 ? 1 : 0), 2, 4); R('#e87820', 212 + (f === 2 ? 1 : 0), 15, 3, 2); }
   function drawBeat() { const b = S.beat, seq = b.seq; R('#c8a050', 28, 84, 200, 60); R('#0c0c14', 30, 86, 196, 56); center('光に あわせて Aを たたけ', 92, '#f8f0d8'); let t0 = 0; seq.forEach((n, i) => { const x = 60 + i * 38, on = Math.abs(b.t - t0) < .13; R('#806028', x, 112, n > 1 ? 30 : 18, 18); R(b.hit[i] ? '#f8c850' : on ? '#f8f0d8' : '#202028', x + 2, 114, n > 1 ? 26 : 14, 14); t0 += (n + 1) * .25; }); }
   function draw() {
-    g.setTransform(1, 0, 0, 1, 0, 0); R('#050508', 0, 0, W, H);
+    g.setTransform(RES, 0, 0, RES, 0, 0); g.imageSmoothingEnabled = false; R('#050508', 0, 0, W, H);
     if (S.mode === 'title') {
       backdrop(); if (Sprites.sheets.logo) g.drawImage(Sprites.sheets.logo.img, 2, 30); else { Sprites.text(g, '灯火の螺旋塔', 25, 37, '#0c0c14', 24); Sprites.text(g, '灯火の螺旋塔', 24, 36, '#f8c850', 24); Sprites.text(g, 'SPIRE OF EMBER', 50, 66, '#e87820', 12); }
       const m = TITLE(), rh = m.length > 6 ? 13 : 15, y = 214 - m.length * rh; if (S.pg) { drawPage(); return; } R('#0c0c14', 92, y - 4, 164, m.length * rh + 6); m.forEach((o, i) => Sprites.text(g, (i === S.menu ? '▶' : '　') + o[0], 94, y + i * rh, i === S.menu ? '#f8c850' : '#888c90', 11)); for (let k = 0; k < 10; k++) { const a = (S.t * (6 + k % 4) + k * 23) % 60; R(k % 2 ? '#e87820' : '#f8c850', 40 + (k * 37) % 50 + Math.sin(S.t + k) * 4, 205 - a * 2, 1, 1); } { const q = readSave(); if (q) Sprites.text(g, '宝' + Object.keys(q.save.got).filter(k => k[0] === 'I').length + '/45 記録片' + Object.keys(q.save.got).filter(k => k[0] === 'R').length + '/10 勲章' + Object.keys(meta.md).length, 4, 4, '#888c90', 10); } R('#0c0c14', 0, 222, W, 18); center('A:剣 B:道具 盾:C ダッシュ:Shift', 225, '#888c90', 11); return;
@@ -960,9 +960,9 @@
   }
 
   // ---- ループ ----
-  let last = 0, acc = 0;
+  let last = 0, acc = 0, RES = 1; // RES: 画面の細かさ(文字をこの細かさで描く)
   function frame(t) { acc += Math.min(.1, (t - last) / 1000 || 0); last = t; while (acc >= DT) { if (!window.__hold) update(DT); acc -= DT; } if (!window.__quiet) draw(); requestAnimationFrame(frame); }
-  function fit() { const z = document.getElementById('screen').getBoundingClientRect(), k = Math.min(z.width / W, z.height / H), dpr = devicePixelRatio || 1, n = Math.max(1, Math.floor(k * dpr)) / dpr, s = n > k * .8 ? n : k; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; }
+  function fit() { const z = document.getElementById('screen').getBoundingClientRect(), k = Math.min(z.width / W, z.height / H), dpr = devicePixelRatio || 1, n = Math.max(1, Math.floor(k * dpr)) / dpr, s = n > k * .8 ? n : k; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; const q = Math.max(2, Math.min(6, W * s * dpr / W)), cw = Math.round(W * q); if (cw !== cv.width) { cv.width = cw; cv.height = Math.round(H * q); RES = cw / W; cv.__res = RES; Sprites.setHi(true); g.imageSmoothingEnabled = false; } } // 画面の点の数を表示の点の数にそろえる(文字はその細かさで描く)
   addEventListener('resize', fit); fit(); requestAnimationFrame(frame);
   applyOpt(); window.__game = { S, meta, saveMeta, checkMedals, canB, explored, held, press, btn, draw, step(n) { for (let i = 0; i < n; i++) update(DT); if (!window.__quiet) draw(); }, begin, load, at, valve, has, get L() { return L; }, get P() { return P; }, get foes() { return foes; }, get shots() { return shots; }, get items() { return items; }, get chest() { return chest; }, get seen() { return seen; }, get boss() { return boss; }, fire, ignite, get save() { return save; }, get map() { return map; }, get gate() { return gate; }, get twin() { return twin; }, get solidAt() { return (x, y) => solid(at(x, y)); }, plates, mir, clasps, finale, startScore, normalEnd, dark, windOn, isOpen: b => isOpen(b), usePick };
 })();

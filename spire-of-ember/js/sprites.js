@@ -141,17 +141,31 @@ window.Sprites = (() => {
   }
   function icon(g, i, x, y, sz) { const s = sheets.icons; g.drawImage(s.img, i * 16, 0, 16, 16, x, y, sz || 12, sz || 12); }
   const cache = new Map(), tc = mk(320, 24), tt = tc.getContext('2d', { willReadFrequently: true });
+  const FONT2 = z => '500 ' + z + 'px "Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif'; // 細かい画面の文字(なめらかなゴシック)
   const FONT = 'px "DotGothic16","MS Gothic","Osaka-Mono","Hiragino Kaku Gothic ProN",monospace';
+  // 文字: 画面の細かさ(res)に合わせて、その細かさで点を打つ。res は game.js が画面の大きさから決める
+  let tc2 = null, tt2 = null;
   function text(g, str, x, y, col, size) {
-    size = size || 12; col = col || '#f8f0d8'; const key = size + col + str; let o = cache.get(key);
+    size = size || 12; col = col || '#f8f0d8'; const r = (g.canvas && g.canvas.__res) || 1, key = r + '|' + size + col + str; let o = cache.get(key);
     if (!o) {
-      tt.clearRect(0, 0, 320, 24); tt.font = size + FONT; tt.textBaseline = 'top'; tt.fillStyle = col; tt.fillText(str, 1, 2);
-      const w = Math.min(320, Math.ceil(tt.measureText(str).width) + 3), d = tt.getImageData(0, 0, w, Math.min(24, size + 5));
-      for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 105 ? 255 : 0;
-      const c = mk(w, d.height); c.getContext('2d').putImageData(d, 0, 0); o = { c, w: w - 3 }; if (cache.size > 300) cache.clear(); cache.set(key, o);
+      let c, w;
+      if (r === 1) {
+        tt.clearRect(0, 0, 320, 24); tt.font = size + FONT; tt.textBaseline = 'top'; tt.fillStyle = col; tt.fillText(str, 1, 2);
+        w = Math.min(320, Math.ceil(tt.measureText(str).width) + 3); const d = tt.getImageData(0, 0, w, Math.min(24, size + 5));
+        for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 105 ? 255 : 0;
+        c = mk(w, d.height); c.getContext('2d').putImageData(d, 0, 0);
+      } else {
+        if (!tt2 || tc2.width !== Math.ceil(320 * r)) { tc2 = mk(Math.ceil(320 * r), Math.ceil(24 * r)); tt2 = tc2.getContext('2d', { willReadFrequently: true }); }
+        tt2.clearRect(0, 0, tc2.width, tc2.height); tt2.font = FONT2(size * r); tt2.textBaseline = 'top'; tt2.fillStyle = col; tt2.fillText(str, r, 2 * r);
+        w = Math.min(320, Math.ceil(tt2.measureText(str).width / r) + 3); const d = tt2.getImageData(0, 0, Math.ceil(w * r), Math.ceil(Math.min(24, size + 5) * r));
+        for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0;
+        c = mk(d.width, d.height); c.getContext('2d').putImageData(d, 0, 0);
+      }
+      o = { c, w: w - 3, r }; if (cache.size > 400) cache.clear(); cache.set(key, o);
     }
-    g.drawImage(o.c, Math.round(x) - 1, Math.round(y) - 2); return o.w;
+    if (o.r === 1) g.drawImage(o.c, Math.round(x) - 1, Math.round(y) - 2); else g.drawImage(o.c, Math.round(x) - 1, Math.round(y) - 2, o.c.width / o.r, o.c.height / o.r); return o.w;
   }
-  function width(str, size) { tt.font = (size || 12) + FONT; return tt.measureText(str).width; }
-  return { PAL, draw, icon, text, width, sheets, tiles, mk };
+  let hi = false; const setHi = v => { hi = v; };
+  function width(str, size) { tt.font = hi ? FONT2(size || 12) : (size || 12) + FONT; return tt.measureText(str).width; }
+  return { PAL, draw, icon, text, width, setHi, sheets, tiles, mk };
 })();
