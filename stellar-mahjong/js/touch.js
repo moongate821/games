@@ -5,7 +5,7 @@
 (()=>{'use strict';
  const $=s=>document.querySelector(s),KEY='stellar-mahjong-touch-v1';
  const touchDevice=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
- let T={pad:'auto',open:true,left:false};
+ let T={pad:'auto',open:false,left:false};
  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object'){if(['auto','on','off'].includes(d.pad))T.pad=d.pad;if(typeof d.open==='boolean')T.open=d.open;if(typeof d.left==='boolean')T.left=d.left;}}catch{}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T));}catch{}};
  const enabled=()=>T.pad==='on'||(T.pad==='auto'&&touchDevice);

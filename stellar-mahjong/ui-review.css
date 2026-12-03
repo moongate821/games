@@ -1,0 +1,113 @@
+/* 共通操作 */
+/* 1 */ button:focus-visible,summary:focus-visible { outline:2px solid #a6f2e4;outline-offset:3px }
+/* 2 */ a:focus-visible { outline:2px solid #a6f2e4;outline-offset:4px }
+/* 3 */ button:disabled { box-shadow:none }
+/* 4 */ button[aria-pressed=true] { border-style:double;border-width:3px }
+/* 5 */ summary { min-block-size:36px }
+/* 6 */ label select { min-block-size:38px }
+/* 7 */ input[type=range] { accent-color:#83dfcf }
+/* 8 */ input[type=checkbox] { accent-color:#83dfcf }
+/* 9 */ button kbd { margin-inline-start:.35em }
+/* 10 */ :where(button,select,summary,a[href]) { scroll-margin-block:12px }
+/* ロビー */
+/* 11 */ .top-actions { row-gap:6px }
+/* 12 */ #brand span { line-height:1.18 }
+/* 13 */ .hero h1 { line-height:1.32 }
+/* 14 */ .hero p { max-inline-size:46ch }
+/* 15 */ .hero-tags { flex-wrap:wrap }
+/* 16 */ .mode-card { min-width:0;overflow-wrap:anywhere }
+/* 17 */ .mode-card small { line-height:1.6 }
+/* 18 */ .filters { flex-wrap:wrap }
+/* 19 */ .character .name { padding-block-start:7px }
+/* 20 */ .character .persona-tag { color:#c3dddd }
+/* キャラクターと対局設定 */
+/* 21 */ #selected-profile .profile-top { gap:10px }
+/* 22 */ #selected-profile .profile-bio { line-height:1.75 }
+/* 23 */ .persona-axis meter { height:10px }
+/* 24 */ .persona-axis b { font-variant-numeric:tabular-nums }
+/* 25 */ .persona-heading span { margin-block-end:3px }
+/* 26 */ #opponent-preview { flex-wrap:wrap }
+/* 27 */ #opponent-preview small { line-height:1.45 }
+/* 28 */ #mode-note { color:#c7d8dd }
+/* 29 */ #start { min-block-size:46px }
+/* 30 */ #practice { min-block-size:38px }
+/* 麻雀卓 */
+/* 31 */ .match-tools { flex-wrap:wrap }
+/* 32 */ #match-title { font-variant-numeric:tabular-nums }
+/* 33 */ #round-note { line-height:1.45;color:#c3d5df }
+/* 34 */ #center .counts { font-variant-numeric:tabular-nums }
+/* 35 */ #center .dora-label { color:#ebe2c4 }
+/* 36 */ .seat .seat-info { min-width:0 }
+/* 37 */ .seat .score { font-variant-numeric:tabular-nums }
+/* 38 */ .seat.turn { outline:1px solid #a6f2e4;outline-offset:1px }
+/* 39 */ .tile.last-tile { outline-color:#fff2b6 }
+/* 40 */ #turn-status { line-height:1.45 }
+/* 麻雀の操作と表示 */
+/* 41 */ #actions button { min-block-size:36px }
+/* 42 */ #table-actions button { line-height:1.25 }
+/* 43 */ #tile-detail { color:#c1d6df }
+/* 44 */ #hint-status { padding-inline-start:5px }
+/* 45 */ #battle-hud { flex-wrap:wrap }
+/* 46 */ .battle-hud strong { overflow-wrap:anywhere }
+/* 47 */ .battle-buttons button { min-block-size:36px }
+/* 48 */ #log li { padding-block:6px }
+/* 49 */ #partner-card p { line-height:1.65 }
+/* 50 */ .wait-tiles { flex-wrap:wrap;row-gap:5px }
+/* 設定とダイアログ */
+/* 51 */ #modal { overscroll-behavior:contain }
+/* 52 */ #modal-content { overflow-wrap:anywhere }
+/* 53 */ #modal h2 { font-size:clamp(1.2rem,4.8vw,1.7rem) }
+/* 54 */ #modal h3 { line-height:1.35 }
+/* 55 */ #modal .buttons { gap:8px }
+/* 56 */ #modal-close { min-block-size:40px }
+/* 57 */ .setting-row { line-height:1.4;gap:10px }
+/* 58 */ #modal .setting-row select { min-width:0 }
+/* 59 */ #data-note { border-inline-start:2px solid #8bbcaf;padding-inline-start:8px }
+/* 60 */ #fold-data .buttons button { min-block-size:38px }
+/* 大会と物語の一覧 */
+/* 61 */ .campaign-head { flex-wrap:wrap }
+/* 62 */ .campaign-head h1 { overflow-wrap:anywhere }
+/* 63 */ .campaign-actions button { min-block-size:36px }
+/* 64 */ .campaign-sub { line-height:1.6 }
+/* 65 */ .story-total { flex-wrap:wrap }
+/* 66 */ .story-total b { font-variant-numeric:tabular-nums }
+/* 67 */ .story-card { min-width:0;overflow-wrap:anywhere }
+/* 68 */ .story-card-text small { line-height:1.48 }
+/* 69 */ .story-fold summary small { margin-inline-start:6px }
+/* 70 */ #s-only-open { min-width:17px;min-height:17px }
+/* 会話と結果 */
+/* 71 */ .vn-title strong { overflow-wrap:anywhere;text-shadow:0 2px 6px #07141f }
+/* 72 */ .vn-name { font-weight:700 }
+/* 73 */ .vn-text { overflow-wrap:anywhere }
+/* 74 */ .vn-controls button { line-height:1.25 }
+/* 75 */ .vn-controls [data-vn=next] { font-weight:750 }
+/* 76 */ .vn-controls [data-vn=skip] { color:#dce9eb }
+/* 77 */ .vn-log li { border-block-end:1px solid #8eaaa43d }
+/* 78 */ .score-list li { gap:8px }
+/* 79 */ .score-list strong { font-variant-numeric:tabular-nums }
+/* 80 */ .result-points { font-size:clamp(1.7rem,7vw,2.4rem) }
+/* 遊戯室 */
+/* 81 */ .cg-card { min-width:0 }
+/* 82 */ .cg-card p { line-height:1.6 }
+/* 83 */ .cg-card .cg-stats { font-variant-numeric:tabular-nums }
+/* 84 */ .cg-card .cg-more { line-height:1.6 }
+/* 85 */ .cg-card summary { min-block-size:38px }
+/* 86 */ .cg-card button[data-cgame] { min-block-size:42px }
+/* 87 */ .ct-tools { flex-wrap:wrap;row-gap:5px }
+/* 88 */ .ct-msg { line-height:1.48;overflow-wrap:anywhere }
+/* 89 */ .ct-result-card { overscroll-behavior:contain }
+/* 90 */ .bg-cell:focus-visible { outline-offset:-3px;z-index:4 }
+/* スマホ・タッチ */
+
+@media (max-width:700px) {
+  /* 91 */ .topbar { padding-inline-start:max(12px,env(safe-area-inset-left));padding-inline-end:max(12px,env(safe-area-inset-right)) }
+  /* 92 */ .top-actions button { min-block-size:32px }
+  /* 93 */ .match-tools button { min-block-size:32px }
+  /* 94 */ #menu-toggle { min-inline-size:42px;min-block-size:40px }
+  /* 95 */ #modal { max-inline-size:calc(100vw - 18px) }
+  /* 96 */ #modal .setting-row select { font-size:16px }
+  /* 97 */ .vpad button:focus-visible,#vpad button:focus-visible { outline:2px solid #fff0b4;outline-offset:1px }
+  /* 98 */ .vpad-toggle { min-block-size:34px }
+  /* 99 */ .touch-tip { overflow-wrap:anywhere;line-height:1.45 }
+  /* 100 */ footer { padding-inline:12px }
+}

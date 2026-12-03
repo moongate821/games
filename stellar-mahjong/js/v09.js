@@ -22,19 +22,65 @@
   ${row('a11y-quiet','画面を離れたら音楽を止める',chk('a11y-quiet',a.quiet))}
   <p class="fine">キー操作の一覧は <button type="button" class="text-button" id="open-keys">こちら</button>（? キーでも開きます）。</p></details>
   <details class="fold settings-fold" id="fold-data"><summary>データ</summary>
-  <p class="fine">この端末に保存している記録と設定を、ファイルに書き出したり、別の端末で読み込んだりできます。</p>
+  <p class="fine">この端末に保存している記録と設定を、ファイルに書き出したり、別の端末で読み込んだりできます。読み込むと、ファイルに含まれる記録と設定が上書きされます。</p>
   <div class="buttons"><button type="button" id="data-export">書き出す</button><button type="button" id="data-import">読み込む</button><input type="file" id="data-file" accept="application/json,.json" hidden></div>
-  <p class="fine" id="data-note">${storageOK?`いま保存している量：約 ${size()}${(()=>{try{const x=localStorage.getItem('stellar-mahjong-exported');return x?`・最後に書き出した日 ${x.replace(/-/g,'/')}`:'';}catch{return'';}})()}`:'この端末では保存ができない状態です（プライベートブラウズなど）。'}</p></details>`;}
+  <p class="fine" id="data-note" role="status">${storageOK?`いま保存している量：約 ${size()}${(()=>{try{const x=localStorage.getItem('stellar-mahjong-exported');return /^\d{4}-\d{2}-\d{2}$/.test(x||'')?`・最後に書き出した日 ${x.replace(/-/g,'/')}`:'';}catch{return'';}})()}`:'この端末では保存ができない状態です（プライベートブラウズなど）。'}</p></details>`;}
  function size(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('stellar-mahjong'))n+=k.length+(localStorage.getItem(k)||'').length;}}catch{}return n<1024?`${n}文字`:`${(n/1024).toFixed(1)}K文字`;}
  function keys(){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('stellar-mahjong')&&k!=='stellar-mahjong-probe')out[k]=localStorage.getItem(k);}}catch{}return out;}
  function exportData(){const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;const blob=new Blob([JSON.stringify({app:'stellar-mahjong',version:1,saved:d.toISOString(),data:keys()},null,1)],{type:'application/json'});const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=`星結び麻雀_記録_${stamp}.json`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);try{localStorage.setItem('stellar-mahjong-exported',d.toISOString().slice(0,10));}catch{}note(`${Object.keys(keys()).length}件の記録と設定を書き出しました。`);}
  function note(t){const n=$('#data-note');if(n)n.textContent=t;}
+ const importKeys = new Set([
+  'stellar-mahjong-v1', 'stellar-mahjong-astral-v1', 'stellar-mahjong-campaigns-v1',
+  'stellar-mahjong-cards-v1', 'stellar-mahjong-touch-v1', 'stellar-mahjong-table-v1',
+  'stellar-mahjong-a11y-v1', 'stellar-mahjong-lobby-v1'
+ ]);
  function importData(file){
-  if(!file)return;if(file.size>2e6){note('ファイルが大きすぎます（2MBまで）。');return;}
-  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d?.app!=='stellar-mahjong'||!d.data||typeof d.data!=='object')throw 0;
-    const entries=Object.entries(d.data).filter(([k,v])=>/^stellar-mahjong[-a-z0-9]*$/.test(k)&&typeof v==='string'&&v.length<2e6);if(!entries.length)throw 0;
-    entries.forEach(([k,v])=>{JSON.parse(v);});entries.forEach(([k,v])=>localStorage.setItem(k,v));note(`${entries.length}件を読み込みました。画面を読み込み直します…`);setTimeout(()=>location.reload(),900);}
-   catch{note('星結び麻雀の記録ファイルではないか、壊れているため読み込めませんでした。いまの記録はそのままです。');}};r.readAsText(file);
+  if(!file)return;
+  if(file.size>2e6){note('ファイルが大きすぎます（2MBまで）。');return;}
+  const reader=new FileReader();
+  reader.onerror=()=>note('ファイルを開けませんでした。');
+  reader.onload=()=>{
+   let entries;
+   try{
+    const backup=JSON.parse(reader.result);
+    if(backup?.app!=='stellar-mahjong'||backup.version!==1||!backup.data||typeof backup.data!=='object'||Array.isArray(backup.data))throw Error();
+    entries=Object.entries(backup.data).filter(([key])=>importKeys.has(key));
+    if(!entries.length)throw Error();
+    for(const [key,raw] of entries){
+     if(typeof raw!=='string')throw Error();
+     if(key==='stellar-mahjong-table-v1'){
+      if(!['emerald','night','sakura','violet','amber'].includes(raw))throw Error();
+      continue;
+     }
+     const value=JSON.parse(raw);
+     if(!value||typeof value!=='object'||Array.isArray(value))throw Error();
+    }
+   }catch{note('星結び麻雀のバックアップ形式を確認してください。');return;}
+   const written=[];
+   try{
+    const original=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]));
+    try{
+     for(const [key,value] of entries){
+      localStorage.setItem(key,value);
+      written.push(key);
+     }
+    }catch{
+     // Release space before restoring values, including when storage was full.
+     for(const key of written)localStorage.removeItem(key);
+     for(const key of written){
+      if(original.get(key)!==null)localStorage.setItem(key,original.get(key));
+     }
+     note('保存できなかったため、読み込み前の記録に戻しました。');
+     return;
+    }
+   }catch{
+    note(written.length?'保存に失敗し、一部の記録が復元できなかった可能性があります。':'この端末の記録にアクセスできませんでした。');
+    return;
+   }
+   note(`${entries.length}件を読み込みました。画面を読み込み直します…`);
+   setTimeout(()=>location.reload(),900);
+  };
+  reader.readAsText(file);
  }
  function mount(where){
   if(!where||where.querySelector('#fold-a11y'))return;where.insertAdjacentHTML('beforeend',a11yHTML());
