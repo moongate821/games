@@ -15,8 +15,8 @@ window.Campaigns=(()=>{'use strict';
 
  /* ---------- 保存 ---------- */
  let repairNote='';
- function blankStory(){return{cleared:[],current:null,ending:false};}
- function blank(){return{version:VERSION,stories:{classic:{},battle:{}},tournaments:{classic:{run:null,history:[]},battle:{run:null,history:[]}},rewardedIds:[],seen:[],prefs:{instant:false}};}
+ function blankStory(){return{cleared:[],current:null,ending:false,best:{}};}
+ function blank(){return{version:VERSION,stories:{classic:{},battle:{}},tournaments:{classic:{run:null,history:[]},battle:{run:null,history:[]}},rewardedIds:[],seen:[],prefs:{instant:false,auto:false,speed:1,tLength:null}};}
  function cleanResult(r,members){
   if(!r||typeof r!=='object')return null;
   if(!uniqueChars(r.order,4)||!r.order.every(i=>members.includes(i)))return null;
@@ -57,7 +57,8 @@ window.Campaigns=(()=>{'use strict';
    for(const id of STORY_IDS){
     const st=src[id],def=storyById(id);if(!st||typeof st!=='object')continue;
     const ids=def.chapters.map(c=>c.id),cleared=[...new Set(Array.isArray(st.cleared)?st.cleared.filter(x=>ids.includes(x)):[])];
-    d.stories[s][id]={cleared,current:cleanCurrent(st.current,def),ending:st.ending===true&&cleared.length===ids.length};
+    const best={};if(st.best&&typeof st.best==='object')for(const k of ids)if([1,2,3,4].includes(st.best[k]))best[k]=st.best[k];
+    d.stories[s][id]={cleared,current:cleanCurrent(st.current,def),ending:st.ending===true&&cleared.length===ids.length,best};
    }
    const tr=raw.tournaments?.[s];
    if(tr&&typeof tr==='object'){
@@ -68,7 +69,7 @@ window.Campaigns=(()=>{'use strict';
   }
   d.rewardedIds=Array.isArray(raw.rewardedIds)?[...new Set(raw.rewardedIds.filter(x=>isStr(x,120)))].slice(-500):[];
   d.seen=Array.isArray(raw.seen)?[...new Set(raw.seen.filter(x=>isStr(x,80)))].slice(-200):[];
-  d.prefs.instant=raw.prefs?.instant===true;
+  d.prefs.instant=raw.prefs?.instant===true;d.prefs.auto=raw.prefs?.auto===true;d.prefs.speed=[0,1,2].includes(raw.prefs?.speed)?raw.prefs.speed:1;d.prefs.tLength=[0,1].includes(raw.prefs?.tLength)?raw.prefs.tLength:null;
   return d;
  }
  let data=load();
@@ -93,7 +94,7 @@ window.Campaigns=(()=>{'use strict';
   root.querySelector('.campaign-bg').style.backgroundImage=`url('${bgUrl(bg)}')`;window.scrollTo(0,0);
  }
  function hide(){view=null;root.hidden=true;document.body.classList.remove('campaign-open');delete document.body.dataset.campaign;closeScene();}
- function toLobby(){hide();$('#lobby').hidden=false;window.scrollTo(0,0);}
+ function toLobby(){hide();$('#lobby').hidden=false;window.scrollTo(0,0);document.title='星結び麻雀 — 十五人と、星の卓へ。';}
  const body=()=>root.querySelector('.campaign-body');
  const P=(i,cls='')=>M().portrait(i,cls);
  function styleTabs(current,attr){return`<div class="campaign-tabs" role="group" aria-label="対局モード">${STYLES.map(s=>`<button ${attr}="${s}" class="${s===current?'active':''}" aria-pressed="${s===current}">${styleName(s)}</button>`).join('')}</div>`;}
@@ -112,7 +113,7 @@ window.Campaigns=(()=>{'use strict';
  }
 
  /* ---------- 大会 ---------- */
- let tStyle=STYLES.includes($('#play-style')?.value)?$('#play-style').value:'classic',tLength=T.defaultMatchLength||0;
+ let tStyle=STYLES.includes($('#play-style')?.value)?$('#play-style').value:'classic',tLength=data.prefs.tLength??(T.defaultMatchLength||0);
  const tState=()=>data.tournaments[tStyle];
  function finalCast(run){const me=run.tables[0][0],a=run.semi.A.order.slice(0,2),b=run.semi.B.order.slice(0,2);return[me,...a.filter(i=>i!==me),...b];}
  function newRunId(){return't-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);}
@@ -131,30 +132,32 @@ window.Campaigns=(()=>{'use strict';
  function pushHistory(run,place){const h=data.tournaments[run.style].history;if(!h.some(x=>x.runId===run.runId))h.push({runId:run.runId,place,length:run.length});data.tournaments[run.style].history=h.slice(-10);}
  function openTournament(style){
   if(STYLES.includes(style))tStyle=style;const run=tState().run;if(run)tLength=run.length;
-  show('tournament','bg.tournament.hall');
+  show('tournament','bg.tournament.hall');document.title='流星祭杯 — 星結び麻雀';
   if(run&&run.semi.A&&!run.semi.B){body().innerHTML='<div class="campaign-panel"><h2>もう一方の卓を打っています…</h2></div>';setTimeout(()=>{ensureOtherTable(run);renderTournament();},30);return;}
   renderTournament();
  }
- function resultRows(res,highlight){return res.order.map((c,i)=>`<li class="${c===highlight?'is-me':''}${i<T.qualifyPerTable?' qualified':''}">${P(c)}<span>${i+1}位 · ${esc(C[c].name)}</span><strong>${res.points[i].toLocaleString()}点</strong></li>`).join('');}
+ function resultRows(res,highlight,final=false){return res.order.map((c,i)=>`<li class="${c===highlight?'is-me':''}${i<T.qualifyPerTable&&!final?' qualified':''}">${P(c)}<span>${i+1}位 · ${esc(C[c].name)}${c===highlight?'<em class="me-tag">あなた</em>':''}${i<T.qualifyPerTable&&!final?'<em class="go-tag">決勝へ</em>':''}</span><strong>${res.points[i].toLocaleString()}点${i?`<small class="gap">1位と ${(res.points[0]-res.points[i]).toLocaleString()}</small>`:''}</strong></li>`).join('');}
  function tableCard(title,members,res,me,note=''){
-  return`<section class="bracket-table"><h3>${title}</h3>${res?`<ol class="bracket-result">${resultRows(res,me)}</ol>`:`<ul class="bracket-members">${members.map(c=>`<li class="${c===me?'is-me':''}">${P(c)}<span>${esc(C[c].name)}${c===me?'（あなた）':''}</span></li>`).join('')}</ul>`}${note?`<p class="fine">${note}</p>`:''}</section>`;
+  return`<section class="bracket-table"><h3>${title}</h3>${res?`<ol class="bracket-result">${resultRows(res,me,title==='決勝')}</ol>`:`<ul class="bracket-members">${members.map(c=>`<li class="${c===me?'is-me':''}">${P(c)}<span>${esc(C[c].name)}${c===me?'（あなた）':''}</span></li>`).join('')}</ul>`}${note?`<p class="fine">${note}</p>`:''}</section>`;
  }
  function renderTournament(){
   const st=tState(),run=st.run,me=run?run.tables[0][0]:M().selected;
   let html=`<div class="campaign-head"><div><span class="eyebrow">METEOR FESTIVAL CUP</span><h1>流星祭杯</h1></div><button data-go="lobby" class="quiet">ロビーへ</button></div>${notice()}`;
   if(!run){
-   const wins=st.history.filter(h=>h.place===1).length;
+   const wins=st.history.filter(h=>h.place===1).length,places=st.history.map(h=>h.place).filter(Boolean),bestPlace=places.length?Math.min(...places):null;
+   const past=st.history.slice().reverse().map(h=>`<li class="pl-${h.place||'out'}">${h.place?h.place+'位':'準決勝敗退'}<small>${lengthName(h.length)}</small></li>`).join('');
    html+=`<div class="campaign-panel tournament-setup">${styleTabs(tStyle,'data-tstyle')}
-    <div class="setup-me">${P(me)}<div><small>出場キャラクター（ロビーで選択中）</small><h2>${esc(C[me].name)}</h2><p>${esc(C[me].title)}</p></div></div>
-    <label>大会の長さ<select id="t-length"><option value="0">一局戦 — 短い大会</option><option value="1">東風戦 — 標準大会</option></select></label>
+    <div class="setup-me">${P(me)}<div><small>出場キャラクター（ロビーで選択中）</small><h2>${esc(C[me].name)}</h2><p>${esc(C[me].title)}</p><button type="button" class="text-button" id="t-change">キャラクターを選び直す（ロビーへ）</button></div></div>
+    <label>大会の長さ<select id="t-length"><option value="0">一局戦（短い・約10分）</option><option value="1">東風戦（標準・約45分）</option></select></label>
     <details class="fold rule-fold"><summary>大会のしくみと報酬</summary><p>15人からあなた以外の７人を重複なしで選び、４人卓２つで準決勝。各卓の上位２人が４人の決勝へ進みます。もう一方の卓のCPU４人も、同じルールと性格AIで最後まで打ちます。</p>
     <p class="fine">大会ボーナス：優勝${T.placementBonus[0]}pt・準優勝${T.placementBonus[1]}pt・決勝３位${T.placementBonus[2]}pt・決勝４位${T.placementBonus[3]}pt。各対局の通常報酬とは別に、大会ごとに一度だけ付与します。準決勝敗退の追加ボーナスはありません。CPU卓の結果はあなたの戦績・ポイントに入りません。</p></details>
     <button id="t-create" class="primary">参加者を決める <span>✧</span></button>
-    <p class="fine">これまで：${st.history.length}大会・優勝${wins}回（${styleName(tStyle)}）</p></div>`;
+    <p class="fine">これまで：${st.history.length}大会・優勝${wins}回${bestPlace?`・最高${bestPlace}位`:''}（${styleName(tStyle)}）</p>${past?`<details class="fold"><summary>最近の大会（新しい順）</summary><ol class="t-past">${past}</ol></details>`:''}</div>`;
    body().innerHTML=html;$('#t-length').value=String(tLength);bindTournament();return;
   }
   const stageText={semi:'準決勝',final:'決勝',out:'準決勝で敗退',done:'大会終了'}[run.stage];
-  html+=`<p class="campaign-sub">${styleName(run.style)} · ${lengthName(run.length)} · ${stageText}</p><!--result--><div class="bracket">
+  const stepAt={semi:0,final:1,out:2,done:2}[run.stage];
+  html+=`<p class="campaign-sub">${styleName(run.style)} · ${lengthName(run.length)} · ${stageText}</p><ol class="t-steps" aria-label="大会の進み具合">${['準決勝','決勝','結果'].map((x,i)=>`<li class="${i<stepAt?'done':i===stepAt?'now':''}">${x}</li>`).join('')}</ol><!--result--><div class="bracket">
    <div class="bracket-semis">${tableCard('準決勝 Ａ卓',run.tables[0],run.semi.A,me,run.semi.A?'':'あなたが打つ卓')}${tableCard('準決勝 Ｂ卓',run.tables[1],run.semi.B,me,run.semi.B?'CPU４人が同じエンジンで打った結果':'あなたの対局の後に打ちます')}</div>
    <div class="bracket-final">${run.final?tableCard('決勝',null,run.final,me):run.semi.A&&run.semi.B&&run.stage!=='out'?tableCard('決勝',finalCast(run),null,me,'25000点に戻して開始'):`<section class="bracket-table pending"><h3>決勝</h3><p>準決勝の各卓上位２人、計４人</p></section>`}</div></div>`;
   if(run.stage==='semi')html+=`<div class="campaign-actions"><button id="t-play" class="primary">準決勝を打つ</button><button id="t-abandon">この大会をやめる</button></div><p class="fine">対局中に閉じた場合は、その対局の開始前からやり直します（局の途中からは再開しません）。</p>`;
@@ -164,15 +167,16 @@ window.Campaigns=(()=>{'use strict';
   if(run.stage==='done'){
    const place=run.final.order.indexOf(me)+1,champ=run.final.order[0];
    result=`<div class="campaign-panel result-panel ${place===1?'champion':''}">${place===1?'<div class="star-burst" aria-hidden="true">'+'<i></i>'.repeat(12)+'</div>':''}<div class="podium">${P(champ,'champion-portrait')}<div><span class="eyebrow">CHAMPION</span><h2>${place===1?'優勝！ ':''}${esc(C[champ].name)}</h2><p>${esc(C[champ].win)}</p></div></div>
-    <p>あなたは決勝 <strong>${place}位</strong>。</p><div class="reward-banner">✦ 大会ボーナス +${run.bonus} pt <small>対局ごとの通常報酬とは別</small></div>
-    <div class="campaign-actions"><button id="t-new" class="primary">新しい大会へ</button><button data-go="lobby">ロビーへ</button></div></div>`;
+    <p>あなたは決勝 <strong>${place}位</strong>（${run.final.points[place-1].toLocaleString()}点）。</p><div class="reward-banner">✦ 大会ボーナス +${run.bonus} pt <small>対局ごとの通常報酬とは別</small></div>
+    <div class="campaign-actions"><button id="t-new" class="primary">新しい大会へ</button><button id="t-retry">同じ顔ぶれでもう一度</button><button data-go="lobby">ロビーへ</button></div></div>`;
   }
   body().innerHTML=html.replace('<!--result-->',result);bindTournament();
   if(run.stage==='done'){const champ=run.final.order[0];root.querySelectorAll('.champion-portrait').forEach(n=>{n.dataset.reaction='win';});if(champ===me)Sound.sfx?.('zimo');}
  }
  function bindTournament(){
   root.querySelectorAll('[data-tstyle]').forEach(b=>b.onclick=()=>{tStyle=b.dataset.tstyle;renderTournament();});
-  const L=$('#t-length');if(L)L.onchange=()=>{tLength=+L.value;};
+  const L=$('#t-length');if(L)L.onchange=()=>{tLength=+L.value;data.prefs.tLength=tLength;save();};
+  const ch=$('#t-change');if(ch)ch.onclick=()=>{toLobby();setTimeout(()=>document.querySelector('#roster .character.selected,#roster [data-char]')?.focus(),50);};
   const create=$('#t-create');if(create)create.onclick=()=>{tState().run=createRun(M().selected);save();renderTournament();};
   const go=$('#t-play');if(go)go.onclick=()=>{go.disabled=true;playTournament();};
   const retry=$('#t-retry');if(retry)retry.onclick=()=>{const old=tState().run;tLength=old.length;tState().run=createRun(old.entrants[0],old.entrants);save();renderTournament();};
@@ -205,21 +209,27 @@ window.Campaigns=(()=>{'use strict';
  let scene=null;
  const vn=document.createElement('div');vn.id='vn';vn.className='vn';vn.hidden=true;vn.setAttribute('role','dialog');vn.setAttribute('aria-modal','true');vn.setAttribute('aria-label','会話');
  vn.innerHTML=`<div class="vn-bg"></div><div class="vn-title"><small></small><strong></strong></div><div class="vn-stage"><div class="vn-actor left"></div><div class="vn-actor right"></div></div>
-  <div class="vn-panel"><div class="vn-name"></div><p class="vn-text" aria-live="polite"></p><div class="vn-controls"><button data-vn="log">読み返し</button><button data-vn="instant" aria-pressed="false">全文表示</button><button data-vn="skip">既読スキップ</button><button data-vn="next" class="primary">次へ ▸</button></div></div>`;
+  <div class="vn-panel"><div class="vn-name"></div><p class="vn-text" aria-live="polite"></p><span class="vn-more" aria-hidden="true">▼</span><div class="vn-progress" aria-hidden="true"><i></i></div><div class="vn-controls"><span class="vn-count"></span><button data-vn="back" title="ひとつ前のせりふへ（←キー）">◂ 戻る</button><button data-vn="log" title="Lキー">読み返し</button><button data-vn="hide" title="文字の欄を隠して背景を見る（Hキー）">隠す</button><button data-vn="speed" title="文字の出る速さ">文字：ふつう</button><button data-vn="instant" aria-pressed="false">全文表示</button><button data-vn="auto" aria-pressed="false" title="自動で進む（Aキー）">オート</button><button data-vn="skip" title="Sキー">既読スキップ</button><button data-vn="next" class="primary">次へ ▸</button></div></div>`;
  document.body.append(vn);
  const reduce=()=>M().cfg.drama===0||Lounge.reducedMotion;
  function playScene({key,lines,bg,title,subtitle,startLine=0,joy=false,protagonist=0,onLine,onDone}){
   closeScene();const valid=lines.filter(l=>isChar(idx(l.speaker)));
   scene={key,protagonist,lines:valid,i:Math.min(startLine,Math.max(0,valid.length-1)),typing:0,shown:false,done:false,joy,onLine,onDone,read:data.seen.includes(key),left:null,right:null,revealTimer:0};
   vn.hidden=false;document.body.classList.add('campaign-open','vn-open');vn.querySelector('.vn-bg').style.backgroundImage=`url('${bgUrl(bg)}')`;
-  vn.querySelector('.vn-title small').textContent=subtitle||'';vn.querySelector('.vn-title strong').textContent=title||'';
-  vn.querySelector('[data-vn="skip"]').disabled=!scene.read;syncInstant();
+  vn.querySelector('.vn-title small').textContent=(subtitle||'')+(scene.read?'　・既読':'');vn.querySelector('.vn-title strong').textContent=title||'';document.title=(title||'物語')+' — 星結び麻雀';vn.classList.remove('ui-hidden');
+  const sk=vn.querySelector('[data-vn="skip"]');sk.disabled=!scene.read;sk.title=scene.read?'Sキー':'はじめて読む場面は飛ばせません';syncInstant();
   vn.classList.add('revealing');vn.querySelector('.vn-actor.left').innerHTML='';vn.querySelector('.vn-actor.right').innerHTML='';
   const begin=()=>{if(!scene||!vn.classList.contains('revealing'))return;vn.classList.remove('revealing');showLine();};
   scene.revealTimer=setTimeout(begin,reduce()?250:1100);scene.begin=begin;
   if(!valid.length)finishScene();
  }
- function syncInstant(){const b=vn.querySelector('[data-vn="instant"]');b.setAttribute('aria-pressed',String(data.prefs.instant));b.classList.toggle('active',data.prefs.instant);}
+ function syncInstant(){const b=vn.querySelector('[data-vn="instant"]');b.setAttribute('aria-pressed',String(data.prefs.instant));b.classList.toggle('active',data.prefs.instant);
+  const a=vn.querySelector('[data-vn="auto"]');a.setAttribute('aria-pressed',String(data.prefs.auto));a.classList.toggle('active',data.prefs.auto);vn.classList.toggle('auto-on',data.prefs.auto);
+  vn.querySelector('[data-vn="speed"]').textContent='文字：'+['ゆっくり','ふつう','はやい'][data.prefs.speed];}
+ const SPEED=[48,28,12];
+ function autoWait(){if(!scene)return;clearTimeout(scene.autoTimer);if(!data.prefs.auto||!scene.shown||scene.done)return;const l=scene.lines[scene.i];scene.autoTimer=setTimeout(()=>{if(scene&&data.prefs.auto&&scene.shown&&!$('#modal').open&&!vn.classList.contains('ui-hidden'))next();else autoWait();},1400+l.text.length*55);}
+ function lineShown(){if(!scene)return;scene.shown=true;vn.classList.add('line-done');autoWait();}
+ function back(){if(!scene||scene.done||vn.classList.contains('revealing')||scene.i===0)return;scene.i--;showLine();}
  function setActor(side,c){const slot=vn.querySelector('.vn-actor.'+side);if(scene[side]!==c){scene[side]=c;slot.innerHTML=c==null?'':P(c,'vn-portrait');}}
  function showLine(){
   if(!scene)return;const l=scene.lines[scene.i],c=idx(l.speaker);
@@ -227,27 +237,36 @@ window.Campaigns=(()=>{'use strict';
   vn.querySelectorAll('.vn-actor').forEach(slot=>{const p=slot.querySelector('.portrait');const speaking=p&&+p.dataset.actor===c;slot.classList.toggle('speaking',!!speaking);slot.classList.remove('talk');if(p){if(speaking&&scene.joy)p.dataset.reaction='win';else delete p.dataset.reaction;}});
   const slot=[...vn.querySelectorAll('.vn-actor')].find(s=>s.classList.contains('speaking'));if(slot){void slot.offsetWidth;slot.classList.add('talk');}
   vn.querySelector('.vn-name').textContent=C[c].name;vn.querySelector('.vn-name').style.setProperty('--name-color',C[c].color);
-  const text=vn.querySelector('.vn-text');clearInterval(scene.typing);
-  if(data.prefs.instant||reduce()){text.textContent=l.text;scene.shown=true;}
-  else{let n=0;scene.shown=false;text.textContent='';scene.typing=setInterval(()=>{n+=1;text.textContent=l.text.slice(0,n);if(n>=l.text.length){clearInterval(scene.typing);scene.shown=true;}},28);}
+  const text=vn.querySelector('.vn-text');clearInterval(scene.typing);clearTimeout(scene.autoTimer);vn.classList.remove('line-done');
+  vn.querySelector('.vn-count').textContent=`${scene.i+1} / ${scene.lines.length}`;vn.querySelector('.vn-progress i').style.width=`${(scene.i+1)/scene.lines.length*100}%`;vn.querySelector('[data-vn="back"]').disabled=scene.i===0;
+  if(data.prefs.instant||reduce()){text.textContent=l.text;lineShown();}
+  else{let n=0;scene.shown=false;text.textContent='';scene.typing=setInterval(()=>{n+=1;text.textContent=l.text.slice(0,n);if(n>=l.text.length){clearInterval(scene.typing);lineShown();}},SPEED[data.prefs.speed]);}
   scene.onLine?.(scene.i);
  }
  function next(){
   if(!scene||scene.done)return;
   if(vn.classList.contains('revealing')){clearTimeout(scene.revealTimer);scene.begin();return;}
-  if(!scene.shown){clearInterval(scene.typing);vn.querySelector('.vn-text').textContent=scene.lines[scene.i].text;scene.shown=true;return;}
+  if(vn.classList.contains('ui-hidden')){vn.classList.remove('ui-hidden');return;}
+  if(!scene.shown){clearInterval(scene.typing);vn.querySelector('.vn-text').textContent=scene.lines[scene.i].text;lineShown();return;}
   if(scene.i<scene.lines.length-1){scene.i++;showLine();Sound.sfx?.('select');}else finishScene();
  }
  function finishScene(){
-  if(!scene||scene.done)return;scene.done=true;clearInterval(scene.typing);clearTimeout(scene.revealTimer);
+  if(!scene||scene.done)return;scene.done=true;clearInterval(scene.typing);clearTimeout(scene.revealTimer);clearTimeout(scene.autoTimer);
   if(!data.seen.includes(scene.key)){data.seen.push(scene.key);data.seen=data.seen.slice(-200);}save();
   const done=scene.onDone;closeScene();done?.();
  }
- function closeScene(){if(scene){clearInterval(scene.typing);clearTimeout(scene.revealTimer);}scene=null;vn.hidden=true;vn.classList.remove('revealing');document.body.classList.remove('vn-open');if(root.hidden)document.body.classList.remove('campaign-open');}
- function backlog(){if(!scene)return;const upto=scene.lines.slice(0,scene.i+1);M().modal('<h2>読み返し</h2><ol class="vn-log">'+upto.map(l=>`<li><strong style="color:${C[idx(l.speaker)].color}">${esc(C[idx(l.speaker)].name)}</strong><p>${esc(l.text)}</p></li>`).join('')+'</ol>');}
+ function closeScene(){if(scene){clearInterval(scene.typing);clearTimeout(scene.revealTimer);clearTimeout(scene.autoTimer);}vn.classList.remove('ui-hidden','line-done');scene=null;vn.hidden=true;vn.classList.remove('revealing');document.body.classList.remove('vn-open');if(root.hidden)document.body.classList.remove('campaign-open');}
+ function backlog(){if(!scene)return;const upto=scene.lines.slice(0,scene.i+1);M().modal('<h2>読み返し</h2><ol class="vn-log">'+upto.map((l,i)=>`<li class="${i===scene.i?'now':''}"><strong style="color:${C[idx(l.speaker)].color}">${esc(C[idx(l.speaker)].name)}</strong><p>${esc(l.text)}</p></li>`).join('')+'</ol>');const lg=$('#modal .vn-log');if(lg){const last=lg.lastElementChild;last?.scrollIntoView({block:'end'});}}
  vn.addEventListener('click',e=>{const b=e.target.closest('[data-vn]');if(!b){if(e.target.closest('.vn-panel,.vn-stage,.vn-bg,.vn-title'))next();return;}
-  const k=b.dataset.vn;if(k==='next')next();if(k==='log')backlog();if(k==='skip'&&scene?.read)finishScene();if(k==='instant'){data.prefs.instant=!data.prefs.instant;save();syncInstant();if(scene&&!scene.shown&&data.prefs.instant)next();}});
- document.addEventListener('keydown',e=>{if(!scene||vn.hidden||$('#modal').open)return;if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();if(!e.repeat)next();}},true);
+  const k=b.dataset.vn;if(k==='next')next();if(k==='log')backlog();if(k==='skip'&&scene?.read)finishScene();if(k==='instant'){data.prefs.instant=!data.prefs.instant;save();syncInstant();if(scene&&!scene.shown&&data.prefs.instant)next();}
+  if(k==='back')back();if(k==='hide')vn.classList.add('ui-hidden');if(k==='auto')toggleAuto();if(k==='speed'){data.prefs.speed=(data.prefs.speed+1)%3;save();syncInstant();}});
+ function toggleAuto(){data.prefs.auto=!data.prefs.auto;save();syncInstant();if(scene){if(data.prefs.auto)autoWait();else clearTimeout(scene.autoTimer);}}
+ vn.addEventListener('wheel',e=>{if(scene&&e.deltaY<0&&!$('#modal').open){e.preventDefault();backlog();}},{passive:false});
+ document.addEventListener('keydown',e=>{if(!scene||vn.hidden||$('#modal').open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(vn.classList.contains('ui-hidden')&&!['shift','?'].includes(k)){e.preventDefault();e.stopPropagation();vn.classList.remove('ui-hidden');return;}
+  if(['Enter',' ','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();e.stopPropagation();if(!e.repeat)next();return;}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();e.stopPropagation();if(!e.repeat)back();return;}
+  const act={l:backlog,a:toggleAuto,h:()=>vn.classList.add('ui-hidden'),s:()=>{if(scene.read)finishScene();}}[k];if(act&&!e.repeat){e.preventDefault();e.stopPropagation();act();}},true);
 
  /* ---------- 物語（メイン＋15人の個別ストーリー） ---------- */
  let sStyle=STYLES.includes($('#play-style')?.value)?$('#play-style').value:'classic',sId=null;
@@ -264,36 +283,43 @@ window.Campaigns=(()=>{'use strict';
  function openStory(style,id=sId){if(STYLES.includes(style))sStyle=style;sId=STORY_IDS.includes(id)?id:null;show('story','bg.lounge.night');if(sId)renderStory();else renderStoryPicker();}
  function storyCard(d){
   const st=data.stories[sStyle][d.id],n=st?st.cleared.length:0,total=d.chapters.length,p=idx(d.protagonist);
-  return`<button class="story-card ${d.kind==='main'?'main':''} ${n===total?'complete':''}" data-story="${d.id}">${P(p)}<span class="story-card-text"><small>${d.kind==='main'?'メイン物語':esc(C[p].name)+'の物語'}</small><strong>${esc(d.title)}</strong><span class="story-progress"><i style="width:${n/total*100}%"></i></span><small>${n}/${total}章${st?.current?' ・続きあり':''}${st?.ending?' ・エンディング済み':''}</small></span></button>`;
+  return`<button class="story-card ${d.kind==='main'?'main':''} ${n===total?'complete':''} ${p===M().selected&&d.kind!=='main'?'is-selected':''}" data-story="${d.id}" aria-label="${esc(d.title)}（${n}/${total}章${n===total?'・完結':''}）">${P(p)}<span class="story-card-text"><small>${d.kind==='main'?'メイン物語':esc(C[p].name)+'の物語'}</small><strong>${esc(d.title)}</strong><span class="story-progress"><i style="width:${n/total*100}%"></i></span><small>${n}/${total}章${st?.current?' ・続きあり':''}${st?.ending?' ・エンディング済み':''}</small></span></button>`;
  }
- const groupOpen={};
+ const groupOpen={};let onlyOpen=false;
  function renderStoryPicker(){
   const main=STORIES.filter(d=>d.kind==='main'),solo=STORIES.filter(d=>d.kind!=='main');
-  const groups=[0,1,2].map(g=>solo.filter(d=>C[idx(d.protagonist)].group===g));
+  const groups=[0,1,2].map(g=>solo.filter(d=>C[idx(d.protagonist)].group===g));document.title='物語 — 星結び麻雀';
+  const all=STORIES.map(d=>data.stories[sStyle][d.id]),done=STORIES.filter((d,i)=>all[i]&&all[i].cleared.length===d.chapters.length).length,chDone=all.reduce((n,st)=>n+(st?st.cleared.length:0),0),chAll=STORIES.reduce((n,d)=>n+d.chapters.length,0);
+  const cont=STORIES.filter((d,i)=>all[i]?.current);
   body().innerHTML=`<div class="campaign-head"><div><span class="eyebrow">STORY</span><h1>物語</h1></div><button data-go="lobby" class="quiet">ロビーへ</button></div>${notice()}
-   ${styleTabs(sStyle,'data-sstyle')}<p class="fine">どの物語も最初から遊べます。クラシックと星術バトルの進行は別々に保存し、章の初回クリア報酬はモードごとに一度だけです。</p>
+   ${styleTabs(sStyle,'data-sstyle')}<div class="story-total"><span>完結 <b>${done}</b>/${STORIES.length}話</span><span>クリアした章 <b>${chDone}</b>/${chAll}</span><span class="story-progress"><i style="width:${chDone/chAll*100}%"></i></span></div>
+   ${cont.length?`<h2 class="story-group">続きがある物語</h2><div class="story-grid cont-grid">${cont.map(d=>storyCard(d).replace('data-story=','data-story-cont=')).join('')}</div>`:''}<label class="only-open"><input type="checkbox" id="s-only-open" ${onlyOpen?'checked':''}> 完結していない物語だけ表示</label><p class="fine">どの物語も最初から遊べます。クラシックと星術バトルの進行は別々に保存し、章の初回クリア報酬はモードごとに一度だけです。</p>
    <h2 class="story-group">メイン物語</h2><div class="story-grid main-grid">${main.map(storyCard).join('')}</div>
    ${groups.map((g,i)=>{const done=g.filter(d=>{const st=data.stories[sStyle][d.id];return st&&st.cleared.length===d.chapters.length;}).length;const open=i in groupOpen?groupOpen[i]:g.some(d=>idx(d.protagonist)===M().selected);return`<details class="fold story-fold" data-group="${i}" ${open?'open':''}><summary><span class="story-group">${['女の子','どうぶつ','異世界の仲間'][i]}の物語</span><small>${done}/${g.length}話 完結</small></summary><div class="story-grid">${g.map(storyCard).join('')}</div></details>`;}).join('')}`;
   root.querySelectorAll('.story-fold').forEach(d=>d.ontoggle=()=>{groupOpen[d.dataset.group]=d.open;});
+  const oo=$('#s-only-open');oo.onchange=()=>{onlyOpen=oo.checked;renderStoryPicker();};root.querySelector('.campaign-body').classList.toggle('only-open-on',onlyOpen);
   root.querySelectorAll('[data-sstyle]').forEach(b=>b.onclick=()=>{sStyle=b.dataset.sstyle;renderStoryPicker();});
   root.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{sId=b.dataset.story;renderStory();});
+  root.querySelectorAll('[data-story-cont]').forEach(b=>b.onclick=()=>{sId=b.dataset.storyCont;renderStory();});
   root.querySelectorAll('[data-go="lobby"]').forEach(b=>b.onclick=toLobby);
  }
  function where(cur){const ch=chapter(cur.chapterId),n=chapterNo(cur.chapterId);
   return{intro:`第${n}章「${ch.title}」の始まりの会話 ${cur.line+1}/${ch.intro.length}から`,match:`第${n}章の対局：開始前から（局の途中からは再開しません）`,clear:`第${n}章の勝利後の会話 ${cur.line+1}/${ch.clear.length}から`,retry:`第${n}章の再挑戦前の会話から`,ending:`エンディング ${cur.line+1}/${def().ending.length}から`}[cur.phase];}
  function renderStory(){
   const d=def(),st=story(),cur=st.current,me=hero();
-  show('story','bg.lounge.night');
-  let html=`<div class="campaign-head"><div><span class="eyebrow">${d.kind==='main'?'MAIN STORY':'CHARACTER STORY'}</span><h1>${esc(d.title)}</h1></div><div class="campaign-actions head-actions"><button id="s-picker" class="quiet">物語の一覧</button><button data-go="lobby" class="quiet">ロビーへ</button></div></div>${notice()}
+  show('story','bg.lounge.night');document.title=d.title+' — 星結び麻雀';
+  const nextIdx=chapters().findIndex((c,i)=>unlocked(i)&&!st.cleared.includes(c.id));
+  let html=`<div class="campaign-head"><div><span class="eyebrow">${d.kind==='main'?'MAIN STORY':'CHARACTER STORY'}</span><h1>${esc(d.title)}</h1><div class="story-progress head-progress" title="${st.cleared.length}/${chapters().length}章"><i style="width:${st.cleared.length/chapters().length*100}%"></i></div></div><div class="campaign-actions head-actions"><button id="s-picker" class="quiet">物語の一覧</button><button data-go="lobby" class="quiet">ロビーへ</button></div></div>${notice()}
    <div class="story-hero">${P(me)}<p class="campaign-sub">主人公：${esc(C[me].name)}（${esc(C[me].title)}）。${d.kind==='main'?'メイン物語の主人公は固定です。':'この物語では'+esc(C[me].name)+'として打ちます。'}フリー対局と大会では好きな15人を選べます。</p></div>${styleTabs(sStyle,'data-sstyle')}
    <p class="fine">クラシックと星術バトルの進行は別々に保存します。章の初回クリア報酬は、モードごとに一度だけです。</p>`;
   if(cur)html+=`<div class="campaign-panel resume"><div><span class="eyebrow">CONTINUE</span><p>${where(cur)}</p></div><button id="s-resume" class="primary">続きから</button></div>`;
   html+='<ol class="chapter-list">'+chapters().map((ch,i)=>{const open=unlocked(i),clear=st.cleared.includes(ch.id),got=rewarded(rewardId(ch));
-   return`<li class="chapter ${open?'':'locked'} ${clear?'cleared':''}"><div class="chapter-no">第${i+1}章</div><div class="chapter-main"><h3>${esc(ch.title)}</h3><div class="chapter-cast">${ch.opponents.map(id=>P(idx(id))).join('')}</div><p class="fine">目標：${goalText(ch)} ・ 初回クリア ${ch.firstClearPoints}pt${got?'（受取済み）':''}</p></div><div class="chapter-state">${clear?'<span class="pill">クリア</span>':''}<button data-chapter="${ch.id}" ${open?'':'disabled'}>${open?(clear?'もう一度':'はじめる'):'未解放'}</button></div></li>`;}).join('')+'</ol>';
+   return`<li class="chapter ${open?'':'locked'} ${clear?'cleared':''} ${i===nextIdx&&!cur?'next-up':''}"><div class="chapter-no">第${i+1}章</div><div class="chapter-main"><h3>${esc(ch.title)}</h3><div class="chapter-cast">${ch.opponents.map(id=>P(idx(id))).join('')}</div><p class="fine">目標：${goalText(ch)} ・ ${lengthName(ch.matchLengthDefault||0)} ・ 初回クリア ${ch.firstClearPoints}pt${got?'（受取済み）':''}${open?'':' ・ 前の章をクリアすると解放'}</p></div><div class="chapter-state">${clear?'<span class="pill">クリア</span>':''}${st.best?.[ch.id]?`<small class="ch-best">最高 ${st.best[ch.id]}位</small>`:''}${i===nextIdx&&!cur?'<span class="pill next-pill">次はここ</span>':''}<button data-chapter="${ch.id}" ${open?'':'disabled'}>${open?(clear?'もう一度':'はじめる'):'未解放'}</button>${clear?`<button class="text-button" data-replay="${ch.id}">会話だけ見る</button>`:''}</div></li>`;}).join('')+'</ol>';
   if(st.cleared.length===chapters().length)html+=`<div class="campaign-actions"><button id="s-ending">エンディングを見る</button></div>`;
   body().innerHTML=html;
   root.querySelectorAll('[data-sstyle]').forEach(b=>b.onclick=()=>{sStyle=b.dataset.sstyle;renderStory();});
   root.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>{const i=chapterIds().indexOf(b.dataset.chapter);if(unlocked(i))startChapter(chapters()[i]);});
+  root.querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{const ch=chapter(b.dataset.replay);if(!ch||scene||busy||M().active)return;playScene({...sceneBase(),key:`${sStyle}:${ch.id}:intro`,lines:ch.intro,bg:ch.background,subtitle:head(ch)+'（読み返し）',title:ch.title,onDone:()=>renderStory()});});
   root.querySelectorAll('[data-go="lobby"]').forEach(b=>b.onclick=toLobby);
   $('#s-picker').onclick=()=>openStory(sStyle,null);
   const r=$('#s-resume');if(r)r.onclick=resume;const e=$('#s-ending');if(e)e.onclick=()=>playEnding(0);
@@ -315,7 +341,7 @@ window.Campaigns=(()=>{'use strict';
  function storyDone(paipu,ctx){
   const d=storyById(ctx.storyId),st=d&&data.stories[ctx.style]?.[ctx.storyId],cur=st?.current,ch=d?.chapters.find(c=>c.id===ctx.chapterId);
   if(!ch||!cur||cur.phase!=='match'||cur.chapterId!==ctx.chapterId||cur.token!==ctx.token){openStory(ctx.style,ctx.storyId);return;}
-  sStyle=ctx.style;sId=ctx.storyId;const rank=paipu.rank[0];
+  sStyle=ctx.style;sId=ctx.storyId;const rank=paipu.rank[0];if(!st.best)st.best={};if([1,2,3,4].includes(rank)&&(!st.best[ch.id]||rank<st.best[ch.id]))st.best[ch.id]=rank;
   if(rank<=ch.maxRank){
    if(!st.cleared.includes(ch.id))st.cleared.push(ch.id);const got=reward(rewardId(ch),ch.firstClearPoints);
    st.current={chapterId:ch.id,phase:'clear',line:0,rank,got};save();show('story',ch.background);playClear(ch,0);
@@ -327,12 +353,12 @@ window.Campaigns=(()=>{'use strict';
   const i=chapterIds().indexOf(ch.id),last=i===chapters().length-1;
   if(last){setCurrent({chapterId:ch.id,phase:'ending',line:0,rank:null});playEnding(0);return;}
   setCurrent(null);show('story',ch.background);
-  body().innerHTML=`<div class="campaign-panel result-panel"><span class="eyebrow">CHAPTER CLEAR</span><h2>${head(ch)}「${esc(ch.title)}」クリア</h2>${got?`<div class="reward-banner">✦ 初回クリア +${got} pt</div>`:'<p class="fine">初回クリア報酬は受け取り済みです。</p>'}<div class="campaign-actions"><button id="s-next" class="primary">第${i+2}章へ</button><button id="s-list">章選択へ</button></div></div>`;
+  body().innerHTML=`<div class="campaign-panel result-panel"><span class="eyebrow">CHAPTER CLEAR</span><h2>${head(ch)}「${esc(ch.title)}」クリア</h2>${got?`<div class="reward-banner">✦ 初回クリア +${got} pt</div>`:'<p class="fine">初回クリア報酬は受け取り済みです。</p>'}<p class="next-preview">次は 第${i+2}章「${esc(chapters()[i+1].title)}」${chapters()[i+1].opponents.map(id=>P(idx(id))).join('')}</p><div class="campaign-actions"><button id="s-next" class="primary">第${i+2}章へ</button><button id="s-list">章選択へ</button></div></div>`;
   $('#s-next').onclick=()=>startChapter(chapters()[i+1]);$('#s-list').onclick=()=>openStory(sStyle);
  }
  function retryMenu(ch){
   show('story',ch.background);const r=story().current?.rank;setCurrent(null);
-  body().innerHTML=`<div class="campaign-panel result-panel"><h2>${head(ch)}「${esc(ch.title)}」</h2><p>${r?`結果は${r}位。`:''}目標は${goalText(ch)}です。何度でも挑戦できます。</p><div class="campaign-actions"><button id="s-again" class="primary">もう一度対局する</button><button id="s-list">章選択へ</button></div></div>`;
+  body().innerHTML=`<div class="campaign-panel result-panel"><h2>${head(ch)}「${esc(ch.title)}」</h2><p>${r?`結果は${r}位。`:''}目標は${goalText(ch)}です。何度でも挑戦できます。</p>${$('#cpu-level')?.value!=='easy'?'<p class="fine">むずかしい時は、ロビーの「こまかい設定」でCPUの強さを「やさしい」にすると挑戦しやすくなります。</p>':''}<div class="campaign-actions"><button id="s-again" class="primary">もう一度対局する</button><button id="s-list">章選択へ</button></div></div>`;
   $('#s-again').onclick=()=>{if(busy||M().active||scene)return;setCurrent({chapterId:ch.id,phase:'match',line:0,rank:null});playChapterMatch(ch);};$('#s-list').onclick=()=>openStory(sStyle);
  }
  function playEnding(line){
@@ -342,7 +368,7 @@ window.Campaigns=(()=>{'use strict';
  function endCard(){
   const d=def(),me=hero();show('story',d.endingBackground);
   const cast=d.kind==='main'?C.map((_,i)=>P(i)).join(''):P(me,'champion-portrait ending-hero');
-  body().innerHTML=`<div class="campaign-panel result-panel ending-card"><div class="star-burst" aria-hidden="true">${'<i></i>'.repeat(12)}</div><span class="eyebrow">THE END</span><h2>${esc(storyName(d))}</h2><p>${d.kind==='main'?'15人がそろった星の卓は、これからも続きます。':esc(C[me].name)+'の物語は、ここでひと区切り。星の卓は、これからも続きます。'}</p><div class="ending-cast">${cast}</div><div class="campaign-actions"><button id="e-free" class="primary">フリー対局へ</button><button id="e-cup">流星祭杯へ</button><button id="e-list">物語の一覧へ</button></div></div>`;
+  body().innerHTML=`<div class="campaign-panel result-panel ending-card"><div class="star-burst" aria-hidden="true">${'<i></i>'.repeat(12)}</div><span class="eyebrow">THE END</span><h2>${esc(storyName(d))}</h2><p>${d.kind==='main'?'15人がそろった星の卓は、これからも続きます。':esc(C[me].name)+'の物語は、ここでひと区切り。星の卓は、これからも続きます。'}</p><div class="ending-cast">${cast}</div><p class="fine">完結した物語：${STORIES.filter(x=>{const t=data.stories[sStyle][x.id];return t&&t.ending;}).length}/${STORIES.length}話（${styleName(sStyle)}）</p><div class="campaign-actions"><button id="e-free" class="primary">フリー対局へ</button><button id="e-cup">流星祭杯へ</button><button id="e-list">物語の一覧へ</button></div></div>`;
   root.querySelectorAll('.ending-hero').forEach(n=>n.dataset.reaction='win');
   $('#e-free').onclick=toLobby;$('#e-cup').onclick=()=>openTournament(sStyle);$('#e-list').onclick=()=>openStory(sStyle,null);
  }

@@ -1,0 +1,97 @@
+/* v0.9 タッチ対応と擬似コントローラー（js/touch.js）。最後に読み込む。 */
+
+/* ---------- 操作パッド ---------- */
+#vpad{position:fixed;left:0;right:0;bottom:0;z-index:300;pointer-events:none;padding:0 max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;align-items:flex-end;justify-content:space-between;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#vpad[hidden]{display:none}
+#vpad button{pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:none;margin:0;font-family:inherit}
+.vpad-toggle{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px;border-radius:999px;background:#0b2131e6;border:1px solid #c5ad74;color:#fff2cf;font-size:.76rem;box-shadow:0 6px 18px #0007}
+.vpad-toggle span{font-size:1rem;color:#e7cd92}
+#vpad.left .vpad-toggle{left:auto;right:max(10px,env(safe-area-inset-right))}
+.vpad-body{display:none;width:100%;align-items:flex-end;justify-content:space-between;padding-bottom:46px}
+#vpad.open .vpad-body{display:flex}
+#vpad.open .vpad-toggle b{display:none}
+#vpad.left .vpad-body{flex-direction:row-reverse}
+.vpad-dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:3px}
+.vpad-dpad button,.vpad-face button{display:grid;place-items:center;padding:0;border-radius:12px;background:#0b2131d9;border:1px solid #c5ad74aa;color:#fff2cf;font-size:1.05rem;box-shadow:0 4px 12px #0006;min-height:0}
+.vpad-dpad .up{grid-area:1/2}.vpad-dpad .left{grid-area:2/1}.vpad-dpad .mid{grid-area:2/2;font-size:.8rem;color:#9db8bd;border-radius:50%}.vpad-dpad .right{grid-area:2/3}.vpad-dpad .down{grid-area:3/2}
+.vpad-face{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,46px);gap:3px}
+.vpad-face button{border-radius:50%;width:50px;height:50px;font-size:1.15rem;line-height:1;align-content:center}
+.vpad-face button small{display:block;font-size:.5rem;margin-top:1px;color:#cfe0e3}
+.vpad-face .fy{grid-area:1/2}.vpad-face .fx{grid-area:2/1}.vpad-face .fa{grid-area:2/3;background:#2c5a52e6;border-color:#8de4d7}.vpad-face .fb{grid-area:3/2}
+#vpad button.is-down{transform:scale(.92);background:#315052;border-color:#e7cd92}
+/* パッドを開いている間は、下の部品がパッドに隠れないよう余白をとる */
+body.pad-open{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.pad-open #to-top{bottom:calc(200px + env(safe-area-inset-bottom))}
+/* 会話の画面ではパッドを小さく・薄く（文字の欄の上に重ねない） */
+body.vn-open #vpad.open .vpad-body{padding-bottom:46px;opacity:.82}
+body.vn-open #vpad .vpad-dpad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px)}
+body.vn-open #vpad .vpad-face{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,38px)}
+body.vn-open #vpad .vpad-face button{width:42px;height:42px}
+/* モーダルの中に移したとき */
+dialog #vpad{position:fixed}
+/* パッドで選んでいる部品 */
+.pad-focus{outline:3px solid #ffe39b!important;outline-offset:2px!important;box-shadow:0 0 0 6px #ffe39b33!important}
+.tile.pad-focus,.pc.pad-focus{transform:translateY(-6px)}
+/* 横向きスマホ：パッドを左右の端に小さく */
+@media(orientation:landscape) and (max-height:520px){
+ .vpad-dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px);gap:2px}
+ .vpad-face{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,36px);gap:2px}
+ .vpad-face button{width:40px;height:40px;font-size:1rem}
+ .vpad-face button small{display:none}
+ .vpad-body{padding-bottom:40px}
+ .vpad-toggle{min-height:34px;padding:4px 10px}
+ #vpad.open .vpad-body{opacity:.85}
+ body.pad-open{padding-bottom:0}
+}
+/* iPad など大きいタッチ画面：押しやすい大きさに */
+@media(min-width:700px) and (min-height:600px) and (pointer:coarse){
+ .vpad-dpad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px)}
+ .vpad-face{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,54px)}
+ .vpad-face button{width:58px;height:58px}
+}
+
+/* ---------- タッチ画面の全体の調整 ---------- */
+html.touch button,html.touch summary,html.touch a,html.touch select{-webkit-tap-highlight-color:transparent}
+html.touch button:not(:disabled):active{transform:scale(.97)}
+/* 牌・札・盤・会話は長押しで文字選択やメニューが出ないように */
+.tile,.pc,.bg-cell,.stone,.vn,.ct-hand,#hand,.river,.seat,.portrait{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 対局中・会話中は、引っぱって再読み込みや画面の跳ね返りが起きないように */
+body.playing,body.vn-open,body[data-campaign]{overscroll-behavior-y:none}
+/* 長押しで出る説明 */
+.touch-tip{position:fixed;z-index:400;padding:6px 12px;border-radius:10px;background:#fff8e2;color:#1a2b38;font-size:.78rem;line-height:1.4;box-shadow:0 6px 18px #0008;pointer-events:none}
+.touch-tip[hidden]{display:none}
+/* タッチ画面ではマウスを重ねた時だけの表示に頼らない：リバーシの返る石の数を盤に小さく */
+html.touch .bg-reversi .bg-cell.can[data-flips]:after{content:attr(data-flips);position:absolute;inset:auto 2px 1px auto;font:700 .52rem system-ui;color:#ffe39b;z-index:2;pointer-events:none}
+/* iPad：縦置きでも横置きでも押しやすい大きさ */
+@media(min-width:700px) and (min-height:600px) and (pointer:coarse){
+ html.touch .ct-tools button,html.touch .vn-controls button{min-height:40px}
+ html.touch #hand .tile{min-height:0}
+}
+
+/* 横向きスマホの麻雀：卓は左、右は情報の欄。パッドを右下にまとめ、手牌の端の牌に重ねない（左右入れ替えで左にも） */
+@media(orientation:landscape) and (max-height:520px){
+ body.playing #vpad.open .vpad-body{justify-content:flex-end;gap:12px}
+ body.playing #vpad.left.open .vpad-body{justify-content:flex-end}
+ body.playing .vpad-toggle{left:auto;right:max(10px,env(safe-area-inset-right))}
+ body.playing #vpad.left .vpad-toggle{right:auto;left:max(10px,env(safe-area-inset-left))}
+}
+/* パッドで部品を選んだ時や画面が自動で動く時、選んだ部品をパッドの下に隠さない */
+html:has(body.pad-open){scroll-padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){html:has(body.pad-open){scroll-padding-bottom:0}}
+/* 小さいスマホ（iPhone SE・幅320px など）の縦向き：パッドを小さめに */
+@media(orientation:portrait) and (max-height:700px),(orientation:portrait) and (max-width:360px){
+ .vpad-dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:2px}
+ .vpad-face{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,40px);gap:2px}
+ .vpad-face button{width:42px;height:42px;font-size:1rem}
+ .vpad-body{padding-bottom:42px}
+ body.pad-open{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+}
+/* パッドを開いている時の確認・設定の窓：縦向きはパッドの上に収める */
+@media(orientation:portrait){
+ body.pad-open #modal[open]{margin-top:12px;margin-bottom:calc(180px + env(safe-area-inset-bottom));max-height:calc(100dvh - 200px - env(safe-area-inset-bottom))}
+}
+@media(orientation:portrait) and (max-height:700px),(orientation:portrait) and (max-width:360px){
+ body.pad-open #modal[open]{margin-bottom:calc(164px + env(safe-area-inset-bottom));max-height:calc(100dvh - 180px - env(safe-area-inset-bottom))}
+}
+/* パッドを中に移した窓は、開く時に動かさない（動かすとパッドが窓の中に一瞬ずれて、押す場所を隠す） */
+#modal[open]:has(#vpad){animation:fade-in .26s ease}
