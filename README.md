@@ -16,7 +16,7 @@
 - アリスの小さな大冒険: https://moongate821.github.io/games/alice/ — クレヨン画の絵本をめくって進む分岐ゲーム。結末は40種類。
 - Dungeon Explorer: https://moongate821.github.io/games/dungeon/ — 3Dの迷宮を進むダンジョンRPG。街・カジノ・闘技場つき。セーブは端末に保存。
 - 1980s GALAXY SHOOTER: https://moongate821.github.io/games/starfighter/ — ワイヤーフレームの宇宙を飛ぶ3Dシューティング。横向きで遊びます。
-- RALLY X SURVIVORS: https://moongate821.github.io/games/rally-x/ — 止まらない車で迷路を走り、敵を引き連れて煙幕で玉突き。レベルアップで武器が増えるサバイバル。
+- RALLY X SURVIVORS: https://moongate821.github.io/games/rally-x/ — 止まらない車で迷路を走り、煙幕で敵を玉突き。ニアミスで得点、スキルを育てて20体のボスへ。P・タップで一時停止でき、記録は端末に保存。
 - アリスの暗い午後: https://moongate821.github.io/games/alice-dark/ — 大人のための、激ムズの絵本ゲーム。水彩画の不思議の国で、謎を解いて午後六時のむこうへ。結末は18種類。英語版つき。
 - 王子さまと夕日の星: https://moongate821.github.io/games/prince/ — ちいさな星の王子さまの、クレヨン画の絵本ゲーム。結末は40種類。
 - 桃太郎ときびだんごの旅: https://moongate821.github.io/games/momotaro/ — おなじみの昔話を、選んで進むクレヨン画の絵本ゲームに。結末は40種類。
@@ -31,7 +31,8 @@
 - 君に逢うために: https://moongate821.github.io/games/kimi/ — 作者の小説が原作。雨の夜の祈りからやり直す二度目の人生を、ポップなコミック調の絵本ゲームに。結末は40種類。
 - ASTRAL CIRCLER ― 魔法陣タワーディフェンス: https://moongate821.github.io/games/astral-circler/ — 浮遊都市の中枢環を魔法陣で守るSFタワーディフェンス。全20ステージ・魔法陣7種と合成・連鎖コンボ。ウェーブで刻印を拾い、最高品質を記録して次の戦いへ持ち込めます。PC・スマホ対応。
 - GRAVITY CORE: https://moongate821.github.io/games/gravity-core/ — 中心の核へ、流動するスライム球を撃ち込む放射状重力の合体パズル。素早い合体で得点と反重力の充電を稼ぎ、宇宙を漂うBGMとともに回る核へ挑む。【工事中】
-- 弾幕突撃戦闘機: https://moongate821.github.io/games/void-force/ — Rタイプ風の横スクロール弾幕シューティング。全20面。フォースとビットを育てて、画面を埋める弾幕を抜ける(激ムズ)。
 - AETHER RUSH: https://moongate821.github.io/games/aether-rush/ — F-Zero風の反重力ポリゴンレース。全20コース・4機体・8台バトル。ドリフトとブーストで駆け抜けろ。
 - 三次元チェス: https://moongate821.github.io/games/chess3d/ — 3段の盤で指す立体チェス。AI対戦・4種類の駒と盤・BGM13曲。艦隊運用は集中砲火と修理。異世界モードでは王・ドラゴン・冒険者・魔法使い・召喚士・精霊のMeshy彩色駒を選べ、竜炎・召喚・魔法陣で戦う。
+- 灯火の螺旋塔 SPIRE OF EMBER: https://moongate821.github.io/games/spire-of-ember/ — 灯りひとつで百階の塔を登る、昔のドット絵風アクションRPG。敵23種・ボス15体・道具45品、結末は2つ。剣で斬り、盾で防ぎ、弾をはね返し、灯りを消して道をさがす。オープニング映像・主題歌つき。PC・スマホ対応。
+- 星結び麻雀: https://moongate821.github.io/games/stellar-mahjong/ — 15人のキャラクターと打つ、四人打ちリーチ麻雀。性格ごとに打ち筋が違うCPU、星術バトル、流星祭杯（大会）、全員分の物語。遊戯室では大貧民・七並べ・ババ抜き・神経衰弱・ポーカー・ブラックジャック、リバーシと五目並べも遊べます。卓の色は5色。PC・スマホ対応。
 - VITRAIL 硝子の輪舞: https://moongate821.github.io/games/vitrail/ — 針が巡る音ゲー。音は動かず、光の針のほうが巡ってきます。触れるたびにステンドグラスが一片ずつはまり、150片で一枚の絵が完成。透明感×重低音の新曲20曲・3難易度、曲ごとに動く背景、長押し・両手・さざ波・静寂・針の反転、変奏・部分練習・稽古・巡回展、実績と今日の依頼、背景と配色の模様替え。歌詞の時刻は自動推定です。iPhone・iPadは左右の親指、PCはキーボード（S D F / J K L）。曲は1曲約3MBで、えらんだときに読み込みます。画像は演奏画面（AUTO観賞）。

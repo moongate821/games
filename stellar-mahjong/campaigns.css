@@ -1,0 +1,115 @@
+/* 大会・物語の画面。卓・ロビーの既存スタイル（style.css / lounge.css）は上書きしない。 */
+.mode-entry{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 4px}
+.mode-card{display:grid;gap:4px;text-align:left;padding:18px 22px;border:1px solid #c5b47d70;border-radius:12px;background:linear-gradient(120deg,#0c2438f2,#163b4ff0),url('assets/tournament-hall.png') center/cover;box-shadow:inset 0 0 0 4px #07131f55}
+#open-story.mode-card{background:linear-gradient(120deg,#0c2438f2,#2a2d52e8),url('assets/star-plaza.png') center/cover}
+.mode-card strong{font:600 1.35rem 'Yu Mincho',serif;color:#fff2cf;letter-spacing:.06em}.mode-card small{color:var(--muted)}
+.mode-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+
+#campaign{position:relative;min-height:calc(100vh - 86px);overflow:hidden}
+.campaign-bg{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
+.campaign-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07131fb8 0%,#07131fd9 45%,#07131ff2 100%)}
+.campaign-body{position:relative;z-index:1;max-width:1180px;margin:auto;padding:28px 3.3% 48px}
+.campaign-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:8px}
+.campaign-head h1{font:500 2.1rem 'Yu Mincho',serif;margin:4px 0 0;color:#fff2cf;letter-spacing:.08em}
+.campaign-sub{color:var(--muted);margin:0 0 14px}
+.campaign-notice{background:#3d2c1ccc;border:1px solid #d8a96a;border-radius:8px;padding:10px 14px}
+.campaign-panel{background:#0b2131e6;border:1px solid #c5b47d55;border-radius:14px;padding:22px;margin:14px 0;position:relative;overflow:hidden}
+.campaign-tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.campaign-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.campaign-result-label{color:var(--gold);font-weight:700;margin-bottom:6px}
+
+/* 大会 */
+.tournament-setup label{display:grid;gap:6px;margin:12px 0;max-width:340px}
+.tournament-setup select{padding:9px;border-radius:7px;background:#102536;color:var(--text);border:1px solid #56707b}
+.setup-me{display:flex;gap:14px;align-items:center}.setup-me .portrait{width:86px;height:86px;border-radius:12px;border:2px solid var(--gold)}
+.setup-me h2{margin:2px 0;font-family:'Yu Mincho',serif}.setup-me p{margin:0;color:var(--muted)}
+.bracket{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:center}
+.bracket-semis{display:grid;gap:14px}
+.bracket-table{background:#0b2131eb;border:1px solid #c5b47d60;border-radius:12px;padding:14px 16px}
+.bracket-table h3{margin:0 0 8px;color:#fff2cf;font-family:'Yu Mincho',serif;letter-spacing:.08em}
+.bracket-table.pending{opacity:.75;border-style:dashed}
+.bracket-final .bracket-table{border-color:var(--gold);box-shadow:0 0 30px #e7d58c22}
+.bracket-members,.bracket-result{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bracket-members{grid-template-columns:repeat(2,1fr)}.bracket-final .bracket-members{grid-template-columns:1fr}
+.bracket-members li,.bracket-result li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:#ffffff08}
+.bracket-result li strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.bracket-result li.qualified{background:#2c5a5240;box-shadow:inset 3px 0 #8be7d2}
+.bracket-members li.is-me,.bracket-result li.is-me{outline:1px solid var(--gold)}
+.bracket .portrait{width:38px;height:38px;border-radius:8px;flex:none;border:1px solid #c5b47d80}
+.result-panel h2{font-family:'Yu Mincho',serif;color:#fff2cf}
+.podium{display:flex;gap:16px;align-items:center;position:relative;z-index:1;margin-bottom:16px}.result-panel>*{position:relative;z-index:1}.result-panel>.star-burst{position:absolute;z-index:0}
+.podium .portrait{width:120px;height:120px;border-radius:16px;border:2px solid var(--gold);flex:none}
+.star-burst{position:absolute;inset:0;pointer-events:none;z-index:0}
+.star-burst i{position:absolute;width:10px;height:10px;left:calc(8% + var(--n,0)*7%);top:20%;background:#ffe9a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:campaign-star 2.6s ease-in-out infinite;opacity:0}
+.star-burst i:nth-child(1){--n:1;animation-delay:.1s}.star-burst i:nth-child(2){--n:3;top:60%;animation-delay:.5s}.star-burst i:nth-child(3){--n:5;top:12%;animation-delay:.9s}.star-burst i:nth-child(4){--n:7;top:70%;animation-delay:.3s}.star-burst i:nth-child(5){--n:9;top:30%;animation-delay:1.2s}.star-burst i:nth-child(6){--n:11;top:80%;animation-delay:.7s}.star-burst i:nth-child(7){--n:12;top:18%;animation-delay:1.5s}.star-burst i:nth-child(8){--n:10;top:50%;animation-delay:.2s}.star-burst i:nth-child(9){--n:6;top:40%;animation-delay:1.8s}.star-burst i:nth-child(10){--n:4;top:85%;animation-delay:1s}.star-burst i:nth-child(11){--n:2;top:45%;animation-delay:2s}.star-burst i:nth-child(12){--n:8;top:8%;animation-delay:1.3s}
+@keyframes campaign-star{0%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.6) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
+.result-panel.champion{border-color:var(--gold);box-shadow:0 0 40px #e7d58c33}
+
+/* 物語の一覧 */
+.story-group{font:600 1.1rem 'Yu Mincho',serif;color:var(--gold);letter-spacing:.1em;margin:22px 0 10px}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.story-card{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;background:#0b2131e6;border:1px solid #c5b47d55;border-radius:12px;min-width:0}
+.story-card .portrait{width:64px;height:64px;border-radius:10px;flex:none;border:1px solid #c5b47d80}
+.story-card.main{border-color:var(--gold);background:linear-gradient(120deg,#0b2131ee,#2a2d52e0)}
+.story-card.complete{border-color:#8be7d2aa}
+.story-card-text{display:grid;gap:4px;min-width:0;flex:1}
+.story-card-text strong{font-family:'Yu Mincho',serif;color:#fff2cf;font-size:1.02rem}
+.story-card-text small{color:var(--muted);font-size:.75rem}
+.story-progress{display:block;height:4px;border-radius:2px;background:#ffffff18;overflow:hidden}.story-progress i{display:block;height:100%;background:linear-gradient(90deg,#8be7d2,#e7cd92)}
+.story-hero{display:flex;gap:12px;align-items:center;margin-bottom:4px}.story-hero .portrait{width:56px;height:56px;border-radius:10px;flex:none;border:1px solid var(--gold)}.story-hero p{margin:0}
+.head-actions{margin-top:0}
+.ending-hero{width:140px!important;height:140px!important;border-radius:18px!important;border:2px solid var(--gold)!important}
+
+/* 物語の章選択 */
+.resume{display:flex;justify-content:space-between;align-items:center;gap:14px;border-color:var(--gold)}.resume p{margin:4px 0 0}
+.chapter-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.chapter{display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:center;background:#0b2131e6;border:1px solid #c5b47d50;border-radius:12px;padding:14px 16px}
+.chapter.cleared{border-color:#8be7d290}.chapter.locked{opacity:.55}
+.chapter-no{font:600 1.05rem 'Yu Mincho',serif;color:var(--gold)}
+.chapter h3{margin:0 0 6px;font-family:'Yu Mincho',serif}
+.chapter-cast{display:flex;gap:6px}.chapter-cast .portrait{width:40px;height:40px;border-radius:8px;border:1px solid #c5b47d80}
+.chapter-state{display:grid;gap:6px;justify-items:end}
+.chapter .fine{margin:6px 0 0}
+.ending-card{text-align:center}.ending-cast{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0;position:relative;z-index:1}.ending-cast .portrait{width:52px;height:52px;border-radius:10px;border:1px solid #c5b47d80}
+.ending-card .campaign-actions{justify-content:center;position:relative;z-index:1}
+
+/* 会話（ビジュアルノベル） */
+.vn{position:fixed;inset:0;z-index:60;background:#050d16;overflow:hidden;user-select:none}
+.vn-bg{position:absolute;inset:0;background:center/cover no-repeat;animation:vn-bg-in 1.4s ease-out both}
+.vn-title{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;color:#fff2cf;text-shadow:0 2px 14px #000c;opacity:0;transition:opacity .5s;pointer-events:none;width:90%}
+.vn-title small{display:block;letter-spacing:.3em;font-size:.85rem;color:var(--gold)}.vn-title strong{font:500 clamp(1.4rem,4vw,2.4rem) 'Yu Mincho',serif;letter-spacing:.1em}
+.vn.revealing .vn-title{opacity:1}
+.vn-stage{position:absolute;left:0;right:0;bottom:25%;top:8%;pointer-events:none}
+.vn-actor{position:absolute;bottom:0;width:min(34vw,330px);aspect-ratio:1;transition:opacity .35s,filter .35s,transform .35s}
+.vn-actor.left{left:6%}.vn-actor.right{right:6%}
+.vn-actor .portrait{width:100%;height:100%;border-radius:20px;border:2px solid #c5b47d90;box-shadow:0 10px 40px #0009;background-color:#102a3ccc}
+.vn-actor:not(.speaking){filter:saturate(.55) brightness(.5);transform:scale(.94)}
+.vn-actor.talk{animation:vn-talk .45s ease-out}
+.vn.revealing .vn-actor,.vn.revealing .vn-panel{opacity:0}
+.vn-panel{position:absolute;left:3%;right:3%;bottom:2.5%;min-height:22%;background:linear-gradient(180deg,#0d2536f2,#081a28f7);border:1px solid #c5b47dbb;border-radius:14px;padding:14px 20px 12px;box-shadow:0 8px 40px #000a;transition:opacity .4s;display:flex;flex-direction:column}
+.vn-name{font:700 1.05rem 'Yu Mincho',serif;color:var(--name-color,#fff2cf);letter-spacing:.12em;margin-bottom:6px}
+.vn-text{font-size:1.08rem;line-height:1.8;margin:0;flex:1;min-height:3.6em}
+.vn-controls{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.vn-controls button{padding:7px 12px;font-size:.85rem}
+.vn-controls button.active{border-color:var(--gold)}
+.vn-log{list-style:none;padding:0;margin:0;display:grid;gap:10px}.vn-log p{margin:2px 0 0}
+@keyframes vn-bg-in{from{transform:scale(1.06);filter:brightness(.6)}to{transform:none;filter:none}}
+@keyframes vn-talk{0%{transform:translateY(0)}35%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.motion-off .vn-bg,.motion-off .vn-actor.talk{animation:none}
+
+@media(max-width:760px){
+ .mode-entry{grid-template-columns:1fr}
+ .bracket{grid-template-columns:1fr}
+ .bracket-members{grid-template-columns:1fr}
+ .chapter{grid-template-columns:1fr;gap:8px}.chapter-state{justify-items:start;grid-auto-flow:column;align-items:center}
+ .campaign-head h1{font-size:1.6rem}
+ .podium{flex-direction:column;text-align:center}
+ .resume{flex-direction:column;align-items:flex-start}
+ .vn-stage{bottom:34%}.vn-panel{min-height:31%;padding:10px 12px}.vn-text{font-size:.98rem}
+ .vn-actor{width:46vw}.vn-actor.left{left:2%}.vn-actor.right{right:2%}
+ .vn-controls button{padding:6px 9px;font-size:.78rem}
+}
+@media(max-height:460px){
+ .vn-stage{top:4%;bottom:38%}.vn-actor{width:auto;height:100%}
+ .vn-panel{min-height:34%;padding:8px 14px}.vn-text{font-size:.92rem;line-height:1.6;min-height:2.6em}
+ .vn-name{margin-bottom:2px}
+}
