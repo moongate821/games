@@ -20,7 +20,7 @@
  </div>`;
  pad.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
  document.body.append(pad);
- function sync(){const on=enabled();pad.hidden=!on;pad.classList.toggle('open',on&&T.open);pad.classList.toggle('left',T.left);pad.querySelector('[data-pad="toggle"]').setAttribute('aria-expanded',String(on&&T.open));document.body.classList.toggle('pad-open',on&&T.open);}
+ function sync(){const on=enabled();pad.hidden=!on;pad.classList.toggle('open',on&&T.open);pad.classList.toggle('left',T.left);pad.querySelector('[data-pad="toggle"]').setAttribute('aria-expanded',String(on&&T.open));document.body.classList.toggle('pad-open',on&&T.open);document.body.classList.toggle('pad-shown',on);}
  sync();
 
  const FOCUSABLE='button,a[href],select,summary,input:not([type=hidden]),textarea,[tabindex]:not([tabindex="-1"])';

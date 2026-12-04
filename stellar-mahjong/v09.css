@@ -374,3 +374,7 @@ body[data-text="xlarge"] .vn-text{font-size:1.3rem}
  .ct-opps .ct-seat:first-child .ct-bubble:before{left:28px;transform:rotate(45deg)}
  .ct-bubble{max-width:min(150px,44vw)}
 }
+
+/* ---------- v0.9.1：スマホでは待ちの欄を卓の右上の空きへ（右の席の点数と順位に重なっていた） ---------- */
+@media(max-width:700px),(max-height:500px){#table .wait-badge{top:3%;bottom:auto;right:2.5%;max-width:30%;padding:3px 5px;--h:13px}#table .wait-badge small{font-size:.5rem;white-space:normal;line-height:1.3}#table .wait-badge div{flex-wrap:wrap}#table .wait-badge .wt i,#table .wait-badge .wt-sum{font-size:.46rem}}
+@media(max-height:500px) and (orientation:landscape){#table .wait-badge{right:1%;top:2%}#table .wait-badge .wt-sum{white-space:nowrap;font-size:.42rem}}

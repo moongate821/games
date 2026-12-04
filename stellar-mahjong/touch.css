@@ -95,3 +95,6 @@ html:has(body.pad-open){scroll-padding-bottom:calc(200px + env(safe-area-inset-b
 }
 /* パッドを中に移した窓は、開く時に動かさない（動かすとパッドが窓の中に一瞬ずれて、押す場所を隠す） */
 #modal[open]:has(#vpad){animation:fade-in .26s ease}
+
+/* v0.9.1：パッドを畳んでいる時も「＋パッド」の分だけ下を空ける（ページ最後の文がボタンに隠れていた） */
+body.pad-shown:not(.pad-open){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
