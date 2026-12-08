@@ -31,7 +31,6 @@
 - 君に逢うために: https://moongate821.github.io/games/kimi/ — 作者の小説が原作。雨の夜の祈りからやり直す二度目の人生を、ポップなコミック調の絵本ゲームに。結末は40種類。
 - ASTRAL CIRCLER ― 魔法陣タワーディフェンス: https://moongate821.github.io/games/astral-circler/ — 浮遊都市の中枢環を魔法陣で守るSFタワーディフェンス。全20ステージ・魔法陣7種と合成・連鎖コンボ。ウェーブで刻印を拾い、最高品質を記録して次の戦いへ持ち込めます。PC・スマホ対応。
 - GRAVITY CORE: https://moongate821.github.io/games/gravity-core/ — 中心の核へ、流動するスライム球を撃ち込む放射状重力の合体パズル。素早い合体で得点と反重力の充電を稼ぎ、宇宙を漂うBGMとともに回る核へ挑む。【工事中】
-- AETHER RUSH: https://moongate821.github.io/games/aether-rush/ — F-Zero風の反重力ポリゴンレース。全20コース・4機体・8台バトル。ドリフトとブーストで駆け抜けろ。
 - 三次元チェス: https://moongate821.github.io/games/chess3d/ — 3段の盤で指す立体チェス。AI対戦・4種類の駒と盤・BGM13曲。艦隊運用は集中砲火と修理。異世界モードでは王・ドラゴン・冒険者・魔法使い・召喚士・精霊のMeshy彩色駒を選べ、竜炎・召喚・魔法陣で戦う。
 - 灯火の螺旋塔 SPIRE OF EMBER: https://moongate821.github.io/games/spire-of-ember/ — 灯りひとつで百階の塔を登る、昔のドット絵風アクションRPG。敵23種・ボス15体・道具45品、結末は2つ。剣で斬り、盾で防ぎ、弾をはね返し、灯りを消して道をさがす。オープニング映像・主題歌つき。PC・スマホ対応。
 - 星結び麻雀: https://moongate821.github.io/games/stellar-mahjong/ — 15人のキャラクターと打つ、四人打ちリーチ麻雀。性格ごとに打ち筋が違うCPU、星術バトル、流星祭杯（大会）、全員分の物語。遊戯室では大貧民・七並べ・ババ抜き・神経衰弱・ポーカー・ブラックジャック、リバーシと五目並べも遊べます。卓の色は5色。PC・スマホ対応。
