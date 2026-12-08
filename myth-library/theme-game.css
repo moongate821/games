@@ -1,0 +1,5 @@
+/* Nocturne palette. Layout and light theme live in ui-refinement.css. */
+:root{--ink:#e6edf3;--muted:#a7b5c5;--paper:#101721;--wash:#141f2b;--line:#2b3949;--accent:#dfbd83;--teal:#91c8c2;--navy:#0c131d;--surface:#182330;--surface-raised:#1d2b3b;--header:#101721eb;--accent-ink:#19222a;--soft-accent:#dfbd8312;--shadow:0 18px 52px #00000021;color-scheme:dark;accent-color:var(--accent)}
+html{background:var(--paper);scrollbar-color:#4d5d6f var(--paper)}
+body{background-color:var(--paper);background-image:radial-gradient(ellipse 70% 650px at 100% 0,#365b5b35,transparent 75%),radial-gradient(ellipse 60% 500px at 0 180px,#70573e1a,transparent 80%);background-attachment:fixed}
+::selection{background:#dfbd8355;color:#fff}
