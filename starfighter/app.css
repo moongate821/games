@@ -9,3 +9,6 @@
 .status-line{font:11px monospace;letter-spacing:1px;color:#7f97a6;margin:6px 0 0}
 #settings-screen .settings{padding-top:20px}
 .modal .secondary+.secondary{margin-left:0}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:18px;color:var(--muted);font-size:12px}.opts label{display:flex;align-items:center;gap:8px;min-height:26px}.opts input{accent-color:var(--ice);width:17px;height:17px;flex:none}#pause-info{font-family:monospace}.padfocus{outline:2px solid var(--gold);outline-offset:3px}@media(max-height:520px){.opts{grid-template-columns:1fr 1fr 1fr}.modal .secondary{margin-top:6px}}
+#close-settings{position:sticky;bottom:0;box-shadow:0 0 0 8px #0a1522}

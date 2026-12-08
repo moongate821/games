@@ -11,11 +11,23 @@ function clearFlightInput() {
   for (const code of [32,37,38,39,40,16,88,90]) window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: code, which: code, bubbles: true }));
   pulse.release = false;
 }
+// 取り込み曲が始まったら、曲名を左上に、少しのあいだ出す
+(() => {
+  const d0 = window.draw; let shown = '', t0 = 0;
+  window.draw = function () {
+    d0(); if (typeof SND === 'undefined' || state === 'title' || state === 'over' || paused) return;
+    const s = SND.ext.state; if (!s.id || !s.title) return;
+    if (s.id !== shown) { shown = s.id; t0 = performance.now(); }
+    const t = (performance.now() - t0) / 1000, a = Math.min(1, t / 0.5, (6.5 - t) / 1);
+    if (a <= 0) return;
+    push(); drawingContext.save(); drawingContext.globalAlpha = a; noStroke(); textAlign(LEFT, CENTER); fill(255, 200, 110); textSize(12); text('NOW PLAYING', 26, 176); fill(235, 245, 250); textSize(16); text('♪ ' + s.title, 26, 196); drawingContext.restore(); pop();
+  };
+})();
 function togglePause(force) {
   if (state !== 'play' || isShowroom) return;
   const next = typeof force === 'boolean' ? force : !paused;
   if (paused === next) return;
-  paused = next; clearFlightInput();
+  paused = next; clearFlightInput(); SND.ext.hold(paused);
   if (paused) { drawScene(); if (SND.context && SND.context.state === 'running') SND.context.suspend().catch(() => {}); }
   else { SND.resume(); appEl('pause-screen').hidden = true; }
   syncAppUI(true);
@@ -31,7 +43,7 @@ function syncAppUI(force) {
   appEl('toolbar').hidden = state !== 'play' || paused || modal || isShowroom;
   appEl('continue-button').hidden = !saveData;
   if (saveData) appEl('continue-button').textContent = TR('続きから · ', 'Continue · ') + String(saveData.stage).padStart(2,'0');
-  appEl('lite-setting').checked = lite;
+  appEl('lite-setting').checked = lite; appEl('ext-music').checked = SND.ext.on;
   // Read-only diagnostics also make state transitions inspectable in QA.
   document.body.dataset.state = state; document.body.dataset.mode = mode; document.body.dataset.paused = String(paused);
 }
@@ -69,10 +81,11 @@ for (const b of appEl('lang-seg').children) b.addEventListener('click', () => se
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && !appEl('settings-screen').hidden) { closeSettings(); e.preventDefault(); } });
 refreshSettingsUI();
 appEl('close-help').addEventListener('click', () => { appEl('help-screen').hidden = true; syncAppUI(true); appEl(helpReturn === 'pause' ? 'resume-button' : 'help-button').focus(); });
+appEl('ext-music').addEventListener('change', e => { SND.ext.on = e.target.checked; saveSettings(); });
 appEl('lite-setting').addEventListener('change', e => { lite = e.target.checked; fpsN = 0; fpsAvg = 16.7; saveSettings(); });
 for (const k of ['sfx','bgm']) appEl(k + '-volume').addEventListener('input', e => { SND.setVol(k, +e.target.value); saveSettings(); });
-function saveSettings() { sfSave({ lite, sfx: +appEl('sfx-volume').value, bgm: +appEl('bgm-volume').value }); }   // 言語と難易度を消さないよう、混ぜて保存する(i18n.js)
-try { const settings = JSON.parse(localStorage.getItem('sf_settings') || 'null'); if (settings) { if (typeof settings.lite === 'boolean') lite = settings.lite; for (const k of ['sfx','bgm']) if (Number.isFinite(settings[k])) { const v = Math.max(0, Math.min(1, settings[k])); SND.setVol(k,v); appEl(k+'-volume').value = v; } } } catch (_) {}
+function saveSettings() { sfSave({ lite, ext: SND.ext.on, sfx: +appEl('sfx-volume').value, bgm: +appEl('bgm-volume').value }); }   // 言語と難易度を消さないよう、混ぜて保存する(i18n.js)
+try { const settings = JSON.parse(localStorage.getItem('sf_settings') || 'null'); if (settings) { if (typeof settings.lite === 'boolean') lite = settings.lite; if (typeof settings.ext === 'boolean' && !/[#,]noext\b/.test(location.hash)) { SND.ext.on = settings.ext; appEl('ext-music').checked = settings.ext; } for (const k of ['sfx','bgm']) if (Number.isFinite(settings[k])) { const v = Math.max(0, Math.min(1, settings[k])); SND.setVol(k,v); appEl(k+'-volume').value = v; } } } catch (_) {}
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (state === 'play') togglePause(true); if (SND.context) SND.context.suspend().catch(()=>{}); } });
 window.addEventListener('blur', () => { if (state === 'play') togglePause(true); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });

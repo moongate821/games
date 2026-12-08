@@ -239,7 +239,7 @@
   function say(kind) { const l = LINES[kind]; if (!l) return; const [w, t, te] = l[Math.floor(Math.random() * l.length)]; S.radio.push({ who: w, txt: t, en: te, t: 0, life: 300 }); if (S.radio.length > 2) S.radio.shift(); try { SND.se('radio'); } catch (e) { } S.idleT = rnd(1500, 2400); }
   function objective(txt) { S.objFn = typeof txt === 'function' ? txt : () => txt; S.objT = 360; }   // 関数で渡すと、表示のたびに言語が決まる(ゲーム中に、言語を切り替えても、すぐ変わる)
   function events(dt) {
-    if (!inFight()) { if (state !== 'play') { S.radio.length = 0; S.objT = 0; } return; }
+    if (!inFight()) { if (state !== 'play') { S.radio.length = 0; S.objT = 0; S.key = ''; S.warnT = 0; } return; }
     const key = stage + '|' + (campaign && campaign.node);
     if (key !== S.key) {
       S.key = key; S.gotFight = false; reset(); S.prev = { boss: false, fleet: 0, done: false, low: false, chain: 0 }; S.radio.length = 0; S.warnT = 0;
@@ -257,7 +257,7 @@
     if ((chain === 10 || chain === 25) && S.prev.chain < chain) say('chain');
     S.prev = { boss, fleet: nf, done, low, chain };
     // ミサイル
-    let near = 0; for (const b of ebullets) if (b.homing && (b.kind === 'missile' || b.kind === 'swarm') && vlen(vsub(b.p, P.p)) < 1500) near++;
+    let near = 0; for (const b of specialBullets) if (b.owner === 'e' && b.homing && (b.kind === 'missile' || b.kind === 'swarm') && vlen(vsub(b.p, P.p)) < 1500) near++;
     if (near) { if (S.warnT <= 0) { say('missile'); S.warnT = 1; } S.warnT = Math.max(S.warnT, 60); } else if (S.warnT > 0) S.warnT -= dt;
     if ((S.idleT -= dt) <= 0 && !boss) say('idle'); else if (S.idleT <= 0) S.idleT = 1200;
   }
@@ -336,7 +336,7 @@
     if (!window.__cinNoDraw) _hud();
     try {
       const now = performance.now(), dt = Math.min(3, (now - last) / 16.667 || 1); last = now;
-      if (state === 'play' && S.pst !== 'play' && launchOK && stage === 1 && campaign && campaign.node === 'p0' && !campaign.loop) { S.launch = { t: 0 }; S.launchSay = [40, 100, 160]; }
+      if (state === 'play' && mode === 'fight' && S.pst !== 'play' && launchOK && stage === 1 && campaign && campaign.node === 'p0' && !campaign.loop) { S.launch = { t: 0 }; S.launchSay = [40, 100, 160]; }
       S.pst = state;
       if (S.launch && !paused) {
         const was = S.launch.t; S.launch.t += dt; P.invuln = Math.max(P.invuln, 30);

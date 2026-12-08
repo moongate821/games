@@ -98,11 +98,12 @@ function drawFlightHUD() {
     flightText(b.def.name.replaceAll('_',' ') + '  /  PHASE ' + (b.phase + 1), CX, 149, 13, [255,164,151], CENTER);
     segmentedBar(425, 174, 430, b.critFrac(), [255,113,110]);
   }
-  if (warningT > 0) { flightPanel(420, 211, 440, 72, [255,113,110]); flightText('WARNING / CAPITAL SHIP', CX, 223, 24, [255,150,123], CENTER); flightText('LOCK GENERATORS · EVADE HEAVY FIRE', CX, 255, 12, white, CENTER); }
+  if (warningT > 0) { flightPanel(420, 211, 440, 72, [255,113,110]); flightText(bossSpawned && bossShip && bossShip.def ? 'WARNING / ' + bossShip.def.name.replaceAll('_', ' ') : 'WARNING / CAPITAL SHIP', CX, 223, 24, [255,150,123], CENTER); flightText('LOCK GENERATORS · EVADE HEAVY FIRE', CX, 255, 12, white, CENTER); }
   const effects = [P.acidT > 0 ? 'CORROSION' : '', P.slowT > 0 ? 'SLOWED' : '', P.confT > 0 ? 'CONTROLS INVERTED' : ''].filter(Boolean);
   if (effects.length && !cockpit) flightText(effects.join(' / '), 40, chain >= 2 ? 178 : 139, 14, [255,144,102]);
   if (mode === 'hangar') drawHangar(); if (mode === 'ending') drawEnding(); if (mode === 'map') drawGalaxyMap();
-  if (mode === 'clear') { flightPanel(365, 245, 550, 160); centerText('SECTOR CLEAR', 282, 44, ice); centerText('SHIELD BONUS  ' + Math.round(P.shield * 10), 340, 20, gold); centerText('HANGAR ACCESS GRANTED', 376, 14, white, false); }
+  if (mode === 'clear' && modeT <= CLEAR_PANEL && modeT > 6) centerText(curNode().kind === 'belt' ? 'BREAKTHROUGH' : curNode().kind === 'fleet' ? 'FLEET ANNIHILATED' : curNode().kind === 'core' ? 'CORE DESTROYED' : 'FLAGSHIP DESTROYED', 190, 38, gold);
+  if (mode === 'clear' && modeT > CLEAR_PANEL) { flightPanel(365, 245, 550, 160); centerText('SECTOR CLEAR', 282, 44, ice); centerText('SHIELD BONUS  ' + Math.round(P.shield * 10) + '      CREDITS +' + (SR.gain || 0), 340, 20, gold); centerText('HANGAR ACCESS GRANTED', 376, 14, white, false); drawRank(840, 320, 0.8); drawRankDetail(640, 428); }
   if (window.sfSaveFailed) flightText('SAVE UNAVAILABLE — STORAGE FULL OR BLOCKED', CX, H - 20, 12, [255,144,102], CENTER);
   pop();
 }

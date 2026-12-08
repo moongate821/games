@@ -88,7 +88,7 @@
 
   // ---------- 開始(機体を持たせる。2人なら、2P を作る) ----------
   const rawStart = startGame;
-  startGame = function () { if (state === 'select') return; openSelect(state === 'over' && coop ? 2 : SEL.n || 1); };   // 出撃ボタン・Enter・Start は、まず機体の選択へ
+  startGame = function () { if (state === 'select') return; openSelect(state === 'over' && coop ? 2 : 1); };   // 出撃ボタン・Enter・Start は、まず機体の選択へ
   const _cg = continueGame;
   continueGame = function () { coop = false; _cg(); };   // 続きからは、1人プレイ
   const _newGame = newGame;

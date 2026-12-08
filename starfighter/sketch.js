@@ -693,6 +693,7 @@ class Fighter {
 // ---------- ワープイン(艦艇・艦載機が、ハイパースペースから飛び出してくる演出) ----------
 // startWarp(e, 長さ, 色, 遅れ): 出現の前に、引き伸ばされた光の筋 → 実体に収束 → 衝撃波。ワープ中は、当たらず・撃たない
 let chain = 0, chainT = 0, hitStop = 0, bestChain = 0;
+let SR = { dmg: 0, chain: 0, t: 0, rank: '', bonus: 0, pts: 0 };   // ステージごとの成績(クリアで、ランクが決まる)
 const chainMul = () => 1 + Math.min(7, Math.floor(chain / 5));
 function startWarp(e, dur, rgb, delay = 0) { e.wdur = dur; e.wt = dur + delay; e.wsnd = false; e.wrgb = rgb || [180, 230, 255]; e.wseed = Math.random() * TWO_PI; return e; }
 const warpEase = t => 1 - Math.pow(1 - t, 3);
@@ -1339,6 +1340,7 @@ function allOut() { return true; }          // 全員の残機が無くなった
 function readInput2() { return NEUTRAL; }   // 2Pの入力(coop.js)
 function p1PadSlot() { return 0; }          // 1Pが使うゲームパッドの番号(-1 = 使わない)
 function resetForStage() {   // 新しい惑星系: 出発点に戻り、目的地の惑星へ向く
+  SR = { dmg: 0, chain: 0, t: 0, rank: '', bonus: 0, pts: 0 };
   const yaw = rnd(-0.6, 0.6), pit = rnd(-0.2, 0.2), tb = basisYP(yaw, pit, 0);
   travelDir = tb.f; destDist0 = 36000 + 5000 * Math.min(stage, 12); ENC_AT = stage >= 6 ? [0.12, 0.26, 0.4, 0.54, 0.68, 0.82] : [0.18, 0.38, 0.58, 0.78];   // 遠い星系ほど、道のりが長く、遭遇戦が多い
   START = [0, 0, 0]; DEST = vmul(travelDir, destDist0);
@@ -1503,6 +1505,7 @@ function saveGame(nextStage, phase = 'flight') {
   try { localStorage.setItem('sf_save', JSON.stringify(data)); saveData = data; window.sfSaveFailed = false; }
   catch (_) { window.sfSaveFailed = true; }
 }
+function shMax(ship, up) { return Math.round((100 + 20 * up.shield) * ((typeof SHIPS !== 'undefined' && SHIPS[ship] && SHIPS[ship].armor) || 1)); }
 function loadSave() {
   try {
     const v = JSON.parse(localStorage.getItem('sf_save') || 'null');
@@ -1511,7 +1514,7 @@ function loadSave() {
     const up = {}; for (const it of HANGAR) if (it.max) up[it.k] = num(v.up[it.k], 0, it.max, 0);
     return { diff: Number.isInteger(v.diff) && v.diff >= 0 && v.diff <= 3 ? v.diff : 1, ship: typeof v.ship === 'string' && typeof SHIPS !== 'undefined' && SHIPS[v.ship] ? v.ship : 'valkyrie', version: 3, node: typeof v.node === 'string' && CAMP.nodes[v.node] ? v.node : nodeAtDepth(v.stage).id, path: Array.isArray(v.path) ? v.path.filter(id => CAMP.nodes[id]).slice(-80) : [], loop: num(v.loop, 0, 999, 0), stage: v.stage, phase: v.phase === 'hangar' ? 'hangar' : 'flight', up,
       score: num(v.score, 0, 999999999, 0), credits: num(v.credits, 0, 99999999, 0), kills: num(v.kills, 0, 9999999, 0),
-      lives: num(v.lives, 1, 5, 3), shield: num(v.shield, 1, 100 + 20 * up.shield, 100 + 20 * up.shield) };
+      lives: num(v.lives, 1, 5, 3), shield: num(v.shield, 1, shMax(v.ship, up), shMax(v.ship, up)) };
   } catch (_) { return null; }
 }
 function continueGame() {
@@ -1524,6 +1527,17 @@ function continueGame() {
   if (v.phase === 'hangar') { mode = 'hangar'; modeT = 40; hangarSel = 0; }
   clearFlightInput();
 }
+function hangarDesc(it) {   // いまの値 → 買った後の値
+  const max = upMaxed(it), up = (now, next) => max ? String(now) : now + ' → ' + next;
+  if (it.k === 'shield') return TR('最大シールド ', 'Max shield ') + up(maxSh(), Math.round((120 + 20 * P.up.shield) * shipK('armor')));
+  if (it.k === 'boost') return TR('ブースト容量 ', 'Boost tank ') + up(boostMax(), Math.round((120 + 20 * P.up.boost) * shipK('tank')));
+  if (it.k === 'power') return TR('弾の威力 ', 'Shot power ') + up(pwr().toFixed(2), (pwr() + 0.25 * shipK('power')).toFixed(2));
+  if (it.k === 'lock') return TR('同時ロック数 ', 'Max locks ') + up(lockMax(), lockMax() + 1);
+  if (it.k === 'bits') return TR('ビット(随伴砲) ', 'Orbital bits ') + up(2 + P.up.bits + shipK('bits'), 3 + P.up.bits + shipK('bits'));
+  if (it.k === 'wide') return TR('ワイド砲の消費 ', 'Wide cannon cost ') + up(wideCost(), wideCost() - 3) + TR('・回復+20%', ', +20% regen');
+  if (it.k === 'life') return TR('残機を1つ追加(最大5)', '+1 life (max 5)');
+  return TR('シールドを全回復', 'Restore all shields');
+}
 function drawHangar() {
   const x0 = W / 2 - 330;
   noStroke(); fill(0, 0, 0, 210); rect(x0, 120, 660, 500, 10);
@@ -1535,7 +1549,7 @@ function drawHangar() {
     noStroke(); fill(sel ? color(60, 255, 140, 45) : color(255, 255, 255, 8)); rect(r.x, r.y, r.w, r.h, 4);
     if (sel) { neon([60, 255, 140], 220, 6, 1.2); noFill(); rect(r.x, r.y, r.w, r.h, 4); noGlow(); }
     noStroke(); textSize(16); fill(maxed ? color(140, 140, 140) : ok ? color(255, 255, 255) : color(200, 170, 170)); text(it.name, r.x + 12, r.y + 12);
-    textSize(11); fill(150, 200, 190); text(it.desc, r.x + 12, r.y + 27);
+    textSize(11); fill(150, 200, 190); text(hangarDesc(it), r.x + 12, r.y + 27);
     if (it.max) for (let j = 0; j < it.max; j++) { fill(j < P.up[it.k] ? color(60, 255, 140) : color(60, 70, 70)); rect(r.x + 250 + j * 20, r.y + 10, 14, 16, 2); }
     else { textSize(13); fill(180, 220, 200); text(it.k === 'life' ? 'LIVES  ' + P.lives : 'SHIELD  ' + Math.round(P.shield) + '/' + maxSh(), r.x + 250, r.y + 18); }
     textAlign(RIGHT, CENTER); textSize(16); fill(maxed ? color(140, 140, 140) : ok ? color(255, 220, 90) : color(230, 90, 90)); text(maxed ? 'MAX' : c, r.x + r.w - 14, r.y + 18); textAlign(LEFT, CENTER);
@@ -1552,6 +1566,30 @@ function drawEnding() {
   centerText('THE GALAXY IS RESET...  NEW GAME+ :  ENEMIES GROW STRONGER', H / 2 + 30, 16, [255, 200, 100], false);
   if (Math.floor(frameCount / 30) % 2 === 0) centerText('PRESS ENTER / SPACE / TAP', H / 2 + 110, 20, HUDC);
 }
+// ---------- ステージの評価(S/A/B/C): 被ダメージが少ない・連続撃破が長い・早い ----------
+function rankStage() {
+  const dmgR = SR.dmg / Math.max(1, maxSh()), sec = SR.t / 60;
+  const a = dmgR < 0.12 ? 3 : dmgR < 0.4 ? 2 : dmgR < 0.8 ? 1 : 0, b = SR.chain >= 12 ? 2 : SR.chain >= 6 ? 1 : 0, tk = Math.max(1, destDist0 / 41000), c = sec < 60 * tk ? 2 : sec < 100 * tk ? 1 : 0, pt = a + b + c;
+  SR.rank = pt >= 6 ? 'S' : pt >= 4 ? 'A' : pt >= 2 ? 'B' : 'C'; SR.pts = pt; SR.part = [a, b, c]; SR.sec = Math.round(sec); SR.par = Math.round(60 * tk);
+  const bn = { S: 3000, A: 1500, B: 600, C: 0 }[SR.rank]; SR.bonus = scoreOf(bn); P.score += SR.bonus; P.credits += { S: 300, A: 150, B: 60, C: 0 }[SR.rank];
+}
+function drawRank(x, y, s = 1) {   // ランクの文字(クリア画面)。出るのが少し遅れて、ドンと出る
+  if (!SR.rank || modeT < CLEAR_PANEL + 40) return; const k = Math.min(1, (modeT - CLEAR_PANEL - 40) / 14), col = { S: [255, 214, 90], A: [120, 255, 170], B: [111, 234, 242], C: [170, 190, 205] }[SR.rank];
+  if (!SR._snd) { SR._snd = true; SND.se(SR.rank === 'S' ? 'coin' : 'ok'); if (SR.rank === 'S') shake = Math.max(shake, 8); }
+  push(); drawingContext.save(); drawingContext.globalAlpha = k; textAlign(CENTER, CENTER);
+  centerTextAt('RANK', x, y - 52 * s, 16 * s, [255, 200, 110]); centerTextAt(SR.rank, x, y, (92 - 22 * (1 - k)) * s, col);
+  if (SR.bonus) centerTextAt('+' + SR.bonus, x, y + 56 * s, 16 * s, col);
+  drawingContext.restore(); pop();
+}
+function drawRankDetail(x, y) {   // ランクの内訳: 何を直せば上がるか
+  if (!SR.rank || !SR.part || modeT < CLEAR_PANEL + 54) return; const k = Math.min(1, (modeT - CLEAR_PANEL - 54) / 14), pips = (v, m) => '●'.repeat(v) + '○'.repeat(m - v);
+  push(); drawingContext.save(); drawingContext.globalAlpha = k; noStroke(); fill(0, 0, 0, 170); rect(x - 250, y - 15, 500, 48, 4);
+  centerTextAt('DAMAGE ' + pips(SR.part[0], 3) + '    CHAIN ' + pips(SR.part[1], 2) + '    TIME ' + pips(SR.part[2], 2) + ' (' + SR.sec + 's)', x, y, 14, [200, 225, 235]);
+  centerTextAt(TR('少ない被ダメージ・12連続撃破・' + SR.par + '秒以内で高得点', 'Less damage, 12-kill chains and a clear under ' + SR.par + 's raise your rank'), x, y + 20, 11, [150, 190, 205]);
+  drawingContext.restore(); pop();
+}
+function centerTextAt(str, x, y, sz, col) { noStroke(); fill(col[0], col[1], col[2]); textSize(sz); textAlign(CENTER, CENTER); text(str, x, y); }
+const CLEAR_PANEL = 75, CLEAR_END = 260;   // 撃沈の爆発を見せてから、成績を出す
 function stageCleared() { if (curNode().kind === 'fleet') return fleetShips.length > 0 && fleetShips.every(s => !s.alive); return !!(bossShip && !bossShip.alive); }   // 特殊な区域は、zones.js が上書きする
 let zoneInside = false;   // 惑星の内部(トンネルと中心核の部屋)にいる間 true(zones.js)
 function bgmFor(bossOn) {   // 場面 → BGM の名前(audio.js の40曲)
@@ -1568,6 +1606,7 @@ function bgmFor(bossOn) {   // 場面 → BGM の名前(audio.js の40曲)
 }
 function updateStage(dt) {
   if (mode === 'fight') {
+    SR.t += dt;
     const prog = dot(vsub(P.p, START), travelDir);
     while (enc < ENC_AT.length && prog > destDist0 * ENC_AT[enc]) { spawnEncounter(enc); enc++; }
     spawnT -= dt;
@@ -1575,10 +1614,10 @@ function updateStage(dt) {
     if (stage >= 2) { swarmT -= dt; if (swarmT <= 0) { spawnSwarm(); swarmT = 800; } }
     if (!bossSpawned && vlen(vsub(DEST, P.p)) < 9000) spawnBoss();
     cull();
-    if (bossSpawned && stageCleared()) { mode = 'clear'; modeT = 0; P.score += scoreOf(Math.round(P.shield) * 10); P.credits += 200 + 100 * stage + Math.round(P.shield); }
+    if (bossSpawned && stageCleared()) { mode = 'clear'; modeT = 0; ebullets = []; specialBullets = []; charges = []; P.score += scoreOf(Math.round(P.shield) * 10); const c0 = P.credits; P.credits += 200 + 100 * stage + Math.round(P.shield); rankStage(); SR.gain = P.credits - c0; }
   } else if (mode === 'clear') {
-    modeT += dt; if (modeT < 130 && Math.floor(modeT) % 5 === 0) SND.se('tick');
-    if (modeT > 170) { mode = curNode().next.length === 0 ? 'ending' : 'hangar'; modeT = 0; hangarSel = 0; fighters = []; ebullets = []; specialBullets = []; charges = []; saveGame(stage, 'hangar'); }
+    modeT += dt; if (modeT > CLEAR_PANEL && modeT < CLEAR_PANEL + 80 && Math.floor(modeT) % 5 === 0) SND.se('tick');
+    if (modeT > CLEAR_END) { mode = curNode().next.length === 0 ? 'ending' : 'hangar'; modeT = 0; hangarSel = 0; fighters = []; ebullets = []; specialBullets = []; charges = []; saveGame(stage, 'hangar'); }
   } else if (mode === 'ending') {   // 20ステージ目のボスを倒した: エンディング。続きは、ステージ21以降(体力が増える)
     modeT += dt; hangarInput(); if (demo && modeT > 90) { mode = 'hangar'; modeT = 0; }
   } else if (mode === 'map') {   // 星図: 分かれ道で、次の航路を選ぶ
@@ -1595,7 +1634,7 @@ function updateStage(dt) {
 // ---------- 自機 ----------
 function hurtPlayer(d, src) {
   if (paused || state !== 'play' || mode !== 'fight' || P.invuln > 0 || P.dead || god) return;
-  P.shield -= d * DF().dmg; P.invuln = 36; shake = Math.max(shake, 7); flash = 1; P.hitT = 24; SND.se('hit', src); rumble(0.8, 0.5, 200);
+  P.shield -= d * DF().dmg; SR.dmg += d * DF().dmg; P.invuln = 36; shake = Math.max(shake, 7); flash = 1; P.hitT = 24; SND.se('hit', src); rumble(0.8, 0.5, 200);
   if (P.shield <= 0) {
     SND.se('playerBoom'); rumble(1, 1, 600); P.dead = true; P.deadT = 110; P.lives--; P.locks = [];
     const b = basisYP(P.yaw, P.pitch, P.roll), vw = bakeMesh(M.player, P.p, b, 1);
@@ -1696,6 +1735,7 @@ function lockTargets() {
 }
 
 // ---------- 更新 ----------
+let onPlayerHit = () => {};   // plus.js が、命中の印と得点の表示を出す
 function segSphere(p0, p1, c, r) {
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], dz = p1[2] - p0[2], dd = dx * dx + dy * dy + dz * dz;
   const mx = p0[0] - c[0], my = p0[1] - c[1], mz = p0[2] - c[2];
@@ -1708,7 +1748,7 @@ function allTargets() {
   for (const s of ships) if (s.alive && !(s.wt > 0)) for (const p of s.all) if (p.alive) out.push(p);
   return out;
 }
-function damage(t, d) { if (t.hurt(d)) { t.die(); chain++; chainT = 160; bestChain = Math.max(bestChain, chain); const mul = chainMul(); P.score += scoreOf(t.pts * mul); P.credits += Math.ceil(t.pts / 10); if (t.kind === 'part' && t.part !== 'turret') hitStop = Math.max(hitStop, t.part === 'bridge' ? 10 : 5); }   /* 連続撃破で、得点が最大8倍 */ else { burst(t.p, 2, 4); if (t.kind === 'part' && t.part === 'bridge') SND.se('bossHit', t.p); } }
+function damage(t, d) { if (t.hurt(d)) { t.die(); chain++; chainT = 160; bestChain = Math.max(bestChain, chain); SR.chain = Math.max(SR.chain, chain); const mul = chainMul(); P.score += scoreOf(t.pts * mul); P.credits += Math.ceil(t.pts / 10); if (t.kind === 'part' && t.part !== 'turret') hitStop = Math.max(hitStop, t.part === 'bridge' ? 10 : 5); }   /* 連続撃破で、得点が最大8倍 */ else { burst(t.p, 2, 4); if (t.kind === 'part' && t.part === 'bridge') SND.se('bossHit', t.p); } }
 function updateCamera(dt) {   // カメラ(自機の向きに、少し遅れてついてくる)
   cam.yaw += angDiff(P.yaw - cam.yaw) * 0.11 * dt; cam.pitch += (P.pitch - cam.pitch) * 0.11 * dt;
   const cb0 = basisYP(cam.yaw, cam.pitch, 0), cb = basisYP(cam.yaw, cam.pitch - CAM_DOWN, 0);   // 位置は自機の向き基準、視線は少し下へ
@@ -1716,11 +1756,19 @@ function updateCamera(dt) {   // カメラ(自機の向きに、少し遅れて�
   cam.p = vadd(vsub(P.p, vmul(cb0.f, CAM_BACK)), vmul(cb0.u, CAM_UP));
   if (cockpit) { const cbc = basisYP(P.yaw, P.pitch, P.roll); cam.f = cbc.f; cam.r = cbc.r; cam.u = cbc.u; cam.p = vadd(vadd(P.p, vmul(cbc.f, 30)), vmul(cbc.u, 6)); }   // 機首から見る
 }
+function afterglow(dt) {   // クリア・格納庫などの間: 画面の揺れと光を静める。クリア画面では、爆発と撃沈を最後まで見せる
+  const k = Math.pow(mode === 'clear' ? 0.96 : 0.9, dt); shake *= k; flash *= Math.pow(0.9, dt); whiteFlash *= Math.pow(0.94, dt); if (P.hitT > 0) P.hitT -= dt;
+  if (mode !== 'clear') return;
+  planetRot += 0.002 * dt; P.p = vadd(P.p, vmul(P.vel, dt * 0.35)); camStep(dt);
+  for (const s of ships) if (!s.alive) s.update(dt);
+  for (let i = particles.length - 1; i >= 0; i--) { const q = particles[i]; q.p = vadd(q.p, vmul(q.v, dt)); q.life -= dt; if (q.wr) q.d = rotAxis(q.d, q.ax, q.wr * dt); if (q.life <= 0) particles.splice(i, 1); }
+  for (let i = shockwaves.length - 1; i >= 0; i--) { const sw = shockwaves[i]; sw.r += (sw.max - sw.r) * 0.1 * dt; if (sw.r / sw.max > 0.98) shockwaves.splice(i, 1); }
+}
 function step(dt) {
   if (state === 'over' && !paused) SND.update({ thrust: 0, alarm: false, bgm: 'gameover', intense: false });
   if (paused || state === 'over') return;
   if (mode === 'hangar' || mode === 'ending' || mode === 'clear' || mode === 'map') {
-    curInp = readInput(); updateStage(dt);
+    curInp = readInput(); updateStage(dt); afterglow(dt);
     SND.update({ thrust: 0, alarm: false, bgm: bgmFor(false), intense: false });
     return;
   }
@@ -1749,7 +1797,7 @@ function step(dt) {
   for (let i = pbullets.length - 1; i >= 0; i--) {
     const b = pbullets[i]; b.pp = b.p; b.p = vadd(b.p, vmul(b.v, dt)); b.life -= dt;
     let hit = false;
-    for (const t of (b.ally ? fighters : targets)) if (!t.dead && segSphere(b.pp, b.p, t.p, t.r + 8)) { knock(t, vmul(b.v, 0.02 * (b.dmg || 1))); withP(b.pl, () => damage(t, b.dmg || 1)); hit = true; break; }   // 弾が当たると、押される
+    for (const t of (b.ally ? fighters : targets)) if (!t.dead && segSphere(b.pp, b.p, t.p, t.r + 8)) { knock(t, vmul(b.v, 0.02 * (b.dmg || 1))); withP(b.pl, () => { damage(t, b.dmg || 1); if (!b.ally) onPlayerHit(t); }); hit = true; break; }   // 弾が当たると、押される
     if (!hit && !b.ally) for (const sb of specialBullets) if (sb.owner === 'e' && sb.hp > 0 && segSphere(b.pp, b.p, sb.p, sb.radius + 8)) { sb.hp -= (b.dmg || 1); hit = true; if (sb.hp <= 0) { sb.life = 0; burst(sb.p, 6, 6, sb.color); } break; }   // 誘導弾・球は、撃ち落とせる
     if (!hit) for (const s of ships) { if (!s.alive || s.wt > 0) continue; for (const sp of s.spheres) if (segSphere(b.pp, b.p, sp.p, sp.r)) { hit = true; burst(b.p, 2, 3, [180, 200, 255]); break; } if (hit) break; }
     if (hit || b.life <= 0) pbullets.splice(i, 1);
@@ -1769,7 +1817,7 @@ function step(dt) {
     if (t && !t.dead && (t.kind !== 'part' || t.alive)) { const want = vmul(vnorm(vsub(t.p, m.p)), 50); m.v = vadd(m.v, vmul(vsub(want, m.v), 0.1 * dt)); }
     m.v = vadd(m.v, vmul(gravAt(m.p), dt)); m.p = vadd(m.p, vmul(m.v, dt));
     let done = false;
-    if (t && !t.dead && segSphere(m.pp, m.p, t.p, t.r + 24)) { withP(m.pl, () => damage(t, 4)); done = true; }
+    if (t && !t.dead && segSphere(m.pp, m.p, t.p, t.r + 24)) { withP(m.pl, () => { damage(t, 4); onPlayerHit(t); }); done = true; }
     if (done || m.life <= 0) missiles.splice(i, 1);
   }
   // 接触
@@ -2096,7 +2144,7 @@ function drawHUD() {
   if (phaseT > 0 && Math.floor(frameCount / 6) % 2 === 0) centerText(phaseTxt, CY - 100, 46, [255, 200, 80]);
   drawRadar();
   if (mode === 'hangar') drawHangar(); if (mode === 'ending') drawEnding();
-  if (mode === 'clear') { centerText('STAGE CLEAR', CY - 80, 60, [90, 255, 130]); centerText('SHIELD BONUS  ' + Math.round(P.shield * 10), CY - 20, 22, HUDC); centerText('DESTROYED  ' + P.kills, CY + 14, 22, [90, 255, 130]); }
+  if (mode === 'clear') { centerText('STAGE CLEAR', CY - 80, 60, [90, 255, 130]); centerText('SHIELD BONUS  ' + Math.round(P.shield * 10), CY - 20, 22, HUDC); centerText('DESTROYED  ' + P.kills, CY + 14, 22, [90, 255, 130]); drawRank(CX + 330, CY + 10, 0.9); drawRankDetail(CX, CY + 64); }
 }
 
 // ---------- 入力 ----------
@@ -2162,7 +2210,7 @@ function keyPressed(event) {
   if (keyCode === 67 && state === 'title' && saveData) { continueGame(); return false; }   // C: 続きから(タイトル)
   if (keyCode === 71) { P.fa = !P.fa; SND.se('tick'); return false; }   // G: 姿勢制御(FA)のオン・オフ
   if (keyCode === 76) { lite = !lite; return false; }    // L: 軽量モードの切替
-  if ((keyCode === ENTER || keyCode === 32) && (state === 'title' || state === 'over')) { startGame(); return false; }
+  if ((keyCode === ENTER || keyCode === 32) && (state === 'title' || overReady())) { startGame(); return false; }
   if (keyCode === 81) pulse.roll = -1;           // Q
   if (keyCode === 69) pulse.roll = 1;            // E
   if (keyCode === 86) pulse.uturn = true;        // V
@@ -2273,6 +2321,8 @@ function setup() {
     document.title = JSON.stringify({ state, mode, stage, score: P.score, lives: P.lives, shield: Math.round(P.shield), ships: ships.filter(s => s.alive).length, fighters: fighters.length, sb: specialBullets.length, ch: charges.length, particles: particles.length, drawMs: +perf.ms.toFixed(1), prof: perf.prof, pos: P.p.map(Math.round) });
   }
 }
+let overAt = 0;
+const overReady = () => state === 'over' && rankSaved && performance.now() - overAt > 1400;
 function draw() {
   if (isShowroom) { drawShowroom(); syncAppUI(); return; }
   let dt = Math.min(deltaTime / (1000 / 60), 3);
@@ -2280,18 +2330,18 @@ function draw() {
   if (paused) { const pad = readGamepad(); if (pad.start) togglePause(); syncAppUI(); return; }
   fpsAvg += (deltaTime - fpsAvg) * 0.05; if (!lite && ++fpsN > 120 && fpsAvg > 34) lite = true;   // 重い端末は、自動で軽量モードへ
   if (location.hash.includes('still')) { drawScene(); syncAppUI(); return; }   // 確認用: sim の結果をそのまま表示する
-  if (state !== 'play') { const g0 = readGamepad(); if (g0.start) { startGame(); return; } }   // ゲームパッドの Start / A で開始
+  if (state !== 'play') { const g0 = readGamepad(); if (g0.start && (state !== 'over' || overReady()) && !(window.padMenuBusy && padMenuBusy())) { startGame(); return; } }   // ゲームパッドの Start / A で開始
   if (state === 'title') { demo = true; step(dt); if (P.lives < DF().lives) newGame(); drawScene(); syncAppUI(); return; }
   step(dt); drawScene(); syncAppUI();
   if (state === 'over') {
-    if (!rankSaved) { ranking = saveRank(P.score); rankSaved = true; }
+    if (!rankSaved) { ranking = saveRank(P.score); rankSaved = true; overAt = performance.now(); }
     noStroke(); fill(0, 0, 0, 190); rect(0, H / 2 - 190, W, 380);
     centerText('GAME OVER', H / 2 - 145, 60, [255, 70, 80]);
     centerText('SCORE ' + String(P.score).padStart(6, '0') + '   STAGE ' + stage, H / 2 - 88, 24, HUDC);
     centerText('RANKING  [' + DF().en.toUpperCase() + ']', H / 2 - 50, 26, [255, 200, 60]);
     const mine = ranking.indexOf(P.score);
     ranking.forEach((r, i) => centerText((i + 1) + '.  PLAYER  ' + String(r).padStart(6, '0'), H / 2 - 12 + i * 32, 22, i === mine ? [255, 255, 120] : [90, 255, 130]));
-    if (Math.floor(frameCount / 30) % 2 === 0) centerText('PRESS SPACE', H / 2 + 165, 18, HUDC);
+    if (overReady() && Math.floor(frameCount / 30) % 2 === 0) centerText('PRESS SPACE', H / 2 + 165, 18, HUDC);
   }
 }
 
@@ -2408,12 +2458,12 @@ function touchStarted(event) {
   if (paused) return false;
   SND.resume(); touchMode = true;
   for (const t of touches) if (stickId === null && t.x < W * 0.42 && t.y > H * 0.3 && !Object.values(TBTN).some(b => Math.hypot(t.x - b.x, t.y - b.y) < b.r * 1.15)) { stickId = t.id; stickOrg = { x: t.x, y: t.y }; stickPos = { x: t.x, y: t.y }; }
-  if (state === 'play' && (mode === 'hangar' || mode === 'ending')) { const t = touches[touches.length - 1]; if (t && hangarTap(t)) return false; }
+  if (state === 'play' && (mode === 'hangar' || mode === 'ending' || mode === 'map')) { const t = touches[touches.length - 1]; if (t && hangarTap(t)) return false; }
 
-  if (state === 'over') startGame();
+  if (overReady()) startGame();
   return false;
 }
-function mousePressed(event) { if (paused || (event && event.target && event.target.closest && event.target.closest('#app-ui, #toolbar'))) return; if (!touchMode) { SND.resume(); if (state === 'play' && (mode === 'hangar' || mode === 'ending')) hangarTap({ x: mouseX, y: mouseY }); } }
+function mousePressed(event) { if (paused || (event && event.target && event.target.closest && event.target.closest('#app-ui, #toolbar'))) return; if (!touchMode) { SND.resume(); if (state === 'play' && (mode === 'hangar' || mode === 'ending' || mode === 'map')) hangarTap({ x: mouseX, y: mouseY }); } }
 // 画面のボタン(出撃・設定など)の上では、既定の動作を止めない(止めると iPhone でタップがクリックにならず、ボタンが押せない)
 function onAppUI(event) { return !!(event && event.target && event.target.closest && event.target.closest('#app-ui, #toolbar, #shipyard-ui')); }
 function touchEnded(event) { SND.resume(); if (onAppUI(event)) return; return false; }

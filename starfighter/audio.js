@@ -475,6 +475,52 @@ const SND = (() => {
     if (sp.x.includes('braam') && lv > 0.6 && s === 0 && bar === 4) braam(rt + 12, t, G.fx, 0.04, 1.6);
     if (p % 128 === 112) { swell(t, barS, P, 0.06 + 0.05 * lv); if (lv > 0.5 && (D === 'epic' || D === 'march' || D === 'half')) roll(t + barS * 0.5, barS * 0.5, P, 0.03, 0.12); if (sp.x.includes('riser') || lv > 0.7) riser(t, barS, G.fx, 0.04 + 0.03 * lv); }
   }
+  // ---------- 取り込み曲(music/*.mp3): 戦闘・ボスなどで、音楽ファイルの曲を流す ----------
+  // <audio> 要素で流す(ストリーミング。メモリを食わない)。http(s) で開いたときだけ WebAudio に載せる(録画・音量の統一のため)。
+  // file:// で直接開いたときは、要素の音量で調整する。流せなかったとき(ファイルなし・再生拒否)は、いままでの内蔵曲に自動で戻る。
+  const EXT_POOL = { combat: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'], boss: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'], final: ['f1', 'f2'], last: ['l1'], belt: ['z1', 'z2'], core: ['k1', 'k2'] };
+  const EXT_TITLE = { c1: 'グラビティ・ゼロ', c2: 'ネオン・ライン・ブレイカー', c3: 'サブゾーン・オーバーフロー', c4: 'ターミナル・ベロシティ', c5: 'スターダスト・ドライブ', c6: 'ストライク・ザ・ゼロ', c7: 'オーロラ・オーバードライブ', c8: 'サイレン・ブラスト', b1: 'ギャラクシー・ターボ', b2: 'リミットブレイク・シンフォニー', b3: 'ハートビート・スーパーノヴァ', b4: 'クラウン・オブ・ライトニング', b5: '零秒のオーバーテイク', b6: '星屑オーバークロック', f1: '終点までの千拍', f2: '雷鳴八重奏', l1: '黎明リブート・ゼロ', z1: 'コバルトの脱出速度', z2: 'ネオンの獣道', k1: '午前二時のフラクタル', k2: 'ビート・エクリプス' };
+  const EXT = { on: !/[#,]noext\b/.test(location.hash), base: 'music/', slots: [null, null], cur: -1, cat: null, id: null, hist: {}, lastT: 0, held: false, fail: 0, gain: 0.4, lastErr: '' };
+  function extCat(n) {   // 内蔵曲の名前 → 取り込み曲の種類(なければ null = 内蔵曲のまま)
+    if (!n || /^(title|gameover|hangar|ending|map|clear|warp)$/.test(n)) return null;
+    if (n === 'last_boss') return 'last'; if (n === 'final_boss' || n === 'event_horizon' || n === 'last_bastion') return 'final';
+    if (/^belt_/.test(n)) return 'belt'; if (n === 'core_heart') return 'boss'; if (/^core_/.test(n)) return 'core';
+    if (/_boss$|^boss_heavy$|^hub_gate$|_fleet$/.test(n)) return 'boss';
+    return /_[ab]$/.test(n) ? 'combat' : null;
+  }
+  function extSlot(i) {
+    if (EXT.slots[i]) return EXT.slots[i];
+    const a = new Audio(); a.preload = 'auto'; a.loop = false; const s = { a, lv: 0, tg: 0, id: null, g: null };
+    if (/^https?:/.test(location.protocol) && ctx) { try { const src = ctx.createMediaElementSource(a); s.g = ctx.createGain(); s.g.gain.value = 0; src.connect(s.g); s.g.connect(master); } catch (e) { s.g = null; } }
+    a.addEventListener('error', () => { EXT.fail++; EXT.lastErr = (s.id || '') + ' load error'; s.tg = 0; });
+    return (EXT.slots[i] = s);
+  }
+  function extPick(cat) {
+    const pool = EXT_POOL[cat]; let i = ((EXT.hist[cat] === undefined ? Math.floor(Math.random() * pool.length) : EXT.hist[cat]) + 1) % pool.length;
+    if (pool.length > 1 && pool[i] === EXT.id) i = (i + 1) % pool.length; EXT.hist[cat] = i; return pool[i];
+  }
+  function extStart(cat) {   // 別のスロットで次の曲を始め、いまの曲から、クロスフェードする
+    const ni = EXT.cur < 0 ? 0 : 1 - EXT.cur, s = extSlot(ni), id = extPick(cat);
+    if (EXT.slots[EXT.cur]) EXT.slots[EXT.cur].tg = 0;
+    s.id = id; s.a.src = EXT.base + id + '.mp3'; s.a.currentTime = 0; s.lv = 0; s.tg = 1; EXT.cur = ni; EXT.cat = cat; EXT.id = id;
+    const pr = s.a.play(); if (pr && pr.catch) pr.catch(e => { EXT.fail++; EXT.lastErr = 'play: ' + (e && e.message); s.tg = 0; });
+  }
+  function extLevel() { return EXT.gain * Math.min(2.4, vols.bgm / 0.3); }   // 内蔵曲の音量(0.3)を基準にした、BGM の目盛り
+  function extStep(want) {   // 毎フレーム: 種類が変わったら曲を替え、曲の終わりが近ければ次へ、音量を動かす
+    const now = performance.now(), dt = Math.min(0.25, (now - EXT.lastT) / 1000 || 0.016); EXT.lastT = now;
+    if (!want || EXT.fail > 3) { if (EXT.cat) { EXT.cat = null; for (const s of EXT.slots) if (s) s.tg = 0; } }
+    else if (want !== EXT.cat) extStart(want);
+    else { const c = EXT.slots[EXT.cur]; if (c && c.a.duration > 20 && c.a.duration - c.a.currentTime < 5 && c.tg > 0) extStart(want); }   // 終わる5秒前に、同じ種類の次の曲へ
+    const lev = extLevel() * (muted ? 0 : vols.master / 0.85);
+    for (const s of EXT.slots) {
+      if (!s) continue;
+      s.lv += Math.max(-dt / 0.9, Math.min(dt / (s.tg ? 2.2 : 1.6), s.tg - s.lv));
+      if (s.g) s.g.gain.value = s.lv * extLevel(); else s.a.volume = Math.max(0, Math.min(1, s.lv * lev));
+      if (s.lv <= 0.001 && s.tg === 0 && !s.a.paused) s.a.pause();
+    }
+    const c = EXT.slots[EXT.cur]; return !!(EXT.cat && c && !c.a.paused && c.a.currentTime > 0.2 && c.lv > 0.05);   // 実際に鳴っている間だけ true(鳴るまでは、内蔵曲)
+  }
+  function extHold(h) { EXT.held = !!h; for (const s of EXT.slots) if (s) { if (h) s.a.pause(); else if (s.tg > 0) { const p = s.a.play(); if (p && p.catch) p.catch(() => {}); } } }
   function setBgm(name) {   // 切り替えは、前の曲を静かに消しながら、新しい曲を上げる(クロスフェード)
     if (name && !TRACKS[name]) name = ALIAS[name] || null;
     if (bgm.name === name) return;
@@ -572,7 +618,8 @@ const SND = (() => {
     rum.g.gain.setTargetAtTime(st.listener ? (st.intense ? 0.1 : 0.04) : 0, now, 0.8);
     if (st.alarm && now > alarmNext) { holo(1500, 1400, 0.16, 0.09); alarmNext = now + 0.7; }
     inten = st.intense ? 1 : 0; lvl += ((st.intense ? 1 : 0.25) - lvl) * 0.012;   // 激しさは、ゆっくり変わる(楽器が重なっていく)
-    setBgm(st.bgm || null);
+    const extOn = EXT.on && typeof st.bgm === 'string' ? extStep(extCat(st.bgm)) : extStep(null);
+    setBgm(extOn ? null : (st.bgm || null));   // 取り込み曲が鳴っている間は、内蔵曲を止める
     schedule();
   }
   function setVol(kind, v) { vols[kind] = Math.max(0, Math.min(1, v)); if (!ctx) return; const node = kind === 'master' ? master : kind === 'sfx' ? sfxBus : bgmBus, now = ctx.currentTime; node.gain.setTargetAtTime(kind === 'master' && muted ? 0 : vols[kind], now, 0.03); }
@@ -582,7 +629,7 @@ const SND = (() => {
   function resetTune() { for (const k of Object.keys(FM_DEFAULT)) FM[k] = JSON.parse(JSON.stringify(FM_DEFAULT[k])); fmStyle = true; fmBgm = true; setVol('master', 0.85); setVol('sfx', 0.85); setVol('bgm', 0.3); }
   if (typeof SND_TUNE !== 'undefined') applyTune(SND_TUNE);
   function toggle() { muted = !muted; if (master) master.gain.setTargetAtTime(muted ? 0 : vols.master, ctx.currentTime, 0.05); return muted; }
-  return { resume, se, update, toggle, setVol, voice, playFm: n => { if (ok()) playFm(n); }, tune, applyTune, resetTune, fm: FM, fmDefault: FM_DEFAULT, get analyser() { return analyser; }, get context() { return ctx; }, get tap() { return comp; },
+  return { ext: { get on() { return EXT.on; }, set on(v) { EXT.on = !!v; EXT.fail = 0; }, hold: extHold, get state() { const c = EXT.slots[EXT.cur]; return { on: EXT.on, cat: EXT.cat, id: EXT.id, title: EXT_TITLE[EXT.id] || '', fail: EXT.fail, err: EXT.lastErr, t: c ? +c.a.currentTime.toFixed(1) : 0, lv: c ? +c.lv.toFixed(2) : 0, viaCtx: !!(c && c.g) }; } }, resume, se, update, toggle, setVol, voice, playFm: n => { if (ok()) playFm(n); }, tune, applyTune, resetTune, fm: FM, fmDefault: FM_DEFAULT, get analyser() { return analyser; }, get context() { return ctx; }, get tap() { return comp; },
     get style() { return fmStyle; }, set style(v) { fmStyle = !!v; }, get fmBgm() { return fmBgm; }, set fmBgm(v) { fmBgm = !!v; }, get names() { return Object.keys(SE); }, get tracks() { return Object.keys(TRACKS); }, get muted() { return muted; }, get running() { return !!ctx && ctx.state === 'running'; }, get errors() { return errCount + (lastErr ? ' ' + lastErr : ''); },
     set level(v) { lvl = v; } };
 })();

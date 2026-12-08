@@ -75,7 +75,9 @@ const HTML_EN = {
   i_win: '<b>Windows</b><br>Use the install icon in the Edge address bar, or install from the "Apps" menu.',
   i_note: 'After the first load and offline preparation finish, you can play without a connection from next time. Saves are kept per device.',
   i_close: 'Close',
-  s_title: 'Settings', s_lang: 'Language', s_diff: 'Difficulty', s_sfx: 'Sound effects', s_bgm: 'Music', s_lite: 'Light mode', s_note: 'Difficulty can also be changed during play. Scores are ranked per difficulty.', s_close: 'Close',
+  s_title: 'Settings', s_lang: 'Language', s_diff: 'Difficulty', s_sfx: 'Sound effects', s_bgm: 'Music', s_lite: 'Light mode', s_ext: 'Use imported tracks (EDM / Eurobeat) in combat and boss fights', s_note: 'Difficulty can also be changed during play. Scores are ranked per difficulty.', s_close: 'Close',
+  s_shake: 'Screen shake', s_flash: 'Bright flashes', s_scan: 'Scanlines (CRT look)', s_guides: 'Enemy arrows and aim guide', s_auto: 'Auto fire (when on target)', s_invert: 'Invert up / down', s_vib: 'Vibration', s_hints: 'Control hints', s_mute: 'Mute',
+  p_retry: 'Restart stage', p_back: 'Back to title',
   rotate: 'Rotate to landscape for a wider view ↻',
 };
 
