@@ -23772,5 +23772,443 @@ window.GAMES = [
         ]
       }
     ]
+  },
+  {
+    "id": "heraclesnoeikou",
+    "name": "闘人魔境伝 ヘラクレスの栄光",
+    "year": 1987,
+    "date": "1987-06-12",
+    "platforms": [
+      "ファミリーコンピュータ"
+    ],
+    "genre": "RPG",
+    "summary": "ゼウスに呼ばれた英雄ヘラクレスが、冥界の魔王ハデスに連れ去られた女神を救いに行くRPG。シリーズの第1作。",
+    "history": "データイーストが開発・発売したRPGシリーズの第1作。シリーズは1994年までに4作が発売され、ゲームボーイ用の外伝もある。ギリシア神話を世界観の基盤にしているが、ヘラクレスが主人公なのは第1作と外伝だけで、第2作以降は物語の途中から助っ人として登場する。データイーストの破産後、知的財産はパオン・ディーピーが引き継いだ。",
+    "characters": [
+      "ヘラクレス",
+      "ゼウス",
+      "ハデス",
+      "ヴィーナス"
+    ],
+    "myths": [
+      "heracles",
+      "zeus",
+      "hades"
+    ],
+    "religionNote": "ギリシア神話の神々と英雄を借りた冒険物語。ハデスが「魔王」として女神を誘拐する悪役なのは作品の設定で、神話のハデスは冥界を治める神である。愛と美の女神がローマ名のヴィーナスで呼ばれるなど、ギリシア名とローマ名が混ざっている点にも注意したい。",
+    "sources": [
+      {
+        "title": "Wikipedia日本語版：ヘラクレスの栄光（版番号 111080414）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%98%E3%83%A9%E3%82%AF%E3%83%AC%E3%82%B9%E3%81%AE%E6%A0%84%E5%85%89&oldid=111080414",
+        "note": "二次資料。データイーストのRPGシリーズ。第1作『闘人魔境伝』（FC、1987年6月12日）、ギリシャ神話が世界観の基盤であること、ゼウスがヘラクレスに魔王ハデス討伐を命じる筋書きを確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "ファミリーコンピュータ"
+    ],
+    "dateNote": "Wikipedia日本語版のシリーズ一覧による。メーカーの当時資料では未照合。"
+  },
+  {
+    "id": "asurawrath",
+    "name": "アスラズ ラース",
+    "year": 2012,
+    "date": "2012-02-23",
+    "platforms": [
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "genre": "アクション",
+    "summary": "怒りを力に変える半神アスラが、自分を裏切った神々に立ち向かうアクションゲーム。ドラマ仕立ての演出が特徴。",
+    "history": "カプコンが発売し、サイバーコネクトツーが制作した。全体のほぼ半分がボタン入力に合わせて進む演出場面で、テレビドラマのように「Aパート・アイキャッチ・Bパート・次回予告」の形で章が進む。Unreal Engine 3で作られ、板野一郎による「板野サーカス」と呼ばれるカメラワークを取り入れた。日本ゲーム大賞2011のフューチャー部門を受賞している。",
+    "characters": [
+      "アスラ",
+      "ヤシャ",
+      "デウス"
+    ],
+    "myths": [
+      "asura"
+    ],
+    "religionNote": "インド神話・仏教神話をもとにしたSF的な世界観で、作品のテーマは「怒」である。主人公の名「アスラ」は、インドの伝承で神々と対立する存在の集団を表す語や、仏教の阿修羅に由来するとみられるが、主人公の物語や姿は作品独自のもので、特定の経典の筋や仏像を再現したものではない。",
+    "sources": [
+      {
+        "title": "Wikipedia日本語版：アスラズ ラース（版番号 110098422）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A2%E3%82%B9%E3%83%A9%E3%82%BA_%E3%83%A9%E3%83%BC%E3%82%B9&oldid=110098422",
+        "note": "二次資料。2012年2月23日に日本でカプコンから発売、サイバーコネクトツー制作、インド神話・仏教神話をベースにしたSF的世界観、テーマが「怒」であることを確認。"
+      },
+      {
+        "title": "サイバーコネクトツー公式：スタッフブログ第4話",
+        "url": "https://www.cc2.co.jp/asura/?p=306",
+        "note": "主人公名、怒りという作品主題、キャラクターデザインの過程を制作者が説明。宗教資料の直接の参照先は記載していない。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PlayStation 3",
+      "Xbox 360"
+    ]
+  },
+  {
+    "id": "elshaddai",
+    "name": "エルシャダイ",
+    "year": 2011,
+    "date": "2011-04-28",
+    "platforms": [
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "genre": "アクション",
+    "summary": "天界の書記官イーノックが、地上に堕ちた天使たちを連れ戻すために塔を登る3Dアクション。偽典『エノク書』が下敷き。",
+    "history": "イグニッション・エンターテイメントが発売した。竹安佐和記の「神話構想」シリーズの一作で、2021年にWindows用のHDリマスター版がSteamで配信され、2024年には別のHDリマスター版も発売された。",
+    "characters": [
+      "イーノック",
+      "ルシフェル",
+      "ミカエル",
+      "ガブリエル",
+      "ラファエル",
+      "ウリエル"
+    ],
+    "myths": [
+      "gabriel",
+      "michael",
+      "lucifer"
+    ],
+    "religionNote": "題名の「エルシャダイ」はヘブライ語で全能の神を表す呼び名、副題は「メタトロンの昇天」を意味する。一部の教会を除いて聖書の正典に入らない偽典『エノク書』の、人間と交わって地上に堕ちた天使（見張りの者・グリゴリ）が罰せられる話から着想している。主人公を導くルシフェルや四大天使の性格・服装は作品の創作で、聖書や『エノク書』に書かれた姿ではない。",
+    "sources": [
+      {
+        "title": "Wikipedia日本語版：エルシャダイ（版番号 110360330）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A8%E3%83%AB%E3%82%B7%E3%83%A3%E3%83%80%E3%82%A4&oldid=110360330",
+        "note": "二次資料。2011年4月28日発売（PS3・Xbox 360）、『エノク書』から着想したストーリー、ミカエル・ガブリエル・ラファエル・ウリエルの四大天使とルシフェルの登場を確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PlayStation 3",
+      "Xbox 360"
+    ]
+  },
+  {
+    "id": "neveralone",
+    "name": "Never Alone（ネバーアローン）",
+    "year": 2014,
+    "date": "2014-12-11",
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "genre": "パズル・アクション",
+    "summary": "アラスカ先住民イヌピアットの少女ヌナとホッキョクギツネが、終わらない吹雪の原因を探しに行くパズルアクション。",
+    "history": "米国のUpper One Gamesが開発し、E-Line Mediaが発売した。アラスカのクック・インレット部族評議会とE-Line Mediaが組んで作った、先住民自身が制作に関わったゲームとして知られる。北米では2014年11月にWindows・PS4・Xbox One版が出た。物語はイヌピアック語で語られ、進むと共同体の人々が文化を語る短い映像「カルチャー・インサイト」が開く。",
+    "characters": [
+      "ヌナ",
+      "ホッキョクギツネ"
+    ],
+    "myths": [],
+    "religionNote": "イヌピアットの伝承「Kunuuksaayuka」を基にしており、語り部ロバート・ナスルク・クリーブランドが記録した物語集に収められた話である。作中の精霊や自然の描き方は、伝承を共同体と相談しながらゲームにしたもので、北方の先住民の信仰すべてに共通する教義を示すものではない。この図書館には対応する個別項目がまだないため、神話の名前には結び付けていない。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Never Alone (video game)（版番号 1387424165）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Never_Alone_%28video_game%29&oldid=1387424165",
+        "note": "二次資料。イヌピアットの伝承「Kunuuksaayuka」に基づくこと、クック・インレット部族評議会とE-Line Mediaの共同制作、イヌピアック語の語り、日本でのPS4版発売日（2014年12月11日）を確認。"
+      }
+    ],
+    "dateLabel": "日本でのPS4版の発売日",
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PlayStation 4"
+    ],
+    "dateNote": "北米では2014年11月18日にWindows・PS4版が先に発売。日本のPS4版の日付はWikipedia英語版の発売一覧による。"
+  },
+  {
+    "id": "hellblade",
+    "name": "Hellblade: Senua's Sacrifice",
+    "year": 2017,
+    "date": "2017-08-08",
+    "platforms": [
+      "PlayStation 4",
+      "Windows"
+    ],
+    "genre": "アクションアドベンチャー",
+    "summary": "ピクト人の戦士セヌアが、死んだ恋人の魂を取り戻すため北欧神話の冥界ヘルヘイムへ向かうアクションアドベンチャー。",
+    "history": "英国のNinja Theoryが約20人で開発し、自ら「インディーのAAA」と呼んだ。主人公が抱える精神病（幻聴など）を、本人が呪いだと信じている形で描いており、表現のために神経科学者や精神医療の専門家、当事者と協力した。頭の中の声は、音の立体的な位置まで記録するバイノーラル録音で収録された。",
+    "characters": [
+      "セヌア",
+      "ヘラ",
+      "スルト",
+      "ヴァルラヴン"
+    ],
+    "myths": [
+      "surt"
+    ],
+    "religionNote": "北欧神話とケルト文化に着想を得たダークファンタジーで、セヌアは炎の巨人スルトや幻の神ヴァルラヴンを倒してヘルヘイムを目指し、女神ヘラ（ヘル）と対決する。ヴァルラヴンは北欧の民間伝承の「ワタリガラスの霊」に由来する名で、作中の「幻の神」という役割は作品の設定である。神話の要素は主人公の心の中の戦いを表す比喩として使われている。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Hellblade: Senua's Sacrifice（版番号 1372468227）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Hellblade%3A_Senua%27s_Sacrifice&oldid=1372468227",
+        "note": "二次資料。2017年8月8日のPS4・Windows版配信、北欧神話とケルト文化に着想した世界、炎の巨人スルトとの戦い、女神ヘラ（Hela）、精神疾患（精神病）の表現のため専門家と協力したことを確認。"
+      }
+    ],
+    "dateLabel": "海外での初出（PS4・Windowsのダウンロード版）",
+    "dateRegion": "海外",
+    "datePlatforms": [
+      "PlayStation 4",
+      "Windows"
+    ],
+    "dateNote": "日本での発売日は今回確認していない。"
+  },
+  {
+    "id": "acorigins",
+    "name": "アサシン クリード オリジンズ",
+    "year": 2017,
+    "date": "2017-10-27",
+    "platforms": [
+      "PlayStation 4",
+      "Xbox One",
+      "Windows"
+    ],
+    "genre": "アクションRPG",
+    "summary": "プトレマイオス朝末期の古代エジプトを舞台に、護衛官バエクが暗殺者の教団の起源となる戦いに身を投じるアクションRPG。",
+    "history": "ユービーアイソフトが2017年10月27日に世界同時発売した、アサシン クリードシリーズのメインの10作目。Ubisoft Montrealが中心となって約4年をかけて開発し、前作までの作りを大きく変えてレベル制のアクションRPGになった。シリーズで最も古い時代を描く作品で、ピラミッドや神殿を含む広いエジプトを探索できる。",
+    "characters": [
+      "バエク",
+      "アヤ",
+      "クレオパトラ",
+      "セヌ（鷹）"
+    ],
+    "myths": [],
+    "religionNote": "古代エジプトの宗教施設や葬送の習慣が舞台に多く描かれ、アムン神殿などが登場する。神話の神々は物語の中心人物ではなく、歴史上の人物と架空の教団の争いが主軸である。神殿や儀礼の再現には作品の脚色が含まれる。この版では、神々と結び付く場面の一次資料を確認していないため、個別の神話項目には結び付けていない。",
+    "sources": [
+      {
+        "title": "Wikipedia日本語版：アサシン クリード オリジンズ（版番号 110333916）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A2%E3%82%B5%E3%82%B7%E3%83%B3_%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%89_%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%B3%E3%82%BA&oldid=110333916",
+        "note": "二次資料。2017年10月27日の世界同時発売、プトレマイオス朝末期の古代エジプトという舞台を確認。"
+      },
+      {
+        "title": "Wikipedia英語版：Assassin's Creed Origins（版番号 1386064650）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Assassin%27s_Creed_Origins&oldid=1386064650",
+        "note": "二次資料。開発の経緯（Ubisoft Montrealが約4年かけて開発）、PS4・Windows・Xbox One向けの発売を確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PlayStation 4",
+      "Xbox One",
+      "Windows"
+    ]
+  },
+  {
+    "id": "immortals",
+    "name": "イモータルズ フィニクス ライジング",
+    "year": 2020,
+    "date": "2020-12-03",
+    "platforms": [
+      "Nintendo Switch",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows",
+      "Stadia"
+    ],
+    "genre": "アクションアドベンチャー",
+    "summary": "ギリシア神話の怪物テュポンを止めるため、人間の若者フィニクスが神々の力を取り戻していくオープンワールドの冒険。",
+    "history": "ユービーアイソフト・ケベックが開発した。『アサシン クリード オデッセイ』の開発中に船の乗組員が巨大なキュクロプスに変わってしまう不具合が起き、そこから神話の側面を前面に出した作品を作ろうと考えたのが始まりという。当初の題名は「Gods & Monsters」だったが、商標をめぐる問題で改められた。",
+    "characters": [
+      "フィニクス",
+      "ゼウス",
+      "プロメテウス",
+      "アテナ",
+      "アフロディーテ",
+      "アレス",
+      "テュポン"
+    ],
+    "myths": [
+      "zeus",
+      "athena",
+      "aphrodite",
+      "ares",
+      "heracles"
+    ],
+    "religionNote": "物語は、捕らわれたプロメテウスがゼウスに語って聞かせる形で進む。ゼウスに封じられていたテュポンが冥界から逃れ、神々の力を奪ったという筋は、ゼウスとテュポンの戦いの神話を下敷きにしているが、アテナが子どもの姿にされるといった展開は作品の創作である。アキレウス、アタランテ、ヘラクレス、オデュッセウスといった英雄の魂も敵として現れる。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Immortals Fenyx Rising（版番号 1381408720）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Immortals_Fenyx_Rising&oldid=1381408720",
+        "note": "二次資料。2020年12月3日の発売、プロメテウスがゼウスに語る物語という枠組み、テュポンとの戦い、アテナ・アフロディーテ・アレスや英雄ヘラクレスの魂の登場、『アサシン クリード オデッセイ』開発中の不具合から生まれた企画を確認。"
+      }
+    ],
+    "dateLabel": "全機種での発売日",
+    "dateRegion": "海外",
+    "dateNote": "Wikipedia英語版の記載（全世界向けの発売日）。日本での発売日の個別照合はしていない。"
+  },
+  {
+    "id": "smite",
+    "name": "SMITE",
+    "year": 2014,
+    "date": "2014-03-25",
+    "platforms": [
+      "Windows"
+    ],
+    "genre": "オンライン対戦アクション（MOBA）",
+    "summary": "世界各地の神話の神々を操作して5対5で戦う、三人称視点のオンライン対戦ゲーム。",
+    "history": "米国のHi-Rez Studiosが開発した基本無料のオンラインゲーム。2012年にクローズドベータ、2013年1月にオープンベータを経て、2014年3月25日に正式サービスを始めた。上から見下ろす視点の多い同じジャンルの作品と違い、操作キャラクターの背後から見る三人称視点を採用した。",
+    "characters": [
+      "ゼウス",
+      "オーディン",
+      "トール",
+      "アマテラス",
+      "孫悟空",
+      "ヘラクレス",
+      "ギルガメシュ"
+    ],
+    "myths": [
+      "zeus",
+      "odin",
+      "thor",
+      "loki",
+      "fenrir",
+      "jormungandr",
+      "surt",
+      "hades",
+      "poseidon",
+      "athena",
+      "ares",
+      "aphrodite",
+      "medusa",
+      "cerberus",
+      "anubis",
+      "isis",
+      "set",
+      "shiva",
+      "ganesha",
+      "amaterasu",
+      "susanoo",
+      "izanami",
+      "tiamat",
+      "sonwukong",
+      "heracles",
+      "gilgamesh"
+    ],
+    "religionNote": "ギリシア・北欧・エジプト・ヒンドゥー・日本・中国・マヤなど多くの伝承から100を超える「神」を収録している。信仰が今も続く宗教の神を対戦の駒として扱うことには、ヒンドゥー教の団体から抗議を受けたこともある。英雄や小説の人物（ヘラクレス、孫悟空など）も「神」として並べているのは作品の分類であり、それぞれの伝承での位置づけとは異なる。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Smite (video game)（版番号 1388175439）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Smite_%28video_game%29&oldid=1388175439",
+        "note": "二次資料。2014年3月25日の正式サービス開始、各地の神話の神を操作するオンライン対戦であること、神の一覧表（Hercules、Gilgamesh、Sun Wukong、Eset、Setなどの名前）を確認。イシスが一時「Eset」に改名された経緯も記載。"
+      }
+    ],
+    "dateLabel": "海外での正式サービス開始",
+    "dateRegion": "海外",
+    "dateNote": "オープンベータは2013年1月24日。日本語での正式サービスの有無と時期は今回確認していない。"
+  },
+  {
+    "id": "raji",
+    "name": "Raji: An Ancient Epic",
+    "year": 2020,
+    "date": "2020-08-18",
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "genre": "アクションアドベンチャー",
+    "summary": "さらわれた弟を救うため、サーカスの少女ラージーが女神ドゥルガーの三叉戟を手に魔物と戦うインド発のアクション。",
+    "history": "インド・プネーのNodding Heads Gamesが開発した。2020年8月18日にNintendo Switch版が先行発売され、同年10月にWindows・PS4・Xbox One版が出た。画面はインドのパハーリー絵画の様式、建物は中世ラージャスターンの建築を手本にしている。",
+    "characters": [
+      "ラージー",
+      "ゴールー",
+      "ドゥルガー",
+      "ヴィシュヌ"
+    ],
+    "myths": [
+      "vishnu",
+      "shiva"
+    ],
+    "religionNote": "ヒンドゥー教の神話を取り入れ、『マハーバーラタ』や『ラーマーヤナ』などの叙事詩に着想を得ている。物語は女神ドゥルガーとヴィシュヌが主人公を見守る形で進み、魔王がかつてシヴァに封じられたという前史が語られる。神々の会話や性格付けは作品の創作で、特定の聖典の場面をそのまま描いたものではない。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Raji: An Ancient Epic（版番号 1388873307）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Raji%3A_An_Ancient_Epic&oldid=1388873307",
+        "note": "二次資料。インドのNodding Heads Gamesが開発、2020年8月18日のNintendo Switch版先行発売、ドゥルガーとヴィシュヌが主人公を見守る物語、シヴァが魔王を封じた前史、パハーリー絵画の様式を確認。"
+      }
+    ],
+    "dateLabel": "Nintendo Switch版の先行発売",
+    "dateRegion": "海外",
+    "datePlatforms": [
+      "Nintendo Switch"
+    ],
+    "dateNote": "日本での発売日は今回確認していない。"
+  },
+  {
+    "id": "blackmythwukong",
+    "name": "黒神話：悟空",
+    "year": 2024,
+    "date": "2024-08-20",
+    "platforms": [
+      "PlayStation 5",
+      "Windows"
+    ],
+    "genre": "アクションRPG",
+    "summary": "『西遊記』の後日談として、孫悟空の力が宿る宝を集める猿「天命人」の旅を描く中国発のアクションRPG。",
+    "history": "中国のGame Scienceが開発・発売した。創業者の馮驥（フォン・ジー）は2014年にスタジオを立ち上げ、2018年2月から本作の開発を始めた。2024年8月20日にWindowsとPS5で配信され、Xbox Series X|S版は1年後の2025年8月20日に出た。発売から4日で全機種合計1000万本を売り、のちに累計3000万本を超えた。",
+    "characters": [
+      "天命人",
+      "孫悟空",
+      "二郎真君"
+    ],
+    "myths": [
+      "sonwukong"
+    ],
+    "religionNote": "中国の古典小説『西遊記』を題材にしている。取経の旅を終えて闘戦勝仏となった孫悟空が、天界の神仏と対立して倒れ、その力が散らばったという導入は作品の創作である。登場する妖怪や神々の多くは原作の人物に基づくが、性格や結末は原作と異なる。道教・仏教の神仏が敵として現れるのも、物語上の配置である。",
+    "sources": [
+      {
+        "title": "Wikipedia日本語版：黒神話:悟空（版番号 110044304）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E9%BB%92%E7%A5%9E%E8%A9%B1%3A%E6%82%9F%E7%A9%BA&oldid=110044304",
+        "note": "二次資料。開発会社Game Science、2024年8月20日のWindows・PS5での配信、あらすじ（悟空の最期と天命人の旅）を確認。"
+      },
+      {
+        "title": "Wikipedia英語版：Black Myth: Wukong（版番号 1390173980）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Black_Myth%3A_Wukong&oldid=1390173980",
+        "note": "二次資料。主人公「天命人」が孫悟空をもとにした猿であること、如意金箍棒に似た棍、『西遊記』に着想を得たことを確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PlayStation 5",
+      "Windows"
+    ],
+    "dateNote": "ダウンロード版の配信日。パッケージ版（PS5）の国内発売は2025年1月30日。"
+  },
+  {
+    "id": "hades2",
+    "name": "HADES II",
+    "year": 2025,
+    "date": "2025-09-25",
+    "platforms": [
+      "Nintendo Switch",
+      "Nintendo Switch 2",
+      "Windows"
+    ],
+    "genre": "ローグライク・アクション",
+    "summary": "前作の主人公ザグレウスの妹メリノエが、時の巨神クロノスを倒すため冥界の奥へ挑むローグライク・アクション。",
+    "history": "米国のSupergiant Gamesによる、同社初の続編。2022年12月に発表され、2024年5月にWindows向けの早期アクセスを始め、2025年9月25日にNintendo Switch・Nintendo Switch 2・Windowsで正式版を発売した。",
+    "characters": [
+      "メリノエ",
+      "ヘカテ",
+      "クロノス",
+      "ケルベロス",
+      "スキュラ"
+    ],
+    "myths": [
+      "cerberus"
+    ],
+    "religionNote": "ギリシア神話の冥界と神々を題材にしている。主人公メリノエは作品ではハデスの娘、前作の主人公ザグレウスの妹として描かれる。師のヘカテや敵のクロノスとの関係は作品独自の筋書きで、ケルベロスが嘆きの野のボスとして現れるのも作品の設定である。",
+    "sources": [
+      {
+        "title": "Wikipedia英語版：Hades II（版番号 1387640516）",
+        "url": "https://en.wikipedia.org/w/index.php?title=Hades_II&oldid=1387640516",
+        "note": "二次資料。2024年5月の早期アクセス開始、2025年9月25日のNintendo Switch・Switch 2・Windowsでの正式版発売、主人公メリノエと師ヘカテ、ケルベロスなどのボスを確認。"
+      }
+    ],
+    "dateLabel": "正式版の発売日",
+    "dateRegion": "海外",
+    "dateNote": "早期アクセスは2024年5月（Windows）。日本での発売日は今回個別に照合していない。"
   }
 ];
