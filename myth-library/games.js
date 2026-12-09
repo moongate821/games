@@ -1,5 +1,45 @@
 window.GAMES = [
   {
+    "id": "pongtron",
+    "name": "ポントロン",
+    "year": 1973,
+    "date": "1973-07",
+    "platforms": [
+      "アーケード"
+    ],
+    "genre": "スポーツ",
+    "summary": "セガが1973年7月に稼働させた、二人でボールを打ち合う電子ピンポンゲーム。",
+    "history": "セガの公式アーカイブが同社のビデオゲーム第1弾として紹介する作品。パドルを操作してボールを打ち返し、取り損なうと失点する。家庭用ゲーム機の発売とは分け、アーケードでビデオゲームが展開された時期の一例として読む。",
+    "characters": [],
+    "myths": [],
+    "religionNote": "公式の作品紹介は電子ピンポンのルールを説明している。神話の由来を示す資料は、この項目では確認していない。",
+    "sources": [
+      {
+        "title": "セガ・アーケードゲームヒストリー：ポントロン",
+        "url": "https://www.sega.jp/history/arcade/product/8702/",
+        "note": "公式資料。稼働年月1973/07、セガのビデオゲーム第1弾、二人専用の電子ピンポンを確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "アーケード"
+    ],
+    "dateLabel": "日本での稼働時期",
+    "checks": [
+      {
+        "id": "pongtron-history-18",
+        "status": "partial",
+        "topic": "公式資料の発売時期と作品の概要",
+        "claim": "セガが1973年7月に稼働させた、二人でボールを打ち合う電子ピンポンゲーム。",
+        "scope": "出典欄の確認範囲。日まで確定できないため月単位で記録。",
+        "src": [
+          1
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
     "id": "westerngun",
     "name": "ウエスタンガン",
     "year": 1975,
@@ -192,6 +232,49 @@ window.GAMES = [
             "note": "アミューズメント通信社の当時業界紙。印刷p17の製品紹介を画像で読了し、スペース・インベーダーが展示会で発表され発売されたと記すことを確認。発行日自体をゲームの初発売日にしない。オリジナル紙の第三者保存スキャンで公式メーカー配布ではない。"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "headon",
+    "name": "ヘッドオン",
+    "year": 1979,
+    "date": "1979-04",
+    "platforms": [
+      "アーケード"
+    ],
+    "genre": "アクション",
+    "summary": "車線を変えながら敵車を避け、コース上の点を消していくドットイートゲーム。",
+    "history": "セガの公式アーカイブは稼働年月を1979年4月と記録する。自車は反時計回りに進み、レバーで車線を変え、ボタンで加速する。点を回収する遊びと車の衝突回避を組み合わせた作品として、後年の迷路型ゲームと読み比べられる。",
+    "characters": [
+      "自車",
+      "敵車"
+    ],
+    "myths": [],
+    "religionNote": "車とコースを題材にしたゲームである。点を集める仕組みから宗教的な起源を推定しない。",
+    "sources": [
+      {
+        "title": "セガ・アーケードゲームヒストリー：ヘッドオン",
+        "url": "https://www.sega.jp/history/arcade/product/9525/",
+        "note": "公式資料。稼働年月1979/04、自車の進行方向、車線変更、点の回収と加速操作を確認。"
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "アーケード"
+    ],
+    "dateLabel": "日本での稼働時期",
+    "checks": [
+      {
+        "id": "headon-history-18",
+        "status": "partial",
+        "topic": "公式資料の発売時期と作品の概要",
+        "claim": "車線を変えながら敵車を避け、コース上の点を消していくドットイートゲーム。",
+        "scope": "出典欄の確認範囲。日まで確定できないため月単位で記録。",
+        "src": [
+          1
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -884,6 +967,67 @@ window.GAMES = [
     ]
   },
   {
+    "id": "sokoban",
+    "name": "倉庫番",
+    "year": 1982,
+    "date": "1982-12",
+    "platforms": [
+      "PC-8801",
+      "FM-7"
+    ],
+    "genre": "パズル",
+    "summary": "荷物を押して片づける仕組みをパズルにした、今林宏行の国産PCゲーム。",
+    "history": "作者の今林宏行は、1981年にBASICで試作し、1982年にシンキングラビットを設立して発売したと回想する。公式の製品年表には、PC-8801版とFM-7版の発売時期が1982年12月とある。発想が形になった年と製品を発売した年を区別する。",
+    "characters": [],
+    "myths": [],
+    "religionNote": "荷物の片づけを題材にしたパズルである。宗教・神話を制作上の由来とする資料は、この項目では確認していない。",
+    "sources": [
+      {
+        "title": "倉庫番公式サイト：ごあいさつ（作者の回想）",
+        "url": "https://www.sokoban.jp/greeting.html",
+        "note": "1981年のBASICでの試作、荷物が片づけの邪魔をする構想、面の作成、1982年の会社設立と製品発売を確認。"
+      },
+      {
+        "title": "倉庫番公式サイト：倉庫番の歴史",
+        "url": "https://www.sokoban.jp/history.html",
+        "note": "PC-8801版・FM-7版の発売時期1982年12月を確認。製品の一部を掲載した年表であり、全移植版の一覧ではない。"
+      }
+    ],
+    "development": [
+      {
+        "text": "今林宏行は、片づける荷物が別の荷物の移動を妨げる、という構想からBASICで試作したと述べる。プログラムよりも問題となる面の制作に苦労し、知人に遊んでもらったのち、流通会社の営業担当者の勧めを受けて商品化へ進んだ。",
+        "src": [
+          1
+        ],
+        "verification": {
+          "status": "primary-source-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "作者の回想の範囲"
+        }
+      }
+    ],
+    "dateRegion": "日本",
+    "datePlatforms": [
+      "PC-8801",
+      "FM-7"
+    ],
+    "dateLabel": "日本PC版の発売時期",
+    "checks": [
+      {
+        "id": "sokoban-history-18",
+        "status": "partial",
+        "topic": "公式資料の発売時期と作品の概要",
+        "claim": "1981年の試作と1982年12月のPC製品発売を区別した。",
+        "scope": "出典欄の確認範囲。日まで確定できないため月単位で記録。",
+        "src": [
+          1,
+          2
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
     "id": "xevious",
     "name": "ゼビウス",
     "year": 1983,
@@ -1340,7 +1484,7 @@ window.GAMES = [
       "gilgamesh",
       "ishtar"
     ],
-    "religionNote": "主人公ギルガメス、女神イシターなど、古代メソポタミアの叙事詩・神話の名（ギルガメシュ、イシュタル）を思わせる名前が使われている。ただし名前の類似は意図の証明にはならず、物語と設定は作品独自である。本資料ではメソポタミアの神格の個別項目とは関連付けていない。開発者の遠藤雅伸氏によると、ドルアーガの名はインドの神ドゥルガー、イシターはメソポタミアの神イシュタル、カイはシュメールの女神キを英語読みしたもので、ドゥルガーの項目に関連付けた。主人公ギルガメスはギルガメシュの項目に関連付けた。※補足（Claude Code）：ギルガメスの名の由来は講義記事で個別に挙げられておらず、名前の類似による推定である。女神イシターはイシュタルの項目にも関連付けた。",
+    "religionNote": "開発者の遠藤雅伸の講義を報じた記事は、ドルアーガの名がドゥルガー、イシターがイシュタル、カイがキに由来すると紹介する。これらは名前の採用についての説明で、各神話の物語をそのまま再現したという意味ではない。主人公ギルガメスとギルガメシュとの対応は、記事に個別の説明がないため名前の類似による推定として区別する。関連する名前の由来は下の個別項目から読める。",
     "development": [
       {
         "text": "開発者の遠藤雅伸氏によれば、大きな目的の一つは、稼働率が落ちていた『マッピー』の基板をROM交換で再利用し、開発コストを下げることだった。両作には縦長の画面で横にスクロールするなどの共通点が多いとされる。",
@@ -1393,6 +1537,17 @@ window.GAMES = [
         "topic": "返却資料の要点を限定して独立照合",
         "claim": "遠藤雅伸氏の2008年の講義報道によれば、D&DやWizardryなどとの出会いからRPGを作ろうと考え、1983年の最初の企画書には「QUEST」という題名を付けていた。",
         "scope": "この確認は次の要点に限定し、他の返却段落や旧本文の全主張まで確認済みとはしない。",
+        "src": [
+          2
+        ],
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "id": "druaga-scope-18",
+        "status": "corrected",
+        "topic": "補足注記の再点検",
+        "claim": "関連項目へのリンクがないという旧文を修正。名前の由来が記事で挙げられる例と、ギルガメスの推定を区別。",
+        "scope": "本文の注記に記した限定を維持する。取得できた記事本文と原典そのものの読了は区別。",
         "src": [
           2
         ],
@@ -3624,6 +3779,11 @@ window.GAMES = [
         "title": "The History of Dragon Quest（UBM Tech）",
         "url": "https://www.gamedeveloper.com/game-platforms/the-history-of-dragon-quest",
         "note": "ゲーム専門サイト「UBM Tech」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "Koichi Nakamura Interview: On the Birth of the Console RPG from 1UP.com",
+        "url": "https://web.archive.org/web/20130512112519/http://www.1up.com/features/koichi-nakamura-interview-console-rpg",
+        "note": "2026年12月9日再照合。本文で確認できた要点：中村光一は1UPの取材で、初代『ドラゴンクエスト』では音以外をプログラムし、IIではおよそ半分、IIIでは約1割を担当したと回想する。シリーズが進むにつれて、直接プログラムを書く役割から作品を統括する役割へ移ったという。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -3652,6 +3812,17 @@ window.GAMES = [
         "src": [
           1
         ]
+      },
+      {
+        "text": "中村光一は1UPの取材で、初代『ドラゴンクエスト』では音以外をプログラムし、IIではおよそ半分、IIIでは約1割を担当したと回想する。シリーズが進むにつれて、直接プログラムを書く役割から作品を統括する役割へ移ったという。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -3661,6 +3832,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "dq2-dev-deep14",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "中村光一は1UPの取材で、初代『ドラゴンクエスト』では音以外をプログラムし、IIではおよそ半分、IIIでは約1割を担当したと回想する。シリーズが進むにつれて、直接プログラムを書く役割から作品を統括する役割へ移ったという。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -4545,6 +4729,11 @@ window.GAMES = [
         "title": "Phantasy Star 1st Series Complete Album ''liner notes''（Wave Master）",
         "url": "https://web.archive.org/web/20181214065935/http://shmuplations.com/phantasystarmusic/",
         "note": "ゲーム専門サイト「Wave Master」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "名作アルバム -『ファンタシースター』-",
+        "url": "https://web.archive.org/web/20160405142315/http://sega.jp/fb/album/07_ps/interview2.html",
+        "note": "2026年12月9日再照合。本文で確認できた要点：セガのインタビューで小玉理恵子は、他のRPGと異なることを目指し、3Dダンジョンや動くモンスターを取り入れたと振り返る。女性主人公も、そうした方針から決まったのかもしれない、と推測を交えて述べている。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -4560,6 +4749,17 @@ window.GAMES = [
           1,
           2
         ]
+      },
+      {
+        "text": "セガのインタビューで小玉理恵子は、他のRPGと異なることを目指し、3Dダンジョンや動くモンスターを取り入れたと振り返る。女性主人公も、そうした方針から決まったのかもしれない、と推測を交えて述べている。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -4569,6 +4769,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "phantasystar-dev-deep13",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "セガのインタビューで小玉理恵子は、他のRPGと異なることを目指し、3Dダンジョンや動くモンスターを取り入れたと振り返る。女性主人公も、そうした方針から決まったのかもしれない、と推測を交えて述べている。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -6284,6 +6497,11 @@ window.GAMES = [
         "title": "ゲーム保存協会：プリンス オブ ペルシャ PC-9801UV版（所蔵番号8811004758000）",
         "url": "https://www.gamepres.org/catalog/?id=8811004758000",
         "note": "実物媒体の所蔵記録。ブロダーバンドジャパン、PC-9801UV、3.5インチFD、発売年1990†、JAN4988619022285を確認。書影にも1990年の同社権利表記。発売年にはカタログ上の注記記号が付き、当時の発売日広告を直接示すものではない。"
+      },
+      {
+        "title": "The Making Of: Prince Of Persia | Features | Edge Online",
+        "url": "https://web.archive.org/web/20130710190803/http://www.edge-online.com/features/the-making-of-prince-of-persia/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：ジョーダン・メックナーはEdgeの取材で、当時の足場を跳ぶゲームには重さや現実感が足りないと感じ、人間らしい動きとドラマを目指したと説明した。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -6317,6 +6535,17 @@ window.GAMES = [
         "src": [
           5
         ]
+      },
+      {
+        "text": "ジョーダン・メックナーはEdgeの取材で、当時の足場を跳ぶゲームには重さや現実感が足りないと感じ、人間らしい動きとドラマを目指したと説明した。",
+        "src": [
+          7
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -6351,6 +6580,17 @@ window.GAMES = [
           6
         ],
         "checkedAt": "2026-12-05"
+      },
+      {
+        "id": "princeofpersia-dev-deep18",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "ジョーダン・メックナーはEdgeの取材で、当時の足場を跳ぶゲームには重さや現実感が足りないと感じ、人間らしい動きとドラマを目指したと説明した。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          7
+        ],
+        "checkedAt": "2026-12-09"
       }
     ],
     "releaseEvents": [
@@ -16559,6 +16799,11 @@ window.GAMES = [
         "title": "Interviews: Yuji Naka, Creator of Sonic and Phantasy Star Online（Sega）",
         "url": "https://web.archive.org/web/20021208112249/http://www.sega.com/segascream/developers/post_interviews.jhtml?article=int_yujinaka",
         "note": "ゲーム専門サイト「Sega」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。元の記事は消えているため、Internet Archiveの保存版にリンクしている。"
+      },
+      {
+        "title": "Yuji Naka Interview - GameSpot",
+        "url": "https://web.archive.org/web/20150726174507/http://www.gamespot.com/articles/yuji-naka-interview/1100-2681879/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：中裕司は2001年のGameSpotの取材で、人々が会話し協力する作品を目指してオンラインにしたと説明する。過去の『ファンタシースター』からはSFの世界観を借りたが、物語そのものは引き継がなかった。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -16579,6 +16824,17 @@ window.GAMES = [
         "src": [
           1
         ]
+      },
+      {
+        "text": "中裕司は2001年のGameSpotの取材で、人々が会話し協力する作品を目指してオンラインにしたと説明する。過去の『ファンタシースター』からはSFの世界観を借りたが、物語そのものは引き継がなかった。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -16588,6 +16844,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "pso-dev-deep19",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "中裕司は2001年のGameSpotの取材で、人々が会話し協力する作品を目指してオンラインにしたと説明する。過去の『ファンタシースター』からはSFの世界観を借りたが、物語そのものは引き継がなかった。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -17930,6 +18199,11 @@ window.GAMES = [
         "title": "Sam Houser Interview（1Up.com）",
         "url": "https://web.archive.org/web/20160305021114/http://www.1up.com/features/sam-houser-interview",
         "note": "ゲーム専門サイト「1Up.com」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。元の記事は消えているため、Internet Archiveの保存版にリンクしている。"
+      },
+      {
+        "title": "Sam Houser Interview from 1UP.com",
+        "url": "https://web.archive.org/web/20160305021114/http://www.1up.com/features/sam-houser-interview",
+        "note": "2026年12月9日再照合。本文で確認できた要点：サム・ハウザーは1UPの取材で、自由さと多様さは2D時代からの設計の核であり、3D化した『グランド・セフト・オートIII』で街の生活や物語などを含む世界を形にできたと振り返った。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -17956,6 +18230,17 @@ window.GAMES = [
         "src": [
           1
         ]
+      },
+      {
+        "text": "サム・ハウザーは1UPの取材で、自由さと多様さは2D時代からの設計の核であり、3D化した『グランド・セフト・オートIII』で街の生活や物語などを含む世界を形にできたと振り返った。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -17965,6 +18250,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "gta3-dev-deep19",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "サム・ハウザーは1UPの取材で、自由さと多様さは2D時代からの設計の核であり、3D化した『グランド・セフト・オートIII』で街の生活や物語などを含む世界を形にできたと振り返った。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -21941,6 +22239,11 @@ window.GAMES = [
         "title": "Interview: Demon's Souls（Edge）",
         "url": "https://web.archive.org/web/20130404134819/http://www.edge-online.com/features/interview-demons-souls/",
         "note": "ゲーム専門サイト「Edge」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。元の記事は消えているため、Internet Archiveの保存版にリンクしている。"
+      },
+      {
+        "title": "Interview: Demon's Souls | Features | Edge Online",
+        "url": "https://web.archive.org/web/20130404134819/http://www.edge-online.com/features/interview-demons-souls/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：宮崎英高はEdgeの取材で、それまでアーマード・コア作品を担当していた一方、ゲームブック「ファイティング・ファンタジー」のようなダークファンタジーを作りたいと考えており、本作がその機会になったと述べた。 インターネット・アーカイブの保存本文を参照。"
       }
     ],
     "development": [
@@ -21961,6 +22264,17 @@ window.GAMES = [
         "src": [
           2
         ]
+      },
+      {
+        "text": "宮崎英高はEdgeの取材で、それまでアーマード・コア作品を担当していた一方、ゲームブック「ファイティング・ファンタジー」のようなダークファンタジーを作りたいと考えており、本作がその機会になったと述べた。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -21970,6 +22284,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "demonssouls-dev-deep09",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "宮崎英高はEdgeの取材で、それまでアーマード・コア作品を担当していた一方、ゲームブック「ファイティング・ファンタジー」のようなダークファンタジーを作りたいと考えており、本作がその機会になったと述べた。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -22512,6 +22839,11 @@ window.GAMES = [
         "title": "Dangan-rompa Interview Discuses Character Design And Battle Royale（Siliconera）",
         "url": "http://www.siliconera.com/2010/10/28/dangan-rompa-interview-discuses-character-design-and-battle-royale/",
         "note": "ゲーム専門サイト「Siliconera」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "Dangan-rompa Interview Discuses Character Design And Battle Royale - Siliconera",
+        "url": "https://www.siliconera.com/dangan-rompa-interview-discuses-character-design-and-battle-royale/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：小高和剛は発売前の2010年の取材で、サイコとポップ、知的な推理とシューティングなど相反する要素を組み合わせた作品だと説明し、極限状況の設定に映画『バトル・ロワイアル』からの影響も認めた。"
       }
     ],
     "development": [
@@ -22533,6 +22865,17 @@ window.GAMES = [
           1,
           2
         ]
+      },
+      {
+        "text": "小高和剛は発売前の2010年の取材で、サイコとポップ、知的な推理とシューティングなど相反する要素を組み合わせた作品だと説明し、極限状況の設定に映画『バトル・ロワイアル』からの影響も認めた。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -22542,6 +22885,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "danganronpa-dev-deep10",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "小高和剛は発売前の2010年の取材で、サイコとポップ、知的な推理とシューティングなど相反する要素を組み合わせた作品だと説明し、極限状況の設定に映画『バトル・ロワイアル』からの影響も認めた。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -24060,6 +24416,11 @@ window.GAMES = [
         "title": "Monster Strike: The redemption of Capcom legend Yoshiki Okamoto（Polygon）",
         "url": "https://www.polygon.com/2014/11/13/7217617/monster-strike-yoshiki-okamoto",
         "note": "ゲーム専門サイト「Polygon」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "Monster Strike: The redemption of Capcom legend Yoshiki Okamoto",
+        "url": "https://www.polygon.com/2014/11/13/7217617/monster-strike-yoshiki-okamoto/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：岡本吉起は2014年の取材で、再出発の思いを込めて名刺の肩書きを「ジュニアプランナー」とし、多数の人を常時雇う方式から、作品ごとに会社が集まるハリウッド型の体制を考えたと話した。"
       }
     ],
     "development": [
@@ -24074,6 +24435,17 @@ window.GAMES = [
         "src": [
           2
         ]
+      },
+      {
+        "text": "岡本吉起は2014年の取材で、再出発の思いを込めて名刺の肩書きを「ジュニアプランナー」とし、多数の人を常時雇う方式から、作品ごとに会社が集まるハリウッド型の体制を考えたと話した。",
+        "src": [
+          4
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -24090,6 +24462,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "monst-dev-deep12",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "岡本吉起は2014年の取材で、再出発の思いを込めて名刺の肩書きを「ジュニアプランナー」とし、多数の人を常時雇う方式から、作品ごとに会社が集まるハリウッド型の体制を考えたと話した。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          4
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -25507,6 +25892,11 @@ window.GAMES = [
         "title": "UnderTale combines classic RPG gameplay with a pacifist twist（Polygon）",
         "url": "https://www.polygon.com/2013/7/7/4497618/undertale-combines-classic-rpg-gameplay-with-a-pacifist-twist//",
         "note": "ゲーム専門サイト「Polygon」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "UnderTale combines classic RPG gameplay with a pacifist twist",
+        "url": "https://www.polygon.com/2013/7/7/4497618/undertale-combines-classic-rpg-gameplay-with-a-pacifist-twist/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：フォックスは2013年の取材で、戦闘の数値や敵を倒すことばかりを目的にするRPGに疑問を持ち、対話や見逃す選択で争いを扱うゲームを考えたと説明した。"
       }
     ],
     "development": [
@@ -25527,6 +25917,17 @@ window.GAMES = [
         "src": [
           2
         ]
+      },
+      {
+        "text": "フォックスは2013年の取材で、戦闘の数値や敵を倒すことばかりを目的にするRPGに疑問を持ち、対話や見逃す選択で争いを扱うゲームを考えたと説明した。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -25542,6 +25943,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "undertale-dev-deep08",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "フォックスは2013年の取材で、戦闘の数値や敵を倒すことばかりを目的にするRPGに疑問を持ち、対話や見逃す選択で争いを扱うゲームを考えたと説明した。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -26261,7 +26675,7 @@ window.GAMES = [
     "myths": [
       "tengu"
     ],
-    "religionNote": "仏像や寺院、仏教的な言葉が多く登場し、作品の雰囲気を形づくっている。ただし、作品内の信仰や不死の設定は架空のもので、実在の仏教の教義をそのまま描いたものではない。葦名城の城下に「天狗」と名乗る人物が登場するため、天狗の項目に関連付けた。※補足（Claude Code）：この人物の確認は攻略サイトによるもので、公式資料では確かめていない。",
+    "religionNote": "仏像や寺院、仏教的な言葉が多く登場し、作品の雰囲気を形づくっている。ただし、作品内の信仰や不死の設定は架空のもので、実在の仏教の教義をそのまま描いたものではない。葦名城の城下に「天狗」と名乗る人物が登場するため、天狗の項目に関連付けた。確認範囲：この人物の確認は攻略サイトによるもので、公式資料では確かめていない。",
     "sources": [
       {
         "title": "Wikipedia日本語版：SEKIRO: SHADOWS DIE TWICE",
@@ -26315,6 +26729,19 @@ window.GAMES = [
           2,
           3
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "sekiro-scope-18",
+        "status": "partial",
+        "topic": "補足注記の再点検",
+        "claim": "天狗という人物名の出典を攻略サイトと明記し、公式照合済みとはしない。",
+        "scope": "本文の注記に記した限定を維持する。取得できた記事本文と原典そのものの読了は区別。",
+        "src": [
+          6
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -26587,6 +27014,11 @@ window.GAMES = [
         "title": "Death Stranding's teaser probably won't be playable, Hideo Kojima says（Polygon）",
         "url": "http://www.polygon.com/e3/2016/6/15/11948540/death-stranding-teaser-playable-hideo-kojima",
         "note": "ゲーム専門サイト「Polygon」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月5日）。"
+      },
+      {
+        "title": "Death Stranding's teaser probably won't be playable, Hideo Kojima says",
+        "url": "https://www.polygon.com/e3/2016/6/15/11948540/death-stranding-teaser-playable-hideo-kojima/",
+        "note": "2026年12月9日再照合。本文で確認できた要点：小島秀夫は2016年のPolygonの取材で、公開したティザーを実験と説明し、発売前から少しずつ情報を示して、遊ぶ人が想像を膨らませる過程も楽しんでほしいと語った。"
       }
     ],
     "development": [
@@ -26608,6 +27040,17 @@ window.GAMES = [
         "src": [
           2
         ]
+      },
+      {
+        "text": "小島秀夫は2016年のPolygonの取材で、公開したティザーを実験と説明し、発売前から少しずつ情報を示して、遊ぶ人が想像を膨らませる過程も楽しんでほしいと語った。",
+        "src": [
+          5
+        ],
+        "verification": {
+          "status": "source-text-checked",
+          "checkedAt": "2026-12-09",
+          "scope": "共同18で採用した要点のみ"
+        }
       }
     ],
     "notes": [
@@ -26617,6 +27060,19 @@ window.GAMES = [
           1,
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "deathstranding-dev-deep10",
+        "status": "partial",
+        "topic": "保留資料の再取得による要点の限定確認",
+        "claim": "小島秀夫は2016年のPolygonの取材で、公開したティザーを実験と説明し、発売前から少しずつ情報を示して、遊ぶ人が想像を膨らませる過程も楽しんでほしいと語った。",
+        "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+        "src": [
+          5
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },
@@ -27870,7 +28326,7 @@ window.GAMES = [
     "myths": [
       "kanakdensho"
     ],
-    "religionNote": "主人公が動物や物に魂を移す「ソウルジャンプ」の能力は、ニューカレドニアの姿を変える民間伝承から着想を得たとされる。架空の群島を舞台にした作品で、カナックの信仰や伝承をそのまま描いたものではない。カナックの伝承と祖霊信仰の項目を作成したため、関連付けた。ディレクターのフィル・クリフォ氏は、ニューカレドニアの神話や伝説の多くに人や動物が姿を変える話があり、ソウルジャンプは題材にも合っていたと述べている。※補足（Claude Code）：元になった個別の伝承の名前は未確認。",
+    "religionNote": "ソウルジャンプは試行錯誤を通じて形になった仕組みで、ディレクターのフィル・クリフォは、ニューカレドニアには人や動物が姿を変える神話や伝説が多く、題材にも合っていたと説明する。架空の群島を舞台にした作品で、特定の一つの伝承やカナックの信仰をそのまま再現したとはしない。元になった個別の伝承名は、今回の出典では確認できない。",
     "sources": [
       {
         "title": "Wikipedia英語版：Tchia（版番号 1357688927）",
@@ -27895,6 +28351,19 @@ window.GAMES = [
         "src": [
           2
         ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "tchia-scope-18",
+        "status": "partial",
+        "topic": "補足注記の再点検",
+        "claim": "ソウルジャンプの制作上の経緯を本人の説明に限定し、特定の伝承の再現とはしない。",
+        "scope": "本文の注記に記した限定を維持する。取得できた記事本文と原典そのものの読了は区別。",
+        "src": [
+          2
+        ],
+        "checkedAt": "2026-12-09"
       }
     ]
   },

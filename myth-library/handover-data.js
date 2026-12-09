@@ -6,7 +6,7 @@ window.HANDOVER = {
       "id": "review-2026-12-09",
       "title": "公開時の照合結果",
       "path": "照合レポート",
-      "text": "2026年12月9日：引継ぎ資料の照合結果\n\n深掘り01〜24の142作品分のうち、121作品分について採用した要点を出典本文と照合して反映しました。各作品の全段落を照合済みとする意味ではありません。\n\n今回の残件110作品分は、89作品分の要点を限定して照合・反映し、21作品分は採用を保留しました。取得できない資料、記事以外への転送、または採用要点の照合が完了していない資料は公開対象に含めていません。\n\n公開する調査ノートは照合記録から生成しています。返却原文、作業用メモ、古い本文案、ローカルのパスやバックアップは収録していません。\n\nダービースタリオンの内部能力と画面表示、MHP 2nd Gの開発期間、メタルギアの講演年、原神の費用報道の時期などを整理・訂正しました。一次資料、公開英訳、報道や回顧記事の紹介を区別し、後年の発言は本人の回想として扱っています。\n"
+      "text": "2026年12月9日：引継ぎ資料の照合結果\n\n深掘り01〜24の142作品分のうち、131作品分について採用した要点を出典本文と照合して反映しました。各作品の全段落を照合済みとする意味ではありません。\n\n共同17では残件110作品分のうち89作品分の要点を反映しました。共同18では保留21作品を再点検し、さらに10作品分の要点を限定して採用しました。現在、11作品分は採用を保留しました。取得できない資料、記事以外への転送、または採用要点の照合が完了していない資料は公開対象に含めていません。\n\n公開する調査ノートは照合記録から生成しています。返却原文、作業用メモ、古い本文案、ローカルのパスやバックアップは収録していません。\n\nダービースタリオンの内部能力と画面表示、MHP 2nd Gの開発期間、メタルギアの講演年、原神の費用報道の時期などを整理・訂正しました。一次資料、公開英訳、報道や回顧記事の紹介を区別し、後年の発言は本人の回想として扱っています。\n"
     }
   ],
   "batches": [
@@ -1292,6 +1292,25 @@ window.HANDOVER = {
           ]
         },
         {
+          "id": "undertale",
+          "name": "UNDERTALE",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "フォックスは2013年の取材で、戦闘の数値や敵を倒すことばかりを目的にするRPGに疑問を持ち、対話や見逃す選択で争いを扱うゲームを考えたと説明した。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "UnderTale combines classic RPG gameplay with a pacifist twist",
+              "url": "https://www.polygon.com/2013/7/7/4497618/undertale-combines-classic-rpg-gameplay-with-a-pacifist-twist/",
+              "note": "この資料で確認した要点：フォックスは2013年の取材で、戦闘の数値や敵を倒すことばかりを目的にするRPGに疑問を持ち、対話や見逃す選択で争いを扱うゲームを考えたと説明した。"
+            }
+          ]
+        },
+        {
           "id": "minecraft",
           "name": "Minecraft",
           "state": "採用した要点を本文照合して反映",
@@ -1395,6 +1414,25 @@ window.HANDOVER = {
           ]
         },
         {
+          "id": "demonssouls",
+          "name": "Demon's Souls",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "宮崎英高はEdgeの取材で、それまでアーマード・コア作品を担当していた一方、ゲームブック「ファイティング・ファンタジー」のようなダークファンタジーを作りたいと考えており、本作がその機会になったと述べた。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Interview: Demon's Souls | Features | Edge Online",
+              "url": "https://web.archive.org/web/20130404134819/http://www.edge-online.com/features/interview-demons-souls/",
+              "note": "この資料で確認した要点：宮崎英高はEdgeの取材で、それまでアーマード・コア作品を担当していた一方、ゲームブック「ファイティング・ファンタジー」のようなダークファンタジーを作りたいと考えており、本作がその機会になったと述べた。"
+            }
+          ]
+        },
+        {
           "id": "octopath",
           "name": "オクトパストラベラー",
           "state": "採用した要点を本文照合して反映",
@@ -1437,6 +1475,25 @@ window.HANDOVER = {
               "title": "Xenoblade Chronicles 2: Big World, Big Battles, Big Changes（Game Informer）",
               "url": "https://gameinformer.com/games/xenoblade_chronicles_2/b/switch/archive/2017/11/07/xenoblade-chronicles-2-hands-on-feature?PostPageIndex=1",
               "note": "この資料で確認した要点：高橋哲哉氏は発売前の取材で、次作では物語を重視する構成に戻したいと考え、それを初代から受け継ぐ部分として説明している。"
+            }
+          ]
+        },
+        {
+          "id": "deathstranding",
+          "name": "DEATH STRANDING",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "小島秀夫は2016年のPolygonの取材で、公開したティザーを実験と説明し、発売前から少しずつ情報を示して、遊ぶ人が想像を膨らませる過程も楽しんでほしいと語った。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Death Stranding's teaser probably won't be playable, Hideo Kojima says",
+              "url": "https://www.polygon.com/e3/2016/6/15/11948540/death-stranding-teaser-playable-hideo-kojima/",
+              "note": "この資料で確認した要点：小島秀夫は2016年のPolygonの取材で、公開したティザーを実験と説明し、発売前から少しずつ情報を示して、遊ぶ人が想像を膨らませる過程も楽しんでほしいと語った。"
             }
           ]
         },
@@ -1494,6 +1551,25 @@ window.HANDOVER = {
               "title": "Capcom Devs Confirm 14 Returning Monster Hunter Rise Weapons（Siliconera）",
               "url": "https://www.siliconera.com/capcom-devs-confirm-14-returning-monster-hunter-rise-weapons/",
               "note": "この資料で確認した要点：開発陣への国内取材を紹介したSiliconeraの記事は、RE ENGINEで初めてモンスターハンターを作るため、通常より開発に時間がかかったと伝えている。"
+            }
+          ]
+        },
+        {
+          "id": "danganronpa",
+          "name": "ダンガンロンパ 希望の学園と絶望の高校生",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "小高和剛は発売前の2010年の取材で、サイコとポップ、知的な推理とシューティングなど相反する要素を組み合わせた作品だと説明し、極限状況の設定に映画『バトル・ロワイアル』からの影響も認めた。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Dangan-rompa Interview Discuses Character Design And Battle Royale - Siliconera",
+              "url": "https://www.siliconera.com/dangan-rompa-interview-discuses-character-design-and-battle-royale/",
+              "note": "この資料で確認した要点：小高和剛は発売前の2010年の取材で、サイコとポップ、知的な推理とシューティングなど相反する要素を組み合わせた作品だと説明し、極限状況の設定に映画『バトル・ロワイアル』からの影響も認めた。"
             }
           ]
         }
@@ -1590,6 +1666,25 @@ window.HANDOVER = {
           ]
         },
         {
+          "id": "monst",
+          "name": "モンスターストライク",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "岡本吉起は2014年の取材で、再出発の思いを込めて名刺の肩書きを「ジュニアプランナー」とし、多数の人を常時雇う方式から、作品ごとに会社が集まるハリウッド型の体制を考えたと話した。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Monster Strike: The redemption of Capcom legend Yoshiki Okamoto",
+              "url": "https://www.polygon.com/2014/11/13/7217617/monster-strike-yoshiki-okamoto/",
+              "note": "この資料で確認した要点：岡本吉起は2014年の取材で、再出発の思いを込めて名刺の肩書きを「ジュニアプランナー」とし、多数の人を常時雇う方式から、作品ごとに会社が集まるハリウッド型の体制を考えたと話した。"
+            }
+          ]
+        },
+        {
           "id": "gow2005",
           "name": "ゴッド・オブ・ウォー",
           "state": "採用した要点を本文照合して反映",
@@ -1655,6 +1750,25 @@ window.HANDOVER = {
       "preparedAt": "2026-12-06",
       "works": [
         {
+          "id": "phantasystar",
+          "name": "ファンタシースター",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "セガのインタビューで小玉理恵子は、他のRPGと異なることを目指し、3Dダンジョンや動くモンスターを取り入れたと振り返る。女性主人公も、そうした方針から決まったのかもしれない、と推測を交えて述べている。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "名作アルバム -『ファンタシースター』-",
+              "url": "https://web.archive.org/web/20160405142315/http://sega.jp/fb/album/07_ps/interview2.html",
+              "note": "この資料で確認した要点：セガのインタビューで小玉理恵子は、他のRPGと異なることを目指し、3Dダンジョンや動くモンスターを取り入れたと振り返る。女性主人公も、そうした方針から決まったのかもしれない、と推測を交えて述べている。"
+            }
+          ]
+        },
+        {
           "id": "metalgear",
           "name": "メタルギア",
           "state": "採用した要点を本文照合して反映",
@@ -1716,6 +1830,25 @@ window.HANDOVER = {
               "title": "The Possibilities of Adventure Games with Yuji Horii of Enix and Rika Suzuki of Riverhillsoft（Gemaga）",
               "url": "https://shmuplations.com/adventuregames/",
               "note": "この資料で確認した要点：1987年の対談の英訳によれば、堀井雄二氏は、あらかじめ会話を用意して入力に反応させることで、コンピューターが話し返すように感じられる点に面白さを見いだしたという。"
+            }
+          ]
+        },
+        {
+          "id": "dq2",
+          "name": "ドラゴンクエストII 悪霊の神々",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "中村光一は1UPの取材で、初代『ドラゴンクエスト』では音以外をプログラムし、IIではおよそ半分、IIIでは約1割を担当したと回想する。シリーズが進むにつれて、直接プログラムを書く役割から作品を統括する役割へ移ったという。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Koichi Nakamura Interview: On the Birth of the Console RPG from 1UP.com",
+              "url": "https://web.archive.org/web/20130512112519/http://www.1up.com/features/koichi-nakamura-interview-console-rpg",
+              "note": "この資料で確認した要点：中村光一は1UPの取材で、初代『ドラゴンクエスト』では音以外をプログラムし、IIではおよそ半分、IIIでは約1割を担当したと回想する。シリーズが進むにつれて、直接プログラムを書く役割から作品を統括する役割へ移ったという。"
             }
           ]
         }
@@ -1961,6 +2094,25 @@ window.HANDOVER = {
           ]
         },
         {
+          "id": "princeofpersia",
+          "name": "プリンス・オブ・ペルシャ",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "ジョーダン・メックナーはEdgeの取材で、当時の足場を跳ぶゲームには重さや現実感が足りないと感じ、人間らしい動きとドラマを目指したと説明した。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "The Making Of: Prince Of Persia | Features | Edge Online",
+              "url": "https://web.archive.org/web/20130710190803/http://www.edge-online.com/features/the-making-of-prince-of-persia/",
+              "note": "この資料で確認した要点：ジョーダン・メックナーはEdgeの取材で、当時の足場を跳ぶゲームには重さや現実感が足りないと感じ、人間らしい動きとドラマを目指したと説明した。"
+            }
+          ]
+        },
+        {
           "id": "diablo2",
           "name": "ディアブロII",
           "state": "採用した要点を本文照合して反映",
@@ -1987,6 +2139,25 @@ window.HANDOVER = {
       "file": "調査結果_ClaudeCode_深掘り19.json",
       "preparedAt": "2026-12-06",
       "works": [
+        {
+          "id": "pso",
+          "name": "ファンタシースターオンライン",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "中裕司は2001年のGameSpotの取材で、人々が会話し協力する作品を目指してオンラインにしたと説明する。過去の『ファンタシースター』からはSFの世界観を借りたが、物語そのものは引き継がなかった。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Yuji Naka Interview - GameSpot",
+              "url": "https://web.archive.org/web/20150726174507/http://www.gamespot.com/articles/yuji-naka-interview/1100-2681879/",
+              "note": "この資料で確認した要点：中裕司は2001年のGameSpotの取材で、人々が会話し協力する作品を目指してオンラインにしたと説明する。過去の『ファンタシースター』からはSFの世界観を借りたが、物語そのものは引き継がなかった。"
+            }
+          ]
+        },
         {
           "id": "dmc",
           "name": "デビルメイクライ",
@@ -2041,6 +2212,25 @@ window.HANDOVER = {
               "title": "GDC: Creating a Global MMO: Balancing Cultures and Platforms in Final Fantasy XI（Gamasutra）",
               "url": "https://www.gamedeveloper.com/design/gdc-creating-a-global-mmo-balancing-cultures-and-platforms-in-i-final-fantasy-xi-i-",
               "note": "この資料で確認した要点：2006年の講演報道は、地域や機種を越えて同じサーバーで遊ぶ設計を、文化が交わる世界を作る方針と結び付けて紹介している。定型語を各言語へ変換する機能も、そのための工夫として説明された。"
+            }
+          ]
+        },
+        {
+          "id": "gta3",
+          "name": "グランド・セフト・オートIII",
+          "state": "採用した要点を本文照合して反映",
+          "scope": "共同18で再取得した本文の上記要点のみ。返却文の他の段落は公開しない。",
+          "development": [
+            {
+              "text": "サム・ハウザーは1UPの取材で、自由さと多様さは2D時代からの設計の核であり、3D化した『グランド・セフト・オートIII』で街の生活や物語などを含む世界を形にできたと振り返った。"
+            }
+          ],
+          "notes": [],
+          "sources": [
+            {
+              "title": "Sam Houser Interview from 1UP.com",
+              "url": "https://web.archive.org/web/20160305021114/http://www.1up.com/features/sam-houser-interview",
+              "note": "この資料で確認した要点：サム・ハウザーは1UPの取材で、自由さと多様さは2D時代からの設計の核であり、3D化した『グランド・セフト・オートIII』で街の生活や物語などを含む世界を形にできたと振り返った。"
             }
           ]
         },
