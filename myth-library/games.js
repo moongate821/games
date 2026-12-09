@@ -17501,9 +17501,10 @@ window.GAMES = [
       "amaterasu",
       "susanoo",
       "yamatanoorochi",
-      "kyubi"
+      "kyubi",
+      "tengu"
     ],
-    "religionNote": "天照大神に由来する名を白い狼の主人公へ与えるなど、神話を独自に翻案している。ゲームのスサノオは人物像を再構成した存在であり、記紀の素戔嗚尊の記録そのものではない。白狼の姿を天照大神の普遍的な伝統図像と説明しない。ヤマタノオロチは、記紀の大蛇退治を下敷きにした強敵として登場する。狐の妖魔「キュウビ」は九尾の狐の伝承に由来する。",
+    "religionNote": "天照大神に由来する名を白い狼の主人公へ与えるなど、神話を独自に翻案している。ゲームのスサノオは人物像を再構成した存在であり、記紀の素戔嗚尊の記録そのものではない。白狼の姿を天照大神の普遍的な伝統図像と説明しない。ヤマタノオロチは、記紀の大蛇退治を下敷きにした強敵として登場する。狐の妖魔「キュウビ」は九尾の狐の伝承に由来する。烏天狗と大天狗も妖怪として登場するため、天狗の項目に関連付けた。",
     "sources": [
       {
         "title": "カプコン：大神開発チームのCEDEC AWARDS受賞",
@@ -17544,6 +17545,11 @@ window.GAMES = [
         "title": "Okami's Creators Explain How It Could Have Been Even Better, How It Could Have Saved Clover Studio, and More（IGN）",
         "url": "https://www.ign.com/articles/hideki-kamiya-and-ikumi-nakamura-discuss-okamis-development-brilliance-and-its-many-challenges",
         "note": "ゲーム専門サイト「IGN」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月6日）。"
+      },
+      {
+        "title": "Wikipedia日本語版：大神 (ゲーム)（版番号 112036497）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E5%A4%A7%E7%A5%9E_%28%E3%82%B2%E3%83%BC%E3%83%A0%29&oldid=112036497",
+        "note": "二次資料。烏天狗が舌切り婆・舌切り爺に化けていたという設定、妖怪「烏天狗」と、修験者がなったという妖怪「大天狗」の登場を確認。"
       }
     ],
     "development": [
@@ -21391,9 +21397,10 @@ window.GAMES = [
     "myths": [
       "kyubi",
       "shutendoji",
-      "oni"
+      "oni",
+      "tengu"
     ],
-    "religionNote": "日本の妖怪伝承に由来する名前の敵や守護霊が登場する。九尾の狐と、大江山の鬼・酒呑童子に関連付けた。人物や妖怪の設定は作品独自の解釈を含む。",
+    "religionNote": "日本の妖怪伝承に由来する名前の敵や守護霊が登場する。九尾の狐と、大江山の鬼・酒呑童子に関連付けた。人物や妖怪の設定は作品独自の解釈を含む。烏天狗も妖怪として登場するため、天狗の項目に関連付けた。",
     "development": [
       {
         "text": "シブサワ・コウ氏によれば、構想から発売まで約12年かかり、途中で2回ほど『充電期間』があった。",
@@ -21442,6 +21449,11 @@ window.GAMES = [
         "title": "Nioh's producer says he would have been fired if he weren't his own boss as he looks back on the game's 12-year-long development period（AUTOMATON WEST）",
         "url": "https://automaton-media.com/en/news/niohs-producer-says-he-would-have-been-fired-if-he-werent-his-own-boss-as-he-looks-back-on-the-games-12-year-long-development-period/",
         "note": "ゲーム専門サイト「AUTOMATON WEST」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月6日）。"
+      },
+      {
+        "title": "Wikipedia日本語版：仁王 (ゲーム)（版番号 109144697）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E4%BB%81%E7%8E%8B_%28%E3%82%B2%E3%83%BC%E3%83%A0%29&oldid=109144697",
+        "note": "二次資料。妖怪の一覧に「烏天狗」（烏のような翼の生えた大型の天狗）があることを確認。"
       }
     ]
   },
@@ -22396,8 +22408,10 @@ window.GAMES = [
       "葦名弦一郎",
       "エマ"
     ],
-    "myths": [],
-    "religionNote": "仏像や寺院、仏教的な言葉が多く登場し、作品の雰囲気を形づくっている。ただし、作品内の信仰や不死の設定は架空のもので、実在の仏教の教義をそのまま描いたものではない。",
+    "myths": [
+      "tengu"
+    ],
+    "religionNote": "仏像や寺院、仏教的な言葉が多く登場し、作品の雰囲気を形づくっている。ただし、作品内の信仰や不死の設定は架空のもので、実在の仏教の教義をそのまま描いたものではない。葦名城の城下に「天狗」と名乗る人物が登場するため、天狗の項目に関連付けた。※補足（Claude Code）：この人物の確認は攻略サイトによるもので、公式資料では確かめていない。",
     "sources": [
       {
         "title": "Wikipedia日本語版：SEKIRO: SHADOWS DIE TWICE",
@@ -22423,6 +22437,11 @@ window.GAMES = [
         "title": "Bloodborne Director Heading Up Sekiro: Shadows Die Twice（Game Informer）",
         "url": "https://www.gameinformer.com/e3-2018/2018/06/10/bloodborne-director-heading-up-sekiro-shadows-die-twice",
         "note": "ゲーム専門サイト「Game Informer」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月6日）。"
+      },
+      {
+        "title": "神ゲー攻略：SEKIRO 葦名一心（NPC）",
+        "url": "https://kamigame.jp/SEKIRO/NPC/%E8%91%A6%E5%90%8D%E4%B8%80%E5%BF%83.html",
+        "note": "ゲーム攻略サイト（二次資料・公式ではない）。葦名城 城下に「天狗」という名のNPCがいて、話しかけると葦名一心のイベントが進むことを確認。"
       }
     ],
     "development": [
@@ -24315,8 +24334,10 @@ window.GAMES = [
       "ヌナ",
       "ホッキョクギツネ"
     ],
-    "myths": [],
-    "religionNote": "イヌピアットの伝承「Kunuuksaayuka」を基にしており、語り部ロバート・ナスルク・クリーブランドが記録した物語集に収められた話である。作中の精霊や自然の描き方は、伝承を共同体と相談しながらゲームにしたもので、北方の先住民の信仰すべてに共通する教義を示すものではない。この図書館には対応する個別項目がまだないため、神話の名前には結び付けていない。",
+    "myths": [
+      "kunuuksaayuka"
+    ],
+    "religionNote": "イヌピアットの伝承「Kunuuksaayuka」を基にしており、語り部ロバート・ナスルク・クリーブランドが記録した物語集に収められた話である。作中の精霊や自然の描き方は、伝承を共同体と相談しながらゲームにしたもので、北方の先住民の信仰すべてに共通する教義を示すものではない。クヌークサーユカの項目を作成したため、関連付けた。",
     "sources": [
       {
         "title": "Wikipedia英語版：Never Alone (video game)（版番号 1387424165）",
@@ -24999,8 +25020,10 @@ window.GAMES = [
       "ドラゴン",
       "ゴースト"
     ],
-    "myths": [],
-    "religionNote": "題名の「ドラゴンスレイヤー（竜殺し）」は、ドラゴンを倒す英雄や武器を指す神話・伝説の言葉に由来する。ただし作中のドラゴンは特定の神話の竜を描いたものではない。この図書館には竜殺しの伝承の個別項目がまだないため、神話の名前には結び付けていない。",
+    "myths": [
+      "ryuugoroshi"
+    ],
+    "religionNote": "題名の「ドラゴンスレイヤー（竜殺し）」は、ドラゴンを倒す英雄や武器を指す神話・伝説の言葉に由来する。ただし作中のドラゴンは特定の神話の竜を描いたものではない。竜殺し（ドラゴンスレイヤー）の項目を作成したため、関連付けた。",
     "sources": [
       {
         "title": "Wikipedia日本語版：ドラゴンスレイヤー (ゲーム)（版番号 111137561）",
@@ -25034,8 +25057,10 @@ window.GAMES = [
     "characters": [
       "ティア（Tchia）"
     ],
-    "myths": [],
-    "religionNote": "主人公が動物や物に魂を移す「ソウルジャンプ」の能力は、ニューカレドニアの姿を変える民間伝承から着想を得たとされる。架空の群島を舞台にした作品で、カナックの信仰や伝承をそのまま描いたものではない。この図書館には対応する個別項目がまだないため、神話の名前には結び付けていない。",
+    "myths": [
+      "kanakdensho"
+    ],
+    "religionNote": "主人公が動物や物に魂を移す「ソウルジャンプ」の能力は、ニューカレドニアの姿を変える民間伝承から着想を得たとされる。架空の群島を舞台にした作品で、カナックの信仰や伝承をそのまま描いたものではない。カナックの伝承と祖霊信仰の項目を作成したため、関連付けた。※補足（Claude Code）：姿を変える伝承の具体的な話は未確認。",
     "sources": [
       {
         "title": "Wikipedia英語版：Tchia（版番号 1357688927）",
