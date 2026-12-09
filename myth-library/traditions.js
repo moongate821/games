@@ -17,7 +17,10 @@ window.TRADITIONS = [
       "garuda",
       "vishnu",
       "ganesha",
-      "asura"
+      "asura",
+      "agni",
+      "naga",
+      "enma"
     ],
     "sources": [
       {
@@ -47,7 +50,9 @@ window.TRADITIONS = [
     ],
     "myths": [
       "garuda",
-      "asura"
+      "asura",
+      "naga",
+      "enma"
     ],
     "sources": [
       {
@@ -272,7 +277,9 @@ window.TRADITIONS = [
       "トト"
     ],
     "myths": [
-      "anubis"
+      "anubis",
+      "isis",
+      "set"
     ],
     "sources": [
       {
@@ -301,7 +308,8 @@ window.TRADITIONS = [
       "ギルガメシュ"
     ],
     "myths": [
-      "tiamat"
+      "tiamat",
+      "gilgamesh"
     ],
     "sources": [
       {
@@ -327,7 +335,9 @@ window.TRADITIONS = [
       "三清",
       "道教の仙人たち"
     ],
-    "myths": [],
+    "myths": [
+      "erlangshen"
+    ],
     "sources": [
       {
         "title": "ハーバード大学 Pluralism Project：Daoism",
@@ -354,7 +364,10 @@ window.TRADITIONS = [
       "クー・フーリン",
       "モリガン"
     ],
-    "myths": [],
+    "myths": [
+      "morrigan",
+      "cuchulainn"
+    ],
     "sources": [
       {
         "title": "コーク大学：Glimpses of Irish Tradition",
@@ -456,7 +469,10 @@ window.TRADITIONS = [
       "沙悟浄",
       "三蔵法師（小説の人物）"
     ],
-    "myths": [],
+    "myths": [
+      "erlangshen",
+      "sonwukong"
+    ],
     "sources": [
       {
         "title": "オックスフォード大学アシュモレアン博物館：孫悟空の作品解説",
@@ -485,7 +501,8 @@ window.TRADITIONS = [
     ],
     "myths": [
       "kyubi",
-      "shutendoji"
+      "shutendoji",
+      "oni"
     ],
     "sources": [
       {
@@ -513,7 +530,9 @@ window.TRADITIONS = [
       "オシュン",
       "オルンミラ"
     ],
-    "myths": [],
+    "myths": [
+      "yemoja"
+    ],
     "sources": [
       {
         "title": "ジョージタウン大学図書館：Sacred Arts of Orisha Traditions",
@@ -565,7 +584,9 @@ window.TRADITIONS = [
       "カウィール",
       "『ポポル・ヴフ』の双子の英雄"
     ],
-    "myths": [],
+    "myths": [
+      "kukulkan"
+    ],
     "sources": [
       {
         "title": "スミソニアン国立アメリカ・インディアン博物館：Creation Story of the Maya",

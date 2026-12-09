@@ -3190,8 +3190,11 @@ window.GAMES = [
       "たろすけ",
       "閻魔様"
     ],
-    "myths": [],
-    "religionNote": "地獄巡りと閻魔の裁きは、仏教の地獄観と民間の閻魔信仰を下敷きにした作品の設定。エンディングは六道のうち修羅道を除いた「五趣」（天界・人間界・畜生界・餓鬼界・地獄界）をモチーフにしている。仏教の教義の説明ではなく、ゲームの演出として扱う。",
+    "myths": [
+      "enma",
+      "oni"
+    ],
+    "religionNote": "地獄巡りと閻魔の裁きは、仏教の地獄観と民間の閻魔信仰を下敷きにした作品の設定。エンディングは六道のうち修羅道を除いた「五趣」（天界・人間界・畜生界・餓鬼界・地獄界）をモチーフにしている。仏教の教義の説明ではなく、ゲームの演出として扱う。閻魔大王を閻魔（ヤマ）の項目に、ステージのボスとして登場する赤鬼などの鬼を鬼の項目に関連付けた。",
     "sources": [
       {
         "title": "Wikipedia日本語版：妖怪道中記",
@@ -6595,9 +6598,10 @@ window.GAMES = [
       "leviathan",
       "phoenix",
       "medusa",
-      "golem"
+      "golem",
+      "gilgamesh"
     ],
-    "religionNote": "召喚士や白魔道士などの役割はゲームのジョブであり、実在の聖職者や宗教実践の分類と同じではない。後年のGBA版公式説明書ではシヴァ、イフリート、タイタンなどの名前と効果が確認できるが、版ごとの相違を確認せず、その説明書だけでSFC原作の全データを証明することはできない。本項の神話リンクは原作版を直接示す追加資料との照合後に拡充する。能力の氷・炎・大地という区分も、宗教上の神格の領分とは分ける。召喚魔法として、シヴァ、イフリート、タイタン、オーディン、バハムート、リヴァイアサン、フェニックスが登場する。メデューサは敵の名前として登場する。この確認はシリーズ作品ごとの登場を記録した二次資料によるもので、SFC原作の説明書による直接照合は今後の課題として残す。ゴーレムは味方を守る召喚魔法として登場する。",
+    "religionNote": "召喚士や白魔道士などの役割はゲームのジョブであり、実在の聖職者や宗教実践の分類と同じではない。後年のGBA版公式説明書ではシヴァ、イフリート、タイタンなどの名前と効果が確認できるが、版ごとの相違を確認せず、その説明書だけでSFC原作の全データを証明することはできない。本項の神話リンクは原作版を直接示す追加資料との照合後に拡充する。能力の氷・炎・大地という区分も、宗教上の神格の領分とは分ける。召喚魔法として、シヴァ、イフリート、タイタン、オーディン、バハムート、リヴァイアサン、フェニックスが登場する。メデューサは敵の名前として登場する。この確認はシリーズ作品ごとの登場を記録した二次資料によるもので、SFC原作の説明書による直接照合は今後の課題として残す。ゴーレムは味方を守る召喚魔法として登場する。ギルガメッシュは、相棒エンキドウとともに何度も戦う敵の名前として登場する。叙事詩の王の名を借りた作品独自の人物である。",
     "sources": [
       {
         "title": "スクウェア・エニックス：FFV作品ページ",
@@ -6648,6 +6652,11 @@ window.GAMES = [
         "title": "キャラメル・ママ制作実績",
         "url": "https://www.caramel.co.jp/about/history/",
         "note": "1993年制作実績欄に完全攻略編と冒険ガイドブック。"
+      },
+      {
+        "title": "Wikipedia日本語版：ファイナルファンタジーV（版番号 111160450）",
+        "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BCV&oldid=111160450",
+        "note": "二次資料。ギルガメッシュが何度も戦う敵として登場し、相棒の緑の肌のモンスター・エンキドウとともに戦うこと、終盤にネクロフォビア戦へ駆けつけることを確認。"
       }
     ],
     "development": [
@@ -16109,9 +16118,12 @@ window.GAMES = [
       "michael",
       "loki",
       "quetzalcoatl",
-      "surt"
+      "surt",
+      "cuchulainn",
+      "gabriel",
+      "naga"
     ],
-    "religionNote": "世界各地の神話・宗教の神格や怪物の名を持つ悪魔が仲魔や敵として登場する。名前と姿は伝承を参照しているが、種族・属性・能力はゲームの設定である。追加版『マニアクス』のみの要素は関連付けから除いた。",
+    "religionNote": "世界各地の神話・宗教の神格や怪物の名を持つ悪魔が仲魔や敵として登場する。名前と姿は伝承を参照しているが、種族・属性・能力はゲームの設定である。追加版『マニアクス』のみの要素は関連付けから除いた。クー・フーリン、ガブリエル、ナーガも悪魔として登場する（ファン運営Wikiの作品別登場一覧による。追加版『マニアクス』のみの悪魔でないかの照合は今後の課題）。",
     "development": [
       {
         "text": "2003年の発売前イベントで、完成まで8年かかったと語られた。総合プロデューサーの岡田耕始氏は、スタッフ一人ひとりが持つ『真・女神転生』のイメージを統一するのが難しかったと述べた。",
@@ -16155,6 +16167,21 @@ window.GAMES = [
         "title": "Shin Megami Tensei Nocturne Interview（1UP.com）",
         "url": "https://web.archive.org/web/20150604030650/http://www.1up.com/features/shin-megami-tensei-nocturne",
         "note": "ゲーム専門サイト「1UP.com」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月6日）。元の記事は消えているため、Internet Archiveの保存版にリンクしている。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Cu Chulainn",
+        "url": "https://megamitensei.fandom.com/wiki/Cu_Chulainn?oldid=612179",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』と『真・女神転生V』『V Vengeance』に種族「幻魔」の悪魔として登場することを作品別の登場一覧で確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Gabriel",
+        "url": "https://megamitensei.fandom.com/wiki/Gabriel?oldid=612226",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』に種族「熾天使」の悪魔・ボスとして、『真・女神転生V』『V Vengeance』に種族「大天使」の悪魔として登場することを確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Naga",
+        "url": "https://megamitensei.fandom.com/wiki/Naga?oldid=612387",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』と『真・女神転生V』『V Vengeance』に種族「龍王」の悪魔として登場することを確認。"
       }
     ]
   },
@@ -23986,9 +24013,15 @@ window.GAMES = [
       "fenrir",
       "yamatanoorochi",
       "quetzalcoatl",
-      "surt"
+      "surt",
+      "cuchulainn",
+      "gabriel",
+      "set",
+      "isis",
+      "naga",
+      "hydra"
     ],
-    "religionNote": "同じ作品内に複数地域の神格・天使・悪魔・伝承上の存在が配置されるが、共通の現実宗教に属するわけではない。ゲームの種族・相性・合体条件は独自の分類。個別の悪魔全書の説明と、原典・研究資料の記述も比較して読む。イフリート、ヴァルキリー、ティアマト、アスラも悪魔として登場する。アマテラス、スサノオ、イザナギは物語上で名前や力が語られるが、悪魔として登場するわけではないため、登場作品のリンクには含めない。フェンリル、ヤマタノオロチ、ケツァルコアトル、スルトも悪魔として登場する。",
+    "religionNote": "同じ作品内に複数地域の神格・天使・悪魔・伝承上の存在が配置されるが、共通の現実宗教に属するわけではない。ゲームの種族・相性・合体条件は独自の分類。個別の悪魔全書の説明と、原典・研究資料の記述も比較して読む。イフリート、ヴァルキリー、ティアマト、アスラも悪魔として登場する。アマテラス、スサノオ、イザナギは物語上で名前や力が語られるが、悪魔として登場するわけではないため、登場作品のリンクには含めない。フェンリル、ヤマタノオロチ、ケツァルコアトル、スルトも悪魔として登場する。クー・フーリン、ガブリエル、セト、イシス、ナーガ、ヒュドラも悪魔として登場する。",
     "sources": [
       {
         "title": "アトラス：真・女神転生V Vengeance公式",
@@ -24049,6 +24082,36 @@ window.GAMES = [
         "title": "Read what Kazuyuki Yamai is aiming to create in Shin Megami Tensei V - Full Famitsu Translation（RPG Site）",
         "url": "https://www.rpgsite.net/news/6264-read-what-kazuyuki-yamai-is-aiming-to-create-in-shin-megami-tensei-v-full-famitsu-translation",
         "note": "ゲーム専門サイト「RPG Site」の記事。英語版Wikipediaの開発に関する節が出典にしているもので、本文を取得して本作の名前が出てくることを確認した。記事の主題が続編や関連作の場合もある（2026年12月6日）。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Cu Chulainn",
+        "url": "https://megamitensei.fandom.com/wiki/Cu_Chulainn?oldid=612179",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』と『真・女神転生V』『V Vengeance』に種族「幻魔」の悪魔として登場することを作品別の登場一覧で確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Gabriel",
+        "url": "https://megamitensei.fandom.com/wiki/Gabriel?oldid=612226",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』に種族「熾天使」の悪魔・ボスとして、『真・女神転生V』『V Vengeance』に種族「大天使」の悪魔として登場することを確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Seth (demon)",
+        "url": "https://megamitensei.fandom.com/wiki/Seth_(demon)?oldid=612446",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生V』『V Vengeance』に種族「邪龍」の悪魔として登場することを確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Isis",
+        "url": "https://megamitensei.fandom.com/wiki/Isis?oldid=612280",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生V』『V Vengeance』に種族「地母神」の悪魔として登場することを確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Naga",
+        "url": "https://megamitensei.fandom.com/wiki/Naga?oldid=612387",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生III-NOCTURNE』と『真・女神転生V』『V Vengeance』に種族「龍王」の悪魔として登場することを確認。"
+      },
+      {
+        "title": "Megami Tensei Wiki：Hydra",
+        "url": "https://megamitensei.fandom.com/wiki/Hydra?oldid=612016",
+        "note": "ファン運営Wiki（二次資料）。『真・女神転生V』『V Vengeance』に種族「邪龍」の悪魔・ボスとして登場することを確認。"
       }
     ],
     "development": [
@@ -24496,14 +24559,50 @@ window.GAMES = [
       "gilgamesh",
       "freyja",
       "agni",
-      "cuchulainn"
+      "cuchulainn",
+      "erlangshen",
+      "morrigan",
+      "kukulkan",
+      "chernobog",
+      "yemoja",
+      "pele"
     ],
-    "religionNote": "ギリシア・北欧・エジプト・ヒンドゥー・日本・中国・マヤなど多くの伝承から100を超える「神」を収録している。信仰が今も続く宗教の神を対戦の駒として扱うことには、ヒンドゥー教の団体から抗議を受けたこともある。英雄や小説の人物（ヘラクレス、孫悟空など）も「神」として並べているのは作品の分類であり、それぞれの伝承での位置づけとは異なる。",
+    "religionNote": "ギリシア・北欧・エジプト・ヒンドゥー・日本・中国・マヤなど多くの伝承から100を超える「神」を収録している。信仰が今も続く宗教の神を対戦の駒として扱うことには、ヒンドゥー教の団体から抗議を受けたこともある。英雄や小説の人物（ヘラクレス、孫悟空など）も「神」として並べているのは作品の分類であり、それぞれの伝承での位置づけとは異なる。中国の二郎神、ケルトのモリガン、マヤのククルカン、スラヴのチェルノボグ、ヨルバのイエモジャ、ハワイのペレも神として収録されている。イエモジャやペレのように、今も信仰されている神も含まれる。",
     "sources": [
       {
         "title": "Wikipedia英語版：Smite (video game)（版番号 1388175439）",
         "url": "https://en.wikipedia.org/w/index.php?title=Smite_%28video_game%29&oldid=1388175439",
         "note": "二次資料。2014年3月25日の正式サービス開始、各地の神話の神を操作するオンライン対戦であること、神の一覧表（Hercules、Gilgamesh、Sun Wukong、Eset、Setなどの名前）を確認。イシスが一時「Eset」に改名された経緯も記載。"
+      },
+      {
+        "title": "SMITE Wiki：Erlang Shen",
+        "url": "https://smite.fandom.com/wiki/Erlang_Shen?oldid=612777",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「Erlang Shen」が中国の神として収録され、2016年7月6日に追加されたことを確認。"
+      },
+      {
+        "title": "SMITE Wiki：The Morrigan",
+        "url": "https://smite.fandom.com/wiki/The_Morrigan?oldid=613923",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「The Morrigan」がケルトの神として収録され、2017年1月10日に追加されたことを確認。"
+      },
+      {
+        "title": "SMITE Wiki：Kukulkan",
+        "url": "https://smite.fandom.com/wiki/Kukulkan?oldid=613880",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「Kukulkan」がマヤの神として収録され、2012年5月31日に追加されたことを確認。"
+      },
+      {
+        "title": "SMITE Wiki：Chernobog",
+        "url": "https://smite.fandom.com/wiki/Chernobog?oldid=613930",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「Chernobog」がスラヴの神として収録され、2018年5月15日に追加されたことを確認。"
+      },
+      {
+        "title": "SMITE Wiki：Yemoja",
+        "url": "https://smite.fandom.com/wiki/Yemoja?oldid=613252",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「Yemoja」がヨルバの神として収録され、2019年10月15日に追加されたことを確認。"
+      },
+      {
+        "title": "SMITE Wiki：Pele",
+        "url": "https://smite.fandom.com/wiki/Pele?oldid=613855",
+        "note": "ファン運営Wiki（二次資料）。SMITEに神「Pele」がポリネシアの神として収録され、2018年8月6日に追加されたことを確認。"
       }
     ],
     "dateLabel": "海外での正式サービス開始",
@@ -24564,9 +24663,10 @@ window.GAMES = [
       "二郎真君"
     ],
     "myths": [
-      "sonwukong"
+      "sonwukong",
+      "erlangshen"
     ],
-    "religionNote": "中国の古典小説『西遊記』を題材にしている。取経の旅を終えて闘戦勝仏となった孫悟空が、天界の神仏と対立して倒れ、その力が散らばったという導入は作品の創作である。登場する妖怪や神々の多くは原作の人物に基づくが、性格や結末は原作と異なる。道教・仏教の神仏が敵として現れるのも、物語上の配置である。",
+    "religionNote": "中国の古典小説『西遊記』を題材にしている。取経の旅を終えて闘戦勝仏となった孫悟空が、天界の神仏と対立して倒れ、その力が散らばったという導入は作品の創作である。登場する妖怪や神々の多くは原作の人物に基づくが、性格や結末は原作と異なる。道教・仏教の神仏が敵として現れるのも、物語上の配置である。二郎真君は『西遊記』で孫悟空と戦った武神・二郎神を元にした人物で、二郎神の項目に関連付けた。",
     "sources": [
       {
         "title": "Wikipedia日本語版：黒神話:悟空（版番号 110044304）",
