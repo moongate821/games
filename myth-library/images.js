@@ -1870,5 +1870,44 @@ window.IMAGES = {
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:New_Famicom.jpg",
   "file": "New_Famicom.jpg"
+ },
+ "hardware/jr100": {
+  "src": "images/hardware/jr100.svg",
+  "w": 640,
+  "h": 400,
+  "alt": "JR-100のイラスト（実機写真ではありません）",
+  "caption": "JR-100のイラスト（実機写真ではありません。形と配色のおおよその目安で、細部は省いています）",
+  "artist": "Claude Code（作図）",
+  "license": "参考：AKIBA PC Hotline!の記事の写真",
+  "licenseUrl": "",
+  "page": "https://akiba-pc.watch.impress.co.jp/docs/column/retrohard/1508035.html",
+  "file": "jr100.svg",
+  "via": "自由ライセンスの写真が見つからないための代替図"
+ },
+ "hardware/x1turbo": {
+  "src": "images/hardware/x1turbo.svg",
+  "w": 640,
+  "h": 400,
+  "alt": "X1turboのイラスト（実機写真ではありません）",
+  "caption": "X1turboのイラスト（実機写真ではありません。形と配色のおおよその目安で、細部は省いています）",
+  "artist": "Claude Code（作図）",
+  "license": "参考：AKIBA PC Hotline!の記事の写真",
+  "licenseUrl": "",
+  "page": "https://akiba-pc.watch.impress.co.jp/docs/column/retrohard/1134848.html",
+  "file": "x1turbo.svg",
+  "via": "自由ライセンスの写真が見つからないための代替図"
+ },
+ "hardware/fm77av": {
+  "src": "images/hardware/fm77av.svg",
+  "w": 640,
+  "h": 400,
+  "alt": "FM77AVのイラスト（実機写真ではありません）",
+  "caption": "FM77AVのイラスト（実機写真ではありません。形と配色のおおよその目安で、細部は省いています）",
+  "artist": "Claude Code（作図）",
+  "license": "参考：情報処理学会コンピュータ博物館の写真",
+  "licenseUrl": "",
+  "page": "https://museum.ipsj.or.jp/computer/personal/0017.html",
+  "file": "fm77av.svg",
+  "via": "自由ライセンスの写真が見つからないための代替図"
  }
 };
