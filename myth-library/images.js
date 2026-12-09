@@ -1834,5 +1834,41 @@ window.IMAGES = {
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:PC-9801-1st-001.jpg",
   "file": "PC-9801-1st-001.jpg"
+ },
+ "hardware/pc88va": {
+  "src": "images/hardware/pc88va.jpg",
+  "w": 960,
+  "h": 583,
+  "alt": "米国の博物館に展示されたNEC PC-88VA",
+  "caption": "米国の博物館に展示されたNEC PC-88VA",
+  "artist": "Steve Rainwater",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NEC_PC-88_VA.jpg",
+  "file": "NEC_PC-88_VA.jpg"
+ },
+ "hardware/msxturbor": {
+  "src": "images/hardware/msxturbor.jpg",
+  "w": 960,
+  "h": 576,
+  "alt": "MSXturboR規格のパソコン（1990年）",
+  "caption": "MSXturboR規格のパソコン（1990年）",
+  "artist": "Tilemahos Efthimiadis",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MSX_Turbo_R_(1990).jpg",
+  "file": "MSX_Turbo_R_(1990).jpg"
+ },
+ "hardware/newfamicom": {
+  "src": "images/hardware/newfamicom.jpg",
+  "w": 800,
+  "h": 600,
+  "alt": "ニューファミコン（HVC-101）とコントローラー",
+  "caption": "ニューファミコン（HVC-101）とコントローラー",
+  "artist": "Muband",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Famicom.jpg",
+  "file": "New_Famicom.jpg"
  }
 };
