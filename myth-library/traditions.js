@@ -218,7 +218,15 @@ window.TRADITIONS = [
       "ares",
       "aphrodite",
       "hydra",
-      "minotaur"
+      "minotaur",
+      "hermes",
+      "artemis",
+      "dionysus",
+      "demeter",
+      "persephone",
+      "achilles",
+      "hecate",
+      "kronos"
     ],
     "sources": [
       {
@@ -281,7 +289,10 @@ window.TRADITIONS = [
       "anubis",
       "isis",
       "set",
-      "ra"
+      "ra",
+      "osiris",
+      "horus",
+      "thoth"
     ],
     "sources": [
       {
