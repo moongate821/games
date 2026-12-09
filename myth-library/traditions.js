@@ -20,7 +20,8 @@ window.TRADITIONS = [
       "asura",
       "agni",
       "naga",
-      "enma"
+      "enma",
+      "durga"
     ],
     "sources": [
       {
