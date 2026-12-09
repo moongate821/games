@@ -226,7 +226,12 @@ window.TRADITIONS = [
       "persephone",
       "achilles",
       "hecate",
-      "kronos"
+      "kronos",
+      "typhon",
+      "prometheus",
+      "odysseus",
+      "scylla",
+      "charon"
     ],
     "sources": [
       {
