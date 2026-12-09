@@ -1,0 +1,19 @@
+'use strict';
+(() => {
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const data=()=>window.HANDOVER||{documents:[],batches:[]};
+ const norm=x=>String(x??'').normalize('NFKC').toLowerCase();
+ const external=s=>/^https?:\/\//.test(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a>`:esc(s.title);
+ window.HandoverPages={
+  gameLink(id){return data().batches.some(b=>b.works.some(w=>w.id===id))?`<aside class="notice"><strong>この作品の引継ぎ調査ノート</strong><p>返却資料と本文への反映範囲を確認できます。${data().public?'公開版は照合した要点だけを収録しています。':'照合待ちの記述も含みます。'}</p><a href="#handover?game=${encodeURIComponent(id)}">調査ノートを読む ↗</a></aside>`:'';},
+  render(q){
+   const d=data(),term=q.get('q')||'',gid=q.get('game')||'',doc=d.documents.find(x=>x.id===q.get('doc'));
+   const start=`<div class="wrap"><div class="breadcrumb"><a href="#home">ホーム</a><a href="#research">継続調査</a><span>引継ぎ調査ノート</span></div><div class="page-title"><p class="eyebrow">RESEARCH NOTES</p><h1>引継ぎ調査ノート</h1><p>${d.public?'出典本文と照合した要点と、その確認範囲を読めます。':'Claude Codeから受け取った調査メモと返却資料を、この図書館の中で読めます。'}</p></div><div class="notice"><strong>資料の記述と、確認済みの本文を区別しています</strong><p>${d.public?'公開版は照合記録から作った要点のみを掲載しています。未照合の返却原文は公開していません。確認は各要点に限定され、作品の全記述の確認完了を意味しません。':'メモは作成当時の原文です。古い件数・担当・未反映の記述を含みます。返却資料中の「確認済み」は作成者の報告であり、図書館側の独立照合が済んだという意味ではありません。現在の反映状態は各資料の表示を参照してください。'}</p></div>`;
+   if(doc)return start+`<p><a href="#handover">ノート一覧へ戻る</a></p><article class="audit-record"><h2>${esc(doc.title)}</h2><p class="meta">原資料：${esc(doc.path)} · 取り込み日：${esc(d.importedAt)}</p><div class="handover-document" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(doc.text)}</div></article></div>`;
+   const batches=d.batches.map(b=>({...b,works:b.works.filter(w=>(!gid||w.id===gid)&&(!term||norm([b.title,w.id,w.name,...w.development.map(x=>x.text)].join(' ')).includes(norm(term))))})).filter(b=>b.works.length);
+   const docs=d.documents.filter(x=>!gid&&(!term||norm(x.title+' '+x.text).includes(norm(term))));
+   return start+`<form id="handover-search" class="global-search" role="search"><input aria-label="引継ぎノートを検索" name="q" value="${esc(term)}" type="search" placeholder="作品名・神話・調査語">${gid?`<input type="hidden" name="game" value="${esc(gid)}">`:''}<button class="btn" type="submit">検索</button></form><p><a class="text-link" href="#handover">すべて表示</a></p><p class="result-count">返却資料 ${batches.reduce((n,b)=>n+b.works.length,0)}作品分 · メモ ${docs.length}件</p><section><h2>開発経緯の返却資料</h2>${batches.map(b=>`<details class="audit-record"${gid?' open':''}><summary>${esc(b.title)} · ${b.works.length}作品分</summary><p class="meta">受領ファイル：${esc(b.file)} · 作成日：${esc(b.preparedAt)}</p>${b.works.map(w=>`<article class="source-page-section"><h3><a href="#game/${encodeURIComponent(w.id)}">${esc(w.name)}</a></h3><p class="label">${esc(w.state)}</p><p>${esc(w.scope)}</p><details><summary>${d.public?'照合した要点と出典を読む':'返却時の開発経緯を読む（作成者の報告・未照合部分あり）'}</summary><ol>${w.development.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ol>${w.notes.map(x=>`<p>${esc(x.text)}</p>`).join('')}<h4>返却資料の出典</h4><ul class="source-list">${w.sources.map(s=>`<li>${external(s)}<small>${esc(s.note)}</small></li>`).join('')}</ul></details></article>`).join('')}</details>`).join('')||'<p>該当する返却資料はありません。</p>'}</section><section><h2>${d.public?'照合レポート':'引継ぎメモの原文'}</h2><div class="cards">${docs.map(x=>`<article class="archive-card"><h3><a href="#handover?doc=${encodeURIComponent(x.id)}">${esc(x.title)}</a></h3><p class="meta">${esc(x.path)}</p><p>${esc(x.text.slice(0,140))}…</p></article>`).join('')}</div></section></div>`;
+  },
+  bind(main){main.querySelector('#handover-search')?.addEventListener('submit',event=>{event.preventDefault();location.hash='handover?'+new URLSearchParams(new FormData(event.currentTarget));});}
+ };
+})();
