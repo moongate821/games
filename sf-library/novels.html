@@ -42,13 +42,14 @@ sup a{text-decoration:none}
 .back{display:inline-block;margin:6px 0 10px}
 [hidden]{display:none!important}
 @media(max-width:600px){dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:8px}}
+ol.course li{margin:0 0 12px}ol.course .meta{color:var(--muted,#9aa)}nav.chips a{margin:0 6px 6px 0;display:inline-block}
 </style>
-<header><nav class="library-nav" aria-label="館内案内"><a class="brand" href="index.html">SF図書館</a><a href="novels.html">詳しい棚</a><a href="novels.html#ranking">部数と順位</a><a href="translations.html">邦訳SFの棚</a><a href="authors.html">作者一覧</a><a href="bibliography.html">大規模小説書誌</a></nav></header>
+<header><nav class="library-nav" aria-label="館内案内"><a class="brand" href="index.html">SF図書館</a><a href="novels.html">詳しい棚</a><a href="novels.html#ranking">部数と順位</a><a href="novels.html#courses">読書コース</a><a href="translations.html">邦訳SFの棚</a><a href="authors.html">作者一覧</a><a href="bibliography.html">大規模小説書誌</a></nav></header>
 <main>
 <div id="listView">
 <h1>SF小説の詳しい棚</h1>
 <p class="lead">作品ごとに、あらすじ、書かれた経緯、評価、日本語訳（日本の作品は主な版）、公表された部数、映像化、出典をまとめています。出典は版を固定したページや出版社の資料を示し、確かめられた範囲だけを書いています。</p>
-<div class="tabs" role="tablist"><a href="#" id="tabList" aria-current="page">作品の一覧</a><a href="#ranking" id="tabRank">部数と順位</a></div>
+<div class="tabs" role="tablist"><a href="#" id="tabList" aria-current="page">作品の一覧</a><a href="#ranking" id="tabRank">部数と順位</a><a href="#courses" id="tabCourse">読書コース</a></div>
 <div id="listPane">
 <form id="filters" role="search" onsubmit="return false">
 <label>邦題・原題・作者・題材<input id="q" type="search" placeholder="時間旅行、ハインライン、Dune"></label>
@@ -61,15 +62,18 @@ sup a{text-decoration:none}
 <div class="grid" id="grid"></div>
 </div>
 <div id="rankPane" hidden></div>
+<div id="coursePane" hidden></div>
 </div>
 <article id="detailView" class="detail" hidden></article>
 </main>
 <footer class="note">年は原著の初めての単行本（連載が先の作品は単行本）の刊行年です。部数は資料ごとに対象（巻・地域・時点・発行か販売か）が違うため、同じ条件の数字だけを比べてください。</footer>
-<script src="novels-data.js?v=138e951b5a"></script>
-<script src="novels-ranking.js?v=138e951b5a"></script>
+<script src="novels-data.js?v=6c78fa7ceb"></script>
+<script src="novels-courses.js?v=6c78fa7ceb"></script>
+<script src="novels-ranking.js?v=6c78fa7ceb"></script>
 <script>
 const N=(window.SF_NOVELS||[]).slice();
 const R=window.SF_RANKINGS||[];
+const C=window.SF_COURSES||[];
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
@@ -97,7 +101,7 @@ function renderDetail(id){
   $('detailView').innerHTML=`<a class="back" href="#">← 一覧へ戻る</a>
   <h2>${esc(n.title)}</h2><p class="orig">${esc(n.originalTitle)}　／　${esc(n.authorOriginal||'')}</p>
   <p>${esc(n.summary)}</p>
-  <dl class="facts"><dt>作者</dt><dd>${esc(n.author)}</dd><dt>原語・地域</dt><dd>${esc(n.language)}（${esc(n.country)}）</dd><dt>刊行</dt><dd>${esc(n.published)}</dd><dt>形式</dt><dd>${esc(n.form)}</dd>${n.series?`<dt>シリーズ</dt><dd>${esc(n.series)}</dd>`:''}${(n.awards||[]).length?`<dt>受賞</dt><dd>${esc(n.awards.join('、'))}</dd>`:''}${rk.length?`<dt>順位</dt><dd>${rk.join('<br>')}</dd>`:''}</dl>
+  <dl class="facts"><dt>作者</dt><dd>${esc(n.author)}</dd><dt>原語・地域</dt><dd>${esc(n.language)}（${esc(n.country)}）</dd><dt>刊行</dt><dd>${esc(n.published)}</dd><dt>形式</dt><dd>${esc(n.form)}</dd>${n.series?`<dt>シリーズ</dt><dd>${esc(n.series)}</dd>`:''}${(n.awards||[]).length?`<dt>受賞</dt><dd>${esc(n.awards.join('、'))}</dd>`:''}${rk.length?`<dt>順位・受賞</dt><dd>${rk.join('<br>')}</dd>`:''}</dl>
   <div class="chips">${(n.themes||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <h3>あらすじ</h3>${para(n,n.plot)}
   <h3>書かれた経緯</h3>${para(n,n.background)}
@@ -115,13 +119,18 @@ function renderRank(){
   <table><tr><th>作品</th><th>部数</th><th>対象・時点</th><th>種類</th></tr>${sold.map(({n,s})=>`<tr><td><a href="#novel/${n.id}">${esc(n.title)}</a></td><td>${esc(s.figure)}</td><td>${esc(s.scope)}</td><td>${esc(s.kind)}</td></tr>`).join('')}</table>
   ${R.map(r=>`<h2>${esc(r.title)}</h2><p class="note">${esc(r.note)}　出典：${r.url?`<a href="${esc(r.url)}">${esc(r.source)}</a>`:esc(r.source)}</p><table><tr>${r.rows.some(x=>x.year)?'<th>年</th>':`<th>${esc(r.rankLabel||'順位')}</th>`}<th>作品</th><th>作者</th>${r.rows.some(x=>x.figure)?`<th>${esc(r.figureLabel||'推定部数')}</th>`:''}</tr>${r.rows.map(x=>`<tr><td>${esc(x.year||x.rank)}</td><td>${byId[x.id]?`<a href="#novel/${x.id}">${esc(x.title)}</a>`:esc(x.title)}</td><td>${esc(x.author||'')}</td>${x.figure?`<td>${esc(x.figure)}</td>`:''}</tr>`).join('')}</table>`).join('')}`;
 }
+function renderCourses(){
+  $('coursePane').innerHTML=`<h2>読書コース</h2><p class="note">テーマごとに、図書館が選んだ読む順の案内です。上から順に読むと流れがつかみやすくなります。作品名から詳しいページへ移れます。</p>
+  <nav class="chips">${C.map(c=>`<a href="#courses/${c.id}">${esc(c.title)}</a>`).join('')}</nav>
+  ${C.map(c=>`<section id="course-${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p><ol class="course">${c.items.filter(x=>byId[x.id]).map(x=>{const n=byId[x.id];return `<li><a href="#novel/${n.id}"><strong>${esc(n.title)}</strong></a><span class="meta">　${esc(n.author)}　${n.year}年</span><br>${esc(x.why)}</li>`}).join('')}</ol></section>`).join('')}`;
+}
 function route(){
   const h=location.hash.slice(1);
   if(h.startsWith('novel/')){$('listView').hidden=true;$('detailView').hidden=false;renderDetail(h.slice(6));scrollTo(0,0);return}
   $('listView').hidden=false;$('detailView').hidden=true;document.title='SF小説の詳しい棚 | SF図書館';
-  const rank=h==='ranking';$('listPane').hidden=rank;$('rankPane').hidden=!rank;
-  $('tabList').setAttribute('aria-current',rank?'false':'page');$('tabRank').setAttribute('aria-current',rank?'page':'false');
-  if(rank)renderRank();else renderList();
+  const rank=h==='ranking',course=h==='courses'||h.startsWith('courses/');$('listPane').hidden=rank||course;$('rankPane').hidden=!rank;$('coursePane').hidden=!course;
+  $('tabList').setAttribute('aria-current',rank||course?'false':'page');$('tabRank').setAttribute('aria-current',rank?'page':'false');$('tabCourse').setAttribute('aria-current',course?'page':'false');
+  if(rank)renderRank();else if(course){renderCourses();const el=h.startsWith('courses/')&&$('course-'+h.slice(8));if(el)el.scrollIntoView();}else renderList();
 }
 addEventListener('hashchange',route);route();
 </script>

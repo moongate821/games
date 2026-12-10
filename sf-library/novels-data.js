@@ -11421,6 +11421,7 @@ window.SF_NOVELS = [
   "author": "アーシュラ・K・ル＝グウィン",
   "authorOriginal": "Ursula K. Le Guin",
   "aliases": [
+   "The Dispossessed",
    "アンシブル"
   ],
   "language": "英語",

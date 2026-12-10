@@ -935,6 +935,913 @@ window.SF_RANKINGS = [
   ]
  },
  {
+  "title": "ヒューゴー賞 長編小説部門 受賞作",
+  "source": "英語版ウィキペディア「Hugo Award for Best Novel」（版 1386767047）",
+  "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+  "note": "世界SF大会（ワールドコン）の参加・支援会員の投票で選ばれる賞の長編部門。前年に英語で刊行（または英訳）された作品が対象で、年は授賞の年。ファンタジーも対象。1954年と1957年は授賞なし。同じ年に2作が受賞した年がある。後年に選ばれた「レトロ・ヒューゴー賞」は含めない。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "分解された男（The Demolished Man）",
+    "author": "アルフレッド・ベスター",
+    "year": "1953年",
+    "id": "demolished-man"
+   },
+   {
+    "rank": "受賞",
+    "title": "They'd Rather Be Right",
+    "author": "Mark Clifton、Frank Riley",
+    "year": "1955年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ダブル・スター（Double Star）",
+    "author": "ロバート・A・ハインライン",
+    "year": "1956年",
+    "id": "double-star"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Big Time",
+    "author": "Fritz Leiber",
+    "year": "1958年"
+   },
+   {
+    "rank": "受賞",
+    "title": "悪魔の星（A Case of Conscience）",
+    "author": "ジェイムズ・ブリッシュ",
+    "year": "1959年",
+    "id": "case-of-conscience"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙の戦士（Starship Troopers）",
+    "author": "ロバート・A・ハインライン",
+    "year": "1960年",
+    "id": "starship-troopers"
+   },
+   {
+    "rank": "受賞",
+    "title": "黙示録3174年（A Canticle for Leibowitz）",
+    "author": "ウォルター・M・ミラー・ジュニア",
+    "year": "1961年",
+    "id": "canticle-leibowitz"
+   },
+   {
+    "rank": "受賞",
+    "title": "異星の客（Stranger in a Strange Land）",
+    "author": "ロバート・A・ハインライン",
+    "year": "1962年",
+    "id": "stranger-strange-land"
+   },
+   {
+    "rank": "受賞",
+    "title": "高い城の男（The Man in the High Castle）",
+    "author": "フィリップ・K・ディック",
+    "year": "1963年",
+    "id": "man-in-high-castle"
+   },
+   {
+    "rank": "受賞",
+    "title": "中継ステーション（Here Gather the Stars）",
+    "author": "クリフォード・D・シマック",
+    "year": "1964年",
+    "id": "way-station"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Wanderer",
+    "author": "Fritz Leiber",
+    "year": "1965年"
+   },
+   {
+    "rank": "受賞",
+    "title": "デューン 砂の惑星（Dune）",
+    "author": "フランク・ハーバート",
+    "year": "1966年",
+    "id": "dune"
+   },
+   {
+    "rank": "受賞",
+    "title": "...And Call Me Conrad",
+    "author": "Roger Zelazny",
+    "year": "1966年"
+   },
+   {
+    "rank": "受賞",
+    "title": "月は無慈悲な夜の女王（The Moon Is a Harsh Mistress）",
+    "author": "ロバート・A・ハインライン",
+    "year": "1967年",
+    "id": "moon-harsh-mistress"
+   },
+   {
+    "rank": "受賞",
+    "title": "光の王（Lord of Light）",
+    "author": "ロジャー・ゼラズニイ",
+    "year": "1968年",
+    "id": "lord-of-light"
+   },
+   {
+    "rank": "受賞",
+    "title": "Stand on Zanzibar",
+    "author": "ジョン・ブラナー",
+    "year": "1969年",
+    "id": "stand-on-zanzibar"
+   },
+   {
+    "rank": "受賞",
+    "title": "闇の左手（The Left Hand of Darkness）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "1970年",
+    "id": "left-hand-of-darkness"
+   },
+   {
+    "rank": "受賞",
+    "title": "リングワールド（Ringworld）",
+    "author": "ラリー・ニーヴン",
+    "year": "1971年",
+    "id": "ringworld"
+   },
+   {
+    "rank": "受賞",
+    "title": "To Your Scattered Bodies Go",
+    "author": "Philip José Farmer",
+    "year": "1972年"
+   },
+   {
+    "rank": "受賞",
+    "title": "神々自身（The Gods Themselves）",
+    "author": "アイザック・アシモフ",
+    "year": "1973年",
+    "id": "gods-themselves"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙のランデヴー（Rendezvous with Rama）",
+    "author": "アーサー・C・クラーク",
+    "year": "1974年",
+    "id": "rendezvous-with-rama"
+   },
+   {
+    "rank": "受賞",
+    "title": "所有せざる人々（The Dispossessed）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "1975年",
+    "id": "the-dispossessed"
+   },
+   {
+    "rank": "受賞",
+    "title": "終りなき戦い（The Forever War）",
+    "author": "ジョー・ホールドマン",
+    "year": "1976年",
+    "id": "forever-war"
+   },
+   {
+    "rank": "受賞",
+    "title": "Where Late the Sweet Birds Sang",
+    "author": "Kate Wilhelm",
+    "year": "1977年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ゲイトウエイ（Gateway）",
+    "author": "フレデリック・ポール",
+    "year": "1978年",
+    "id": "gateway"
+   },
+   {
+    "rank": "受賞",
+    "title": "夢の蛇（Dreamsnake）",
+    "author": "ヴォンダ・N・マッキンタイア",
+    "year": "1979年",
+    "id": "dreamsnake"
+   },
+   {
+    "rank": "受賞",
+    "title": "楽園の泉（The Fountains of Paradise）",
+    "author": "アーサー・C・クラーク",
+    "year": "1980年",
+    "id": "fountains-of-paradise"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Snow Queen",
+    "author": "Joan D. Vinge",
+    "year": "1981年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ダウンビロウ・ステーション（Downbelow Station）",
+    "author": "C・J・チェリイ",
+    "year": "1982年",
+    "id": "downbelow-station"
+   },
+   {
+    "rank": "受賞",
+    "title": "ファウンデーションの彼方へ（Foundation's Edge）",
+    "author": "アイザック・アシモフ",
+    "year": "1983年",
+    "id": "foundations-edge"
+   },
+   {
+    "rank": "受賞",
+    "title": "スタータイド・ライジング（Startide Rising）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1984年",
+    "id": "startide-rising"
+   },
+   {
+    "rank": "受賞",
+    "title": "ニューロマンサー（Neuromancer）",
+    "author": "ウィリアム・ギブスン",
+    "year": "1985年",
+    "id": "neuromancer"
+   },
+   {
+    "rank": "受賞",
+    "title": "エンダーのゲーム（Ender's Game）",
+    "author": "オースン・スコット・カード",
+    "year": "1986年",
+    "id": "enders-game"
+   },
+   {
+    "rank": "受賞",
+    "title": "死者の代弁者（Speaker for the Dead）",
+    "author": "オースン・スコット・カード",
+    "year": "1987年",
+    "id": "speaker-for-the-dead"
+   },
+   {
+    "rank": "受賞",
+    "title": "知性化戦争（The Uplift War）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1988年",
+    "id": "uplift-war"
+   },
+   {
+    "rank": "受賞",
+    "title": "Cyteen",
+    "author": "C・J・チェリイ",
+    "year": "1989年",
+    "id": "cyteen"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイペリオン（Hyperion）",
+    "author": "ダン・シモンズ",
+    "year": "1990年",
+    "id": "hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "ヴォル・ゲーム（The Vor Game）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1991年",
+    "id": "vor-game"
+   },
+   {
+    "rank": "受賞",
+    "title": "Barrayar",
+    "author": "Lois McMaster Bujold",
+    "year": "1992年"
+   },
+   {
+    "rank": "受賞",
+    "title": "遠き神々の炎（A Fire Upon the Deep）",
+    "author": "ヴァーナー・ヴィンジ",
+    "year": "1993年",
+    "id": "fire-upon-the-deep"
+   },
+   {
+    "rank": "受賞",
+    "title": "ドゥームズデイ・ブック（Doomsday Book）",
+    "author": "コニー・ウィリス",
+    "year": "1993年",
+    "id": "doomsday-book"
+   },
+   {
+    "rank": "受賞",
+    "title": "Green Mars",
+    "author": "Kim Stanley Robinson",
+    "year": "1994年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Mirror Dance",
+    "author": "Lois McMaster Bujold",
+    "year": "1995年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Diamond Age",
+    "author": "Neal Stephenson",
+    "year": "1996年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Blue Mars",
+    "author": "Kim Stanley Robinson",
+    "year": "1997年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Forever Peace",
+    "author": "Joe Haldeman",
+    "year": "1998年"
+   },
+   {
+    "rank": "受賞",
+    "title": "犬は勘定に入れません（To Say Nothing of the Dog）",
+    "author": "コニー・ウィリス",
+    "year": "1999年",
+    "id": "say-nothing-of-the-dog"
+   },
+   {
+    "rank": "受賞",
+    "title": "最果ての銀河船団（A Deepness in the Sky）",
+    "author": "ヴァーナー・ヴィンジ",
+    "year": "2000年",
+    "id": "deepness-in-the-sky"
+   },
+   {
+    "rank": "受賞",
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J. K. Rowling",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "American Gods",
+    "author": "Neil Gaiman",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Hominids",
+    "author": "Robert J. Sawyer",
+    "year": "2003年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Paladin of Souls",
+    "author": "Lois McMaster Bujold",
+    "year": "2004年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Jonathan Strange & Mr Norrell",
+    "author": "Susanna Clarke",
+    "year": "2005年"
+   },
+   {
+    "rank": "受賞",
+    "title": "時間封鎖（Spin）",
+    "author": "ロバート・チャールズ・ウィルスン",
+    "year": "2006年",
+    "id": "spin"
+   },
+   {
+    "rank": "受賞",
+    "title": "Rainbows End",
+    "author": "Vernor Vinge",
+    "year": "2007年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Yiddish Policemen's Union",
+    "author": "Michael Chabon",
+    "year": "2008年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Graveyard Book",
+    "author": "Neil Gaiman",
+    "year": "2009年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ねじまき少女（The Windup Girl）",
+    "author": "パオロ・バチガルピ",
+    "year": "2010年",
+    "id": "windup-girl"
+   },
+   {
+    "rank": "受賞",
+    "title": "都市と都市（The City & the City）",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2010年",
+    "id": "city-and-the-city"
+   },
+   {
+    "rank": "受賞",
+    "title": "Blackout/All Clear",
+    "author": "Connie Willis",
+    "year": "2011年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Among Others",
+    "author": "Jo Walton",
+    "year": "2012年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Redshirts",
+    "author": "John Scalzi",
+    "year": "2013年"
+   },
+   {
+    "rank": "受賞",
+    "title": "叛逆航路（Ancillary Justice）",
+    "author": "アン・レッキー",
+    "year": "2014年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "三体（The Three-Body Problem）",
+    "author": "劉慈欣",
+    "year": "2015年",
+    "id": "three-body-problem"
+   },
+   {
+    "rank": "受賞",
+    "title": "第五の季節（The Fifth Season）",
+    "author": "N・K・ジェミシン",
+    "year": "2016年",
+    "id": "fifth-season"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Obelisk Gate",
+    "author": "N. K. Jemisin",
+    "year": "2017年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Stone Sky",
+    "author": "N. K. Jemisin",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙へ（The Calculating Stars）",
+    "author": "メアリ・ロビネット・コワル",
+    "year": "2019年",
+    "id": "calculating-stars"
+   },
+   {
+    "rank": "受賞",
+    "title": "帝国という名の記憶（A Memory Called Empire）",
+    "author": "アーカディ・マーティーン",
+    "year": "2020年",
+    "id": "memory-called-empire"
+   },
+   {
+    "rank": "受賞",
+    "title": "Network Effect",
+    "author": "Martha Wells",
+    "year": "2021年"
+   },
+   {
+    "rank": "受賞",
+    "title": "A Desolation Called Peace",
+    "author": "Arkady Martine",
+    "year": "2022年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Nettle & Bone",
+    "author": "Ursula Vernon (as T. Kingfisher)",
+    "year": "2023年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Some Desperate Glory",
+    "author": "Emily Tesh",
+    "year": "2024年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Tainted Cup",
+    "author": "Robert Jackson Bennett",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Everlasting",
+    "author": "Alix E. Harrow",
+    "year": "2026年"
+   }
+  ]
+ },
+ {
+  "title": "ネビュラ賞 長編小説部門 受賞作",
+  "source": "英語版ウィキペディア「Nebula Award for Best Novel」（版 1386767489）",
+  "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+  "note": "アメリカSF・ファンタジー作家協会（SFWA）の会員が選ぶ賞の長編部門。年は協会の表記に合わせた刊行年で、授賞はその翌年。ファンタジーも対象。同じ年に2作が受賞した年がある。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "デューン 砂の惑星（Dune）",
+    "author": "フランク・ハーバート",
+    "year": "1965年",
+    "id": "dune"
+   },
+   {
+    "rank": "受賞",
+    "title": "Babel-17",
+    "author": "サミュエル・R・ディレイニー",
+    "year": "1966年",
+    "id": "babel-17"
+   },
+   {
+    "rank": "受賞",
+    "title": "アルジャーノンに花束を（Flowers for Algernon）",
+    "author": "ダニエル・キイス",
+    "year": "1966年",
+    "id": "flowers-for-algernon"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Einstein Intersection",
+    "author": "Samuel R. Delany",
+    "year": "1967年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Rite of Passage",
+    "author": "Alexei Panshin",
+    "year": "1968年"
+   },
+   {
+    "rank": "受賞",
+    "title": "闇の左手（The Left Hand of Darkness）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "1969年",
+    "id": "left-hand-of-darkness"
+   },
+   {
+    "rank": "受賞",
+    "title": "リングワールド（Ringworld）",
+    "author": "ラリー・ニーヴン",
+    "year": "1970年",
+    "id": "ringworld"
+   },
+   {
+    "rank": "受賞",
+    "title": "A Time of Changes",
+    "author": "Robert Silverberg",
+    "year": "1971年"
+   },
+   {
+    "rank": "受賞",
+    "title": "神々自身（The Gods Themselves）",
+    "author": "アイザック・アシモフ",
+    "year": "1972年",
+    "id": "gods-themselves"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙のランデヴー（Rendezvous with Rama）",
+    "author": "アーサー・C・クラーク",
+    "year": "1973年",
+    "id": "rendezvous-with-rama"
+   },
+   {
+    "rank": "受賞",
+    "title": "所有せざる人々（The Dispossessed）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "1974年",
+    "id": "the-dispossessed"
+   },
+   {
+    "rank": "受賞",
+    "title": "終りなき戦い（The Forever War）",
+    "author": "ジョー・ホールドマン",
+    "year": "1975年",
+    "id": "forever-war"
+   },
+   {
+    "rank": "受賞",
+    "title": "マン・プラス（Man Plus）",
+    "author": "フレデリック・ポール",
+    "year": "1976年",
+    "id": "man-plus"
+   },
+   {
+    "rank": "受賞",
+    "title": "ゲイトウエイ（Gateway）",
+    "author": "フレデリック・ポール",
+    "year": "1977年",
+    "id": "gateway"
+   },
+   {
+    "rank": "受賞",
+    "title": "夢の蛇（Dreamsnake）",
+    "author": "ヴォンダ・N・マッキンタイア",
+    "year": "1978年",
+    "id": "dreamsnake"
+   },
+   {
+    "rank": "受賞",
+    "title": "楽園の泉（The Fountains of Paradise）",
+    "author": "アーサー・C・クラーク",
+    "year": "1979年",
+    "id": "fountains-of-paradise"
+   },
+   {
+    "rank": "受賞",
+    "title": "タイムスケープ（Timescape）",
+    "author": "グレゴリイ・ベンフォード",
+    "year": "1980年",
+    "id": "timescape"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Claw of the Conciliator",
+    "author": "Gene Wolfe",
+    "year": "1981年"
+   },
+   {
+    "rank": "受賞",
+    "title": "No Enemy But Time",
+    "author": "Michael Bishop",
+    "year": "1982年"
+   },
+   {
+    "rank": "受賞",
+    "title": "スタータイド・ライジング（Startide Rising）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1983年",
+    "id": "startide-rising"
+   },
+   {
+    "rank": "受賞",
+    "title": "ニューロマンサー（Neuromancer）",
+    "author": "ウィリアム・ギブスン",
+    "year": "1984年",
+    "id": "neuromancer"
+   },
+   {
+    "rank": "受賞",
+    "title": "エンダーのゲーム（Ender's Game）",
+    "author": "オースン・スコット・カード",
+    "year": "1985年",
+    "id": "enders-game"
+   },
+   {
+    "rank": "受賞",
+    "title": "死者の代弁者（Speaker for the Dead）",
+    "author": "オースン・スコット・カード",
+    "year": "1986年",
+    "id": "speaker-for-the-dead"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Falling Woman",
+    "author": "Pat Murphy",
+    "year": "1987年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Falling Free",
+    "author": "Lois McMaster Bujold",
+    "year": "1988年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Healer's War",
+    "author": "Elizabeth Ann Scarborough",
+    "year": "1989年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Tehanu: The Last Book of Earthsea",
+    "author": "Ursula K. Le Guin",
+    "year": "1990年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Stations of the Tide",
+    "author": "Michael Swanwick",
+    "year": "1991年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ドゥームズデイ・ブック（Doomsday Book）",
+    "author": "コニー・ウィリス",
+    "year": "1992年",
+    "id": "doomsday-book"
+   },
+   {
+    "rank": "受賞",
+    "title": "レッド・マーズ（Red Mars）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "1993年",
+    "id": "red-mars"
+   },
+   {
+    "rank": "受賞",
+    "title": "Moving Mars",
+    "author": "Greg Bear",
+    "year": "1994年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Terminal Experiment",
+    "author": "Robert J. Sawyer",
+    "year": "1995年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Slow River",
+    "author": "Nicola Griffith",
+    "year": "1996年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Moon and the Sun",
+    "author": "Vonda N. McIntyre",
+    "year": "1997年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Forever Peace",
+    "author": "Joe Haldeman",
+    "year": "1998年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Parable of the Talents",
+    "author": "Octavia E. Butler",
+    "year": "1999年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ダーウィンの使者（Darwin's Radio）",
+    "author": "グレッグ・ベア",
+    "year": "2000年",
+    "id": "darwins-radio"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Quantum Rose",
+    "author": "Catherine Asaro",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "American Gods",
+    "author": "Neil Gaiman",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "くらやみの速さはどれくらい（The Speed of Dark）",
+    "author": "エリザベス・ムーン",
+    "year": "2003年",
+    "id": "speed-of-dark"
+   },
+   {
+    "rank": "受賞",
+    "title": "Paladin of Souls",
+    "author": "Lois McMaster Bujold",
+    "year": "2004年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Camouflage",
+    "author": "Joe Haldeman",
+    "year": "2005年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Seeker",
+    "author": "Jack McDevitt",
+    "year": "2006年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Yiddish Policemen's Union",
+    "author": "Michael Chabon",
+    "year": "2007年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Powers",
+    "author": "Ursula K. Le Guin",
+    "year": "2008年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ねじまき少女（The Windup Girl）",
+    "author": "パオロ・バチガルピ",
+    "year": "2009年",
+    "id": "windup-girl"
+   },
+   {
+    "rank": "受賞",
+    "title": "Blackout/All Clear",
+    "author": "Connie Willis",
+    "year": "2010年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Among Others",
+    "author": "Jo Walton",
+    "year": "2011年"
+   },
+   {
+    "rank": "受賞",
+    "title": "2312",
+    "author": "Kim Stanley Robinson",
+    "year": "2012年"
+   },
+   {
+    "rank": "受賞",
+    "title": "叛逆航路（Ancillary Justice）",
+    "author": "アン・レッキー",
+    "year": "2013年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "全滅領域（Annihilation）",
+    "author": "ジェフ・ヴァンダミア",
+    "year": "2014年",
+    "id": "annihilation"
+   },
+   {
+    "rank": "受賞",
+    "title": "Uprooted",
+    "author": "Naomi Novik",
+    "year": "2015年"
+   },
+   {
+    "rank": "受賞",
+    "title": "All the Birds in the Sky",
+    "author": "Charlie Jane Anders",
+    "year": "2016年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Stone Sky",
+    "author": "N. K. Jemisin",
+    "year": "2017年"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙へ（The Calculating Stars）",
+    "author": "メアリ・ロビネット・コワル",
+    "year": "2018年",
+    "id": "calculating-stars"
+   },
+   {
+    "rank": "受賞",
+    "title": "A Song for a New Day",
+    "author": "Sarah Pinsker",
+    "year": "2019年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Network Effect",
+    "author": "Martha Wells",
+    "year": "2020年"
+   },
+   {
+    "rank": "受賞",
+    "title": "A Master of Djinn",
+    "author": "P. Djèlí Clark",
+    "year": "2021年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators' Revolution",
+    "author": "R. F. Kuang",
+    "year": "2022年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Saint of Bright Doors",
+    "author": "Vajra Chandrasekera",
+    "year": "2023年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Someone You Can Build a Nest In",
+    "author": "John Wiswell",
+    "year": "2024年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Buffalo Hunter Hunter",
+    "author": "Stephen Graham Jones",
+    "year": "2025年"
+   }
+  ]
+ },
+ {
   "title": "日本の作品の公表部数（収録作から）",
   "source": "各作品の解説ページに示した出典",
   "url": "",
