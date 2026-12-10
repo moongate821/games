@@ -1,0 +1,174 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SF図書館</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101523;color:#eef0fa;font:16px/1.75 system-ui,sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:24px}header{font-weight:750;border-bottom:1px solid #343950}.hero{background:radial-gradient(ellipse at 88% 12%,#423c73,transparent 65%),#161d30;padding:clamp(24px,7vw,76px);border-radius:24px;margin:20px 0 32px}h1{font-size:clamp(3rem,8vw,6rem);line-height:1;margin:14px 0}h2{line-height:1.4}small,footer{color:#c5c9dc}.hero b,a{color:#aee4f7}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:6px}label:first-child{flex:1 1 250px}input,select,button{font:inherit;padding:10px 14px;background:#20273a;color:inherit;border:1px solid #707996;border-radius:8px}button{cursor:pointer}#items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}article{padding:22px;border:1px solid #414a64;background:#1a2235;border-radius:16px}article h2{margin:8px 0;font-size:1.4rem}.tag{color:#b9ebfc}a:focus-visible,button:focus-visible{outline:3px solid #aee4f7}footer{margin-top:36px;border-top:1px solid #343950}
+nav{margin-bottom:20px}details{border-top:1px solid #47536e;padding:12px 0}summary{cursor:pointer;color:#aee4f7}#chronology,#policy{margin-top:48px}article{scroll-margin-top:20px}article:target{outline:2px solid #aee4f7}article h3{font-size:1rem;margin-bottom:4px}</style><link rel="stylesheet" href="library.css"><header>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/shell-192.png">
+
+<meta name="robots" content="noindex, nofollow, noarchive"><nav class="library-nav" aria-label="館内案内"><a class="brand" href="index.html">SF図書館</a><a href="#catalog">小説の棚</a><a href="novels.html">詳しい棚</a><a href="authors.html">作者一覧</a><a href="bibliography.html">大規模小説書誌</a><a href="translations.html">邦訳SFの棚</a><a href="#policy">出典</a></nav></header>
+<main>
+<section class="hero"><div><b>SCIENCE FICTION LIBRARY</b><h1>SF図書館</h1><p>小説を起点に、作品の背景と出典をたどる。題材から一冊を選んだり、好きな作家の著作を探したりできます。</p><a class="primary" href="#catalog">小説の棚を開く</a></div><nav class="bookcase" aria-label="シリーズの本棚"><a href="bibliography.html?q=銀河英雄伝説">銀河英雄伝説</a><a href="bibliography.html?q=Star+Trek">スター・トレック</a><a href="bibliography.html?q=Star+Wars">スター・ウォーズ</a></nav></section>
+<section aria-labelledby="rooms"><h2 id="rooms">館内案内</h2><div class="room-grid">
+<a class="room" href="#catalog"><strong>小説の棚</strong><span>あらすじ・読みどころ・出典</span></a>
+<a class="room" href="novels.html"><strong>詳しい棚</strong><span>名作の物語・評価・邦訳・部数と順位</span></a>
+<a class="room" href="authors.html"><strong>作者の棚</strong><span>作者名や別表記から著作を探す</span></a>
+<a class="room" href="bibliography.html"><strong>大規模小説書誌</strong><span>16万件の英語刊行書誌を検索</span></a>
+<a class="room" href="#chronology"><strong>小説年表</strong><span>解説のある作品を刊行年順に読む</span></a>
+<a class="room" href="reviewed.html"><strong>調査資料室</strong><span>日本語原著・シリーズの照合記録</span></a>
+<a class="room" href="sales.html"><strong>公表部数</strong><span>出典と集計範囲が分かる部数記録</span></a>
+</div></section><h2 id="catalog">小説の棚</h2>
+<form id="filters" role="search"><label>作品名・作者・題材<input id="query" type="search" placeholder="デューン、宇宙、人工知能"></label><label>メディア<select id="medium"><option selected>小説</option><option value="">すべて</option><option>映画</option><option>ドラマ</option></select></label><button type="reset">絞り込みを解除</button></form><p id="count" aria-live="polite"></p><div id="items"></div><section id="chronology"><h2>SF小説年表</h2><ol id="years"></ol></section><section id="policy"><h2>出典と調査方針</h2><p>書誌は出版社と図書館の情報を参照し、版が確認できる場合は個別解説に記します。映画やドラマの原作関係は出版社・配信元・映像版を扱う機関の説明を参照します。</p><p>各解説の「読みどころ」は図書館の読解案です。出版社の記述や制作者の発言は、出典欄で確認できる範囲を示します。WorldCatへのリンクは所蔵や版を調べるための入口です。</p></section></main><footer>年は原著の単行本刊行年、映画の公開年、ドラマの初放送・初配信年を示します。あらすじは導入部分を紹介しています。</footer><script>
+const works=[
+['dune','デューン 砂の惑星','小説',1965,'フランク・ハーバート','宇宙・政治・生態系','砂漠の惑星アラキスをめぐり、資源と権力の争いに若きポールが巻き込まれる。','Dune Frank Herbert','dune-film'],
+['frankenstein','フランケンシュタイン','小説',1818,'メアリー・シェリー','生命・科学と倫理','科学者が生み出した生命と、その創造に伴う責任を描く。','Frankenstein Mary Shelley'],
+['time-machine','タイム・マシン','小説',1895,'H・G・ウェルズ','時間旅行・未来社会','時間旅行者は遠い未来へ赴き、現在とは異なる人類の姿に出会う。','Time Machine H G Wells'],
+['war-worlds','宇宙戦争','小説',1898,'H・G・ウェルズ','異星人・侵略','火星から飛来した存在によって、日常が崩れていく。','War of the Worlds H G Wells'],
+['dune-film','DUNE／デューン 砂の惑星','映画',2021,'ドゥニ・ヴィルヌーヴ（監督）','宇宙・政治・生態系','ポールの一族が、貴重な資源を産出する惑星アラキスの統治を任される。','Dune 2021 Villeneuve','dune'],
+['2001','2001年宇宙の旅','映画',1968,'スタンリー・キューブリック（監督）','宇宙・人工知能','謎めいた物体をめぐる物語が、人工知能HALを積んだ宇宙船の航海へとつながる。','2001 A Space Odyssey Kubrick'],
+['blade-runner','ブレードランナー','映画',1982,'リドリー・スコット（監督）','人造人間・アイデンティティ','未来の都市で、人造人間を追う捜査官が人間と人造人間の境界に向き合う。','Blade Runner Ridley Scott'],
+['matrix','マトリックス','映画',1999,'ラナ＆リリー・ウォシャウスキー（監督）','仮想現実・人工知能','ネオは、自分が暮らす世界の正体を知るための選択を迫られる。','The Matrix 1999 Wachowski'],
+['star-trek','宇宙大作戦','ドラマ',1966,'ジーン・ロッデンベリー（原案）','宇宙・異文化交流','宇宙船エンタープライズの乗組員が、未知の世界や文明に出会う。','Star Trek original series Roddenberry'],
+['doctor-who','ドクター・フー','ドラマ',1963,'BBC（制作・初代シリーズ）','時間旅行・宇宙','ドクターは仲間とともに、ターディスで時代や惑星を旅する。','Doctor Who BBC 1963'],
+['twilight-zone','トワイライト・ゾーン','ドラマ',1959,'ロッド・サーリング（創作・初代シリーズ）','異世界・社会風刺','日常のすぐそばに現れる不可思議な出来事を、各話完結で描く。','The Twilight Zone Rod Serling 1959'],
+['x-files','X-ファイル','ドラマ',1993,'クリス・カーター（創作）','未解決事件・異星人','FBI捜査官のモルダーとスカリーが、説明のつかない事件を調べる。','The X-Files Chris Carter'],
+["android","アンドロイドは電気羊の夢を見るか？","小説",1968,"フィリップ・K・ディック","人造人間・動物・共感","荒廃した地球で、リック・デッカードが逃亡したアンドロイドを追う。動物を持つことが社会的な意味を持つ世界で、人間らしさが問われる。","Do Androids Dream of Electric Sheep Philip K Dick","blade-runner"],
+["three-body","三体","小説",2008,"劉慈欣","異星文明・科学・文化大革命","文化大革命期の科学者の選択と、現代の科学者を取り巻く異変がつながっていく。","The Three Body Problem Liu Cixin","three-body-tv"],
+["three-body-tv","三体（Netflix版）","ドラマ",2024,"デイヴィッド・ベニオフ、D・B・ワイス、アレクサンダー・ウー（企画）","異星文明・科学","劉慈欣の三部作をもとに、科学者たちが不可解な現象を追う。","3 Body Problem Netflix 2024","three-body"],
+["foundation","ファウンデーション","小説",1951,"アイザック・アシモフ","宇宙・文明・心理歴史学","銀河帝国の崩壊を予測したハリ・セルダンは、文明の復興に向けて計画を立てる。","Foundation Isaac Asimov","foundation-tv"],
+["foundation-tv","ファウンデーション（Apple TV版）","ドラマ",2021,"Apple TV","宇宙・文明","アシモフのシリーズに基づく映像化。帝国の衰退のなかで文明を継承しようとする人々を描く。","Foundation Apple TV 2021","foundation"],
+["solaris","ソラリス","小説",1961,"スタニスワフ・レム","異星知性・記憶","心理学者ケルヴィンが、謎めいた海に覆われた惑星の観測基地を訪れる。","Solaris Stanislaw Lem"],
+["hail-mary","プロジェクト・ヘイル・メアリー","小説",2021,"アンディ・ウィアー","宇宙・実験・サバイバル","記憶を失った男が宇宙船で目を覚まし、残された手掛かりから自分の任務を探る。","Project Hail Mary Andy Weir"],
+["solaris-film","惑星ソラリス","映画",1972,"アンドレイ・タルコフスキー（監督）","異星知性・記憶","惑星ソラリスの観測基地を訪れたケルヴィンが、そこで起きる異変に向き合う。","Solaris Tarkovsky 1972","solaris"]
+];
+const sources={
+  "android": [
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000010229/"
+  ],
+  "blade-runner": [
+    "Penguin Random House・映画と原作の関係",
+    "https://www.penguinrandomhouse.com/books/40617/do-androids-dream-of-electric-sheep-by-philip-k-dick/"
+  ],
+  "three-body": [
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000012434/"
+  ],
+  "three-body-tv": [
+    "Netflix・配信元の作品情報",
+    "https://about.netflix.com/en/news/3-body-problem-will-return-with-all-new-episodes-created-executive-produced"
+  ],
+  "foundation": [
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000010555/"
+  ],
+  "foundation-tv": [
+    "Apple・配信元の作品情報",
+    "https://www.apple.com/tv-pr/originals/foundation/"
+  ],
+  "solaris": [
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000012000/"
+  ]
+};
+works.find(w=>w[0]==="blade-runner")[8]="android";
+const studies={
+  "frankenstein": [
+    "英語・1818年初版／1831年改訂版",
+    "副題は「現代のプロメテウス」。探検家の手紙を枠に、ヴィクターと彼が創造した存在の語りが重なる。",
+    "創造者の責任を考えるとき、誰の語りを通して出来事を知るのかに注目したい。",
+    "Project Gutenberg・英語本文",
+    "https://www.gutenberg.org/ebooks/84",
+    "英語電子版の本文参照。引用・比較時は利用版を確認する。"
+  ],
+  "time-machine": [
+    "英語・1895年単行本",
+    "未来旅行は、旅行者が見たものを現在の聞き手へ語る形で展開する。",
+    "未来の社会を通じて、労働や階級の分断がどう描かれるかを読む。",
+    "Project Gutenberg・英語本文",
+    "https://www.gutenberg.org/ebooks/35",
+    "電子版の表題・著者・本文。単行本の年は電子化年と区別。"
+  ],
+  "war-worlds": [
+    "英語・1898年単行本",
+    "火星から到来した存在に襲われるイングランドを、市民の体験から描く。",
+    "語り手の視野の狭さと情報の途絶が、未知の脅威をどう伝えるかを読む。",
+    "Project Gutenberg・英語本文",
+    "https://www.gutenberg.org/ebooks/36",
+    "電子版の本文。掲載年は原著単行本の年。"
+  ],
+  "dune": [
+    "英語・1965年単行本",
+    "アラキスの環境と、香料メランジをめぐる権力争いが結びつく。",
+    "資源を支配する側と、砂漠で暮らす側では同じ土地がどう見えるか。2021年映画は物語の前半を扱う。",
+    "",
+    "",
+    "既存の書誌と映画への導線を収録。資料リンクから版を照合できる。"
+  ],
+  "android": [
+    "英語・1968年単行本",
+    "原作では生きた動物を持つことに価値が置かれ、動物と人造人間の両方が人間性を探る手掛かりになる。",
+    "動物や共感をめぐる原作の問いと、映画の人造人間をめぐる問いを見比べる。",
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000010229/",
+    "日本語版の書誌と作品紹介。映像化の関係は映画側の出版社資料を参照。"
+  ],
+  "three-body": [
+    "中国語・2008年単行本",
+    "文化大革命期と現代を行き来しながら、科学者が遭遇する異変の背景を追う。",
+    "科学上の問題だけでなく、人が異星文明との接触に何を託すのかを読む。Netflix版は三部作を原作とする。",
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000012434/",
+    "日本語版と作品紹介。Netflix版の改編範囲は配信元資料を参照。"
+  ],
+  "foundation": [
+    "英語・1951年単行本",
+    "心理歴史学を手掛かりに、帝国の衰退と文明の存続を世代をまたいで描く。",
+    "集団の将来を予測できるとしたら、個人の選択は歴史をどう変えるか。Apple TV版はシリーズをもとにする。",
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000010555/",
+    "日本語版の書誌と作品紹介。映像版の対象はApple公式で確認。"
+  ],
+  "solaris": [
+    "ポーランド語・1961年単行本",
+    "惑星を覆う海を調べる研究者たちは、人間の知識では説明しにくい現象に直面する。",
+    "未知の知性を理解しようとする研究と、登場人物自身の記憶が物語でどう交わるかを読む。",
+    "早川書房・日本語版",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000012000/",
+    "日本語版の書誌と導入。1972年版の原作関係はCriterion資料で確認。"
+  ],
+  "hail-mary": [
+    "英語・2021年単行本",
+    "宇宙船の中で手に入る証拠から、主人公が状況と任務を組み立て直す。",
+    "仮説を立て、試し、外れたら考え直す過程が、物語の緊張をどう生むかを読む。",
+    "早川書房・日本語版 上巻",
+    "https://www.hayakawa-online.co.jp/shop/g/g0000012506/",
+    "日本語版上巻の書誌、著者、導入部。"
+  ]
+};
+works.find(w=>w[0]==='solaris')[8]='solaris-film';
+sources['solaris-film']=['Criterion・1972年版と原作','https://www.criterion.com/films/553-solaris'];
+const byId=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+function study(id){
+ const row=studies[id];
+ if(!row)return '';
+ const [edition,context,reading,label,url,scope]=row;
+ return `<details><summary>作品解説と出典</summary><h3>原著と版</h3><p>${edition}</p><h3>作品の背景</h3><p>${context}</p><h3>読みどころ</h3><p>${reading}</p><h3>出典が支える範囲</h3><p>${scope}</p>${url&&!sources[id]?`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`:''}</details>`;
+}
+function render(){
+ const term=norm(byId('query').value), medium=byId('medium').value;
+ const found=works.filter(w=>(!medium||w[2]===medium)&&norm(w.slice(1).join(' ')).includes(term));
+ byId('count').textContent=found.length+'件 / '+works.length+'作品';
+ byId('items').innerHTML=found.map(([id,title,type,year,creator,tags,summary,ref,related])=>`<article id="${id}"><span class="tag">${type} · ${year}年</span><h2>${title}</h2><small>${creator}</small><p>${summary}</p><p><small>${tags}</small></p>${study(id)}<a href="https://search.worldcat.org/search?q=${encodeURIComponent(ref)}" target="_blank" rel="noopener noreferrer">WorldCatで資料を探す</a>${sources[id]?`<p><a href="${sources[id][1]}" target="_blank" rel="noopener noreferrer">${sources[id][0]}</a></p>`: ''}${related?`<p><a href="#${related}" data-related="${related}">関連作品 · ${works.find(w=>w[0]===related)[1]}（${works.find(w=>w[0]===related)[2]}）</a></p>`:''}</article>`).join('')||'<p>該当する作品はありません。</p>';
+}
+byId('filters').addEventListener('submit',e=>e.preventDefault());
+byId('filters').addEventListener('input',render);
+byId('filters').addEventListener('reset',()=>setTimeout(render,0));
+document.addEventListener('click',e=>{if(e.target.dataset.related){byId('query').value='';byId('medium').value='';render();}});
+byId('years').innerHTML=works.filter(w=>w[2]==='小説').sort((a,b)=>a[3]-b[3]).map(w=>'<li>'+w[3]+'年　<a href="#'+w[0]+'" data-related="'+w[0]+'">'+w[1]+'</a> · '+w[4]+'</li>').join('');
+render();
+</script></html>
+
+<script src="shell.js"></script>

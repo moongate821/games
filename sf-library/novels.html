@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SF小説の詳しい棚 | SF図書館</title>
+<link rel="stylesheet" href="library.css">
+<style>
+body{margin:0;font:16px/1.8 system-ui,sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding:20px 24px}
+header{border-bottom:1px solid var(--edge)}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin:.4em 0 .2em}
+.lead{color:var(--muted);max-width:46em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs a{padding:8px 14px;border:1px solid var(--edge);border-radius:6px;text-decoration:none;background:var(--panel)}
+.tabs a[aria-current="page"]{background:var(--gold);color:#18231f;font-weight:700}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
+label{display:grid;gap:4px;font-size:.92rem}
+label:first-child{flex:1 1 260px}
+input,select,button{font:inherit;padding:9px 12px;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:6px}
+#count{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{display:block;padding:18px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.card:hover{filter:brightness(1.18)}
+.card strong{display:block;font-size:1.15rem;color:var(--gold);line-height:1.45}
+.card .meta{color:var(--muted);font-size:.9rem}
+.card p{margin:.5em 0 0;font-size:.95rem}
+.detail{max-width:880px}
+.detail h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.3;margin:.3em 0 .1em}
+.detail .orig{color:var(--muted);margin:0}
+.detail h3{border-left:5px solid #bd9353;padding-left:10px;margin:2em 0 .6em;font-size:1.15rem}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:16px 0}
+dl.facts dt{color:var(--muted)}
+dl.facts dd{margin:0}
+.chips span{display:inline-block;margin:2px 6px 2px 0;padding:1px 10px;border:1px solid var(--edge);border-radius:99px;font-size:.88rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.src{font-size:.88rem;color:var(--muted)}
+.src li{margin:6px 0}
+sup a{text-decoration:none}
+.note{font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;margin:6px 0 10px}
+[hidden]{display:none!important}
+@media(max-width:600px){dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:8px}}
+</style>
+<header><nav class="library-nav" aria-label="館内案内"><a class="brand" href="index.html">SF図書館</a><a href="novels.html">詳しい棚</a><a href="novels.html#ranking">部数と順位</a><a href="translations.html">邦訳SFの棚</a><a href="authors.html">作者一覧</a><a href="bibliography.html">大規模小説書誌</a></nav></header>
+<main>
+<div id="listView">
+<h1>SF小説の詳しい棚</h1>
+<p class="lead">作品ごとに、あらすじ、書かれた経緯、評価、日本語訳（日本の作品は主な版）、公表された部数、映像化、出典をまとめています。出典は版を固定したページや出版社の資料を示し、確かめられた範囲だけを書いています。</p>
+<div class="tabs" role="tablist"><a href="#" id="tabList" aria-current="page">作品の一覧</a><a href="#ranking" id="tabRank">部数と順位</a></div>
+<div id="listPane">
+<form id="filters" role="search" onsubmit="return false">
+<label>邦題・原題・作者・題材<input id="q" type="search" placeholder="時間旅行、ハインライン、Dune"></label>
+<label>区分<select id="area"><option value="">すべて</option><option value="海外">海外SF（邦訳）</option><option value="日本">日本SF</option></select></label>
+<label>原語<select id="lang"><option value="">すべて</option></select></label>
+<label>年代<select id="era"><option value="">すべて</option></select></label>
+<label>並び順<select id="sort"><option value="year">刊行年順</option><option value="title">邦題順</option><option value="sales">公表部数の多い順</option></select></label>
+</form>
+<p id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</div>
+<div id="rankPane" hidden></div>
+</div>
+<article id="detailView" class="detail" hidden></article>
+</main>
+<footer class="note">年は原著の初めての単行本（連載が先の作品は単行本）の刊行年です。部数は資料ごとに対象（巻・地域・時点・発行か販売か）が違うため、同じ条件の数字だけを比べてください。</footer>
+<script src="novels-data.js?v=138e951b5a"></script>
+<script src="novels-ranking.js?v=138e951b5a"></script>
+<script>
+const N=(window.SF_NOVELS||[]).slice();
+const R=window.SF_RANKINGS||[];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const eraOf=y=>y<1900?'19世紀以前':y<1950?'1900〜1949年':Math.floor(y/10)*10+'年代';
+const salesNum=n=>Math.max(0,...(n.sales||[]).map(s=>s.value||0));
+// 絞り込みの選択肢
+[...new Set(N.map(n=>n.language))].sort().forEach(l=>$('lang').insertAdjacentHTML('beforeend',`<option>${esc(l)}</option>`));
+[...new Set(N.sort((a,b)=>a.year-b.year).map(n=>eraOf(n.year)))].forEach(e=>$('era').insertAdjacentHTML('beforeend',`<option>${esc(e)}</option>`));
+const hay=n=>[n.title,n.originalTitle,n.author,n.authorOriginal,(n.aliases||[]).join(' '),(n.themes||[]).join(' '),n.series||'',(n.translations||[]).map(t=>t.title+' '+(t.translator||'')).join(' ')].join(' ').toLowerCase();
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(),a=$('area').value,l=$('lang').value,e=$('era').value,s=$('sort').value;
+  let L=N.filter(n=>(!q||q.split(/\s+/).every(w=>hay(n).includes(w)))&&(!a||n.area===a)&&(!l||n.language===l)&&(!e||eraOf(n.year)===e));
+  L.sort(s==='title'?(x,y)=>x.title.localeCompare(y.title,'ja'):s==='sales'?(x,y)=>salesNum(y)-salesNum(x)||x.year-y.year:(x,y)=>x.year-y.year);
+  $('count').textContent=`${L.length}作品を表示（収録 ${N.length}作品）`;
+  $('grid').innerHTML=L.map(n=>`<a class="card" href="#novel/${n.id}"><strong>${esc(n.title)}</strong><span class="meta">${esc(n.author)}　${n.year}年　${esc(n.language)}</span><p>${esc(n.summary)}</p></a>`).join('');
+}
+['q','area','lang','era','sort'].forEach(i=>$(i).addEventListener('input',renderList));
+function cite(n,ix){return (ix||[]).map(i=>`<sup><a href="#src-${n.id}-${i}" title="${esc((n.sources[i-1]||{}).title)}">[${i}]</a></sup>`).join('')}
+function para(n,arr){return (arr||[]).map(p=>`<p>${esc(p.text)}${cite(n,p.src)}</p>`).join('')}
+function renderDetail(id){
+  const n=byId[id]; if(!n){location.hash='';return}
+  const t=n.translations||[], s=n.sales||[];
+  const rel=(n.related||[]).filter(r=>byId[r]).map(r=>`<a href="#novel/${r}">${esc(byId[r].title)}</a>`).join('、');
+  const rk=R.filter(r=>!r.listOnly).flatMap(r=>r.rows.filter(x=>x.id===n.id).map(x=>`${esc(r.title)}${x.year?`（${esc(x.year)}）`:''}：${/^\d+$/.test(x.rank)?esc(x.rank)+'位':esc(x.rank)}${x.figure?`（${esc(x.figure)}）`:''}`));
+  $('detailView').innerHTML=`<a class="back" href="#">← 一覧へ戻る</a>
+  <h2>${esc(n.title)}</h2><p class="orig">${esc(n.originalTitle)}　／　${esc(n.authorOriginal||'')}</p>
+  <p>${esc(n.summary)}</p>
+  <dl class="facts"><dt>作者</dt><dd>${esc(n.author)}</dd><dt>原語・地域</dt><dd>${esc(n.language)}（${esc(n.country)}）</dd><dt>刊行</dt><dd>${esc(n.published)}</dd><dt>形式</dt><dd>${esc(n.form)}</dd>${n.series?`<dt>シリーズ</dt><dd>${esc(n.series)}</dd>`:''}${(n.awards||[]).length?`<dt>受賞</dt><dd>${esc(n.awards.join('、'))}</dd>`:''}${rk.length?`<dt>順位</dt><dd>${rk.join('<br>')}</dd>`:''}</dl>
+  <div class="chips">${(n.themes||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <h3>あらすじ</h3>${para(n,n.plot)}
+  <h3>書かれた経緯</h3>${para(n,n.background)}
+  <h3>評価と影響</h3>${para(n,n.reception)}
+  ${t.length?`<h3>${n.area==='日本'?'主な版':'日本語訳'}</h3><table><tr><th>${n.area==='日本'?'書名':'邦題'}</th><th>${n.area==='日本'?'備考':'訳者'}</th><th>出版社・叢書</th><th>刊行</th></tr>${t.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.translator||'')}</td><td>${esc(x.publisher)}</td><td>${esc(x.year||'')}${x.src?cite(n,x.src):''}</td></tr>`).join('')}</table>${n.translationNote?`<p class="note">${esc(n.translationNote)}</p>`:''}`:''}
+  ${s.length?`<h3>公表された部数</h3><table><tr><th>部数</th><th>対象・時点</th><th>種類</th></tr>${s.map(x=>`<tr><td>${esc(x.figure)}</td><td>${esc(x.scope)}${cite(n,x.src)}</td><td>${esc(x.kind)}</td></tr>`).join('')}</table>`:''}
+  ${(n.adaptations||[]).length?`<h3>映像化・関連作品</h3><ul>${n.adaptations.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+  ${rel?`<p>関連する作品：${rel}</p>`:''}
+  <h3>出典</h3><ol class="src">${n.sources.map((x,i)=>`<li id="src-${n.id}-${i+1}"><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>　${esc(x.note||'')}</li>`).join('')}</ol>`;
+  document.title=`${n.title} | SF図書館`;
+}
+function renderRank(){
+  const sold=N.filter(n=>(n.sales||[]).length).flatMap(n=>n.sales.map(s=>({n,s}))).sort((a,b)=>(b.s.value||0)-(a.s.value||0));
+  $('rankPane').innerHTML=`<h2>公表された部数</h2><p class="note">出版社・作者・報道などが公表した数字を、作品ごとに対象と時点を添えて並べています。発行部数（刷った数）と販売部数、1冊かシリーズ累計か、日本国内か全世界かが混ざるため、順位として比べるのは同じ種類の数字の間だけにしてください。</p>
+  <table><tr><th>作品</th><th>部数</th><th>対象・時点</th><th>種類</th></tr>${sold.map(({n,s})=>`<tr><td><a href="#novel/${n.id}">${esc(n.title)}</a></td><td>${esc(s.figure)}</td><td>${esc(s.scope)}</td><td>${esc(s.kind)}</td></tr>`).join('')}</table>
+  ${R.map(r=>`<h2>${esc(r.title)}</h2><p class="note">${esc(r.note)}　出典：${r.url?`<a href="${esc(r.url)}">${esc(r.source)}</a>`:esc(r.source)}</p><table><tr>${r.rows.some(x=>x.year)?'<th>年</th>':`<th>${esc(r.rankLabel||'順位')}</th>`}<th>作品</th><th>作者</th>${r.rows.some(x=>x.figure)?`<th>${esc(r.figureLabel||'推定部数')}</th>`:''}</tr>${r.rows.map(x=>`<tr><td>${esc(x.year||x.rank)}</td><td>${byId[x.id]?`<a href="#novel/${x.id}">${esc(x.title)}</a>`:esc(x.title)}</td><td>${esc(x.author||'')}</td>${x.figure?`<td>${esc(x.figure)}</td>`:''}</tr>`).join('')}</table>`).join('')}`;
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('novel/')){$('listView').hidden=true;$('detailView').hidden=false;renderDetail(h.slice(6));scrollTo(0,0);return}
+  $('listView').hidden=false;$('detailView').hidden=true;document.title='SF小説の詳しい棚 | SF図書館';
+  const rank=h==='ranking';$('listPane').hidden=rank;$('rankPane').hidden=!rank;
+  $('tabList').setAttribute('aria-current',rank?'false':'page');$('tabRank').setAttribute('aria-current',rank?'page':'false');
+  if(rank)renderRank();else renderList();
+}
+addEventListener('hashchange',route);route();
+</script>
+</html>

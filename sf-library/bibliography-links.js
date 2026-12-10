@@ -1,0 +1,1 @@
+window.REVIEWED_VOLUME_LINKS = {"1946870": "gineiden-1", "1946871": "gineiden-2", "1946872": "gineiden-3", "1946873": "gineiden-4", "1946876": "gineiden-5", "1946877": "gineiden-6", "1946878": "gineiden-7", "1946879": "gineiden-8", "1946882": "gineiden-9", "1946883": "gineiden-10"};

@@ -1,0 +1,1109 @@
+window.SF_RANKINGS = [
+ {
+  "title": "SFが読みたい！ 各年のベスト1（国内篇）",
+  "source": "日本語版ウィキペディア「SFが読みたい!」（版 109965743）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84!&oldid=109965743",
+  "note": "早川書房『SFが読みたい!』（2000年以前は『SFマガジン』誌上）の「ベストSF」国内篇1位。SF作家・評論家・編集者ら約100人へのアンケートによる。年はベストSFの対象年。売れた数ではなく、関係者の評価の順位です。ウィキペディアの記事には出典の明記を求める注記が付いているため、元の『SFが読みたい!』で確かめるのが確実です。",
+  "rows": [
+   {
+    "rank": 1,
+    "title": "アド・バード",
+    "author": "椎名誠",
+    "year": "1990年",
+    "id": "ad-bird"
+   },
+   {
+    "rank": 1,
+    "title": "バベルの薫り",
+    "author": "野阿梓",
+    "year": "1991年"
+   },
+   {
+    "rank": 1,
+    "title": "ヴィーナス・シティ",
+    "author": "柾悟郎",
+    "year": "1992年"
+   },
+   {
+    "rank": 1,
+    "title": "パプリカ",
+    "author": "筒井康隆",
+    "year": "1993年",
+    "id": "paprika"
+   },
+   {
+    "rank": 1,
+    "title": "エイダ",
+    "author": "山田正紀",
+    "year": "1994年"
+   },
+   {
+    "rank": 1,
+    "title": "ソリトンの悪魔",
+    "author": "梅原克文",
+    "year": "1995年"
+   },
+   {
+    "rank": 1,
+    "title": "星界の紋章",
+    "author": "森岡浩之",
+    "id": "crest-of-the-stars",
+    "year": "1996年"
+   },
+   {
+    "rank": 1,
+    "title": "ライトジーンの遺産",
+    "author": "神林長平",
+    "year": "1997年",
+    "id": "lightgene-legacy"
+   },
+   {
+    "rank": 1,
+    "title": "BRAIN VALLEY",
+    "author": "瀬名秀明",
+    "year": "1998年",
+    "id": "brain-valley"
+   },
+   {
+    "rank": 1,
+    "title": "クリスタルサイレンス",
+    "author": "藤崎慎吾",
+    "year": "1999年"
+   },
+   {
+    "rank": 1,
+    "title": "永遠の森 博物館惑星",
+    "author": "菅浩江",
+    "year": "2000年"
+   },
+   {
+    "rank": 1,
+    "title": "かめくん",
+    "author": "北野勇作",
+    "year": "2001年"
+   },
+   {
+    "rank": 1,
+    "title": "太陽の簒奪者",
+    "author": "野尻抱介",
+    "year": "2002年"
+   },
+   {
+    "rank": 1,
+    "title": "マルドゥック・スクランブル",
+    "author": "冲方丁",
+    "id": "mardock-scramble",
+    "year": "2003年"
+   },
+   {
+    "rank": 1,
+    "title": "象られた力",
+    "author": "飛浩隆",
+    "year": "2004年"
+   },
+   {
+    "rank": 1,
+    "title": "老ヴォールの惑星",
+    "author": "小川一水",
+    "year": "2005年"
+   },
+   {
+    "rank": 1,
+    "title": "ラギッド・ガール 廃園の天使II",
+    "author": "飛浩隆",
+    "year": "2006年"
+   },
+   {
+    "rank": 1,
+    "title": "虐殺器官",
+    "author": "伊藤計劃",
+    "id": "genocidal-organ",
+    "year": "2007年"
+   },
+   {
+    "rank": 1,
+    "title": "新世界より",
+    "author": "貴志祐介",
+    "id": "from-the-new-world",
+    "year": "2008年"
+   },
+   {
+    "rank": 1,
+    "title": "ハーモニー",
+    "author": "伊藤計劃",
+    "id": "harmony",
+    "year": "2009年"
+   },
+   {
+    "rank": 1,
+    "title": "華竜の宮",
+    "author": "上田早夕里",
+    "year": "2010年"
+   },
+   {
+    "rank": 1,
+    "title": "これはペンです",
+    "author": "円城塔",
+    "year": "2011年"
+   },
+   {
+    "rank": 1,
+    "title": "屍者の帝国",
+    "author": "伊藤計劃×円城塔",
+    "id": "empire-of-corpses",
+    "year": "2012年"
+   },
+   {
+    "rank": 1,
+    "title": "皆勤の徒",
+    "author": "酉島伝法",
+    "year": "2013年"
+   },
+   {
+    "rank": 1,
+    "title": "オービタル・クラウド",
+    "author": "藤井太洋",
+    "year": "2014年"
+   },
+   {
+    "rank": 1,
+    "title": "エピローグ",
+    "author": "円城塔",
+    "year": "2015年"
+   },
+   {
+    "rank": 1,
+    "title": "夢みる葦笛",
+    "author": "上田早夕里",
+    "year": "2016年"
+   },
+   {
+    "rank": 1,
+    "title": "自生の夢",
+    "author": "飛浩隆",
+    "year": "2017年"
+   },
+   {
+    "rank": 1,
+    "title": "零號琴",
+    "author": "飛浩隆",
+    "year": "2018年"
+   },
+   {
+    "rank": 1,
+    "title": "なめらかな世界と、その敵",
+    "author": "伴名練",
+    "id": "smooth-world",
+    "year": "2019年"
+   },
+   {
+    "rank": 1,
+    "title": "オクトローグ 酉島伝法作品集成",
+    "author": "酉島伝法",
+    "year": "2020年"
+   },
+   {
+    "rank": 1,
+    "title": "異常論文",
+    "author": "樋口恭介・編",
+    "year": "2021年"
+   },
+   {
+    "rank": 1,
+    "title": "法治の獣",
+    "author": "春暮康一",
+    "year": "2022年"
+   },
+   {
+    "rank": 1,
+    "title": "グラーフ・ツェッペリン あの夏の飛行船",
+    "author": "高野史緒",
+    "year": "2023年"
+   },
+   {
+    "rank": 1,
+    "title": "一億年のテレスコープ",
+    "author": "春暮康一",
+    "year": "2024年"
+   }
+  ]
+ },
+ {
+  "title": "SFが読みたい！ 各年のベスト1（海外篇）",
+  "source": "日本語版ウィキペディア「SFが読みたい!」（版 109965743）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84!&oldid=109965743",
+  "note": "同じ「ベストSF」の海外篇1位。対象はその年に日本で出た翻訳SF。",
+  "rows": [
+   {
+    "rank": 1,
+    "title": "フィーヴァードリーム",
+    "author": "ジョージ・R・R・マーティン",
+    "year": "1990年"
+   },
+   {
+    "rank": 1,
+    "title": "故郷から10000光年",
+    "author": "ジェイムズ・ティプトリー・ジュニア",
+    "year": "1991年"
+   },
+   {
+    "rank": 1,
+    "title": "タウ・ゼロ",
+    "author": "ポール・アンダースン",
+    "year": "1992年",
+    "id": "tau-zero"
+   },
+   {
+    "rank": 1,
+    "title": "アヌビスの門",
+    "author": "ティム・パワーズ",
+    "year": "1993年"
+   },
+   {
+    "rank": 1,
+    "title": "シェイヨルという名の星",
+    "author": "コードウェイナー・スミス",
+    "year": "1994年"
+   },
+   {
+    "rank": 1,
+    "title": "《ハイペリオン》2部作",
+    "author": "ダン・シモンズ",
+    "id": "hyperion",
+    "year": "1995年"
+   },
+   {
+    "rank": 1,
+    "title": "つぎの岩につづく",
+    "author": "R・A・ラファティ",
+    "year": "1996年"
+   },
+   {
+    "rank": 1,
+    "title": "火星夜想曲",
+    "author": "イアン・マクドナルド",
+    "year": "1997年"
+   },
+   {
+    "rank": 1,
+    "title": "タイム・シップ",
+    "author": "スティーヴン・バクスター",
+    "year": "1998年"
+   },
+   {
+    "rank": 1,
+    "title": "宇宙消失",
+    "author": "グレッグ・イーガン",
+    "year": "1999年",
+    "id": "quarantine-egan"
+   },
+   {
+    "rank": 1,
+    "title": "エンディミオンの覚醒",
+    "author": "ダン・シモンズ",
+    "year": "2000年"
+   },
+   {
+    "rank": 1,
+    "title": "祈りの海",
+    "author": "グレッグ・イーガン",
+    "year": "2001年"
+   },
+   {
+    "rank": 1,
+    "title": "航路",
+    "author": "コニー・ウィリス",
+    "year": "2002年",
+    "id": "passage-willis"
+   },
+   {
+    "rank": 1,
+    "title": "あなたの人生の物語",
+    "author": "テッド・チャン",
+    "id": "stories-of-your-life",
+    "year": "2003年"
+   },
+   {
+    "rank": 1,
+    "title": "万物理論",
+    "author": "グレッグ・イーガン",
+    "year": "2004年"
+   },
+   {
+    "rank": 1,
+    "title": "ディアスポラ",
+    "author": "グレッグ・イーガン",
+    "year": "2005年",
+    "id": "diaspora-egan"
+   },
+   {
+    "rank": 1,
+    "title": "デス博士の島その他の物語",
+    "author": "ジーン・ウルフ",
+    "year": "2006年"
+   },
+   {
+    "rank": 1,
+    "title": "双生児",
+    "author": "クリストファー・プリースト",
+    "year": "2007年"
+   },
+   {
+    "rank": 1,
+    "title": "時間封鎖",
+    "author": "ロバート・チャールズ・ウィルスン",
+    "id": "spin",
+    "year": "2008年"
+   },
+   {
+    "rank": 1,
+    "title": "ペルディード・ストリート・ステーション",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2009年",
+    "id": "perdido-street-station"
+   },
+   {
+    "rank": 1,
+    "title": "異星人の郷",
+    "author": "マイクル・フリン",
+    "year": "2010年"
+   },
+   {
+    "rank": 1,
+    "title": "プランク・ダイヴ",
+    "author": "グレッグ・イーガン",
+    "year": "2011年"
+   },
+   {
+    "rank": 1,
+    "title": "都市と都市",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2012年",
+    "id": "city-and-the-city"
+   },
+   {
+    "rank": 1,
+    "title": "夢幻諸島から",
+    "author": "クリストファー・プリースト",
+    "year": "2013年"
+   },
+   {
+    "rank": 1,
+    "title": "火星の人",
+    "author": "アンディ・ウィアー",
+    "id": "the-martian",
+    "year": "2014年"
+   },
+   {
+    "rank": 1,
+    "title": "紙の動物園",
+    "author": "ケン・リュウ",
+    "year": "2015年"
+   },
+   {
+    "rank": 1,
+    "title": "死の鳥",
+    "author": "ハーラン・エリスン",
+    "year": "2016年"
+   },
+   {
+    "rank": 1,
+    "title": "隣接界",
+    "author": "クリストファー・プリースト",
+    "year": "2017年"
+   },
+   {
+    "rank": 1,
+    "title": "折りたたみ北京　現代中国SFアンソロジー",
+    "author": "ケン・リュウ編",
+    "year": "2018年"
+   },
+   {
+    "rank": 1,
+    "title": "三体",
+    "author": "劉慈欣",
+    "id": "three-body-problem",
+    "year": "2019年"
+   },
+   {
+    "rank": 1,
+    "title": "息吹",
+    "author": "テッド・チャン",
+    "year": "2020年",
+    "id": "exhalation-chiang"
+   },
+   {
+    "rank": 1,
+    "title": "三体Ⅲ　死神永生",
+    "author": "劉慈欣",
+    "id": "three-body-problem",
+    "year": "2021年"
+   },
+   {
+    "rank": 1,
+    "title": "プロジェクト・ヘイル・メアリー",
+    "author": "アンディ・ウィアー",
+    "id": "project-hail-mary",
+    "year": "2022年"
+   },
+   {
+    "rank": 1,
+    "title": "チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク",
+    "author": "ジョン・スラデック",
+    "year": "2023年"
+   },
+   {
+    "rank": 1,
+    "title": "精霊を統べる者",
+    "author": "P・ジェリ・クラーク",
+    "year": "2024年"
+   }
+  ]
+ },
+ {
+  "title": "世界のベストセラーに載るSF（1冊）",
+  "source": "英語版ウィキペディア「List of best-selling books」（版 1390124835）",
+  "url": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_books&oldid=1390124835",
+  "note": "一覧でジャンルがSFとされ、全世界の推定販売部数が載っている1冊単位の作品を部数順に並べた。数字は一覧に引かれた出版社・報道などの推定で、時点はばらばら。『ハンガー・ゲーム』3部作は米国内の部数（2900万・2100万・2000万部）しか載っていないため外した。",
+  "rows": [
+   {
+    "rank": "1",
+    "title": "デューン 砂の惑星",
+    "author": "フランク・ハーバート",
+    "figure": "2000万部",
+    "id": "dune"
+   },
+   {
+    "rank": "1",
+    "title": "Andromeda Nebula（原題 Туманность Андромеды）",
+    "author": "イワン・エフレーモフ",
+    "figure": "2000万部"
+   },
+   {
+    "rank": "3",
+    "title": "銀河ヒッチハイク・ガイド",
+    "author": "ダグラス・アダムス",
+    "figure": "1400万部",
+    "id": "hitchhikers-guide"
+   },
+   {
+    "rank": "3",
+    "title": "A Wrinkle in Time",
+    "author": "マデレイン・レングル",
+    "figure": "1400万部"
+   },
+   {
+    "rank": "5",
+    "title": "The Giver",
+    "author": "ロイス・ローリー",
+    "figure": "1200万部",
+    "id": "the-giver"
+   },
+   {
+    "rank": "6",
+    "title": "華氏451度",
+    "author": "レイ・ブラッドベリ",
+    "figure": "1000万部",
+    "id": "fahrenheit-451"
+   }
+  ]
+ },
+ {
+  "title": "世界のベストセラーに載るSF（シリーズ）",
+  "source": "英語版ウィキペディア「List of best-selling books」（版 1390124835）",
+  "url": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_books&oldid=1390124835",
+  "note": "同じ一覧のシリーズの部で、SFとされる作品を部数順に並べた。シリーズ全体の累計で、巻数は作品ごとに異なる。",
+  "rows": [
+   {
+    "rank": "1",
+    "title": "三体（地球往事）三部作",
+    "author": "劉慈欣",
+    "figure": "2900万部",
+    "id": "three-body-problem"
+   },
+   {
+    "rank": "2",
+    "title": "デューン・シリーズ",
+    "author": "フランク・ハーバート",
+    "figure": "2000万部",
+    "id": "dune"
+   },
+   {
+    "rank": "2",
+    "title": "ファウンデーション三部作",
+    "author": "アイザック・アシモフ",
+    "figure": "2000万部",
+    "id": "foundation"
+   },
+   {
+    "rank": "4",
+    "title": "銀河ヒッチハイク・ガイド・シリーズ（全6作）",
+    "author": "ダグラス・アダムス ほか",
+    "figure": "1600万部",
+    "id": "hitchhikers-guide"
+   },
+   {
+    "rank": "5",
+    "title": "銀河英雄伝説",
+    "author": "田中芳樹",
+    "figure": "1500万部",
+    "id": "legend-galactic-heroes"
+   }
+  ]
+ },
+ {
+  "title": "日本SF大賞 受賞作",
+  "source": "日本語版ウィキペディア「日本SF大賞」（版 111855059）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=%E6%97%A5%E6%9C%ACSF%E5%A4%A7%E8%B3%9E&oldid=111855059",
+  "note": "日本SF作家クラブが選ぶ賞の本賞の受賞作（特別賞・功績賞などは除く）。小説のほか漫画・映画・評論も含む。順位ではなく、その年の受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "year": "第1回（1980年）",
+    "title": "太陽風交点",
+    "author": "堀晃",
+    "id": "taiyofu-kouten"
+   },
+   {
+    "rank": "受賞",
+    "year": "第2回（1981年）",
+    "title": "吉里吉里人",
+    "author": "井上ひさし",
+    "id": "kirikirijin"
+   },
+   {
+    "rank": "受賞",
+    "year": "第3回（1982年）",
+    "title": "最後の敵",
+    "author": "山田正紀"
+   },
+   {
+    "rank": "受賞",
+    "year": "第4回（1983年）",
+    "title": "童夢",
+    "author": "大友克洋"
+   },
+   {
+    "rank": "受賞",
+    "year": "第5回（1984年）",
+    "title": "幻詩狩り",
+    "author": "川又千秋"
+   },
+   {
+    "rank": "受賞",
+    "year": "第6回（1985年）",
+    "title": "首都消失",
+    "author": "小松左京",
+    "id": "capital-vanishes"
+   },
+   {
+    "rank": "受賞",
+    "year": "第7回（1986年）",
+    "title": "笑い宇宙の旅芸人",
+    "author": "かんべむさし"
+   },
+   {
+    "rank": "受賞",
+    "year": "第8回（1987年）",
+    "title": "帝都物語",
+    "author": "荒俣宏",
+    "id": "teito-monogatari"
+   },
+   {
+    "rank": "受賞",
+    "year": "第9回（1988年）",
+    "title": "岬一郎の抵抗",
+    "author": "半村良"
+   },
+   {
+    "rank": "受賞",
+    "year": "第9回（1988年）",
+    "title": "快男児・押川春浪",
+    "author": "横田順彌・會津信吾"
+   },
+   {
+    "rank": "受賞",
+    "year": "第10回（1989年）",
+    "title": "上弦の月を喰べる獅子",
+    "author": "夢枕獏",
+    "id": "jougen-no-tsuki"
+   },
+   {
+    "rank": "受賞",
+    "year": "第11回（1990年）",
+    "title": "アド・バード",
+    "author": "椎名誠",
+    "id": "ad-bird"
+   },
+   {
+    "rank": "受賞",
+    "year": "第12回（1991年）",
+    "title": "サラマンダー殲滅",
+    "author": "梶尾真治"
+   },
+   {
+    "rank": "受賞",
+    "year": "第13回（1992年）",
+    "title": "朝のガスパール",
+    "author": "筒井康隆",
+    "id": "asa-no-gaspard"
+   },
+   {
+    "rank": "受賞",
+    "year": "第14回（1993年）",
+    "title": "ヴィーナス・シティ",
+    "author": "柾悟郎"
+   },
+   {
+    "rank": "受賞",
+    "year": "第15回（1994年）",
+    "title": "戦争を演じた神々たち",
+    "author": "大原まり子"
+   },
+   {
+    "rank": "受賞",
+    "year": "第15回（1994年）",
+    "title": "女性状無意識",
+    "author": "小谷真理"
+   },
+   {
+    "rank": "受賞",
+    "year": "第16回（1995年）",
+    "title": "言壷",
+    "author": "神林長平"
+   },
+   {
+    "rank": "受賞",
+    "year": "第17回（1996年）",
+    "title": "ガメラ2 レギオン襲来",
+    "author": "金子修介"
+   },
+   {
+    "rank": "受賞",
+    "year": "第18回（1997年）",
+    "title": "蒲生邸事件",
+    "author": "宮部みゆき",
+    "id": "gamotei-jiken"
+   },
+   {
+    "rank": "受賞",
+    "year": "第18回（1997年）",
+    "title": "新世紀エヴァンゲリオン",
+    "author": "庵野秀明"
+   },
+   {
+    "rank": "受賞",
+    "year": "第19回（1998年）",
+    "title": "BRAIN VALLEY（上・下）",
+    "author": "瀬名秀明"
+   },
+   {
+    "rank": "受賞",
+    "year": "第20回（1999年）",
+    "title": "チグリスとユーフラテス",
+    "author": "新井素子",
+    "id": "tigris-euphrates"
+   },
+   {
+    "rank": "受賞",
+    "year": "第21回（2000年）",
+    "title": "日本SF論争史",
+    "author": "巽孝之編"
+   },
+   {
+    "rank": "受賞",
+    "year": "第22回（2001年）",
+    "title": "かめくん",
+    "author": "北野勇作"
+   },
+   {
+    "rank": "受賞",
+    "year": "第23回（2002年）",
+    "title": "アラビアの夜の種族",
+    "author": "古川日出男"
+   },
+   {
+    "rank": "受賞",
+    "year": "第23回（2002年）",
+    "title": "傀儡后",
+    "author": "牧野修"
+   },
+   {
+    "rank": "受賞",
+    "year": "第24回（2003年）",
+    "title": "マルドゥック・スクランブル",
+    "author": "冲方丁",
+    "id": "mardock-scramble"
+   },
+   {
+    "rank": "受賞",
+    "year": "第25回（2004年）",
+    "title": "イノセンス",
+    "author": "押井守"
+   },
+   {
+    "rank": "受賞",
+    "year": "第26回（2005年）",
+    "title": "象られた力",
+    "author": "飛浩隆"
+   },
+   {
+    "rank": "受賞",
+    "year": "第27回（2006年）",
+    "title": "バルバラ異界",
+    "author": "萩尾望都"
+   },
+   {
+    "rank": "受賞",
+    "year": "第28回（2007年）",
+    "title": "星新一 一〇〇一話をつくった人",
+    "author": "最相葉月"
+   },
+   {
+    "rank": "受賞",
+    "year": "第29回（2008年）",
+    "title": "新世界より",
+    "author": "貴志祐介",
+    "id": "from-the-new-world"
+   },
+   {
+    "rank": "受賞",
+    "year": "第29回（2008年）",
+    "title": "電脳コイル",
+    "author": "磯光雄"
+   },
+   {
+    "rank": "受賞",
+    "year": "第30回（2009年）",
+    "title": "ハーモニー",
+    "author": "伊藤計劃",
+    "id": "harmony"
+   },
+   {
+    "rank": "受賞",
+    "year": "第31回（2010年）",
+    "title": "日本SF精神史",
+    "author": "長山靖生"
+   },
+   {
+    "rank": "受賞",
+    "year": "第31回（2010年）",
+    "title": "ペンギン・ハイウェイ",
+    "author": "森見登美彦",
+    "id": "penguin-highway"
+   },
+   {
+    "rank": "受賞",
+    "year": "第32回（2011年）",
+    "title": "華竜の宮",
+    "author": "上田早夕里"
+   },
+   {
+    "rank": "受賞",
+    "year": "第33回（2012年）",
+    "title": "機龍警察 自爆条項",
+    "author": "月村了衛",
+    "id": "kiryu-keisatsu"
+   },
+   {
+    "rank": "受賞",
+    "year": "第33回（2012年）",
+    "title": "盤上の夜",
+    "author": "宮内悠介"
+   },
+   {
+    "rank": "受賞",
+    "year": "第34回（2013年）",
+    "title": "皆勤の徒",
+    "author": "酉島伝法"
+   },
+   {
+    "rank": "受賞",
+    "year": "第35回（2014年）",
+    "title": "オービタル・クラウド",
+    "author": "藤井太洋"
+   },
+   {
+    "rank": "受賞",
+    "year": "第35回（2014年）",
+    "title": "My Humanity",
+    "author": "長谷敏司"
+   },
+   {
+    "rank": "受賞",
+    "year": "第36回（2015年）",
+    "title": "コロンビア・ゼロ 新・航空宇宙軍史",
+    "author": "谷甲州"
+   },
+   {
+    "rank": "受賞",
+    "year": "第36回（2015年）",
+    "title": "突変",
+    "author": "森岡浩之"
+   },
+   {
+    "rank": "受賞",
+    "year": "第37回（2016年）",
+    "title": "WOMBS（ウームズ）",
+    "author": "白井弓子"
+   },
+   {
+    "rank": "受賞",
+    "year": "第38回（2017年）",
+    "title": "ゲームの王国",
+    "author": "小川哲"
+   },
+   {
+    "rank": "受賞",
+    "year": "第38回（2017年）",
+    "title": "自生の夢",
+    "author": "飛浩隆"
+   },
+   {
+    "rank": "受賞",
+    "year": "第39回（2018年）",
+    "title": "飛ぶ孔雀",
+    "author": "山尾悠子"
+   },
+   {
+    "rank": "受賞",
+    "year": "第39回（2018年）",
+    "title": "文字渦",
+    "author": "円城塔"
+   },
+   {
+    "rank": "受賞",
+    "year": "第40回（2019年）",
+    "title": "天冥の標",
+    "author": "小川一水",
+    "id": "tenmei-no-shirube"
+   },
+   {
+    "rank": "受賞",
+    "year": "第40回（2019年）",
+    "title": "宿借りの星",
+    "author": "酉島伝法"
+   },
+   {
+    "rank": "受賞",
+    "year": "第41回（2020年）",
+    "title": "歓喜の歌 博物館惑星III",
+    "author": "菅浩江"
+   },
+   {
+    "rank": "受賞",
+    "year": "第41回（2020年）",
+    "title": "星系出雲の兵站",
+    "author": "林譲治"
+   },
+   {
+    "rank": "受賞",
+    "year": "第42回（2021年）",
+    "title": "大奥",
+    "author": "よしながふみ"
+   },
+   {
+    "rank": "受賞",
+    "year": "第43回（2022年）",
+    "title": "SFする思考 荒巻義雄評論集成",
+    "author": "荒巻義雄"
+   },
+   {
+    "rank": "受賞",
+    "year": "第43回（2022年）",
+    "title": "残月記",
+    "author": "小田雅久仁"
+   },
+   {
+    "rank": "受賞",
+    "year": "第44回（2023年）",
+    "title": "プロトコル・オブ・ヒューマニティ",
+    "author": "長谷敏司"
+   },
+   {
+    "rank": "受賞",
+    "year": "第45回（2024年）",
+    "title": "宝石の国",
+    "author": "市川春子"
+   },
+   {
+    "rank": "受賞",
+    "year": "第46回（2025年）",
+    "title": "伊藤典夫評論集成",
+    "author": "伊藤典夫"
+   }
+  ]
+ },
+ {
+  "title": "日本の作品の公表部数（収録作から）",
+  "source": "各作品の解説ページに示した出典",
+  "url": "",
+  "listOnly": true,
+  "rankLabel": "並び",
+  "figureLabel": "公表部数（範囲・時点）",
+  "note": "この棚に収録した日本の作品について、出典に書かれた部数を大きい順に並べた一覧です。シリーズ累計と1冊、国内と全世界、発行部数と販売部数、時点が行ごとに違うため、厳密な順位ではありません。比べるときは「範囲」の欄を見てください。",
+  "rows": [
+   {
+    "rank": "1",
+    "title": "とある魔術の禁書目録",
+    "author": "鎌池和馬",
+    "id": "toaru-majutsu",
+    "figure": "4000万部（「とあるシリーズ」累計（漫画などを含む）、2026年11月時点）"
+   },
+   {
+    "rank": "2",
+    "title": "ソードアート・オンライン",
+    "author": "川原礫",
+    "id": "sword-art-online",
+    "figure": "3000万部突破（シリーズ累計・全世界・2022年6月時点）"
+   },
+   {
+    "rank": "3",
+    "title": "魔法科高校の劣等生",
+    "author": "佐島勤",
+    "id": "mahouka",
+    "figure": "2500万部（シリーズ累計（漫画などを含む）、2023年7月時点）"
+   },
+   {
+    "rank": "4",
+    "title": "涼宮ハルヒの憂鬱",
+    "author": "谷川流",
+    "id": "haruhi",
+    "figure": "2000万部突破（シリーズ累計・全世界・2017年12月時点）"
+   },
+   {
+    "rank": "5",
+    "title": "とある魔術の禁書目録",
+    "author": "鎌池和馬",
+    "id": "toaru-majutsu",
+    "figure": "1800万部（原作小説の累計、2019年6月時点）"
+   },
+   {
+    "rank": "6",
+    "title": "銀河英雄伝説",
+    "author": "田中芳樹",
+    "id": "legend-galactic-heroes",
+    "figure": "1500万部超（シリーズ累計部数（2022年1月時点））"
+   },
+   {
+    "rank": "7",
+    "title": "魔法科高校の劣等生",
+    "author": "佐島勤",
+    "id": "mahouka",
+    "figure": "1400万部（原作小説の累計、2023年7月時点）"
+   },
+   {
+    "rank": "8",
+    "title": "ソードアート・オンライン",
+    "author": "川原礫",
+    "id": "sword-art-online",
+    "figure": "1300万部突破（シリーズ（原作小説）累計・日本・2017年4月時点）"
+   },
+   {
+    "rank": "9",
+    "title": "宇宙皇子",
+    "author": "藤川桂介",
+    "id": "utsu-no-miko",
+    "figure": "1000万部（シリーズ累計・2013年9月時点）"
+   },
+   {
+    "rank": "10",
+    "title": "涼宮ハルヒの憂鬱",
+    "author": "谷川流",
+    "id": "haruhi",
+    "figure": "800万部突破（シリーズ・文庫本累計・日本・2011年6月時点）"
+   },
+   {
+    "rank": "11",
+    "title": "図書館戦争",
+    "author": "有川浩",
+    "id": "toshokan-sensou",
+    "figure": "640万部突破（シリーズ累計・2020年6月時点）"
+   },
+   {
+    "rank": "12",
+    "title": "ブギーポップは笑わない",
+    "author": "上遠野浩平",
+    "id": "boogiepop",
+    "figure": "500万部突破（シリーズ累計・2026年5月時点）"
+   },
+   {
+    "rank": "13",
+    "title": "日本沈没",
+    "author": "小松左京",
+    "id": "japan-sinks",
+    "figure": "490万部超（刊行50年の2023年時点での累計部数）"
+   },
+   {
+    "rank": "14",
+    "title": "日本沈没",
+    "author": "小松左京",
+    "id": "japan-sinks",
+    "figure": "385万部（光文社カッパ・ノベルス版の発行部数（上巻204万部＋下巻181万部））"
+   },
+   {
+    "rank": "15",
+    "title": "ボッコちゃん",
+    "author": "星新一",
+    "id": "bokko-chan",
+    "figure": "265万部（新潮文庫版『ボッコちゃん』の発行部数（2022年11月時点、129刷））"
+   },
+   {
+    "rank": "16",
+    "title": "星界の紋章",
+    "author": "森岡浩之",
+    "id": "crest-of-the-stars",
+    "figure": "200万部超（星界シリーズの関連書籍の累計発行部数）"
+   },
+   {
+    "rank": "17",
+    "title": "小説 君の名は。",
+    "author": "新海誠",
+    "id": "kimi-no-na-wa-novel",
+    "figure": "175万部（日本、小説（角川文庫）、2019年7月時点）"
+   },
+   {
+    "rank": "18",
+    "title": "パラサイト・イヴ",
+    "author": "瀬名秀明",
+    "id": "parasite-eve",
+    "figure": "100万部突破（単行本と文庫の合計発行部数）"
+   },
+   {
+    "rank": "19",
+    "title": "人類は衰退しました",
+    "author": "田中ロミオ",
+    "id": "jinrui-suitai",
+    "figure": "70万部突破（シリーズ累計・2012年7月時点）"
+   },
+   {
+    "rank": "20",
+    "title": "イリヤの空、UFOの夏",
+    "author": "秋山瑞人",
+    "id": "iriya-no-sora",
+    "figure": "70万部（シリーズ累計・2008年10月時点）"
+   },
+   {
+    "rank": "21",
+    "title": "マルドゥック・スクランブル",
+    "author": "冲方丁",
+    "id": "mardock-scramble",
+    "figure": "50万部（シリーズ累計部数（2010年3月時点））"
+   },
+   {
+    "rank": "22",
+    "title": "天冥の標",
+    "author": "小川一水",
+    "id": "tenmei-no-shirube",
+    "figure": "40万部に迫る（シリーズ累計部数（2018年12月時点の発表））"
+   },
+   {
+    "rank": "23",
+    "title": "旅のラゴス",
+    "author": "筒井康隆",
+    "id": "tabi-no-ragos",
+    "figure": "10万部超（増刷分）（新潮文庫版の2014年ごろからの増刷部数）"
+   }
+  ]
+ }
+];
