@@ -2842,6 +2842,955 @@ window.SF_RANKINGS = [
   ]
  },
  {
+  "title": "アーサー・C・クラーク賞 受賞作",
+  "source": "英語版ウィキペディア「Arthur C. Clarke Award」（版 1386881287）",
+  "url": "https://en.wikipedia.org/w/index.php?title=Arthur_C._Clarke_Award&oldid=1386881287",
+  "note": "イギリスで前年に刊行されたSF長編から、選考委員が選ぶ賞。1987年に始まった。年は授賞の年。読者の投票で決まるヒューゴー賞とちがい、審査員の合議で選ばれ、文学寄りの作品やSF専門の叢書以外の作品もよく選ばれる。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "侍女の物語（The Handmaid's Tale）",
+    "author": "マーガレット・アトウッド",
+    "year": "1987年",
+    "id": "handmaids-tale"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Sea and Summer",
+    "author": "George Turner",
+    "year": "1988年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Unquenchable Fire",
+    "author": "Rachel Pollack",
+    "year": "1989年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Child Garden",
+    "author": "Geoff Ryman",
+    "year": "1990年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Take Back Plenty",
+    "author": "Colin Greenland",
+    "year": "1991年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Synners",
+    "author": "Pat Cadigan",
+    "year": "1992年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Body of Glass",
+    "author": "Marge Piercy",
+    "year": "1993年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Vurt",
+    "author": "Jeff Noon",
+    "year": "1994年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Fools",
+    "author": "Pat Cadigan",
+    "year": "1995年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Fairyland",
+    "author": "Paul J. McAuley",
+    "year": "1996年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Calcutta Chromosome",
+    "author": "Amitav Ghosh",
+    "year": "1997年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Sparrow",
+    "author": "メアリ・ドリア・ラッセル",
+    "year": "1998年",
+    "id": "the-sparrow"
+   },
+   {
+    "rank": "受賞",
+    "title": "Dreaming in Smoke",
+    "author": "Tricia Sullivan",
+    "year": "1999年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Distraction",
+    "author": "Bruce Sterling",
+    "year": "2000年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ペルディード・ストリート・ステーション（Perdido Street Station）",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2001年",
+    "id": "perdido-street-station"
+   },
+   {
+    "rank": "受賞",
+    "title": "Bold As Love",
+    "author": "Gwyneth Jones",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "双生児（The Separation）",
+    "author": "クリストファー・プリースト",
+    "year": "2003年",
+    "id": "separation-priest"
+   },
+   {
+    "rank": "受賞",
+    "title": "Quicksilver",
+    "author": "Neal Stephenson",
+    "year": "2004年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Iron Council",
+    "author": "China Miéville",
+    "year": "2005年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Air",
+    "author": "Geoff Ryman",
+    "year": "2006年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Nova Swing",
+    "author": "M. John Harrison",
+    "year": "2007年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Black Man",
+    "author": "Richard K. Morgan",
+    "year": "2008年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Song of Time",
+    "author": "Ian R. MacLeod",
+    "year": "2009年"
+   },
+   {
+    "rank": "受賞",
+    "title": "都市と都市（The City & the City）",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2010年",
+    "id": "city-and-the-city"
+   },
+   {
+    "rank": "受賞",
+    "title": "Zoo City",
+    "author": "Lauren Beukes",
+    "year": "2011年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Testament of Jessie Lamb",
+    "author": "Jane Rogers",
+    "year": "2012年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Dark Eden",
+    "author": "Chris Beckett",
+    "year": "2013年"
+   },
+   {
+    "rank": "受賞",
+    "title": "叛逆航路（Ancillary Justice）",
+    "author": "アン・レッキー",
+    "year": "2014年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "ステーション・イレブン（Station Eleven）",
+    "author": "エミリー・セントジョン・マンデル",
+    "year": "2015年",
+    "id": "station-eleven"
+   },
+   {
+    "rank": "受賞",
+    "title": "時の子供たち（Children of Time）",
+    "author": "エイドリアン・チャイコフスキー",
+    "year": "2016年",
+    "id": "children-of-time"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Underground Railroad",
+    "author": "Colson Whitehead",
+    "year": "2017年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Dreams Before the Start of Time",
+    "author": "Anne Charnock",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Rosewater",
+    "author": "Tade Thompson",
+    "year": "2019年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Old Drift",
+    "author": "Namwali Serpell",
+    "year": "2020年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Animals in That Country",
+    "author": "Laura Jean McKay",
+    "year": "2021年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Deep Wheel Orcadia",
+    "author": "Harry Josephine Giles",
+    "year": "2022年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Venomous Lumpsucker",
+    "author": "Ned Beauman",
+    "year": "2023年"
+   },
+   {
+    "rank": "受賞",
+    "title": "In Ascension",
+    "author": "Martin MacInnes",
+    "year": "2024年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Annie Bot",
+    "author": "Sierra Greer",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "When There Are Wolves Again",
+    "author": "E. J. Swift",
+    "year": "2026年"
+   }
+  ]
+ },
+ {
+  "title": "ローカス賞 SF長編部門 受賞作",
+  "source": "英語版ウィキペディア「Locus Award for Best Science Fiction Novel」（版 1384531858）",
+  "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+  "note": "SF・ファンタジーの情報誌「ローカス」の読者投票で選ばれる賞のうち、SF長編部門（1980年から。それ以前は長編部門が一つだった）。年は授賞の年。2005年はスティーヴンスンの三部作「バロック・サイクル」全体が選ばれた。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "Titan",
+    "author": "John Varley",
+    "year": "1980年"
+   },
+   {
+    "rank": "受賞",
+    "title": "雪の女王（The Snow Queen）",
+    "author": "ジョーン・D・ヴィンジ",
+    "year": "1981年",
+    "id": "snow-queen-vinge"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Many-Colored Land",
+    "author": "Julian May",
+    "year": "1982年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ファウンデーションの彼方へ（Foundation's Edge）",
+    "author": "アイザック・アシモフ",
+    "year": "1983年",
+    "id": "foundations-edge"
+   },
+   {
+    "rank": "受賞",
+    "title": "スタータイド・ライジング（Startide Rising）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1984年",
+    "id": "startide-rising"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Integral Trees",
+    "author": "Larry Niven",
+    "year": "1985年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Postman",
+    "author": "David Brin",
+    "year": "1986年"
+   },
+   {
+    "rank": "受賞",
+    "title": "死者の代弁者（Speaker for the Dead）",
+    "author": "オースン・スコット・カード",
+    "year": "1987年",
+    "id": "speaker-for-the-dead"
+   },
+   {
+    "rank": "受賞",
+    "title": "知性化戦争（The Uplift War）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1988年",
+    "id": "uplift-war"
+   },
+   {
+    "rank": "受賞",
+    "title": "Cyteen",
+    "author": "C・J・チェリイ",
+    "year": "1989年",
+    "id": "cyteen"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイペリオン（Hyperion）",
+    "author": "ダン・シモンズ",
+    "year": "1990年",
+    "id": "hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイペリオンの没落（The Fall of Hyperion）",
+    "author": "ダン・シモンズ",
+    "year": "1991年",
+    "id": "fall-of-hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "バラヤー内乱（Barrayar）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1992年",
+    "id": "barrayar"
+   },
+   {
+    "rank": "受賞",
+    "title": "ドゥームズデイ・ブック（Doomsday Book）",
+    "author": "コニー・ウィリス",
+    "year": "1993年",
+    "id": "doomsday-book"
+   },
+   {
+    "rank": "受賞",
+    "title": "グリーン・マーズ（Green Mars）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "1994年",
+    "id": "green-mars"
+   },
+   {
+    "rank": "受賞",
+    "title": "ミラー・ダンス（Mirror Dance）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1995年",
+    "id": "mirror-dance"
+   },
+   {
+    "rank": "受賞",
+    "title": "ダイヤモンド・エイジ（The Diamond Age）",
+    "author": "ニール・スティーヴンスン",
+    "year": "1996年",
+    "id": "diamond-age"
+   },
+   {
+    "rank": "受賞",
+    "title": "ブルー・マーズ（Blue Mars）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "1997年",
+    "id": "blue-mars"
+   },
+   {
+    "rank": "受賞",
+    "title": "エンディミオンの覚醒（The Rise of Endymion）",
+    "author": "ダン・シモンズ",
+    "year": "1998年",
+    "id": "hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "犬は勘定に入れません（To Say Nothing of the Dog）",
+    "author": "コニー・ウィリス",
+    "year": "1999年",
+    "id": "say-nothing-of-the-dog"
+   },
+   {
+    "rank": "受賞",
+    "title": "クリプトノミコン（Cryptonomicon）",
+    "author": "ニール・スティーヴンスン",
+    "year": "2000年",
+    "id": "cryptonomicon"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Telling",
+    "author": "Ursula K. Le Guin",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "航路（Passage）",
+    "author": "コニー・ウィリス",
+    "year": "2002年",
+    "id": "passage-willis"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Years of Rice and Salt",
+    "author": "Kim Stanley Robinson",
+    "year": "2003年"
+   },
+   {
+    "rank": "受賞",
+    "title": "イリアム（Ilium）",
+    "author": "ダン・シモンズ",
+    "year": "2004年",
+    "id": "ilium-simmons"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Baroque Cycle (i.e. Quicksilver; The Confusion; The System of the World)",
+    "author": "Neal Stephenson",
+    "year": "2005年"
+   },
+   {
+    "rank": "受賞",
+    "title": "アッチェレランド（Accelerando）",
+    "author": "チャールズ・ストロス",
+    "year": "2006年",
+    "id": "accelerando"
+   },
+   {
+    "rank": "受賞",
+    "title": "レインボーズ・エンド（Rainbows End）",
+    "author": "ヴァーナー・ヴィンジ",
+    "year": "2007年",
+    "id": "rainbows-end"
+   },
+   {
+    "rank": "受賞",
+    "title": "ユダヤ警官同盟（The Yiddish Policemen's Union）",
+    "author": "マイケル・シェイボン",
+    "year": "2008年",
+    "id": "yiddish-policemen"
+   },
+   {
+    "rank": "受賞",
+    "title": "Anathem",
+    "author": "ニール・スティーヴンスン",
+    "year": "2009年",
+    "id": "anathem"
+   },
+   {
+    "rank": "受賞",
+    "title": "Boneshaker",
+    "author": "Cherie Priest",
+    "year": "2010年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ブラックアウト／オール・クリア（Blackout/All Clear）",
+    "author": "コニー・ウィリス",
+    "year": "2011年",
+    "id": "blackout-all-clear"
+   },
+   {
+    "rank": "受賞",
+    "title": "言語都市（Embassytown）",
+    "author": "チャイナ・ミエヴィル",
+    "year": "2012年",
+    "id": "embassytown"
+   },
+   {
+    "rank": "受賞",
+    "title": "レッドスーツ（Redshirts）",
+    "author": "ジョン・スコルジー",
+    "year": "2013年",
+    "id": "redshirts"
+   },
+   {
+    "rank": "受賞",
+    "title": "Abaddon's Gate",
+    "author": "James S. A. Corey",
+    "year": "2014年"
+   },
+   {
+    "rank": "受賞",
+    "title": "亡霊星域（Ancillary Sword）",
+    "author": "アン・レッキー",
+    "year": "2015年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "星群艦隊（Ancillary Mercy）",
+    "author": "アン・レッキー",
+    "year": "2016年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "三体III 死神永生（Death's End）",
+    "author": "劉慈欣",
+    "year": "2017年",
+    "id": "deaths-end"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Collapsing Empire",
+    "author": "John Scalzi",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙へ（The Calculating Stars）",
+    "author": "メアリ・ロビネット・コワル",
+    "year": "2019年",
+    "id": "calculating-stars"
+   },
+   {
+    "rank": "受賞",
+    "title": "The City in the Middle of the Night",
+    "author": "Charlie Jane Anders",
+    "year": "2020年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ネットワーク・エフェクト（Network Effect）",
+    "author": "マーサ・ウェルズ",
+    "year": "2021年",
+    "id": "network-effect"
+   },
+   {
+    "rank": "受賞",
+    "title": "平和という名の廃墟（A Desolation Called Peace）",
+    "author": "アーカディ・マーティーン",
+    "year": "2022年",
+    "id": "desolation-called-peace"
+   },
+   {
+    "rank": "受賞",
+    "title": "怪獣保護協会（The Kaiju Preservation Society）",
+    "author": "ジョン・スコルジー",
+    "year": "2023年",
+    "id": "kaiju-preservation"
+   },
+   {
+    "rank": "受賞",
+    "title": "システム・クラッシュ（System Collapse）",
+    "author": "マーサ・ウェルズ",
+    "year": "2024年",
+    "id": "system-collapse"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Man Who Saw Seconds",
+    "author": "Alexander Boldizar",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Death of the Author",
+    "author": "Nnedi Okorafor",
+    "year": "2026年"
+   }
+  ]
+ },
+ {
+  "title": "フィリップ・K・ディック賞 受賞作",
+  "source": "英語版ウィキペディア「Philip K. Dick Award」（版 1386637251）",
+  "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+  "note": "前年にアメリカでペーパーバックで初めて出たSFの本から、選考委員が選ぶ賞。1983年に始まった。年は授賞の年。新人や中堅の作品が多い。同時受賞の年がある。表彰状（特別賞）は含めない。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "ソフトウェア（Software）",
+    "author": "ルーディ・ラッカー",
+    "year": "1983年",
+    "id": "software-rucker"
+   },
+   {
+    "rank": "受賞",
+    "title": "アヌビスの門（The Anubis Gates）",
+    "author": "ティム・パワーズ",
+    "year": "1984年",
+    "id": "anubis-gates"
+   },
+   {
+    "rank": "受賞",
+    "title": "ニューロマンサー（Neuromancer）",
+    "author": "ウィリアム・ギブスン",
+    "year": "1985年",
+    "id": "neuromancer"
+   },
+   {
+    "rank": "受賞",
+    "title": "Dinner at Deviant's Palace",
+    "author": "Tim Powers",
+    "year": "1986年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Homunculus",
+    "author": "James P. Blaylock",
+    "year": "1987年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Strange Toys",
+    "author": "Patricia Geary",
+    "year": "1988年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Four Hundred Billion Stars",
+    "author": "Paul J. McAuley",
+    "year": "1989年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Wetware",
+    "author": "Rudy Rucker",
+    "year": "1989年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Subterranean Gallery",
+    "author": "Richard Paul Russo",
+    "year": "1990年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Points of Departure",
+    "author": "Pat Murphy",
+    "year": "1991年"
+   },
+   {
+    "rank": "受賞",
+    "title": "King of Morning, Queen of Day",
+    "author": "Ian McDonald",
+    "year": "1992年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Through the Heart",
+    "author": "Richard Grant",
+    "year": "1993年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Growing Up Weightless",
+    "author": "John M. Ford",
+    "year": "1994年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Elvissey",
+    "author": "Jack Womack",
+    "year": "1994年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Mysterium",
+    "author": "Robert Charles Wilson",
+    "year": "1995年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Headcrash",
+    "author": "Bruce Bethke",
+    "year": "1996年"
+   },
+   {
+    "rank": "受賞",
+    "title": "タイム・シップ（The Time Ships）",
+    "author": "スティーヴン・バクスター",
+    "year": "1997年",
+    "id": "time-ships"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Troika",
+    "author": "Stepan Chapman",
+    "year": "1998年"
+   },
+   {
+    "rank": "受賞",
+    "title": "253: The Print Remix",
+    "author": "Geoff Ryman",
+    "year": "1999年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Vacuum Diagrams",
+    "author": "Stephen Baxter",
+    "year": "2000年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Only Forward",
+    "author": "Michael Marshall Smith",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Ship of Fools",
+    "author": "Richard Paul Russo",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Mount",
+    "author": "Carol Emshwiller",
+    "year": "2003年"
+   },
+   {
+    "rank": "受賞",
+    "title": "オルタード・カーボン（Altered Carbon）",
+    "author": "リチャード・モーガン",
+    "year": "2004年",
+    "id": "altered-carbon"
+   },
+   {
+    "rank": "受賞",
+    "title": "Life",
+    "author": "Gwyneth Jones",
+    "year": "2005年"
+   },
+   {
+    "rank": "受賞",
+    "title": "War Surf",
+    "author": "M. M. Buckner",
+    "year": "2006年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Spin Control",
+    "author": "Chris Moriarty",
+    "year": "2007年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Nova Swing",
+    "author": "M. John Harrison",
+    "year": "2008年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Emissaries from The Dead",
+    "author": "Adam-Troy Castro",
+    "year": "2009年"
+   },
+   {
+    "rank": "受賞（同時）",
+    "title": "Terminal Mind",
+    "author": "David Walton",
+    "year": "2009年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Bitter Angels",
+    "author": "C. L. Anderson",
+    "year": "2010年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Strange Affair of Spring-Heeled Jack",
+    "author": "Mark Hodder",
+    "year": "2011年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Samuil Petrovitch Trilogy",
+    "author": "Simon Morden",
+    "year": "2012年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Lost Everything",
+    "author": "Brian Francis Slattery",
+    "year": "2013年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Countdown City",
+    "author": "Ben H. Winters",
+    "year": "2014年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Book of the Unnamed Midwife",
+    "author": "Meg Elison",
+    "year": "2015年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Apex",
+    "author": "Ramez Naam",
+    "year": "2016年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Mercy Journals",
+    "author": "Claudia Casper",
+    "year": "2017年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Bannerless",
+    "author": "Carrie Vaughn",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Theory of Bastards",
+    "author": "Audrey Schulman",
+    "year": "2019年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Sooner or Later Everything Falls into the Sea",
+    "author": "Sarah Pinsker",
+    "year": "2020年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Road Out of Winter",
+    "author": "Alison Stine",
+    "year": "2021年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Dead Space",
+    "author": "Kali Wallace",
+    "year": "2022年"
+   },
+   {
+    "rank": "受賞",
+    "title": "The Extractionist",
+    "author": "Kimberly Unger",
+    "year": "2023年"
+   },
+   {
+    "rank": "受賞",
+    "title": "These Burning Stars",
+    "author": "Bethany Jacobs",
+    "year": "2024年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Time's Agent",
+    "author": "Brenda Peynado",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "Outlaw Planet",
+    "author": "M. R. Carey",
+    "year": "2026年"
+   }
+  ]
+ },
+ {
+  "title": "ハヤカワSFコンテスト 大賞",
+  "source": "日本語版ウィキペディア「ハヤカワ・SFコンテスト」（版 112057474）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%8F%E3%83%A4%E3%82%AB%E3%83%AF%E3%83%BBSF%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88&oldid=112057474",
+  "note": "早川書房が2012年に再開した新人賞（中篇・長篇のSFが対象）の大賞。年は選考の年で、受賞作はその年の秋から翌年にかけて本になる。第4回・第6〜8回・第13回は大賞なし、第5回と第12回は2作が大賞。1961〜1992年の旧ハヤカワ・SFコンテスト（主に短編）は含めない。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "大賞",
+    "title": "みずは無間",
+    "author": "六冬和生",
+    "year": "2013年（第1回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "ニルヤの島",
+    "author": "柴田勝家",
+    "year": "2014年（第2回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "ユートロニカのこちら側",
+    "author": "小川哲",
+    "year": "2015年（第3回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "コルヌトピア",
+    "author": "津久井五月",
+    "year": "2017年（第5回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "構造素子",
+    "author": "樋口恭介",
+    "year": "2017年（第5回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "スター・シェイカー",
+    "author": "人間六度",
+    "year": "2021年（第9回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "標本作家",
+    "author": "小川楽喜",
+    "year": "2022年（第10回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "ホライズン・ガール 地平の少女",
+    "author": "矢野アロウ",
+    "year": "2023年（第11回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "コミケへの聖歌",
+    "author": "カスガ",
+    "year": "2024年（第12回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "羊式型人間模擬機",
+    "author": "犬怪寅日子",
+    "year": "2024年（第12回）"
+   },
+   {
+    "rank": "大賞",
+    "title": "われらムゲン野球群",
+    "author": "水町綜",
+    "year": "2026年（第14回）"
+   }
+  ]
+ },
+ {
   "title": "日本の作品の公表部数（収録作から）",
   "source": "各作品の解説ページに示した出典",
   "url": "",

@@ -18,6 +18,11 @@ label{display:grid;gap:4px;font-size:.92rem}
 label:first-child{flex:1 1 260px}
 input,select,button{font:inherit;padding:9px 12px;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:6px}
 #count{color:var(--muted)}
+#rand{background:var(--gold);color:#18231f;font-weight:700;cursor:pointer}#reset{cursor:pointer}
+.badge{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;font-size:.78rem;font-weight:700;vertical-align:middle}
+.badge.read{background:#5f8f6a;color:#fff}.badge.want{background:#bd9353;color:#18231f}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.marks button{cursor:pointer}.marks button[aria-pressed="true"]{background:var(--gold);color:#18231f;font-weight:700}
+.card .aw{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card{display:block;padding:18px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .card:hover{filter:brightness(1.18)}
@@ -56,8 +61,14 @@ section.author{border-top:1px solid #ffffff22;padding:6px 0}section.author h3{ma
 <label>区分<select id="area"><option value="">すべて</option><option value="海外">海外SF（邦訳）</option><option value="日本">日本SF</option></select></label>
 <label>原語<select id="lang"><option value="">すべて</option></select></label>
 <label>年代<select id="era"><option value="">すべて</option></select></label>
-<label>並び順<select id="sort"><option value="year">刊行年順</option><option value="title">邦題順</option><option value="sales">公表部数の多い順</option></select></label>
+<label>題材<select id="theme"><option value="">すべて</option></select></label>
+<label>賞・ベスト<select id="award"><option value="">すべて</option></select></label>
+<label>読書の印<select id="mark"><option value="">すべて</option><option value="read">読んだ</option><option value="want">読みたい</option><option value="none">印なし</option></select></label>
+<label>並び順<select id="sort"><option value="year">刊行年の古い順</option><option value="new">刊行年の新しい順</option><option value="title">邦題順</option><option value="awards">受賞・ベスト入りの多い順</option><option value="sales">公表部数の多い順</option></select></label>
+<button type="button" id="rand" title="いま表示している作品の中から1冊を選んで開きます">次の1冊（おまかせ）</button>
+<button type="button" id="reset">条件を戻す</button>
 </form>
+<p class="note" id="markNote">作品ページで「読んだ」「読みたい」の印を付けられます。印はこのブラウザの中だけに保存され、ほかの人には見えません。</p>
 <p id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
 </div>
@@ -68,9 +79,9 @@ section.author{border-top:1px solid #ffffff22;padding:6px 0}section.author h3{ma
 <article id="detailView" class="detail" hidden></article>
 </main>
 <footer class="note">年は原著の初めての単行本（連載が先の作品は単行本）の刊行年です。部数は資料ごとに対象（巻・地域・時点・発行か販売か）が違うため、同じ条件の数字だけを比べてください。</footer>
-<script src="novels-data.js?v=501c8eeb2f"></script>
-<script src="novels-courses.js?v=501c8eeb2f"></script>
-<script src="novels-ranking.js?v=501c8eeb2f"></script>
+<script src="novels-data.js?v=a1e0f554d1"></script>
+<script src="novels-courses.js?v=a1e0f554d1"></script>
+<script src="novels-ranking.js?v=a1e0f554d1"></script>
 <script>
 const N=(window.SF_NOVELS||[]).slice();
 const R=window.SF_RANKINGS||[];
@@ -80,18 +91,41 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const $=id=>document.getElementById(id);
 const eraOf=y=>y<1900?'19世紀以前':y<1950?'1900〜1949年':Math.floor(y/10)*10+'年代';
 const salesNum=n=>Math.max(0,...(n.sales||[]).map(s=>s.value||0));
+// 題材のおおまかな分け方（各作品の「題材」の語から機械的に振り分ける）
+const THEMES=[['宇宙・宇宙船','宇宙|スペースオペラ|星間|銀河|恒星|惑星|月面|火星|木星|金星|植民'],['時間・歴史改変','時間|タイム|歴史改変|改変歴史|並行世界|パラレル|過去|未来史'],['AI・ロボット','人工知能|AI|ロボット|アンドロイド|サイボーグ|機械|コンピュータ'],['異星人・接触','異星|ファースト|エイリアン|侵略|接触|宇宙人'],['ディストピア・社会','ディストピア|管理社会|全体主義|監視|ユートピア|階級|格差|政治'],['終末・破滅','終末|破滅|核戦争|災害|滅亡|ポストアポカリプス|疫病|パンデミック|気候|沈没'],['サイバー・仮想現実','サイバー|仮想|ネット|電脳|VR|ゲーム|情報'],['生命・進化・身体','進化|遺伝|クローン|生命|生物|ポストヒューマン|身体|不老|医療|脳'],['戦争・軍事','戦争|軍事|兵士|戦闘|戦場'],['心・意識・超能力','超能力|テレパシ|意識|心|記憶|夢|狂気|自我|アイデンティティ'],['ユーモア・奇想','ユーモア|風刺|奇想|ナンセンス|笑い|パロディ'],['冒険・活劇','冒険|活劇|剣|ヒーロー|探検']].map(([k,v])=>[k,new RegExp(v)]);
+const themeOf=n=>THEMES.filter(([k,re])=>re.test((n.themes||[]).join(' '))).map(([k])=>k);
+// 賞・ベストの表（受賞作や各年1位の一覧）に載っている作品
+const AWT=R.filter(r=>!r.listOnly&&/賞|読みたい/.test(r.title)).map(r=>({label:r.title.replace(/ ?受賞作$/,'').replace(/各年のベスト1（(.)内篇）/,'$1内1位').replace(/各年のベスト1（(海外)篇）/,'$11位'),ids:new Set(r.rows.map(x=>x.id).filter(Boolean))}));
+const awardsOf=n=>AWT.filter(a=>a.ids.has(n.id)).map(a=>a.label);
+// 読書の印（localStorage。このブラウザの中だけ）
+const MK='sf-library-marks';
+const marks=(()=>{try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return {}}})();
+const setMark=(id,v)=>{if(marks[id]===v)delete marks[id];else marks[id]=v;try{localStorage.setItem(MK,JSON.stringify(marks))}catch(e){}};
+const MLABEL={read:'読んだ',want:'読みたい'};
 // 絞り込みの選択肢
 [...new Set(N.map(n=>n.language))].sort().forEach(l=>$('lang').insertAdjacentHTML('beforeend',`<option>${esc(l)}</option>`));
 [...new Set(N.sort((a,b)=>a.year-b.year).map(n=>eraOf(n.year)))].forEach(e=>$('era').insertAdjacentHTML('beforeend',`<option>${esc(e)}</option>`));
+THEMES.forEach(([k])=>$('theme').insertAdjacentHTML('beforeend',`<option>${esc(k)}</option>`));
+AWT.forEach(a=>$('award').insertAdjacentHTML('beforeend',`<option>${esc(a.label)}</option>`));
 const hay=n=>[n.title,n.originalTitle,n.author,n.authorOriginal,(n.aliases||[]).join(' '),(n.themes||[]).join(' '),n.series||'',(n.translations||[]).map(t=>t.title+' '+(t.translator||'')).join(' ')].join(' ').toLowerCase();
-function renderList(){
-  const q=$('q').value.trim().toLowerCase(),a=$('area').value,l=$('lang').value,e=$('era').value,s=$('sort').value;
-  let L=N.filter(n=>(!q||q.split(/\s+/).every(w=>hay(n).includes(w)))&&(!a||n.area===a)&&(!l||n.language===l)&&(!e||eraOf(n.year)===e));
-  L.sort(s==='title'?(x,y)=>x.title.localeCompare(y.title,'ja'):s==='sales'?(x,y)=>salesNum(y)-salesNum(x)||x.year-y.year:(x,y)=>x.year-y.year);
-  $('count').textContent=`${L.length}作品を表示（収録 ${N.length}作品）`;
-  $('grid').innerHTML=L.map(n=>`<a class="card" href="#novel/${n.id}"><strong>${esc(n.title)}</strong><span class="meta">${esc(n.author)}　${n.year}年　${esc(n.language)}</span><p>${esc(n.summary)}</p></a>`).join('');
+let shown=[];
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),a=$('area').value,l=$('lang').value,e=$('era').value,th=$('theme').value,aw=$('award').value,mk=$('mark').value,s=$('sort').value;
+  const awt=AWT.find(x=>x.label===aw);
+  let L=N.filter(n=>(!q||q.split(/\s+/).every(w=>hay(n).includes(w)))&&(!a||n.area===a)&&(!l||n.language===l)&&(!e||eraOf(n.year)===e)&&(!th||themeOf(n).includes(th))&&(!awt||awt.ids.has(n.id))&&(!mk||(mk==='none'?!marks[n.id]:marks[n.id]===mk)));
+  const yr=(x,y)=>x.year-y.year||x.title.localeCompare(y.title,'ja');
+  L.sort(s==='title'?(x,y)=>x.title.localeCompare(y.title,'ja'):s==='sales'?(x,y)=>salesNum(y)-salesNum(x)||yr(x,y):s==='new'?(x,y)=>yr(y,x):s==='awards'?(x,y)=>awardsOf(y).length-awardsOf(x).length||yr(x,y):yr);
+  return L;
 }
-['q','area','lang','era','sort'].forEach(i=>$(i).addEventListener('input',renderList));
+function renderList(){
+  const L=shown=filtered();
+  $('count').textContent=`${L.length}作品を表示（収録 ${N.length}作品）`+(Object.keys(marks).length?`　読んだ ${Object.values(marks).filter(v=>v==='read').length}・読みたい ${Object.values(marks).filter(v=>v==='want').length}`:'');
+  $('rand').disabled=!L.length;
+  $('grid').innerHTML=L.length?L.map(n=>{const aw=awardsOf(n);return `<a class="card" href="#novel/${n.id}"><strong>${esc(n.title)}${marks[n.id]?`<span class="badge ${marks[n.id]}">${MLABEL[marks[n.id]]}</span>`:''}</strong><span class="meta">${esc(n.author)}　${n.year}年　${esc(n.language)}</span>${aw.length?`<span class="aw">${esc(aw.join('／'))}</span>`:''}<p>${esc(n.summary)}</p></a>`}).join(''):'<p>条件に合う作品がありません。条件を減らしてみてください。</p>';
+}
+['q','area','lang','era','theme','award','mark','sort'].forEach(i=>$(i).addEventListener('input',renderList));
+$('rand').addEventListener('click',()=>{if(shown.length)location.hash='novel/'+shown[Math.floor(Math.random()*shown.length)].id});
+$('reset').addEventListener('click',()=>{['q','area','lang','era','theme','award','mark'].forEach(i=>$(i).value='');$('sort').value='year';renderList()});
 function cite(n,ix){return (ix||[]).map(i=>`<sup><a href="#src-${n.id}-${i}" title="${esc((n.sources[i-1]||{}).title)}">[${i}]</a></sup>`).join('')}
 function para(n,arr){return (arr||[]).map(p=>`<p>${esc(p.text)}${cite(n,p.src)}</p>`).join('')}
 function renderDetail(id){
@@ -102,6 +136,7 @@ function renderDetail(id){
   $('detailView').innerHTML=`<a class="back" href="#">← 一覧へ戻る</a>
   <h2>${esc(n.title)}</h2><p class="orig">${esc(n.originalTitle)}　／　${esc(n.authorOriginal||'')}</p>
   <p>${esc(n.summary)}</p>
+  <div class="marks" role="group" aria-label="読書の印"><button type="button" data-mark="read" aria-pressed="${marks[n.id]==='read'}">読んだ</button><button type="button" data-mark="want" aria-pressed="${marks[n.id]==='want'}">読みたい</button><button type="button" id="rand2">次の1冊（おまかせ）</button></div>
   <dl class="facts"><dt>作者</dt><dd>${esc(n.author)}</dd><dt>原語・地域</dt><dd>${esc(n.language)}（${esc(n.country)}）</dd><dt>刊行</dt><dd>${esc(n.published)}</dd><dt>形式</dt><dd>${esc(n.form)}</dd>${n.series?`<dt>シリーズ</dt><dd>${esc(n.series)}</dd>`:''}${(n.awards||[]).length?`<dt>受賞</dt><dd>${esc(n.awards.join('、'))}</dd>`:''}${rk.length?`<dt>順位・受賞</dt><dd>${rk.join('<br>')}</dd>`:''}</dl>
   <div class="chips">${(n.themes||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <h3>あらすじ</h3>${para(n,n.plot)}
@@ -113,6 +148,8 @@ function renderDetail(id){
   ${rel?`<p>関連する作品：${rel}</p>`:''}
   <h3>出典</h3><ol class="src">${n.sources.map((x,i)=>`<li id="src-${n.id}-${i+1}"><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>　${esc(x.note||'')}</li>`).join('')}</ol>`;
   document.title=`${n.title} | SF図書館`;
+  $('detailView').querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>{setMark(n.id,b.dataset.mark);$('detailView').querySelectorAll('[data-mark]').forEach(c=>c.setAttribute('aria-pressed',marks[n.id]===c.dataset.mark))}));
+  $('rand2').addEventListener('click',()=>{const L=(shown.length?shown:N).filter(x=>x.id!==n.id);if(L.length)location.hash='novel/'+L[Math.floor(Math.random()*L.length)].id});
 }
 function renderRank(){
   const sold=N.filter(n=>(n.sales||[]).length).flatMap(n=>n.sales.map(s=>({n,s}))).sort((a,b)=>(b.s.value||0)-(a.s.value||0));
