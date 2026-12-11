@@ -522,7 +522,8 @@ window.SF_RANKINGS = [
     "rank": "1",
     "title": "Andromeda Nebula（原題 Туманность Андромеды）",
     "author": "イワン・エフレーモフ",
-    "figure": "2000万部"
+    "figure": "2000万部",
+    "id": "andromeda-yefremov"
    },
    {
     "rank": "3",
@@ -535,7 +536,8 @@ window.SF_RANKINGS = [
     "rank": "3",
     "title": "A Wrinkle in Time",
     "author": "マデレイン・レングル",
-    "figure": "1400万部"
+    "figure": "1400万部",
+    "id": "wrinkle-in-time"
    },
    {
     "rank": "5",
@@ -2857,62 +2859,72 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Sea and Summer",
-    "author": "George Turner",
-    "year": "1988年"
+    "author": "ジョージ・ターナー",
+    "year": "1988年",
+    "id": "sea-and-summer"
    },
    {
     "rank": "受賞",
     "title": "Unquenchable Fire",
-    "author": "Rachel Pollack",
-    "year": "1989年"
+    "author": "レイチェル・ポラック",
+    "year": "1989年",
+    "id": "unquenchable-fire"
    },
    {
     "rank": "受賞",
     "title": "The Child Garden",
-    "author": "Geoff Ryman",
-    "year": "1990年"
+    "author": "ジェフ・ライマン",
+    "year": "1990年",
+    "id": "child-garden"
    },
    {
     "rank": "受賞",
     "title": "Take Back Plenty",
-    "author": "Colin Greenland",
-    "year": "1991年"
+    "author": "コリン・グリーンランド",
+    "year": "1991年",
+    "id": "take-back-plenty"
    },
    {
     "rank": "受賞",
     "title": "Synners",
-    "author": "Pat Cadigan",
-    "year": "1992年"
+    "author": "パット・キャディガン",
+    "year": "1992年",
+    "id": "synners"
    },
    {
     "rank": "受賞",
-    "title": "Body of Glass",
-    "author": "Marge Piercy",
-    "year": "1993年"
+    "title": "He, She and It（Body of Glass）",
+    "author": "マージ・ピアシー",
+    "year": "1993年",
+    "id": "he-she-and-it"
    },
    {
     "rank": "受賞",
-    "title": "Vurt",
-    "author": "Jeff Noon",
-    "year": "1994年"
+    "title": "ヴァート（Vurt）",
+    "author": "ジェフ・ヌーン",
+    "year": "1994年",
+    "id": "vurt"
    },
    {
     "rank": "受賞",
     "title": "Fools",
-    "author": "Pat Cadigan",
-    "year": "1995年"
+    "author": "パット・キャディガン",
+    "year": "1995年",
+    "id": "fools-cadigan"
    },
    {
     "rank": "受賞",
-    "title": "Fairyland",
-    "author": "Paul J. McAuley",
-    "year": "1996年"
+    "title": "フェアリイ・ランド（Fairyland）",
+    "author": "ポール・J・マコーリイ",
+    "year": "1996年",
+    "id": "fairyland-mcauley"
    },
    {
     "rank": "受賞",
-    "title": "The Calcutta Chromosome",
-    "author": "Amitav Ghosh",
-    "year": "1997年"
+    "title": "カルカッタ染色体（The Calcutta Chromosome）",
+    "author": "アミタヴ・ゴーシュ",
+    "year": "1997年",
+    "id": "calcutta-chromosome"
    },
    {
     "rank": "受賞",
@@ -2924,14 +2936,16 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Dreaming in Smoke",
-    "author": "Tricia Sullivan",
-    "year": "1999年"
+    "author": "トリシア・サリバン",
+    "year": "1999年",
+    "id": "dreaming-in-smoke"
    },
    {
     "rank": "受賞",
     "title": "Distraction",
-    "author": "Bruce Sterling",
-    "year": "2000年"
+    "author": "ブルース・スターリング",
+    "year": "2000年",
+    "id": "distraction-sterling"
    },
    {
     "rank": "受賞",
@@ -2943,8 +2957,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Bold As Love",
-    "author": "Gwyneth Jones",
-    "year": "2002年"
+    "author": "グウィネス・ジョーンズ",
+    "year": "2002年",
+    "id": "bold-as-love"
    },
    {
     "rank": "受賞",
@@ -2956,38 +2971,44 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Quicksilver",
-    "author": "Neal Stephenson",
-    "year": "2004年"
+    "author": "ニール・スティーヴンスン",
+    "year": "2004年",
+    "id": "quicksilver-stephenson"
    },
    {
     "rank": "受賞",
     "title": "Iron Council",
-    "author": "China Miéville",
-    "year": "2005年"
+    "author": "チャイナ・ミエヴィル",
+    "year": "2005年",
+    "id": "iron-council"
    },
    {
     "rank": "受賞",
-    "title": "Air",
-    "author": "Geoff Ryman",
-    "year": "2006年"
+    "title": "エア（Air）",
+    "author": "ジェフ・ライマン",
+    "year": "2006年",
+    "id": "air-ryman"
    },
    {
     "rank": "受賞",
     "title": "Nova Swing",
-    "author": "M. John Harrison",
-    "year": "2007年"
+    "author": "M・ジョン・ハリスン",
+    "year": "2007年",
+    "id": "nova-swing"
    },
    {
     "rank": "受賞",
     "title": "Black Man",
-    "author": "Richard K. Morgan",
-    "year": "2008年"
+    "author": "リチャード・モーガン",
+    "year": "2008年",
+    "id": "black-man-morgan"
    },
    {
     "rank": "受賞",
     "title": "Song of Time",
-    "author": "Ian R. MacLeod",
-    "year": "2009年"
+    "author": "イアン・R・マクラウド",
+    "year": "2009年",
+    "id": "song-of-time"
    },
    {
     "rank": "受賞",
@@ -2998,21 +3019,24 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Zoo City",
-    "author": "Lauren Beukes",
-    "year": "2011年"
+    "title": "ZOO CITY（Zoo City）",
+    "author": "ローレン・ビュークス",
+    "year": "2011年",
+    "id": "zoo-city"
    },
    {
     "rank": "受賞",
     "title": "The Testament of Jessie Lamb",
-    "author": "Jane Rogers",
-    "year": "2012年"
+    "author": "ジェーン・ロジャーズ",
+    "year": "2012年",
+    "id": "testament-of-jessie-lamb"
    },
    {
     "rank": "受賞",
     "title": "Dark Eden",
-    "author": "Chris Beckett",
-    "year": "2013年"
+    "author": "クリス・ベケット",
+    "year": "2013年",
+    "id": "dark-eden"
    },
    {
     "rank": "受賞",
@@ -3037,63 +3061,73 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Underground Railroad",
-    "author": "Colson Whitehead",
-    "year": "2017年"
+    "title": "地下鉄道（The Underground Railroad）",
+    "author": "コルソン・ホワイトヘッド",
+    "year": "2017年",
+    "id": "underground-railroad"
    },
    {
     "rank": "受賞",
     "title": "Dreams Before the Start of Time",
-    "author": "Anne Charnock",
-    "year": "2018年"
+    "author": "アン・チャーノック",
+    "year": "2018年",
+    "id": "dreams-before-the-start-of-time"
    },
    {
     "rank": "受賞",
     "title": "Rosewater",
-    "author": "Tade Thompson",
-    "year": "2019年"
+    "author": "テイド・トンプソン",
+    "year": "2019年",
+    "id": "rosewater"
    },
    {
     "rank": "受賞",
     "title": "The Old Drift",
-    "author": "Namwali Serpell",
-    "year": "2020年"
+    "author": "ナムワリ・サーペル",
+    "year": "2020年",
+    "id": "old-drift"
    },
    {
     "rank": "受賞",
     "title": "The Animals in That Country",
-    "author": "Laura Jean McKay",
-    "year": "2021年"
+    "author": "ローラ・ジーン・マッケイ",
+    "year": "2021年",
+    "id": "animals-in-that-country"
    },
    {
     "rank": "受賞",
     "title": "Deep Wheel Orcadia",
-    "author": "Harry Josephine Giles",
-    "year": "2022年"
+    "author": "ハリー・ジョセフィン・ジャイルズ",
+    "year": "2022年",
+    "id": "deep-wheel-orcadia"
    },
    {
     "rank": "受賞",
     "title": "Venomous Lumpsucker",
-    "author": "Ned Beauman",
-    "year": "2023年"
+    "author": "ネッド・ボーマン",
+    "year": "2023年",
+    "id": "venomous-lumpsucker"
    },
    {
     "rank": "受賞",
     "title": "In Ascension",
-    "author": "Martin MacInnes",
-    "year": "2024年"
+    "author": "マーティン・マキネス",
+    "year": "2024年",
+    "id": "in-ascension"
    },
    {
     "rank": "受賞",
     "title": "Annie Bot",
-    "author": "Sierra Greer",
-    "year": "2025年"
+    "author": "シエラ・グリア",
+    "year": "2025年",
+    "id": "annie-bot"
    },
    {
     "rank": "受賞",
     "title": "When There Are Wolves Again",
-    "author": "E. J. Swift",
-    "year": "2026年"
+    "author": "E・J・スウィフト",
+    "year": "2026年",
+    "id": "when-there-are-wolves-again"
    }
   ]
  },
@@ -3274,9 +3308,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Baroque Cycle (i.e. Quicksilver; The Confusion; The System of the World)",
-    "author": "Neal Stephenson",
-    "year": "2005年"
+    "title": "Quicksilver（The Baroque Cycle (i.e. Quicksilver; The Confusion; The System of the World)）",
+    "author": "ニール・スティーヴンスン",
+    "year": "2005年",
+    "id": "quicksilver-stephenson"
    },
    {
     "rank": "受賞",
@@ -3597,8 +3632,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Nova Swing",
-    "author": "M. John Harrison",
-    "year": "2008年"
+    "author": "M・ジョン・ハリスン",
+    "year": "2008年",
+    "id": "nova-swing"
    },
    {
     "rank": "受賞（同時）",
@@ -3726,47 +3762,55 @@ window.SF_RANKINGS = [
     "rank": "大賞",
     "title": "みずは無間",
     "author": "六冬和生",
-    "year": "2013年（第1回）"
+    "year": "2013年（第1回）",
+    "id": "mizuha-mugen"
    },
    {
     "rank": "大賞",
     "title": "ニルヤの島",
     "author": "柴田勝家",
-    "year": "2014年（第2回）"
+    "year": "2014年（第2回）",
+    "id": "niruya-no-shima"
    },
    {
     "rank": "大賞",
     "title": "ユートロニカのこちら側",
     "author": "小川哲",
-    "year": "2015年（第3回）"
+    "year": "2015年（第3回）",
+    "id": "utoronica"
    },
    {
     "rank": "大賞",
     "title": "コルヌトピア",
     "author": "津久井五月",
-    "year": "2017年（第5回）"
+    "year": "2017年（第5回）",
+    "id": "cornutopia"
    },
    {
     "rank": "大賞",
     "title": "構造素子",
     "author": "樋口恭介",
-    "year": "2017年（第5回）"
+    "year": "2017年（第5回）",
+    "id": "kozo-soshi"
    },
    {
     "rank": "大賞",
     "title": "スター・シェイカー",
     "author": "人間六度",
-    "year": "2021年（第9回）"
+    "year": "2021年（第9回）",
+    "id": "star-shaker"
    },
    {
     "rank": "大賞",
     "title": "標本作家",
     "author": "小川楽喜",
-    "year": "2022年（第10回）"
+    "year": "2022年（第10回）",
+    "id": "hyohon-sakka"
    },
    {
     "rank": "大賞",
-    "title": "ホライズン・ガール 地平の少女",
+    "title": "ホライズン・ガール 地平の少女（刊行時『ホライズン・ゲート 事象の狩人』）",
+    "id": "horizon-gate",
     "author": "矢野アロウ",
     "year": "2023年（第11回）"
    },
@@ -3774,13 +3818,15 @@ window.SF_RANKINGS = [
     "rank": "大賞",
     "title": "コミケへの聖歌",
     "author": "カスガ",
-    "year": "2024年（第12回）"
+    "year": "2024年（第12回）",
+    "id": "comike-seika"
    },
    {
     "rank": "大賞",
     "title": "羊式型人間模擬機",
     "author": "犬怪寅日子",
-    "year": "2024年（第12回）"
+    "year": "2024年（第12回）",
+    "id": "hitsujishiki"
    },
    {
     "rank": "大賞",
