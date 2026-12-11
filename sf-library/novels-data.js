@@ -16352,6 +16352,96 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "titan-varley",
+  "title": "ティーターン",
+  "originalTitle": "Titan",
+  "author": "ジョン・ヴァーリイ",
+  "authorOriginal": "John Varley",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1979,
+  "published": "1979年刊行。「ガイア三部作」の第1作。",
+  "form": "長編小説",
+  "themes": [
+   "巨大な人工天体",
+   "生きた世界",
+   "異星生命",
+   "土星"
+  ],
+  "summary": "土星の衛星を調べに来た探査隊が、生きている巨大なリング状の世界にのみこまれる長編。「ガイア三部作」の第1作で、1980年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "2025年、探査船リングマスター号は土星を回るふしぎな衛星を見つける。それは巨大な中空のドーナツ形の居住世界だった。報告する前に船はケーブルにからめとられ、気を失った乗員たちは、その内側で目を覚ます。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "船長シロッコ・ジョーンズと天文学者ギャビーは、ばらばらになった仲間を探して内部の世界を旅する。空には知性を持つ巨大な気球のような生き物が漂い、音楽の言葉を話すケンタウロスのような種族ティタニデスは、鳥のような天使族と終わりのない戦いを続けていた。やがて二人は、この世界そのものが生きており、中心のハブにガイアという知性が住むことを知る。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ハブにたどり着いた二人の前に、ガイアは中年の女性の姿で現れる。地球のテレビ放送、とくにハリウッド黄金期の映画に夢中のガイアは、シロッコに長い命と力を与えるかわりに、自分の代理人「魔法使い」になるよう持ちかける。シロッコは、ティタニデスと天使族の戦いをやめさせることを条件に引き受ける。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "アメリカの作家ジョン・ヴァーリイの長編で、ガイア三部作の始まりにあたる。物語の途中には、仲間による性暴力の場面もある。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1980年のローカス賞SF長編部門を受け、1979年のネビュラ賞と1980年のヒューゴー賞の長編部門の候補になった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（1980年）"
+  ],
+  "translations": [
+   {
+    "title": "ティーターン",
+    "translator": "深町真理子",
+    "publisher": "東京創元社〈創元推理文庫〉",
+    "year": "1982年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Titan (Varley novel)（版番号 1384229900）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Titan_%28Varley_novel%29&oldid=1384229900",
+    "note": "二次資料（版を固定）。あらすじ、三部作での位置、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。1980年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ティーターン（創元推理文庫、1982年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001569297",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "ガイア三部作（第1作）"
+ },
+ {
   "id": "taiyofu-kouten",
   "title": "太陽風交点",
   "originalTitle": "太陽風交点",
@@ -17720,6 +17810,75 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "many-colored-land",
+  "title": "The Many-Colored Land",
+  "originalTitle": "The Many-Colored Land",
+  "author": "ジュリアン・メイ",
+  "authorOriginal": "Julian May",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1981,
+  "published": "1981年刊行。「プライオシーン亡命者の物語（Saga of Pliocene Exile）」の第1作。",
+  "form": "長編小説",
+  "themes": [
+   "時間旅行",
+   "超能力",
+   "異星種族",
+   "600万年前の地球"
+  ],
+  "summary": "未来の社会になじめない人々が、時間の門を通って鮮新世（約600万年前）の地球へ亡命し、そこを支配する異星の種族に出会う長編。四部作の第1作で、1982年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "作品は、それぞれの事情で未来の社会を離れ、鮮新世へ「亡命」する人々を一人ずつ紹介することから始まる。物語の本筋はシリーズの残りの巻に向けた準備で、最後の部分でようやく動き出す。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "亡命者の中には、超能力を失った治療師エリザベス、社会に従わず投獄か追放かを迫られて亡命を選んだ若者エイキン・ドラム、超人的な力を持つ運動選手フェリースらがいる。鮮新世の地球には、超能力を持つ異星の種族タヌとフィルヴラグが住んでいた。タヌとフィルヴラグは鉄に触れるとたちまち死ぬことがわかる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "アメリカの作家ジュリアン・メイの長編で、イギリスと英連邦では「Saga of the Exiles」の名で知られるシリーズの第1作である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1982年のローカス賞SF長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（1982年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Many-Colored Land（版番号 1384295303）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Many-Colored_Land&oldid=1384295303",
+    "note": "二次資料（版を固定）。刊行、シリーズでの位置、構成、登場人物と種族を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。1982年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "プライオシーン亡命者の物語（第1作）"
  },
  {
   "id": "downbelow-station",
@@ -19609,6 +19768,98 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "integral-trees",
+  "title": "インテグラル・ツリー",
+  "originalTitle": "The Integral Trees",
+  "author": "ラリー・ニーヴン",
+  "authorOriginal": "Larry Niven",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1984,
+  "published": "1983年に『アナログ』誌に連載され、1984年に刊行。続編『スモーク・リング』（1987年）。",
+  "form": "長編小説",
+  "themes": [
+   "ハードSF",
+   "無重力の世界",
+   "中性子星",
+   "植民者の子孫"
+  ],
+  "summary": "中性子星を取り巻く気体の輪の中、重さのない世界で、長さ100キロにもなる木に住む人々を描くハードSF。1985年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "架空の中性子星ヴォイのまわりを、ガス惑星から引きはがされた大気がドーナツ形に回っている。その濃い中心部「スモーク・リング」には多くの生き物がいるが、地面はなく、上も下もない。水は大小の玉になって漂い、動物の多くは空を飛ぶ。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "題名の「インテグラル・ツリー」は、潮汐力で中性子星の方向に縦に並ぶ、長さ100キロにも達する木である。両端は風を受けて積分記号（∫）の形に曲がる。500年前にここへ来た宇宙船の乗員20人の子孫は、低い重力の中で背が高くなり、足の指を手のように使う。木の一方の端に住むクイン族は、木が中性子星に向かって落ちていくせいでひどい干ばつに苦しみ、族長は気に入らない者や体の不自由な者を集めた9人の一団を木の上へ送り出す。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ニーヴンの作品の多くと同じく、物語は舞台の科学的な設定に強く導かれている。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1985年のローカス賞SF長編部門を受け、ネビュラ賞とヒューゴー賞の長編部門の候補になった。デイヴ・ラングフォードは「楽しくなるほど独創的」と評した。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（1985年）"
+  ],
+  "translations": [
+   {
+    "title": "インテグラル・ツリー",
+    "translator": "小隅黎",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1986年",
+    "src": [
+     3,
+     4
+    ]
+   }
+  ],
+  "related": [
+   "ringworld"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Integral Trees（版番号 1384228887）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Integral_Trees&oldid=1384228887",
+    "note": "二次資料（版を固定）。舞台設定、あらすじ、連載と刊行、続編、受賞と候補、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。1985年の受賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：インテグラル・ツリー（版番号 107886971）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A4%E3%83%B3%E3%83%86%E3%82%B0%E3%83%A9%E3%83%AB%E3%83%BB%E3%83%84%E3%83%AA%E3%83%BC&oldid=107886971",
+    "note": "二次資料（版を固定）。邦訳（小隅黎訳、早川書房、1986年）と続編を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：インテグラル・ツリー（ハヤカワ文庫SF、1986年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001832954",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "neuromancer",
   "title": "ニューロマンサー",
   "originalTitle": "Neuromancer",
@@ -20623,6 +20874,116 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "postman-brin",
+  "title": "ポストマン",
+  "originalTitle": "The Postman",
+  "author": "デイヴィッド・ブリン",
+  "authorOriginal": "David Brin",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1985,
+  "published": "1985年刊行。前半の2部は中編「The Postman」（1982年）と「Cyclops」（1984年）として先に発表された。",
+  "form": "長編小説",
+  "themes": [
+   "文明崩壊後",
+   "希望",
+   "郵便",
+   "民兵"
+  ],
+  "summary": "文明が崩れたあとのオレゴンで、郵便配達人の制服を着た放浪者が「復興したアメリカ合衆国」の郵便を名乗り、人々に希望を広めていく長編。1986年にローカス賞SF長編部門とジョン・W・キャンベル記念賞を受け、1997年にケヴィン・コスナーの監督・主演で映画になった。",
+  "plot": [
+   {
+    "text": "電磁パルス、大都市の破壊、生物兵器の放出による混乱のあと、元演劇学生のゴードン・クランツは、オレゴンの寂れた土地をさまよっている。盗賊にほとんどを奪われた彼は、放置された郵便車でアメリカ郵便公社の制服と郵便袋を見つけ、寒さをしのぐためにその制服を着る。食べ物と寝場所を得るために「復興したアメリカ合衆国」の郵便配達人を名乗ると、郵便と中央政府の復活という話が人々に希望を与えていく。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "コーヴァリスの町では、大学で作られた人工知能「サイクロプス」が町を導いているとされるが、実は機械は暴徒に壊されており、科学者たちが希望と秩序と知識を守るためにそのふりを続けていた。ゴードンは科学者たちと手を組み、暴力的で女性をさげすむ思想家ホルンを信奉する「ホルニスト」の民兵と戦う。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "終末ものの舞台と戦いの場面を持ちながら、文明とその象徴を主題にした作品で、三つの部分がそれぞれ別の象徴を扱う。文明が立ち直れなかったのは災害そのものよりも、混乱期に救援者を襲ったホルニストのせいだった、という見方も示される。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "前半の2編はどちらもヒューゴー賞の中長編部門の候補になった。完成した長編は1986年にジョン・W・キャンベル記念賞とローカス賞SF長編部門を受け、ヒューゴー賞の長編部門の候補にもなった。デイヴ・ラングフォードは、ところどころ感動的で、読む価値が十分にあると評した。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（1986年）",
+   "ジョン・W・キャンベル記念賞（1986年）"
+  ],
+  "translations": [
+   {
+    "title": "ポストマン",
+    "translator": "大西憲",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1988年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "ポストマン",
+    "translator": "大西憲",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1998年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "startide-rising",
+   "uplift-war"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Postman（版番号 1384223241）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Postman&oldid=1384223241",
+    "note": "二次資料（版を固定）。あらすじ、構成、主題、受賞と候補、書評、映画化を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。1986年の受賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ポストマン (小説)（版番号 102221947）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%9D%E3%82%B9%E3%83%88%E3%83%9E%E3%83%B3_%28%E5%B0%8F%E8%AA%AC%29&oldid=102221947",
+    "note": "二次資料（版を固定）。刊行、受賞、各国語の翻訳を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ポストマン（ハヤカワ文庫SF、1988年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001907799",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ポストマン（ハヤカワ文庫SF、1998年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002665271",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "adaptations": [
+   "映画『ポストマン』（1997年、ケヴィン・コスナー監督・主演）"
+  ]
+ },
+ {
   "id": "handmaids-tale",
   "title": "侍女の物語",
   "originalTitle": "The Handmaid's Tale",
@@ -20732,6 +21093,84 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：侍女の物語（ハヤカワepi文庫、2001年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003039155",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "dinner-at-deviants-palace",
+  "title": "奇人宮の宴",
+  "originalTitle": "Dinner at Deviant's Palace",
+  "author": "ティム・パワーズ",
+  "authorOriginal": "Tim Powers",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1985,
+  "published": "1985年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "文明崩壊後",
+   "カルト",
+   "救出",
+   "カリフォルニア"
+  ],
+  "summary": "大破局のあとのアメリカの残骸で、主人公リヴァスがカルト教団から人々を救い出す長編。1986年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "大破局のあと、かつてのアメリカの残骸の中で、リヴァスはカルト教団に取りこまれた人々を救い出そうとする。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "パワーズは1984年発表の『アヌビスの門』に続き、この作品で2度目のディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "アナログ誌の書評は、伝統的な主題に新しい光を当てた見事な物語だと評し、別の書評は、ありふれた筋になりかねないところを細部の豊かさで新鮮にしていると書いた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1986年）"
+  ],
+  "translations": [
+   {
+    "title": "奇人宮の宴",
+    "translator": "浅井修",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1988年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "anubis-gates"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Dinner at Deviant's Palace（版番号 1358211879）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Dinner_at_Deviant%27s_Palace&oldid=1358211879",
+    "note": "二次資料（版を固定）。刊行、あらすじ、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1986年の受賞と、1984年の『アヌビスの門』の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：奇人宮の宴（ハヤカワ文庫SF、1988年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001940424",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -21369,6 +21808,90 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "homunculus-blaylock",
+  "title": "ホムンクルス",
+  "originalTitle": "Homunculus",
+  "author": "ジェイムズ・P・ブレイロック",
+  "authorOriginal": "James P. Blaylock",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1986,
+  "published": "1986年、エースのペーパーバックで刊行。『The Digging Leviathan』（1984年）と『Lord Kelvin's Machine』（1992年）のあいだに入る、ゆるやかなスチームパンク三部作の2作目。",
+  "form": "長編小説",
+  "themes": [
+   "スチームパンク",
+   "ヴィクトリア朝ロンドン",
+   "死者のよみがえり",
+   "宇宙人",
+   "ユーモア"
+  ],
+  "summary": "ヴィクトリア朝のロンドン上空を、死んだ操縦士を乗せた飛行船が何年も回り続けている――その積み荷をめぐって科学者、偽札づくりの伝道師、生体解剖医らが入り乱れる、コミカルなスチームパンク。1987年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "死んだ操縦士を乗せた飛行船が、何年もヴィクトリア朝のロンドンの上空を回り、少しずつ高度を下げている。王立協会、科学者で探検家のラングドン・セント・アイヴス、そして伝道師で偽札づくりのシャイローが関心を寄せる。シャイローは、飛行船に自分の父である小さな宇宙人が乗っていると信じている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "一方、セント・アイヴスとトリスメギストス・クラブの仲間たちは、若者ジャック・オウルズビーの遺産を気にかけていた。父が遺した大きなエメラルドとともに、生体解剖医ナーボンドと結んだ暗い知識も残されており、ナーボンドはそれを使って死者をよみがえらせようとしているらしい。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ブレイロックは時代の舞台を調べるのに、ヘンリー・メイヒューの『ロンドンの労働とロンドンの貧民』を使った。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1987年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1987年）"
+  ],
+  "translations": [
+   {
+    "title": "ホムンクルス",
+    "translator": "友枝康子",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "1989年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Homunculus (novel)（版番号 1384325512）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Homunculus_%28novel%29&oldid=1384325512",
+    "note": "二次資料（版を固定）。刊行、三部作での位置、執筆の資料、あらすじ、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1987年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ホムンクルス（ハヤカワ文庫FT、1989年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001981670",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "ラングドン・セント・アイヴスの冒険"
+ },
+ {
   "id": "fiasco-lem",
   "title": "大失敗",
   "originalTitle": "Fiasko",
@@ -21992,6 +22515,72 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "strange-toys",
+  "title": "Strange Toys",
+  "originalTitle": "Strange Toys",
+  "author": "パトリシア・ギアリー",
+  "authorOriginal": "Patricia Geary",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1987,
+  "published": "1987年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ファンタジー",
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "パトリシア・ギアリーの2作目の長編で、ファンタジー寄りの作品。1988年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ギアリーは『Living in Ether』（1982年）とこの作品という、ファンタジーに近い2冊の長編を書いた。その後はファンタジー作家という評判のせいで3作目を売るのに苦労し、『The Other Canyon』は2002年に小さな出版社から出た。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "アーシュラ・K・ル＝グウィンは、1993年に『サイエンス・フィクション・スタディーズ』誌が行った「不当に忘れられたSF」の調査で、この作品と『Living in Ether』を挙げた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1988年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Strange Toys（版番号 1384290789）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Strange_Toys&oldid=1384290789",
+    "note": "二次資料（版を固定）。刊行、受賞、ル＝グウィンの推薦を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Patricia Geary（版番号 1387162541）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Patricia_Geary&oldid=1387162541",
+    "note": "二次資料（版を固定）。作者の著作と経歴を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1988年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "sea-and-summer",
   "title": "The Sea and Summer",
   "originalTitle": "The Sea and Summer",
@@ -22536,6 +23125,89 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "four-hundred-billion-stars",
+  "title": "4000億の星の群れ",
+  "originalTitle": "Four Hundred Billion Stars",
+  "author": "ポール・J・マコーリイ",
+  "authorOriginal": "Paul J. McAuley",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1988,
+  "published": "1988年、ゴランツから刊行。作者のデビュー長編。続編『Eternal Light』。",
+  "form": "長編小説",
+  "themes": [
+   "スペースオペラ",
+   "遠未来"
+  ],
+  "summary": "『フェアリイ・ランド』の作者ポール・J・マコーリイのデビュー作で、遠未来を舞台にしたスペースオペラ。1989年発表のフィリップ・K・ディック賞を、ルーディ・ラッカーの『ウェットウェア』と同時に受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "マコーリイは植物学者でもあり、大学で植物学を教えた経験を生かして、バイオテクノロジーや宇宙旅行などを主題にしたハードSFを書いている。この作品でデビューし、続編『Eternal Light』を書いた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1989年発表のフィリップ・K・ディック賞を、『ウェットウェア』と同時に受けた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1989年、同時受賞）"
+  ],
+  "translations": [
+   {
+    "title": "4000億の星の群れ",
+    "translator": "嶋田洋一",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2005年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "fairyland-mcauley"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Paul J. McAuley（版番号 1342116617）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Paul_J._McAuley&oldid=1342116617",
+    "note": "二次資料（版を固定）。デビュー作、続編、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ポール・J・マコーリイ（版番号 94822905）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%9D%E3%83%BC%E3%83%AB%E3%83%BBJ%E3%83%BB%E3%83%9E%E3%82%B3%E3%83%BC%E3%83%AA%E3%82%A4&oldid=94822905",
+    "note": "二次資料（版を固定）。作風、デビュー作と続編、邦題を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1989年の同時受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：4000億の星の群れ（ハヤカワ文庫SF、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007829619",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "cyteen",
   "title": "Cyteen",
   "originalTitle": "Cyteen",
@@ -22737,6 +23409,92 @@ window.SF_NOVELS = [
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディアの作者の記事、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "wetware-rucker",
+  "title": "ウェットウェア",
+  "originalTitle": "Wetware",
+  "author": "ルーディ・ラッカー",
+  "authorOriginal": "Rudy Rucker",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1988,
+  "published": "1988年刊行。「ウェア」四部作の第2作で、『ソフトウェア』（1982年）に続き、『Freeware』（1997年）が続く。",
+  "form": "長編小説",
+  "themes": [
+   "バイオパンク",
+   "ロボット",
+   "人工生命",
+   "月"
+  ],
+  "summary": "ロボットと人間の混血をつくろうとするロボット（バッパー）の企てを描くバイオパンク。『ソフトウェア』の10年後の物語で、1989年発表のフィリップ・K・ディック賞を、『4000億の星の群れ』と同時に受けた。",
+  "plot": [
+   {
+    "text": "2030年から2031年、『ソフトウェア』の10年後。エドガー・アラン・ポーに夢中のバッパー（自我を持つロボット）のベレニスは、ロボットと人間の混血「ミートバップ」で地球を満たそうとたくらむ。月に住む女性に胚を植えつけて地球へ戻らせると、生まれた男の子マンチャイルドはロボットのソフトウェアを脳に持ち、数週間で大人になる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "計画は大きく狂い、人間の企業はバッパーを殺すために遺伝子改変した「チップかび」をばらまく。かびはバッパーを滅ぼすが、その外皮の賢いプラスチックに取りつくと、知性を持つ新しい共生体「モールディ」が生まれ、皮肉にもベレニスの夢がかなう。前作の主人公コブ・アンダースンとスタハイ・ムーニーも重要な役で登場する。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "物語にはキリストの物語へのほのめかしがいくつもあり、たとえば妊娠がわかるのはクリスマス・イヴである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1989年発表のフィリップ・K・ディック賞を、『4000億の星の群れ』と同時に受けた。ラッカーは『ソフトウェア』（1983年発表）に続く2度目の受賞だった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1989年、同時受賞）"
+  ],
+  "translations": [
+   {
+    "title": "ウェットウェア",
+    "translator": "黒丸尚",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1989年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "software-rucker"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Wetware (novel)（版番号 1384279960）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Wetware_%28novel%29&oldid=1384279960",
+    "note": "二次資料（版を固定）。刊行、シリーズでの位置、あらすじ、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1989年の同時受賞と、1983年の『ソフトウェア』の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ウェットウェア（ハヤカワ文庫SF、1989年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002016145",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "ウェア四部作（第2作）"
  },
  {
   "id": "player-of-games",
@@ -23363,6 +24121,69 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "subterranean-gallery",
+  "title": "Subterranean Gallery",
+  "originalTitle": "Subterranean Gallery",
+  "author": "リチャード・ポール・ルッソ",
+  "authorOriginal": "Richard Paul Russo",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1989,
+  "published": "1989年刊行。作者の2作目の長編。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "リチャード・ポール・ルッソの2作目の長編。1990年発表のフィリップ・K・ディック賞を受け、アーサー・C・クラーク賞の最終候補にもなった。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ルッソは1983年にクラリオン・ワークショップに参加し、1988年に最初の長編『Inner Eclipse』を出した。この作品は2作目にあたる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1990年発表のフィリップ・K・ディック賞を受け、アーサー・C・クラーク賞の最終候補にもなった。ルッソはのちに『Ship of Fools』でもう一度この賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1990年）"
+  ],
+  "translations": [],
+  "related": [
+   "ship-of-fools-russo"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Richard Paul Russo（版番号 1382047458）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Richard_Paul_Russo&oldid=1382047458",
+    "note": "二次資料（版を固定）。経歴、2作目であること、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1990年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "child-garden",
   "title": "The Child Garden",
   "originalTitle": "The Child Garden",
@@ -23649,6 +24470,68 @@ window.SF_NOVELS = [
     "note": "書誌（日本での刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "points-of-departure",
+  "title": "Points of Departure",
+  "originalTitle": "Points of Departure",
+  "author": "パット・マーフィー",
+  "authorOriginal": "Pat Murphy",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1990,
+  "published": "1990年刊行。",
+  "form": "短編集",
+  "themes": [
+   "短編集",
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "ネビュラ賞作家パット・マーフィーの短編集。1991年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "マーフィーはSFとファンタジーの作家で、科学の書き手でもある。2作目の長編『The Falling Woman』（1986年）と中編「Rachel in Love」で同じ年にネビュラ賞を受け、1990年の中編「Bones」で世界幻想文学大賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1991年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1991年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Pat Murphy (writer)（版番号 1382113155）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Pat_Murphy_%28writer%29&oldid=1382113155",
+    "note": "二次資料（版を固定）。経歴、主な受賞、短編集であることを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1991年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "take-back-plenty",
@@ -24779,6 +25662,66 @@ window.SF_NOVELS = [
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディアの作者の記事、国立国会図書館の書誌）では見つかっていない。"
  },
  {
+  "id": "through-the-heart",
+  "title": "Through the Heart",
+  "originalTitle": "Through the Heart",
+  "author": "リチャード・グラント",
+  "authorOriginal": "Richard Grant",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1991,
+  "published": "1991年刊行（作者の記事による）。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "リチャード・グラントの作品で、1993年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "グラントはアメリカのSFとファンタジーの作家で、それ以前に『Saraband of Lost Time』（1985年）でディック賞の特別表彰を受けていた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1993年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1993年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Richard Grant (author)（版番号 1371545654）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Richard_Grant_%28author%29&oldid=1371545654",
+    "note": "二次資料（版を固定）。経歴と、ディック賞の受賞と特別表彰を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1993年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "babel-no-kaori",
   "title": "バベルの薫り",
   "originalTitle": "バベルの薫り",
@@ -25239,6 +26182,82 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：天使墜落 上（創元SF文庫、1997年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002612121",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "king-of-morning-queen-of-day",
+  "title": "黎明の王 白昼の女王",
+  "originalTitle": "King of Morning, Queen of Day",
+  "author": "イアン・マクドナルド",
+  "authorOriginal": "Ian McDonald",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1991,
+  "published": "1991年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ファンタジー"
+  ],
+  "summary": "イアン・マクドナルドの作品で、1992年発表のフィリップ・K・ディック賞と、ローカス賞のファンタジー長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "マクドナルドはイギリスの作家で、ディック賞はこの作品のほか、『Scissors Cut Paper Wrap Stone』と『Time Was』でも受けている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1992年発表のフィリップ・K・ディック賞と、1992年のローカス賞ファンタジー長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1992年）",
+   "ローカス賞 ファンタジー長編部門（1992年）"
+  ],
+  "translations": [
+   {
+    "title": "黎明の王 白昼の女王",
+    "translator": "古沢嘉通",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "1995年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Ian McDonald (British author)（版番号 1371708441）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Ian_McDonald_%28British_author%29&oldid=1371708441",
+    "note": "二次資料（版を固定）。受賞歴と著作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1992年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：黎明の王白昼の女王（ハヤカワ文庫FT、1995年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002395514",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -26196,6 +27215,145 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "elvissey",
+  "title": "Elvissey",
+  "originalTitle": "Elvissey",
+  "author": "ジャック・ウォマック",
+  "authorOriginal": "Jack Womack",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1993,
+  "published": "1993年刊行。「ドライコ（アンビエント）」シリーズの1作で、刊行順で4作目。",
+  "form": "長編小説",
+  "themes": [
+   "ディストピア",
+   "歴史改変",
+   "エルヴィス・プレスリー",
+   "巨大企業",
+   "宗教"
+  ],
+  "summary": "エルヴィス・プレスリーを神とあがめる宗教が広がる2033年のアメリカで、巨大企業が別の歴史の若いエルヴィスを連れてこようとする長編。1994年発表のフィリップ・K・ディック賞を、『Growing Up Weightless』と同時に受けた。",
+  "plot": [
+   {
+    "text": "2033年、気候の暴走と海面の上昇に苦しむ世界は、権謀術数をめぐらす多国籍企業ドライコに支配されている。ドライコは、エルヴィス・プレスリーを半ば神として奇跡を信じる宗教運動に手を焼き、別の歴史から若いエルヴィスを連れてきて、死後に生まれた神話を崩そうとする。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "連れ戻しに向かうのは夫婦のイズとジョン。黒人のイズは、人種差別の残る別の歴史に合わせて、整形で白人の女性を装わなければならない。ところが1954年のその世界のエルヴィスは、すでに母を殺した危険な男で、心の病を抱えていた。救世主に仕立てられそうになった彼は、追いつめられていく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "語り手は結婚している黒人女性で、環境汚染、新興宗教、人種差別を主題に、ウォマック流の悲喜劇が描かれる。シリーズを時代順に並べると5番目にあたり、『アンビエント』でわずかに出てきたエルヴィス崇拝が大きな勢力になっている。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1994年発表のフィリップ・K・ディック賞を受けた。日本語版ウィキペディアは、日本では未訳としている。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1994年、同時受賞）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Elvissey（版番号 1384292267）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Elvissey&oldid=1384292267",
+    "note": "二次資料（版を固定）。刊行、シリーズ、設定、あらすじ、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：エルヴィシー（版番号 109801772）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A8%E3%83%AB%E3%83%B4%E3%82%A3%E3%82%B7%E3%83%BC&oldid=109801772",
+    "note": "二次資料（版を固定）。シリーズでの位置、語り手と主題、未訳であることを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1994年の同時受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "ドライコ（アンビエント）シリーズ"
+ },
+ {
+  "id": "growing-up-weightless",
+  "title": "Growing Up Weightless",
+  "originalTitle": "Growing Up Weightless",
+  "author": "ジョン・M・フォード",
+  "authorOriginal": "John M. Ford",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1993,
+  "published": "1993年、スペクトラから刊行。2022年にトーから再刊。",
+  "form": "長編小説",
+  "themes": [
+   "成長物語",
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "SF、ファンタジー、ゲームデザイン、詩で活躍したジョン・M・フォードの成長物語。1994年発表のフィリップ・K・ディック賞を、ジャック・ウォマックの『Elvissey』と同時に受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "フォードの作品の多くは成長物語の形をとり、若者が自分の世界とそこでの居場所を学び、それに責任を持つようになる――世界を良くするための力と知恵を身につける――という主題を変奏している。この作品もその一つに数えられる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1994年発表のフィリップ・K・ディック賞を、『Elvissey』と同時に受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1994年、同時受賞）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：John M. Ford（版番号 1382710321）",
+    "url": "https://en.wikipedia.org/w/index.php?title=John_M._Ford&oldid=1382710321",
+    "note": "二次資料（版を固定）。経歴、作品の主題、刊行と再刊、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1994年の同時受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "parable-of-the-sower",
   "title": "Parable of the Sower",
   "originalTitle": "Parable of the Sower",
@@ -26861,6 +28019,69 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "mysterium-wilson",
+  "title": "Mysterium",
+  "originalTitle": "Mysterium",
+  "author": "ロバート・チャールズ・ウィルスン",
+  "authorOriginal": "Robert Charles Wilson",
+  "language": "英語",
+  "country": "カナダ／アメリカ",
+  "area": "海外",
+  "year": 1994,
+  "published": "1994年、バンタム・スペクトラから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "『時間封鎖』の作者ロバート・チャールズ・ウィルスンの長編。1995年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ウィルスンの初期の長編は1980年代半ばから90年代半ばに出て、ディック賞やカナダのオーロラ賞の候補になった。この作品で初めてディック賞を受け、のちに『時間封鎖』でヒューゴー賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1995年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1995年）"
+  ],
+  "translations": [],
+  "related": [
+   "spin"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Robert Charles Wilson（版番号 1386098844）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Robert_Charles_Wilson&oldid=1386098844",
+    "note": "二次資料（版を固定）。経歴、初期作の候補歴、受賞、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1995年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "end-of-an-era",
   "title": "さよならダイノサウルス",
   "originalTitle": "End of an Era",
@@ -27039,6 +28260,90 @@ window.SF_NOVELS = [
   ],
   "adaptations": [
    "フランス語訳『Ada』（Actes Sud、2014年）"
+  ]
+ },
+ {
+  "id": "only-forward",
+  "title": "オンリー・フォワード",
+  "originalTitle": "Only Forward",
+  "author": "マイケル・マーシャル・スミス",
+  "authorOriginal": "Michael Marshall Smith",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1994,
+  "published": "1994年、ハーパーコリンズから刊行。作者のデビュー長編。",
+  "form": "長編小説",
+  "themes": [
+   "未来都市",
+   "夢の世界",
+   "失踪",
+   "記憶"
+  ],
+  "summary": "数世紀先の巨大な「シティ」で、消えた重役を探す請負人スタークが、やがて夢の論理で動く世界「ジームランド」へ踏みこむ長編。作者のデビュー作で、2001年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "数世紀先の名もない巨大都市「シティ」は、独自の決まりを持つ「地区」に分かれている。色を愛でることが住む条件の「カラー」、出世を競う会社員の「アクション・センター」、壁と屋根で囲まれた「ステイブル」など。カラーに住む何でも屋のスタークは、アクション・センターの重役アルクランドを探す仕事を引き受ける。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ギャングの縄張り争いをくぐり抜けてアルクランドを取り戻したスタークは、彼がある非道な薬の秘密を知っていることを知る。アルクランドが眠りの中で発作を起こすと、スタークは自分の過去にかかわる、ある特別な場所でしか治せないと気づき、彼を海辺の地区へ連れていく。そこから二人は、夢のような論理で動く世界「ジームランド」に入っていく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "語り手のスタークは、実は1994年に友人とジームランドへの入り方を見つけた人物で、そこを抜けて出たのが遠い未来のこの都市だったことが明かされる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1995年にオーガスト・ダーレス賞を受け、2001年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2001年）",
+   "オーガスト・ダーレス賞（1995年）"
+  ],
+  "translations": [
+   {
+    "title": "オンリー・フォワード",
+    "translator": "嶋田洋一",
+    "publisher": "ソニー・マガジンズ",
+    "year": "2001年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Only Forward（版番号 1384273185）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Only_Forward&oldid=1384273185",
+    "note": "二次資料（版を固定）。刊行、あらすじ、語り手の正体、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2001年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：オンリー・フォワード（ソニー・マガジンズ、2001年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003008223",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
   ]
  },
  {
@@ -27509,6 +28814,77 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "headcrash",
+  "title": "Headcrash",
+  "originalTitle": "Headcrash",
+  "author": "ブルース・ベスキ",
+  "authorOriginal": "Bruce Bethke",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1995,
+  "published": "1995年、ワーナー・ブックスから刊行。作者の最初の長編。",
+  "form": "長編小説",
+  "themes": [
+   "サイバーパンク",
+   "風刺",
+   "仮想現実",
+   "ハッカー"
+  ],
+  "summary": "会社をくびになった男が、ネットの仮想空間で人気者「MAXK00L」として潜入する風刺サイバーパンク。「サイバーパンク」という言葉を生んだ作家の長編で、1996年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "お役所的な会社の仕事を失ったジャック・バロウズは、インフォバーン（インターネット）に潜りこみ、仮想現実の交流の場で、かっこいい人気者「MAXK00L」という別の人格を作り上げる。そこは、社会生活もなく、いつか魔法のようなコンピューターの腕で世の中を見返すことを夢見る若者たちであふれていた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ベスキは1983年の短編「サイバーパンク」で、意図せずにSFの一分野の名前をつけた作家である。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "売れ行きはそこそこで、書評は、風刺と見るか、まじめな喜劇の失敗と見るかで分かれた。それでもいくつかの賞を取り、とくにペーパーバック・オリジナルの長編に贈られるディック賞を受けた。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1996年）"
+  ],
+  "translations": [],
+  "related": [
+   "neuromancer"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Headcrash（版番号 1384431908）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Headcrash&oldid=1384431908",
+    "note": "二次資料（版を固定）。刊行、あらすじ、評価と受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Bruce Bethke（版番号 1371370771）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Bruce_Bethke&oldid=1371370771",
+    "note": "二次資料（版を固定）。「サイバーパンク」の命名と経歴を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1996年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "calcutta-chromosome",
@@ -29298,6 +30674,81 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "troika-chapman",
+  "title": "The Troika",
+  "originalTitle": "The Troika",
+  "author": "ステパン・チャップマン",
+  "authorOriginal": "Stepan Chapman",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1997,
+  "published": "1997年、ミニストリー・オブ・ウィムジー・プレスから刊行。2012年に改訂した電子書籍版。",
+  "form": "長編小説",
+  "themes": [
+   "シュルレアリスム",
+   "砂漠",
+   "変身",
+   "夢"
+  ],
+  "summary": "ジープ、恐竜、メキシコの老女の三者が、三つの太陽の下の砂漠を何世紀も旅し続けるシュルレアリスム風の長編。1998年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "ジープ、恐竜、メキシコの老女という三つの存在が、三つの太陽が照りつける砂漠を旅している。彼らは何世紀も旅を続けているが、なぜ砂漠を渡るのか、向こう側にたどり着けるのかもわからない。三者はそれぞれ何度も体を変えてきた。旅のあいだに、夢のような回想として、姿を変えた20世紀のさまざまな情景が差しはさまれる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "自動運転のジープのアレックスは、もとは人間で、のちにサイボーグになった。老女のエヴァは、かつて魚の巫女だった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シュルレアリスムの文体で書かれ、ファンタジーとSFをまぜた非常に複雑な筋を持つ。チャップマン（1951〜2014）はこの作品で最もよく知られる。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1998年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1998年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Troika（版番号 1384288210）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Troika&oldid=1384288210",
+    "note": "二次資料（版を固定）。刊行、文体、あらすじ、登場人物、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Stepan Chapman（版番号 1375063875）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Stepan_Chapman&oldid=1375063875",
+    "note": "二次資料（版を固定）。作者の生没年と代表作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1998年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "illegal-alien-sawyer",
   "title": "イリーガル・エイリアン",
   "originalTitle": "Illegal Alien",
@@ -29953,6 +31404,99 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "vacuum-diagrams",
+  "title": "真空ダイヤグラム",
+  "originalTitle": "Vacuum Diagrams",
+  "author": "スティーヴン・バクスター",
+  "authorOriginal": "Stephen Baxter",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1997,
+  "published": "1997年刊行。「ジーリー・シーケンス」の短編集。",
+  "form": "短編集",
+  "themes": [
+   "ジーリー",
+   "宇宙の歴史",
+   "遠未来",
+   "短編集"
+  ],
+  "summary": "バクスターの「ジーリー・シーケンス」の長編どうしを結び、ジーリーの宇宙での人類の歴史、ひいては宇宙そのものの歴史を描く短編集。2000年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "一つ一つの短編は独立しているが、すべて最初の物語「イヴ」の枠の中に収められている形をとる。巻末には、1997年までのシリーズのすべての短編と長編を載せ、主な出来事を並べたジーリー・シーケンスの年表がついている。",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "表題作「真空ダイヤグラム」は15番目の短編で、1990年にインターゾーン誌に載った。西暦21124年、主人公はある植民地を地球化しようとするが、銀河規模の建造者ジーリーの計画を乱して失敗する。題名は、宇宙での不確定性原理の破れと回復を指す。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "収められた短編は、書き下ろしの「イヴ」をのぞいて、すべて以前に発表されたものである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2000年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2000年）"
+  ],
+  "translations": [
+   {
+    "title": "真空ダイヤグラム",
+    "translator": "小野田和子ほか",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉〈ジーリー・クロニクル〉",
+    "year": "2003年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "time-ships",
+   "timelike-infinity"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Vacuum Diagrams（版番号 1384226070）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Vacuum_Diagrams&oldid=1384226070",
+    "note": "二次資料（版を固定）。構成、年表、表題作、収録作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2000年の受賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：真空ダイヤグラム（版番号 109591822）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E7%9C%9F%E7%A9%BA%E3%83%80%E3%82%A4%E3%83%A4%E3%82%B0%E3%83%A9%E3%83%A0&oldid=109591822",
+    "note": "二次資料（版を固定）。短編集の構成と表題作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：真空ダイヤグラム（ハヤカワ文庫SF、2003年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004019354",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "ジーリー・シーケンス"
+ },
+ {
   "id": "forever-peace",
   "title": "終わりなき平和",
   "originalTitle": "Forever Peace",
@@ -30033,6 +31577,77 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "253-ryman",
+  "title": "253",
+  "originalTitle": "253: The Print Remix",
+  "author": "ジェフ・ライマン",
+  "authorOriginal": "Geoff Ryman",
+  "language": "英語",
+  "country": "カナダ／イギリス",
+  "area": "海外",
+  "year": 1998,
+  "published": "1997年にウェブサイトとして作られ、1998年に本の形『253: The Print Remix』で刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ハイパーテキスト",
+   "ロンドン地下鉄",
+   "群像",
+   "実験小説"
+  ],
+  "summary": "ロンドン地下鉄の一つの列車に乗り合わせた253人を、一人253語ずつで描く実験的な小説。ウェブ上のハイパーテキスト小説として始まり、本の版が1999年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "1995年1月11日、エンバンクメント駅からエレファント＆キャッスル駅へ向かうベーカールー線の列車。7両に36席ずつで252人、運転士を入れて253人。その一人ひとりが、253語の一節で紹介され、外見や頭の中の考えが描かれる。小説は列車の衝突で終わる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ウェブ版では、近くにいる人やつながりのある人へのリンクをたどって読み進める。本の版では、リンクの一部が昔ながらの索引に置きかえられた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "1995年1月11日は、ライマンが親友がエイズにかかり、まもなく死ぬと知った日だった。批評家カルメン・マリア・マチャドは、この事実が、悲しみへの歩みを遅らせ、終わりの前の瞬間を何度も再生したいという作品の感情の企てを強めていると論じた。ライマンは、ニューヨーク・レビュー・オブ・サイエンス・フィクション誌のキャスリン・クレイマーの記事から電子文学とハイパーテキスト小説に関心を持った。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "チャールズ・デ・リントは、読む価値はあるが、まとまった物語を読みたくて何度も手を止めたと、賛否のまじった評をした。ガーディアン紙は、インターネットの物語の草創期のウェブサイトから生まれた作品だと書いた。本の版が1999年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1999年）"
+  ],
+  "translations": [],
+  "related": [
+   "air-ryman"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：253 (novel)（版番号 1385266702）",
+    "url": "https://en.wikipedia.org/w/index.php?title=253_%28novel%29&oldid=1385266702",
+    "note": "二次資料（版を固定）。成り立ち、構成、背景、書評、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。1999年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "distraction-sterling",
@@ -31884,6 +33499,87 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "telling-le-guin",
+  "title": "言の葉の樹",
+  "originalTitle": "The Telling",
+  "author": "アーシュラ・K・ル＝グウィン",
+  "authorOriginal": "Ursula K. Le Guin",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2000,
+  "published": "2000年刊行。「ハイニッシュ・サイクル」の長編。",
+  "form": "長編小説",
+  "themes": [
+   "ハイニッシュ・サイクル",
+   "語りの伝統",
+   "宗教の弾圧",
+   "文化人類学"
+  ],
+  "summary": "すべての伝統が国に禁じられた惑星アカへ、地球から観察者として派遣された女性サティを描く長編。『所有せざる人々』以来のハイニッシュ・サイクルの本格的な長編で、2001年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "地球から来たサティは、宇宙連合エクーメンの観察者として惑星アカに派遣される。アカでは昔からの習わしや信仰がすべて国によって禁じられている。サティは、抑圧的な国家資本主義の政府と、「語り（テリング）」と呼ばれる物語の伝統を守ろうとする人々との対立を見つめ、それを語る。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ル＝グウィンは、アカの近い歴史を、大躍進政策と文化大革命のころの中国になぞらえて組み立てた。「語り」の実践は道教やヒンドゥーの思想に似ており、その弾圧は当時の中国政府による宗教の弾圧に重なる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "宗教と政治の物語であると同時に、物語を語ることについての物語だと評されている。外から来た観察者の語り手と、強く対照的な文明という、ル＝グウィンらしい構えを持つとも指摘される。2001年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2001年）"
+  ],
+  "translations": [
+   {
+    "title": "言の葉の樹",
+    "translator": "小尾芙佐",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2002年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "the-dispossessed",
+   "left-hand-of-darkness"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Telling（版番号 1386545898）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Telling&oldid=1386545898",
+    "note": "二次資料（版を固定）。シリーズでの位置、あらすじ、中国史との対応、刊行、評価を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2001年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：言の葉の樹（ハヤカワ文庫SF、2002年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003648112",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "ハイニッシュ・サイクル"
+ },
+ {
   "id": "yomigaeri",
   "title": "黄泉がえり",
   "originalTitle": "黄泉がえり",
@@ -32047,6 +33743,82 @@ window.SF_NOVELS = [
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディアの作者の記事、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "ship-of-fools-russo",
+  "title": "Ship of Fools",
+  "originalTitle": "Ship of Fools",
+  "author": "リチャード・ポール・ルッソ",
+  "authorOriginal": "Richard Paul Russo",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2001,
+  "published": "2001年刊行。のちにオービットから『Unto Leviathan』の題で再刊。",
+  "form": "長編小説",
+  "themes": [
+   "世代宇宙船",
+   "階級社会",
+   "宗教",
+   "異星の謎"
+  ],
+  "summary": "出発の目的さえ忘れられたまま何世紀も宇宙を旅する世代宇宙船が、ある惑星からの信号を受け取る長編。2002年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "何千人もの人を乗せた世代宇宙船アルゴノス号は、何世紀も宇宙を旅してきたが、そもそもの目的は失われ、自分たちの起源をはっきり言える者はいない。船内には、下層で船を保守する庶民と、権力を握る上層の階級が生まれ、司教が率いる教会も執行評議会に加わって力をふるっている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "語り手は、生まれつきの体の障害を義体で補ったバルトロメオ・アギレラ。船長ニコスの親友で相談役である。人が住めそうな惑星から、送り主も目的もわからない信号が届き、調査隊がその惑星に降りる。かつて人が住んでいたらしい都市は長く無人で、建物の外には、暴力の跡もない人の骨が残されていた。調査隊の見つけた二つ目のものは、惑星を離れたあとも彼らにつきまとい、後半の船をおおう「悪」の予兆となる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ルッソは『Subterranean Gallery』（1990年発表）に続いて、この作品で2度目のディック賞を受けた。",
+    "src": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2002年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2002年）"
+  ],
+  "translations": [],
+  "related": [
+   "subterranean-gallery"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Ship of Fools (Russo novel)（版番号 1384254573）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Ship_of_Fools_%28Russo_novel%29&oldid=1384254573",
+    "note": "二次資料（版を固定）。刊行、再刊の題、設定、あらすじを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Richard Paul Russo（版番号 1382047458）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Richard_Paul_Russo&oldid=1382047458",
+    "note": "二次資料（版を固定）。2度の受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2002年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "kamekun",
@@ -32733,6 +34505,150 @@ window.SF_NOVELS = [
     "note": "二次資料（版を固定）。「ベストSF2002」海外篇1位が『航路』であることを確認。"
    }
   ]
+ },
+ {
+  "id": "mount-emshwiller",
+  "title": "The Mount",
+  "originalTitle": "The Mount",
+  "author": "キャロル・エムシュウィラー",
+  "authorOriginal": "Carol Emshwiller",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2002,
+  "published": "2002年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "異星人の支配",
+   "人と動物",
+   "奴隷",
+   "父と子",
+   "寓話"
+  ],
+  "summary": "人間が異星の種族フートの「乗り物」として飼われている地球で、乗り物の青年チャーリーが、逃げた父と主人とのあいだで揺れる長編。2003年発表のフィリップ・K・ディック賞を受け、ネビュラ賞の候補にもなった。",
+  "plot": [
+   {
+    "text": "語り手のチャーリーは、すべての人間と同じく、異星の種族フートの乗り物（馬のようなもの）として使われている青年である。のどかな地球で、人とフートは何世紀も主人と奴隷の関係にあった。故郷の星に帰るすべのないフートは、世界を動かす自然の仕組みを保っている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "チャーリーの父ヘロンのように逃げ出した乗り物たちは、厩舎を襲う。初めて父に会ったチャーリーは、跡継ぎのフートである主人も、抵抗する人間たちも裏切れずに迷う。乗り物としての暮らししか知らないからである。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "フートは獲物の動物から進化した草食の種族で、鋭い感覚を発達させて捕食者を手なずけ、乗り物にした。脚の筋肉が弱いため、乗り物か小さな自転車のような道具で移動する。捕食者の首を絞めるために進化した大きく強い手と、気持ちを表す大きな耳を持つ。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "エムシュウィラーは被食動物の心理学の講座を受けたあと、賢い被食者が捕食者に乗ったらどうなるかと考え、その着想から短編を書き、それがこの長編になった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "パブリッシャーズ・ウィークリー誌は、主人と奴隷、ペットと飼い主の複雑な関係を鋭く描いた、詩的で、おかしく、何より人間味のある作品だとたたえた。2003年発表のフィリップ・K・ディック賞を受け、ネビュラ賞の長編部門の候補になった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2003年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Mount (novel)（版番号 1384247559）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Mount_%28novel%29&oldid=1384247559",
+    "note": "二次資料（版を固定）。刊行、着想、あらすじ、フートの設定、書評、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2003年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "years-of-rice-and-salt",
+  "title": "The Years of Rice and Salt",
+  "originalTitle": "The Years of Rice and Salt",
+  "author": "キム・スタンリー・ロビンスン",
+  "authorOriginal": "Kim Stanley Robinson",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2002,
+  "published": "2002年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "歴史改変",
+   "黒死病",
+   "イスラム世界",
+   "中国",
+   "輪廻"
+  ],
+  "summary": "14世紀の黒死病でヨーロッパの人口の99%が死んでいたら、という歴史改変小説。10部に分かれ、ティムールの軍勢から21世紀まで数百年の世界史をたどる。2003年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "黒死病が実際のように人口の3分の1ではなく、ヨーロッパの人々の99%を殺していたら、世界の歴史はどう変わったか。物語は10の部分に分かれ、イスラムの征服者ティムールの軍勢から21世紀までの数百年を描く。ヨーロッパにはイスラム教徒の開拓者が住みつき、アメリカ大陸の先住民は中国とイスラムの侵入者に対抗する同盟を結び、67年に及ぶ世界大戦が戦われる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ロビンスンは1970年代に、「今の歴史と比べられる範囲で最も大きな変化」を生む歴史改変の着想を得た。その後、中国と仏教に関心を深め、この作品のために学んだ。火星三部作で火星の植民地にイスラムの影響を描いたことも、非西洋の影響から新しい文化が生まれるという発想につながった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "歴史、宗教、社会運動を主題とし、政治史や戦争史よりも社会史に導かれた物語になっている。批評家は、細部が豊かで、もっともらしく、思慮深いと評した。2003年のローカス賞SF長編部門を受け、ヒューゴー賞、アーサー・C・クラーク賞、英国SF協会賞の候補になった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2003年）"
+  ],
+  "translations": [],
+  "related": [
+   "red-mars",
+   "green-mars",
+   "blue-mars"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Years of Rice and Salt（版番号 1384225555）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Years_of_Rice_and_Salt&oldid=1384225555",
+    "note": "二次資料（版を固定）。設定、構成、執筆の背景、主題、評価、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2003年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "stories-of-your-life",
@@ -34384,6 +36300,130 @@ window.SF_NOVELS = [
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディアの作者の記事、国立国会図書館の書誌）では見つかっていない。",
   "series": "バス＝ラグ（第3作）"
+ },
+ {
+  "id": "life-gwyneth-jones",
+  "title": "Life",
+  "originalTitle": "Life",
+  "author": "グウィネス・ジョーンズ",
+  "authorOriginal": "Gwyneth Jones",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2004,
+  "published": "2004年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "『Bold as Love』でクラーク賞を受けたイギリスの作家グウィネス・ジョーンズの長編。2005年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ジョーンズの作品の多くは、ジェンダーとフェミニズムを強い主題とするSFと、近未来のハイ・ファンタジーである。世界幻想文学大賞、アーサー・C・クラーク賞、フィリップ・K・ディック賞などを受け、ジェイムズ・ティプトリー・ジュニア賞を共同で受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2005年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2005年）"
+  ],
+  "translations": [],
+  "related": [
+   "bold-as-love"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Gwyneth Jones (novelist)（版番号 1376285770）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Gwyneth_Jones_%28novelist%29&oldid=1376285770",
+    "note": "二次資料（版を固定）。作風と受賞歴を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2005年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "war-surf",
+  "title": "War Surf",
+  "originalTitle": "War Surf",
+  "author": "M・M・バックナー",
+  "authorOriginal": "M. M. Buckner",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2004,
+  "published": "エースから刊行。作者の3作目の長編。",
+  "form": "長編小説",
+  "themes": [
+   "ハードSF",
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "ハードSFを書く作家で環境活動家でもあるM・M・バックナーの3作目の長編。2005年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "バックナーはハードSFを専門とする作家で、環境活動家でもある。金融会社のマーケティング担当副社長を務めたあと、主に執筆に打ちこんだ。長編に『Hyperthought』『Neurolink』とこの作品があり、いずれもエースから出た。最初の長編『Hyperthought』もディック賞の候補になった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2005年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2005年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：M. M. Buckner（版番号 1371365207）",
+    "url": "https://en.wikipedia.org/w/index.php?title=M._M._Buckner&oldid=1371365207",
+    "note": "二次資料（版を固定）。作風、経歴、著作、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2005年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "toaru-majutsu",
@@ -36078,7 +38118,7 @@ window.SF_NOVELS = [
    "宇宙",
    "観光"
   ],
-  "summary": "宇宙から落ちてきた異常の一部が物理法則を変えてしまった街を舞台にしたノワール風のSF。2007年にアーサー・C・クラーク賞とフィリップ・K・ディック賞の両方を受けた。",
+  "summary": "宇宙から落ちてきた異常の一部が物理法則を変えてしまった街を舞台にしたノワール風のSF。2007年のアーサー・C・クラーク賞と、2007年度のフィリップ・K・ディック賞（2008年発表）の両方を受けた。",
   "plot": [
    {
     "text": "舞台は、名もない惑星の都市サウダージ。時空のゆがみ「ケファフチ・トラクト」のかけらが地上に落ち、港や商業地区の姿ばかりか物理法則まで変えてしまった「事象区域」がある。他の惑星から来る観光客を、ガイドのヴィック・セロトニンが危険で予測のつかない区域の中へ案内している。",
@@ -36103,7 +38143,7 @@ window.SF_NOVELS = [
   ],
   "reception": [
    {
-    "text": "2007年にアーサー・C・クラーク賞とフィリップ・K・ディック賞を受けた。",
+    "text": "2007年のアーサー・C・クラーク賞と、2007年度のフィリップ・K・ディック賞を受けた。ディック賞は前の年に出た本に贈られ、発表は2008年だった。",
     "src": [
      1,
      2,
@@ -36113,7 +38153,7 @@ window.SF_NOVELS = [
   ],
   "awards": [
    "アーサー・C・クラーク賞（2007年）",
-   "フィリップ・K・ディック賞（2007年）"
+   "フィリップ・K・ディック賞（2008年発表）"
   ],
   "translations": [],
   "related": [
@@ -36139,6 +38179,69 @@ window.SF_NOVELS = [
     "title": "Wikipedia日本語版：M・ジョン・ハリスン（版番号 111711614）",
     "url": "https://ja.wikipedia.org/w/index.php?title=M%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%8F%E3%83%AA%E3%82%B9%E3%83%B3&oldid=111711614",
     "note": "二次資料（版を固定）。作品一覧で日本語訳の記載がないことを確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "spin-control-moriarty",
+  "title": "Spin Control",
+  "originalTitle": "Spin Control",
+  "author": "クリス・モリアーティ",
+  "authorOriginal": "Chris Moriarty",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2006,
+  "published": "2006年、バンタム・スペクトラから刊行。『Spin State』（2003年）に始まり『Ghost Spin』（2013年）で終わる、遠未来を舞台にしたハードSF三部作の1作。",
+  "form": "長編小説",
+  "themes": [
+   "ハードSF",
+   "クローン",
+   "人工知能",
+   "遠未来"
+  ],
+  "summary": "地球が生態系の崩壊に見舞われた遠い未来を舞台にした、クリス・モリアーティのハードSF三部作の1作。2007年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "モリアーティの三部作は、地球が生態系の崩壊に見舞われた遠い未来が舞台で、人類の多くは太陽系やバーナード星などの近くの星の惑星と宇宙居住区に移り住んでいる。クローン、人工知能などの技術が登場する。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2007年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2007年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Chris Moriarty（版番号 1371374797）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Chris_Moriarty&oldid=1371374797",
+    "note": "二次資料（版を固定）。三部作の設定と刊行を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2007年の受賞を確認。"
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
@@ -38003,6 +40106,71 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "emissaries-from-the-dead",
+  "title": "Emissaries from the Dead",
+  "originalTitle": "Emissaries from the Dead",
+  "author": "アダム＝トロイ・カストロ",
+  "authorOriginal": "Adam-Troy Castro",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2008,
+  "published": "2008年、ハーパーコリンズのイオスから刊行。「アンドレア・コート」シリーズの長編。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "SF、ファンタジー、ホラーを書くアダム＝トロイ・カストロの、「アンドレア・コート」シリーズの長編。2009年発表のフィリップ・K・ディック賞を、デイヴィッド・ウォルトンの『Terminal Mind』と同時に受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "カストロの作品は、ネビュラ賞に8回、ヒューゴー賞に2回、星雲賞に2回、ストーカー賞に3回、世界幻想文学大賞に1回、候補として挙がっている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2009年発表のフィリップ・K・ディック賞を、『Terminal Mind』と同時に受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2009年、同時受賞）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Adam-Troy Castro（版番号 1383909052）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Adam-Troy_Castro&oldid=1383909052",
+    "note": "二次資料（版を固定）。候補歴、受賞、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2009年の同時受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "アンドレア・コート",
+  "aliases": [
+   "Emissaries from The Dead"
+  ]
+ },
+ {
   "id": "song-of-time",
   "title": "Song of Time",
   "originalTitle": "Song of Time",
@@ -38071,6 +40239,67 @@ window.SF_NOVELS = [
     "title": "Wikipedia日本語版：イアン・R・マクラウド（版番号 111853529）",
     "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%BBR%E3%83%BB%E3%83%9E%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89&oldid=111853529",
     "note": "二次資料（版を固定）。日本語訳が短編集『夏の涯ての島』で、この作品の邦訳がないことを確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "terminal-mind",
+  "title": "Terminal Mind",
+  "originalTitle": "Terminal Mind",
+  "author": "デイヴィッド・ウォルトン",
+  "authorOriginal": "David Walton",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2008,
+  "published": "2008年4月、メドウホーク・プレスから刊行。作者の最初の長編。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "長く短編を書いてきたデイヴィッド・ウォルトンが初めて出した長編。2009年発表のフィリップ・K・ディック賞を、『Emissaries from the Dead』と同時に受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ウォルトンはフィラデルフィアに住むSFとファンタジーの作家で、何年も短編を書いたあと、この長編を出した。のちに『Quintessence』や『Superposition』とその続編を書いた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2009年発表のフィリップ・K・ディック賞を、『Emissaries from the Dead』と同時に受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2009年、同時受賞）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：David Walton (science fiction writer)（版番号 1371385140）",
+    "url": "https://en.wikipedia.org/w/index.php?title=David_Walton_%28science_fiction_writer%29&oldid=1371385140",
+    "note": "二次資料（版を固定）。経歴、刊行、のちの作品、同時受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2009年の同時受賞を確認。"
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
@@ -38775,6 +41004,67 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "bitter-angels",
+  "title": "Bitter Angels",
+  "originalTitle": "Bitter Angels",
+  "author": "C・L・アンダースン（サラ・ゼッテル）",
+  "authorOriginal": "C. L. Anderson (Sarah Zettel)",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2009,
+  "published": "2009年刊行。サラ・ゼッテルがC・L・アンダースンの筆名で書いた。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "SF作家サラ・ゼッテルがC・L・アンダースンの名で出した長編。2010年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ゼッテルは主にSFを書くアメリカの作家で、1991年にアナログ誌で短編デビューした。最初の長編『Reclamation』はディック賞の候補になり、ローカス賞の第一長編部門を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2010年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2010年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Sarah Zettel（版番号 1382259259）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Sarah_Zettel&oldid=1382259259",
+    "note": "二次資料（版を固定）。筆名、経歴、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2010年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "windup-girl",
   "title": "ねじまき少女",
   "originalTitle": "The Windup Girl",
@@ -38973,6 +41263,90 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：ソードアート・オンライン 1（電撃文庫、2009年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010441100",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "boneshaker",
+  "title": "ボーンシェイカー ぜんまい仕掛けの都市",
+  "originalTitle": "Boneshaker",
+  "author": "シェリー・プリースト",
+  "authorOriginal": "Cherie Priest",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2009,
+  "published": "2009年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "スチームパンク",
+   "ゾンビ",
+   "歴史改変",
+   "シアトル",
+   "母と息子"
+  ],
+  "summary": "南北戦争のころのもう一つのシアトルで、毒ガスに沈んだ街に入った息子を母が追う、スチームパンクとゾンビを合わせた歴史改変小説。2010年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "南北戦争の初め、クロンダイクの金のうわさで太平洋岸北西部に人が押し寄せていた。ロシアの投資家に頼まれた発明家リヴァイティカス・ブルーは、氷を掘り進む機械「ボーンシェイカー」を作るが、機械はシアトルの中心部を何ブロックも壊し、地下から「腐敗ガス」を噴き出させてしまう。ガスを吸った者は死に、一部は「ロッター」と呼ばれるゾンビになった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "16年後、ブルーの妻ブライアと息子ジークは、壁で囲まれた街の外の貧しい地区に住んでいる。父の汚名をすすごうとジークが壁の中に入ると、ブライアは飛行船の船長の助けで壁を越え、ロッターと、ブルーを名乗る謎の男ミナリクトの支配する街で息子を探す。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シアトルに住む作者は、19世紀の墓地を歩いて登場人物の名前を集めるなど、スチームパンクの世界の内側の論理を作りこんだと、地元の新聞は伝えている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2009年のネビュラ賞と2010年のヒューゴー賞の長編部門の候補になり、2010年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2010年）"
+  ],
+  "translations": [
+   {
+    "title": "ボーンシェイカー ぜんまい仕掛けの都市",
+    "translator": "市田泉",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2012年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Boneshaker (novel)（版番号 1384349911）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Boneshaker_%28novel%29&oldid=1384349911",
+    "note": "二次資料（版を固定）。あらすじ、登場人物、書評、受賞と候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2010年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ボーンシェイカー ぜんまい仕掛けの都市（ハヤカワ文庫SF、2012年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I023591511",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -39463,6 +41837,96 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "spring-heeled-jack",
+  "title": "バネ足ジャックと時空の罠",
+  "originalTitle": "The Strange Affair of Spring-Heeled Jack",
+  "author": "マーク・ホダー",
+  "authorOriginal": "Mark Hodder",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2010,
+  "published": "2010年刊行。「バートン＆スウィンバーン」シリーズの第1作。",
+  "form": "長編小説",
+  "themes": [
+   "スチームパンク",
+   "歴史改変",
+   "時間旅行",
+   "ヴィクトリア朝",
+   "実在の人物"
+  ],
+  "summary": "探検家リチャード・フランシス・バートンと詩人スウィンバーンという実在の二人が、時間旅行者のせいで変わってしまったヴィクトリア朝のロンドンで、怪人「バネ足ジャック」の事件を追うスチームパンク。シリーズの第1作で、2011年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "遠い未来から来た時間旅行者が、先祖による国王殺しの企てを止めようと1840年に戻る。だが失敗し、1837年に戻って「狂った侯爵」を仲間に引き入れたことで、歴史が変わってしまう。その世界では技術が急に進み、「テクノロジスト」と「優生学者」という二つの科学者の派閥が生まれていた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "アフリカから戻った探検家サー・リチャード・フランシス・バートンは、ナイル川の源を見つけた手柄を副官のスピークに取られ、評判を落としていた。彼は首相から王の代理人に任じられ、バネ足ジャックの事件と、ロンドンのイーストエンドを騒がすふしぎな出来事を調べることになる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シリーズは歴史改変の形をとり、食人クラブやイーストエンドといった実在の場所で、ナイチンゲール、ダーウィン、探検家スピークらが登場する。バネ足ジャック事件、1840年のヴィクトリア女王暗殺未遂、ナイル源流の探索、ダーウィンの進化論の誕生という実際の出来事も織りこまれている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2011年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2011年）"
+  ],
+  "translations": [
+   {
+    "title": "バネ足ジャックと時空の罠（上・下）",
+    "translator": "金子司",
+    "publisher": "東京創元社〈創元海外SF叢書〉",
+    "year": "2015年",
+    "src": [
+     3,
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Strange Affair of Spring-Heeled Jack（版番号 1358994415）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Strange_Affair_of_Spring-Heeled_Jack&oldid=1358994415",
+    "note": "二次資料（版を固定）。シリーズ、歴史改変の枠組み、あらすじ、登場人物を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2011年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バネ足ジャックと時空の罠 上（創元海外SF叢書、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026037081",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バネ足ジャックと時空の罠 下（創元海外SF叢書、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026037083",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "バートン＆スウィンバーン（大英帝国蒸気奇譚）"
  },
  {
   "id": "blackout-all-clear",
@@ -40173,6 +42637,70 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "samuil-petrovitch-trilogy",
+  "title": "The Samuil Petrovitch Trilogy",
+  "originalTitle": "The Samuil Petrovitch Trilogy",
+  "author": "サイモン・モーデン",
+  "authorOriginal": "Simon Morden",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2011,
+  "published": "2011年、オービットから3冊『Equations of Life』『Theories of Flight』『Degrees of Freedom』を刊行。4作目『The Curve of the Earth』（2013年）が続く。",
+  "form": "長編小説（三部作）",
+  "themes": [
+   "文明崩壊後",
+   "ロンドン",
+   "三部作"
+  ],
+  "summary": "破局後のロンドン「メトロゾーン」を舞台に、サミュイル・ペトロヴィッチを主人公とする三部作。3冊まとめて2012年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事がなく、この棚では筋を詳しく確かめられる資料を見つけられなかった。ここでは作者の記事と賞の記録からわかることだけを書く。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "モーデンは地質学と地球物理学を学んだイギリスの作家で、破局後のロンドンを舞台にした「メトロゾーン」シリーズで最もよく知られる。チャールズ・ストロス、レイ・ブラッドベリ、ジュリアン・メイ、マイケル・マーシャル・スミスの影響を挙げている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "3冊がまとめて2012年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2012年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Simon Morden（版番号 1371563709）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Simon_Morden&oldid=1371563709",
+    "note": "二次資料（版を固定）。経歴、メトロゾーン・シリーズの書名と刊行、影響を受けた作家を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2012年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "メトロゾーン"
  },
  {
   "id": "testament-of-jessie-lamb",
@@ -41734,6 +44262,73 @@ window.SF_NOVELS = [
   "series": "エデン三部作（第1作）"
  },
  {
+  "id": "lost-everything",
+  "title": "Lost Everything",
+  "originalTitle": "Lost Everything",
+  "author": "ブライアン・フランシス・スラッタリー",
+  "authorOriginal": "Brian Francis Slattery",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2012,
+  "published": "2012年、トーから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "終末",
+   "内戦",
+   "川の旅",
+   "家族"
+  ],
+  "summary": "嵐で大都市が壊滅し、内戦に苦しむアメリカで、男が妻と息子を探して生き残りの人々と川をさかのぼる終末小説。2013年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "激しい嵐で大都市が壊滅したあと、アメリカは内戦に苦しんでいる。サニー・ジムは、ほかの生き残りの人々とともに、妻と息子を探して川をさかのぼる旅をする。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "スラッタリーはアメリカの作家で、ニュー・ヘイヴン・レビューの編集者。『Spaceman Blues』『Liberation』などの長編がある。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "カーカス・レビューは舞台と家族の関係の描き方をほめたが、まとまりのない書き方に不満を述べた。パブリッシャーズ・ウィークリー誌はコーマック・マッカーシーの『ザ・ロード』と主題を比べつつ、展開の速さに問題があると書いた。一方、ウーマンズ・デイ誌の書評は、激しい残酷さの中にも深い優しさの瞬間があると評した。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2013年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Lost Everything（版番号 1384397384）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Lost_Everything&oldid=1384397384",
+    "note": "二次資料（版を固定）。刊行、設定、あらすじ、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Brian Francis Slattery（版番号 1372572274）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Brian_Francis_Slattery&oldid=1372572274",
+    "note": "二次資料（版を固定）。経歴と著作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2013年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "redshirts",
   "title": "レッドスーツ",
   "originalTitle": "Redshirts",
@@ -42025,6 +44620,81 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "abaddons-gate",
+  "title": "Abaddon's Gate",
+  "originalTitle": "Abaddon's Gate",
+  "author": "ジェイムズ・S・A・コーリイ",
+  "authorOriginal": "James S. A. Corey",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2013,
+  "published": "2013年6月4日刊行。「エクスパンス」シリーズの第3作で、『Leviathan Wakes（巨獣めざめる）』『Caliban's War』に続き、『Cibola Burn』が続く。作者名はダニエル・エイブラハムとタイ・フランクの共同の筆名。",
+  "form": "長編小説",
+  "themes": [
+   "エクスパンス",
+   "スペースオペラ",
+   "異星の技術",
+   "ワームホール"
+  ],
+  "summary": "太陽系の外れに現れた異星の「リング」をめぐって、地球・火星・小惑星帯の勢力が衝突する長編。「エクスパンス」シリーズの第3作で、2014年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "金星で異星の「プロトモレキュール」が作った構造物が飛び立って半年。それは天王星の軌道の外で止まり、輪の形の「リング」に変わる。度胸試しに飛びこんだ若者の船が反対側から出てこなかったことで、リングがワームホールだとわかり、国連、火星、小惑星帯の外惑星同盟は艦隊を送りこむ。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ホールデンたち〈ロシナンテ〉の乗員は、記録映画の取材を受ける形でリングに向かう。ところが、プロトモレキュールの研究を進めた父を破滅させたホールデンに復讐しようとする女性クラリッサ・マオが、〈ロシナンテ〉を乗っ取って攻撃を仕組み、その罪をホールデンに着せる。攻撃されたホールデンは逃げ場を失い、リングの中へ飛びこむ。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "2018年にテレビドラマ「エクスパンス」の第3シーズン第7〜13話として映像化され、最終話の題にもなった。ドラマがSyfyからAmazon Prime Videoへ移る前に映像化された最後の巻だった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2014年のローカス賞SF長編部門を受けた。パブリッシャーズ・ウィークリー誌は星つきの書評で、シリーズのファンにとってこれまでで最高の巻だと書いた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2014年）"
+  ],
+  "translations": [],
+  "related": [
+   "leviathan-wakes"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Abaddon's Gate（版番号 1384382058）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Abaddon%27s_Gate&oldid=1384382058",
+    "note": "二次資料（版を固定）。刊行、シリーズでの位置、あらすじ、ドラマ化、受賞と書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2014年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "エクスパンス（第3作）",
+  "adaptations": [
+   "テレビドラマ「エクスパンス」第3シーズン（2018年）"
+  ]
+ },
+ {
   "id": "mizuha-mugen",
   "title": "みずは無間",
   "originalTitle": "みずは無間",
@@ -42124,6 +44794,90 @@ window.SF_NOVELS = [
     "note": "書誌（日本での刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "countdown-city",
+  "title": "カウントダウン・シティ",
+  "originalTitle": "Countdown City",
+  "author": "ベン・H・ウィンタース",
+  "authorOriginal": "Ben H. Winters",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2013,
+  "published": "2013年刊行。『The Last Policeman』（2012年）の続編。",
+  "form": "長編小説",
+  "themes": [
+   "小惑星衝突",
+   "終末",
+   "ミステリー",
+   "失踪",
+   "刑事"
+  ],
+  "summary": "小惑星の衝突まであと77日。警察を辞めさせられた元刑事が、子どものころの子守りの夫の失踪を追うSFミステリー。前作『The Last Policeman』の続編で、2014年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "人類を滅ぼす小惑星2011GV1がインドネシアの島々に落ちるまで、あと77日。電気も通信も止まり、ガソリンは乏しく、水も安全かわからない。人々は仕事を捨てて「死ぬまでにしたいこと」に走り、店は空になっている。国有化された警察を追われた元刑事ヘンリー・パレスは、それでも子どものころの子守りマーサとの約束を果たそうと、彼女の夫ブレットの行方を追う。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ヘンリーは妹ニコとともに、合衆国から「独立」したニューハンプシャー大学の学生共和国を訪ね、やがて港の近くの小さな共同体でブレットを見つける。海岸では、衝突地点の近くから逃げてくる難民を沿岸警備隊が阻もうとしていた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "前作と同じく、世界の終わりが人の心、文化、そして生きる意味にもたらすものを見つめる作品である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2014年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2014年）"
+  ],
+  "translations": [
+   {
+    "title": "カウントダウン・シティ",
+    "translator": "上野元美",
+    "publisher": "早川書房〈ハヤカワ・ポケット・ミステリ〉",
+    "year": "2014年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Countdown City（版番号 1384402895）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Countdown_City&oldid=1384402895",
+    "note": "二次資料（版を固定）。刊行、前作との関係、設定、あらすじ、主題を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2014年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：カウントダウン・シティ（ハヤカワ・ポケット・ミステリ、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025871825",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "series": "The Last Policeman（第2作）"
  },
  {
   "id": "kororogi-dake",
@@ -42561,6 +45315,77 @@ window.SF_NOVELS = [
     "note": "書誌（日本での刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "unnamed-midwife",
+  "title": "The Book of the Unnamed Midwife",
+  "originalTitle": "The Book of the Unnamed Midwife",
+  "author": "メグ・エリソン",
+  "authorOriginal": "Meg Elison",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2014,
+  "published": "2014年、シバリティック・プレスから刊行。「Road to Nowhere」三部作の第1作。",
+  "form": "長編小説",
+  "themes": [
+   "文明崩壊後",
+   "疫病",
+   "フェミニズム",
+   "出産",
+   "日記"
+  ],
+  "summary": "女性と子どもをとくに多く死なせる疫病のあと、生き残った助産師の日記として語られるフェミニズムの終末小説。三部作の第1作で、2015年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "プロローグは、すっかり変わった未来の世界。マザー・イナと呼ばれる教師が、少年たちに「名もなき助産師の書」を書き写させている。それは、私たちの世界がどうして彼らの世界になったかを語る日記だった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "日記は1月15日に始まる。サンフランシスコの大学病院で働く分娩の看護師である助産師は、各地で一斉に現れた熱病のうわさを聞く。病は、男性の約95％、女性の99％、そして彼女の知る限り子どもの100％を殺した。自分も病にかかりながら生き残った彼女は、死者だらけの病院でひとり目を覚まし、家に向かう。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "作者メグ・エリソンの「Road to Nowhere」三部作の第1作である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2015年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2015年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Book of the Unnamed Midwife（版番号 1384481948）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Book_of_the_Unnamed_Midwife&oldid=1384481948",
+    "note": "二次資料（版を固定）。刊行、三部作、プロローグとあらすじを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2015年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "Road to Nowhere（第1作）"
  },
  {
   "id": "orbital-cloud",
@@ -43109,6 +45934,75 @@ window.SF_NOVELS = [
     "note": "書誌（日本での刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "apex-naam",
+  "title": "Apex",
+  "originalTitle": "Apex",
+  "author": "ラメズ・ナム",
+  "authorOriginal": "Ramez Naam",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2015,
+  "published": "2015年刊行。「ネクサス」三部作の第3作で、『ネクサス』（2012年）、『Crux』（2013年）に続く完結編。",
+  "form": "長編小説",
+  "themes": [
+   "ポストヒューマン",
+   "脳とネットワーク",
+   "人工知能",
+   "暴動"
+  ],
+  "summary": "脳をつなぐナノ薬「ネクサス」で強化された人々と国家がぶつかる、三部作の完結編。2016年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "アメリカと中国をはじめ、世界は混乱にゆれている。ネクサスで強化された抗議者と警官のあいだで暴動が広がる。かつて死んだ神経科学者スー・ヨン・シューは、自分を娘の体にダウンロードしてその体を奪い、あらゆる電子の仕組みを乗っ取って、世界を自分の思う形に作り変えようとする。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "第1作『ネクサス』は2014年のプロメテウス賞を同時受賞し、アーサー・C・クラーク賞の最終候補になった。2013年にはパラマウントが映画化の権利を買った。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2016年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2016年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Nexus Trilogy（版番号 1385973271）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Nexus_Trilogy&oldid=1385973271",
+    "note": "二次資料（版を固定）。三部作の刊行、第3作のあらすじ、第1作の受賞と候補、映画化の権利、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2016年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ネクサス 上（ハヤカワ文庫SF、2017年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028469541",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "translationNote": "第3作のこの本の日本語訳は、この棚の調べた範囲では見つかっていない。第1作は『ネクサス』（中原尚哉訳、ハヤカワ文庫SF、2017年）として訳されている。",
+  "series": "ネクサス三部作（第3作）"
  },
  {
   "id": "epilogue-enjoe",
@@ -44008,6 +46902,76 @@ window.SF_NOVELS = [
     "title": "Wikipedia英語版：Arthur C. Clarke Award（版番号 1386881287）",
     "url": "https://en.wikipedia.org/w/index.php?title=Arthur_C._Clarke_Award&oldid=1386881287",
     "note": "二次資料（版を固定）。2019年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "mercy-journals",
+  "title": "The Mercy Journals",
+  "originalTitle": "The Mercy Journals",
+  "author": "クローディア・キャスパー",
+  "authorOriginal": "Claudia Casper",
+  "language": "英語",
+  "country": "カナダ",
+  "area": "海外",
+  "year": 2016,
+  "published": "2016年5月、アーセナル・パルプ・プレスから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "文明崩壊後",
+   "戦争の記憶",
+   "兄弟",
+   "カインとアベル",
+   "日記"
+  ],
+  "summary": "戦争と気候変動と疫病で人口の減った2047年、第三次世界大戦の退役兵が日記に記す、近未来の終末小説。2017年発表のフィリップ・K・ディック賞を受け、カナダの女性として初めてこの賞を受けた。",
+  "plot": [
+   {
+    "text": "2047年、戦争、気候変動、水不足、疫病で世界の人口は減り、国々の政府は崩れた。人類は資源をきびしく配給する世界政府ワンワールドのもとで暮らし、子どもは一人まで、ペットさえ禁じられている。物語は、第三次世界大戦の退役兵アレン・「マーシー」・クインシーの日記の形で語られる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "マーシーはダンサーのルビーに恋をし、戦争中にメキシコとアメリカの国境で見た移民の虐殺の記憶を打ち明ける。だが疎遠だった兄レオが戻り、マーシーが捨てた息子たちが生きていると告げたことで、二人の関係は壊れる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "キャスパーは、虐殺を含む人間の暗い面を探るためにこの小説を書いた。ルワンダの虐殺や、ジェーン・グドールが記録したゴンベのチンパンジーの戦争に着想を得ている。ルワンダの国連平和維持軍を率いたロメオ・ダレールについての新聞記事にも触発された。作者は、この作品が「最初の殺人ではなく最後の殺人」として、カインとアベルの物語を部分的に語り直したものだと述べている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "おおむね好意的に評された。バンクーバー・サン紙は、警告の物語としても、人生の意味を求める一人の男の苦闘の探究としても読めると評した。2017年発表のフィリップ・K・ディック賞を受け、キャスパーはこの賞を受けた初めてのカナダの女性になった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2017年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Mercy Journals（版番号 1384487917）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Mercy_Journals&oldid=1384487917",
+    "note": "二次資料（版を固定）。刊行、設定、あらすじ、執筆の背景、書評、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2017年の受賞を確認。"
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
@@ -45412,6 +48376,76 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "bannerless",
+  "title": "Bannerless",
+  "originalTitle": "Bannerless",
+  "author": "キャリー・ヴォーン",
+  "authorOriginal": "Carrie Vaughn",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2017,
+  "published": "2017年刊行。ライトスピード誌に載った短編がもと。",
+  "form": "長編小説",
+  "themes": [
+   "文明崩壊後",
+   "気候変動",
+   "人口管理",
+   "ミステリー",
+   "カリフォルニア"
+  ],
+  "summary": "気候変動による災害で合衆国が崩れたあと、カリフォルニアの農村の連なり「コースト・ロード」で、規則を守らせる調査員が謎の死を調べる長編。2018年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "気候変動が引き起こした一連の大災害で、合衆国は「崩壊」した。カリフォルニアでは農村の集落が「コースト・ロード」という新しい社会をつくり、崩壊前の記録と基本的な医療・農業の知識は守ったが、現代の技術の多くは失われた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "進歩的で平等なコースト・ロードは、社会に無理をかけないための決まりを持つ。避妊は義務で、子どもを持つには許しがいり、環境を傷つけることも禁じられている。決まりを破った者は調査員に探し出され、罰せられる。調査員のエニドとトマスは、謎の死が起きた小さな町パサダンに送られる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ライトスピード誌に載った短編をもとにしている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2018年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2018年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Bannerless（版番号 1384487873）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Bannerless&oldid=1384487873",
+    "note": "二次資料（版を固定）。刊行、設定、あらすじ、もとの短編、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2018年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "dreams-before-the-start-of-time",
   "title": "Dreams Before the Start of Time",
   "originalTitle": "Dreams Before the Start of Time",
@@ -45477,6 +48511,79 @@ window.SF_NOVELS = [
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "collapsing-empire",
+  "title": "The Collapsing Empire",
+  "originalTitle": "The Collapsing Empire",
+  "author": "ジョン・スコルジー",
+  "authorOriginal": "John Scalzi",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2017,
+  "published": "2017年3月21日、トーから刊行。「インターディペンデンシー」三部作の第1作で、『The Consuming Fire』（2018年）、『The Last Emperox』（2020年）が続く。",
+  "form": "長編小説",
+  "themes": [
+   "スペースオペラ",
+   "帝国の崩壊",
+   "交易",
+   "超光速の航路"
+  ],
+  "summary": "超光速の航路「フロー」で結ばれた千年帝国が、そのフローの崩壊を前にする長編スペースオペラ。三部作の第1作で、2018年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "「インターディペンデンシー」は48の星系を「フロー」という一方通行の航路で結んだ、千年続く人類の帝国である。どの星系も自給できず、星系間の交易は一族が経営する巨大企業が独占し、その一つウー家が皇帝の家になっている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "辺境の星系エンドの物理学者クレアモント伯は、長年の研究の末にフローがまもなく崩壊すると計算し、息子マースを都に送って皇帝に知らせようとする。だが皇帝は亡くなり、心構えのない娘カーデニアがグレイランド2世として即位する。権力をねらうノハマペタン家の陰謀が進む中、マースとカーデニアは、すべての星系に崩壊を知らせて人々をエンドへ逃がさなければならないと考える。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "もとは2冊のシリーズとして構想されたが、三部作になった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "アルス・テクニカ誌は、文明の崩壊についての思考実験だとして楽しんだ。2017年にワーキング・タイトル・テレビジョンがテレビ化の権利を買った。2018年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2018年）"
+  ],
+  "translations": [],
+  "related": [
+   "old-mans-war",
+   "redshirts"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Collapsing Empire（版番号 1384564837）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Collapsing_Empire&oldid=1384564837",
+    "note": "二次資料（版を固定）。刊行、三部作、あらすじ、書評、テレビ化の権利を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2018年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。",
+  "series": "インターディペンデンシー三部作（第1作）"
  },
  {
   "id": "ato-wa-no-to-nare",
@@ -46126,6 +49233,70 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "theory-of-bastards",
+  "title": "Theory of Bastards",
+  "originalTitle": "Theory of Bastards",
+  "author": "オードリー・シュルマン",
+  "authorOriginal": "Audrey Schulman",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2018,
+  "published": "2018年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "進化心理学",
+   "ボノボ",
+   "気候変動",
+   "技術への依存",
+   "慢性の痛み"
+  ],
+  "summary": "ボノボを研究する生物学者が、砂嵐による停電のあと、パートナーと研究対象を守るために力を合わせる近未来の長編。2019年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "近未来、人類はますます技術に頼り、気候変動が現代の暮らしのつながりをおびやかしている。生物学者フランシーン・バークは、女性がパートナーを裏切るのは、婚外の子に進化上の利点があるからだという理論で名を上げ、中西部の研究施設でボノボを調べてそれを確かめようとする。砂嵐で停電が起きると、バークとパートナーは、自分たちと研究対象のボノボを守るために力を合わせなければならなくなる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "慢性の痛み、親密さ、技術に頼りすぎる危うさといった主題を扱う。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "語り口、文章、展開の速さでおおむね好意的に評された。ローカス誌は慢性の痛みや親密さの扱いをほめ、カーカス・レビューは、技術と生存、性と愛についての非常に珍しい、心理的に鋭い小説だと評した。一方で、主人公が好きになれない、後半が前半の調子から外れるという批判や、主人公の理論を文化の違いを無視した似非科学だとする評もあった。2019年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2019年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Theory of Bastards（版番号 1384487926）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Theory_of_Bastards&oldid=1384487926",
+    "note": "二次資料（版を固定）。刊行、あらすじ、主題、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2019年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "mecha-samurai-empire",
   "title": "メカ・サムライ・エンパイア",
   "originalTitle": "Mecha Samurai Empire",
@@ -46770,6 +49941,81 @@ window.SF_NOVELS = [
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
+  "id": "sooner-or-later-pinsker",
+  "title": "いずれすべては海の中に",
+  "originalTitle": "Sooner or Later Everything Falls into the Sea",
+  "author": "サラ・ピンスカー",
+  "authorOriginal": "Sarah Pinsker",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2019,
+  "published": "2019年刊行。13編を収める。",
+  "form": "短編集",
+  "themes": [
+   "短編集",
+   "思弁小説"
+  ],
+  "summary": "SFとファンタジーの要素を持つ13編を集めた、サラ・ピンスカーの短編集。2020年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "収録作は13編で、それぞれにSFやファンタジーなど思弁小説の要素がある。表題作「いずれすべては海の中に」は2016年にライトスピード誌に載った。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "収録作には、2015年にライトスピード誌に載った「And We Were Left Darkling」なども含まれる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "パブリッシャーズ・ウィークリー誌、フォアワード・レビューズ誌、ブックリスト誌で星つきの書評を受け、F&SF誌などの2019年のベストブックに選ばれた。2020年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2020年）"
+  ],
+  "translations": [
+   {
+    "title": "いずれすべては海の中に",
+    "translator": "市田泉",
+    "publisher": "竹書房〈竹書房文庫〉",
+    "year": "2022年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Sooner or Later Everything Falls into the Sea（版番号 1384487885）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Sooner_or_Later_Everything_Falls_into_the_Sea&oldid=1384487885",
+    "note": "二次資料（版を固定）。刊行、収録作、書評とベストブックを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2020年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：いずれすべては海の中に（竹書房文庫、2022年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I032154821",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "smooth-world",
   "title": "なめらかな世界と、その敵",
   "originalTitle": "なめらかな世界と、その敵",
@@ -47131,6 +50377,156 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "city-in-the-middle-of-the-night",
+  "title": "永遠の真夜中の都市",
+  "originalTitle": "The City in the Middle of the Night",
+  "author": "チャーリー・ジェーン・アンダーズ",
+  "authorOriginal": "Charlie Jane Anders",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2019,
+  "published": "2019年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "潮汐ロックされた惑星",
+   "異星生命",
+   "都市",
+   "気候",
+   "友情"
+  ],
+  "summary": "片面がいつも昼、片面がいつも夜の惑星で、薄明の帯に住む人々と、知性を持つ先住の種族を描く長編。2020年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "遠い未来、潮汐ロックされた惑星「ジャニュアリー」。人は、焼けつく昼の側と凍った夜の側のあいだの薄明の帯に住み、ほとんどが二つの都市に分かれている。市民の行動がきびしく管理される独裁の都市シオスファントと、ギャングが争う無法の都市アルジェロである。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "シオスファントの大学生ソフィーは、同室の学生運動家ビアンカがした盗みの罪をかぶり、夜の荒野に追放される。そこで彼女を救ったのは、人が危険な獣だと思っていた「クロコダイル」で、実は人より前から住むテレパシーで語り合う知的な種族だった。もう一人の主人公、旅する集団を離れたマウスの物語と合わさり、二人は惑星を横断する危険な旅に出る。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "アンダーズはSFとテクノロジーのサイト「io9」の創設者・編集者の一人で、のちに執筆に専念した。潮汐ロックされた惑星への関心からこの物語を書き、そうした惑星で人の暮らしがどう適応しうるかを調べたが、正確さとドラマの要求のあいだには避けられない取り引きがあったと書いている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "異星の舞台を通して、人と人との関係や今の社会・政治の問題を描いた作品とされる。2020年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2020年）"
+  ],
+  "translations": [
+   {
+    "title": "永遠の真夜中の都市",
+    "translator": "市田泉",
+    "publisher": "東京創元社〈創元海外SF叢書〉",
+    "year": "2022年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "all-the-birds"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The City in the Middle of the Night（版番号 1384475281）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_City_in_the_Middle_of_the_Night&oldid=1384475281",
+    "note": "二次資料（版を固定）。舞台、あらすじ、作者の経歴と執筆の動機、主題、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2020年の受賞を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：永遠の真夜中の都市（創元海外SF叢書、2022年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I031999508",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "road-out-of-winter",
+  "title": "Road Out of Winter",
+  "originalTitle": "Road Out of Winter",
+  "author": "アリソン・スタイン",
+  "authorOriginal": "Alison Stine",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2020,
+  "published": "2020年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "気候変動",
+   "文明崩壊後",
+   "旅",
+   "アパラチア",
+   "家父長制"
+  ],
+  "summary": "終わらない冬で社会が崩れたアメリカを、アパラチアのオハイオからカリフォルニアへ向かう女性の旅を描く長編。2021年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "異常に長い冬が続き、社会は少しずつ崩れていく。若い女性ウィルは大麻を売って暮らしていたが、気候の変化でそれも難しくなる。彼女はアパラチア地方のオハイオの家を出て、カリフォルニアを目指す。荒れた環境と社会の崩壊のせいで、旅は危険に満ちている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "家父長的な社会のバイセクシュアルの女性、冬景色の中の薬草使いとして、ウィルは作品を支配する力と対立する。恋人、家父長的なカルト「教会」、暴力的なギャングなど、さまざまな抑圧的な男らしさと戦う。自然そのものが敵としてふるまうことも主題の一つである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "張りつめた雰囲気と文章でおおむね好評だった。ロサンゼルス・レビュー・オブ・ブックスは、今のアパラチアの文化に根ざしたディストピアのオハイオの描き方をほめた。2021年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2021年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Road Out of Winter（版番号 1384487827）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Road_Out_of_Winter&oldid=1384487827",
+    "note": "二次資料（版を固定）。刊行、あらすじ、主題、書評、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2021年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "animals-in-that-country",
   "title": "The Animals in That Country",
   "originalTitle": "The Animals in That Country",
@@ -47455,6 +50851,70 @@ window.SF_NOVELS = [
   "aliases": [
    "歓喜の歌"
   ]
+ },
+ {
+  "id": "dead-space-wallace",
+  "title": "Dead Space",
+  "originalTitle": "Dead Space",
+  "author": "カリ・ウォレス",
+  "authorOriginal": "Kali Wallace",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2021,
+  "published": "2021年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ミステリー",
+   "小惑星帯",
+   "採掘企業",
+   "喪失",
+   "差別"
+  ],
+  "summary": "小惑星帯の採掘企業で働く科学者が、元同僚の殺人を調べるSFミステリー。2022年発表のフィリップ・K・ディック賞を受けた。",
+  "plot": [
+   {
+    "text": "科学者ヘスター・マーリーは、テロ攻撃で手足を2本失い、医療費の借金を返すために、小惑星帯の採掘企業パルテノペで働き始める。かつての同僚が死ぬと、ヘスターはその殺人を調べ始める。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "殺人の謎を中心に、人種差別、外国人嫌い、企業の腐敗、労働者の権利を主題とする。パブリッシャーズ・ウィークリー誌は、小惑星採掘の植民地を舞台にした密室ミステリーだと紹介した。ブックページ誌の書評は、手足を失ったヘスターを通して悲しみを探る物語だと述べた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "おおむね好意的に評され、パブリッシャーズ・ウィークリー誌は速い展開とサスペンスをほめた。2022年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2022年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Dead Space (novel)（版番号 1281432183）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Dead_Space_%28novel%29&oldid=1281432183",
+    "note": "二次資料（版を固定）。刊行、あらすじ、主題、書評、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2022年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "deep-wheel-orcadia",
@@ -48276,6 +51736,60 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "extractionist",
+  "title": "The Extractionist",
+  "originalTitle": "The Extractionist",
+  "author": "キンバリー・アンガー",
+  "authorOriginal": "Kimberly Unger",
+  "language": "英語",
+  "country": "アメリカで刊行",
+  "area": "海外",
+  "year": 2022,
+  "published": "2022年、アメリカでペーパーバックとして刊行（賞の規定による）。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "2023年発表のフィリップ・K・ディック賞を受けた作品。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事も作者の記事もなく、この棚では受賞の記録しか確かめられていない。ディック賞は、前の年にアメリカでペーパーバック・オリジナルとして出たSFに贈られる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ディック賞の記事の表は、授賞の年を、作品が出た年の翌年として示している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2023年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2023年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2023年の受賞と、賞の規定（前の年にアメリカでペーパーバックで出た作品が対象）を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "venomous-lumpsucker",
@@ -49190,6 +52704,60 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "these-burning-stars",
+  "title": "These Burning Stars",
+  "originalTitle": "These Burning Stars",
+  "author": "ベサニー・ジェイコブズ",
+  "authorOriginal": "Bethany Jacobs",
+  "language": "英語",
+  "country": "アメリカで刊行",
+  "area": "海外",
+  "year": 2023,
+  "published": "2023年、アメリカでペーパーバックとして刊行（賞の規定による）。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "2024年発表のフィリップ・K・ディック賞を受けた作品。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事も作者の記事もなく、この棚では受賞の記録しか確かめられていない。ディック賞は、前の年にアメリカでペーパーバック・オリジナルとして出たSFに贈られる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ディック賞の記事の表は、授賞の年を、作品が出た年の翌年として示している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2024年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2024年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2024年の受賞と、賞の規定（前の年にアメリカでペーパーバックで出た作品が対象）を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
   "id": "graf-zeppelin",
   "title": "グラーフ・ツェッペリン あの夏の飛行船",
   "originalTitle": "グラーフ・ツェッペリン あの夏の飛行船",
@@ -49616,6 +53184,123 @@ window.SF_NOVELS = [
     "title": "Wikipedia英語版：Arthur C. Clarke Award（版番号 1386881287）",
     "url": "https://en.wikipedia.org/w/index.php?title=Arthur_C._Clarke_Award&oldid=1386881287",
     "note": "二次資料（版を固定）。2025年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "man-who-saw-seconds",
+  "title": "The Man Who Saw Seconds",
+  "originalTitle": "The Man Who Saw Seconds",
+  "author": "アレクサンダー・ボルディザール",
+  "authorOriginal": "Alexander Boldizar",
+  "language": "英語",
+  "country": "カナダ（スロバキア生まれ）",
+  "area": "海外",
+  "year": 2024,
+  "published": "2024年5月、CLASHブックスからペーパーバックと電子書籍で刊行。",
+  "form": "長編小説",
+  "themes": [
+   "未来予知",
+   "国家権力",
+   "父と子",
+   "スリラー"
+  ],
+  "summary": "5秒先の未来が見える男が、その力を知った政府機関に追われる近未来スリラー。2025年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "ニューヨークに住むプレブル・ジェファーソンは、5秒先の未来を見ることができる。彼はその力を隠し、賭けごとで妻と幼い息子を養っていたが、地下鉄で警官ともめて発砲事件が起きる。政府機関は彼の力に気づいて追跡を始め、その関心は取り締まりから軍事利用へと移っていく。ジェファーソンは、家族を守るためにどこまでやるかを決めなければならない。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "作者はスロバキアのコシツェ生まれの弁護士・美術批評家で、2016年に風刺小説『The Ugly』を出していた。ローカス誌のインタビューで、組織が本来の目的に反して働くようになることがこの作品の中心の主張で、心の芯はジェファーソンと幼い息子の関係だと語っている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "書評ではジャンルを混ぜた作品として扱われた。バンクーバー・サン紙は、映画のような速さと暗い風刺を持ち、スリラーと思想小説と量子論をかけ合わせた本だと評した。ローカス誌の書評は、現代が舞台だからとSFから外されるべきではないと書いた。2025年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2025年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Man Who Saw Seconds（版番号 1384531367）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Man_Who_Saw_Seconds&oldid=1384531367",
+    "note": "二次資料（版を固定）。あらすじ、作者の経歴と発言、刊行、書評、受賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2025年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "times-agent",
+  "title": "Time's Agent",
+  "originalTitle": "Time's Agent",
+  "author": "ブレンダ・ペイナード",
+  "authorOriginal": "Brenda Peynado",
+  "language": "英語",
+  "country": "アメリカで刊行",
+  "area": "海外",
+  "year": 2024,
+  "published": "2024年、アメリカでペーパーバックとして刊行（賞の規定による）。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "2025年発表のフィリップ・K・ディック賞を受けた作品。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事も作者の記事もなく、この棚では受賞の記録しか確かめられていない。ディック賞は、前の年にアメリカでペーパーバック・オリジナルとして出たSFに贈られる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ディック賞の記事の表は、授賞の年を、作品が出た年の翌年として示している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2025年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2025年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2025年の受賞と、賞の規定（前の年にアメリカでペーパーバックで出た作品が対象）を確認。"
    }
   ],
   "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
@@ -50061,6 +53746,136 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "death-of-the-author-okorafor",
+  "title": "Death of the Author",
+  "originalTitle": "Death of the Author",
+  "author": "ンネディ・オコラフォー",
+  "authorOriginal": "Nnedi Okorafor",
+  "language": "英語",
+  "country": "アメリカ（ナイジェリア系）",
+  "area": "海外",
+  "year": 2025,
+  "published": "2025年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "アフリカン・フューチャリズム",
+   "作者と作品",
+   "人工知能",
+   "障害",
+   "ディアスポラ"
+  ],
+  "summary": "作中作のSF小説で一躍ベストセラー作家になったナイジェリア系アメリカ人の作家を描く長編。作者と作品の関係、人工知能、障害、ディアスポラの自己を主題にし、2026年のローカス賞SF長編部門を受けた。",
+  "plot": [
+   {
+    "text": "主人公ゼルは、12歳のときの事故で下半身が動かなくなったナイジェリア系アメリカ人の作家である。姉の結婚式の場で大学の非常勤講師の職を失ったと知った彼女は、実家に戻って書いた小説『Rusted Robots』で一気に成功し、作品はすぐに映画になる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "その後ゼルは、マサチューセッツ工科大学の科学者から歩くための外骨格を試すよう持ちかけられ、家族や障害者の運動家から批判を受ける。さらにIT長者から商業宇宙飛行への参加を誘われ、家族の反対を押し切って引き受けるが、出発の直前に妊娠に気づく。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作中作『Rusted Robots』の章も差しはさまれる。人類が一人のイボの女性を残して滅んだ未来で、人の体をまねて人の物語を集めるロボット「ヒューム」と、体を持たずヒュームを滅ぼそうとする人工知能「ノーボディ」が争う。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "オコラフォーは、自分の作品を言い表すために「アフリカン・フューチャリズム」という言葉を作った。この作品はその視点から作者と作品の関係を探り、障害、アイデンティティ、ディアスポラの文化、ソーシャルメディア、植民地主義、人工知能の台頭を扱う。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "批評家に高く評価された。ローカス誌のゲアリー・K・ウルフは、医者や弁護士のいる家族との関係など、オコラフォーの以前の作品につながる要素を指摘している。2026年のローカス賞SF長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ローカス賞 SF長編部門（2026年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Death of the Author (novel)（版番号 1384518864）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Death_of_the_Author_%28novel%29&oldid=1384518864",
+    "note": "二次資料（版を固定）。あらすじ、作中作、主題、評価を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Locus Award for Best Science Fiction Novel（版番号 1384531858）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Locus_Award_for_Best_Science_Fiction_Novel&oldid=1384531858",
+    "note": "二次資料（版を固定）。2026年の受賞を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
+ },
+ {
+  "id": "outlaw-planet",
+  "title": "Outlaw Planet",
+  "originalTitle": "Outlaw Planet",
+  "author": "M・R・ケアリー",
+  "authorOriginal": "M. R. Carey",
+  "language": "英語",
+  "country": "アメリカで刊行",
+  "area": "海外",
+  "year": 2025,
+  "published": "2025年、アメリカでペーパーバックとして刊行（賞の規定による）。",
+  "form": "長編小説",
+  "themes": [
+   "ペーパーバック・オリジナル"
+  ],
+  "summary": "2026年発表のフィリップ・K・ディック賞を受けた作品。",
+  "plot": [
+   {
+    "text": "この作品には英語版ウィキペディアに単独の記事も作者の記事もなく、この棚では受賞の記録しか確かめられていない。ディック賞は、前の年にアメリカでペーパーバック・オリジナルとして出たSFに贈られる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ディック賞の記事の表は、授賞の年を、作品が出た年の翌年として示している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2026年発表のフィリップ・K・ディック賞を受けた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（2026年）"
+  ],
+  "translations": [],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Philip K. Dick Award（版番号 1386637251）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Philip_K._Dick_Award&oldid=1386637251",
+    "note": "二次資料（版を固定）。2026年の受賞と、賞の規定（前の年にアメリカでペーパーバックで出た作品が対象）を確認。"
+   }
+  ],
+  "translationNote": "日本語訳は、この棚の調べた範囲（日本語版ウィキペディア、国立国会図書館の書誌）では見つかっていない。"
  },
  {
   "id": "buffalo-hunter-hunter",

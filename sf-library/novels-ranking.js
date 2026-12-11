@@ -3139,9 +3139,10 @@ window.SF_RANKINGS = [
   "rows": [
    {
     "rank": "受賞",
-    "title": "Titan",
-    "author": "John Varley",
-    "year": "1980年"
+    "title": "ティーターン（Titan）",
+    "author": "ジョン・ヴァーリイ",
+    "year": "1980年",
+    "id": "titan-varley"
    },
    {
     "rank": "受賞",
@@ -3153,8 +3154,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Many-Colored Land",
-    "author": "Julian May",
-    "year": "1982年"
+    "author": "ジュリアン・メイ",
+    "year": "1982年",
+    "id": "many-colored-land"
    },
    {
     "rank": "受賞",
@@ -3172,15 +3174,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Integral Trees",
-    "author": "Larry Niven",
-    "year": "1985年"
+    "title": "インテグラル・ツリー（The Integral Trees）",
+    "author": "ラリー・ニーヴン",
+    "year": "1985年",
+    "id": "integral-trees"
    },
    {
     "rank": "受賞",
-    "title": "The Postman",
-    "author": "David Brin",
-    "year": "1986年"
+    "title": "ポストマン（The Postman）",
+    "author": "デイヴィッド・ブリン",
+    "year": "1986年",
+    "id": "postman-brin"
    },
    {
     "rank": "受賞",
@@ -3282,9 +3286,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Telling",
-    "author": "Ursula K. Le Guin",
-    "year": "2001年"
+    "title": "言の葉の樹（The Telling）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "2001年",
+    "id": "telling-le-guin"
    },
    {
     "rank": "受賞",
@@ -3296,8 +3301,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Years of Rice and Salt",
-    "author": "Kim Stanley Robinson",
-    "year": "2003年"
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "2003年",
+    "id": "years-of-rice-and-salt"
    },
    {
     "rank": "受賞",
@@ -3343,9 +3349,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Boneshaker",
-    "author": "Cherie Priest",
-    "year": "2010年"
+    "title": "ボーンシェイカー ぜんまい仕掛けの都市（Boneshaker）",
+    "author": "シェリー・プリースト",
+    "year": "2010年",
+    "id": "boneshaker"
    },
    {
     "rank": "受賞",
@@ -3371,8 +3378,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Abaddon's Gate",
-    "author": "James S. A. Corey",
-    "year": "2014年"
+    "author": "ジェイムズ・S・A・コーリイ",
+    "year": "2014年",
+    "id": "abaddons-gate"
    },
    {
     "rank": "受賞",
@@ -3398,8 +3406,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Collapsing Empire",
-    "author": "John Scalzi",
-    "year": "2018年"
+    "author": "ジョン・スコルジー",
+    "year": "2018年",
+    "id": "collapsing-empire"
    },
    {
     "rank": "受賞",
@@ -3410,9 +3419,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The City in the Middle of the Night",
-    "author": "Charlie Jane Anders",
-    "year": "2020年"
+    "title": "永遠の真夜中の都市（The City in the Middle of the Night）",
+    "author": "チャーリー・ジェーン・アンダーズ",
+    "year": "2020年",
+    "id": "city-in-the-middle-of-the-night"
    },
    {
     "rank": "受賞",
@@ -3445,14 +3455,16 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Man Who Saw Seconds",
-    "author": "Alexander Boldizar",
-    "year": "2025年"
+    "author": "アレクサンダー・ボルディザール",
+    "year": "2025年",
+    "id": "man-who-saw-seconds"
    },
    {
     "rank": "受賞",
     "title": "Death of the Author",
-    "author": "Nnedi Okorafor",
-    "year": "2026年"
+    "author": "ンネディ・オコラフォー",
+    "year": "2026年",
+    "id": "death-of-the-author-okorafor"
    }
   ]
  },
@@ -3485,81 +3497,94 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Dinner at Deviant's Palace",
-    "author": "Tim Powers",
-    "year": "1986年"
+    "title": "奇人宮の宴（Dinner at Deviant's Palace）",
+    "author": "ティム・パワーズ",
+    "year": "1986年",
+    "id": "dinner-at-deviants-palace"
    },
    {
     "rank": "受賞",
-    "title": "Homunculus",
-    "author": "James P. Blaylock",
-    "year": "1987年"
+    "title": "ホムンクルス（Homunculus）",
+    "author": "ジェイムズ・P・ブレイロック",
+    "year": "1987年",
+    "id": "homunculus-blaylock"
    },
    {
     "rank": "受賞",
     "title": "Strange Toys",
-    "author": "Patricia Geary",
-    "year": "1988年"
+    "author": "パトリシア・ギアリー",
+    "year": "1988年",
+    "id": "strange-toys"
    },
    {
     "rank": "受賞（同時）",
-    "title": "Four Hundred Billion Stars",
-    "author": "Paul J. McAuley",
-    "year": "1989年"
+    "title": "4000億の星の群れ（Four Hundred Billion Stars）",
+    "author": "ポール・J・マコーリイ",
+    "year": "1989年",
+    "id": "four-hundred-billion-stars"
    },
    {
     "rank": "受賞（同時）",
-    "title": "Wetware",
-    "author": "Rudy Rucker",
-    "year": "1989年"
+    "title": "ウェットウェア（Wetware）",
+    "author": "ルーディ・ラッカー",
+    "year": "1989年",
+    "id": "wetware-rucker"
    },
    {
     "rank": "受賞",
     "title": "Subterranean Gallery",
-    "author": "Richard Paul Russo",
-    "year": "1990年"
+    "author": "リチャード・ポール・ルッソ",
+    "year": "1990年",
+    "id": "subterranean-gallery"
    },
    {
     "rank": "受賞",
     "title": "Points of Departure",
-    "author": "Pat Murphy",
-    "year": "1991年"
+    "author": "パット・マーフィー",
+    "year": "1991年",
+    "id": "points-of-departure"
    },
    {
     "rank": "受賞",
-    "title": "King of Morning, Queen of Day",
-    "author": "Ian McDonald",
-    "year": "1992年"
+    "title": "黎明の王 白昼の女王（King of Morning, Queen of Day）",
+    "author": "イアン・マクドナルド",
+    "year": "1992年",
+    "id": "king-of-morning-queen-of-day"
    },
    {
     "rank": "受賞",
     "title": "Through the Heart",
-    "author": "Richard Grant",
-    "year": "1993年"
+    "author": "リチャード・グラント",
+    "year": "1993年",
+    "id": "through-the-heart"
    },
    {
     "rank": "受賞（同時）",
     "title": "Growing Up Weightless",
-    "author": "John M. Ford",
-    "year": "1994年"
+    "author": "ジョン・M・フォード",
+    "year": "1994年",
+    "id": "growing-up-weightless"
    },
    {
     "rank": "受賞（同時）",
     "title": "Elvissey",
-    "author": "Jack Womack",
-    "year": "1994年"
+    "author": "ジャック・ウォマック",
+    "year": "1994年",
+    "id": "elvissey"
    },
    {
     "rank": "受賞",
     "title": "Mysterium",
-    "author": "Robert Charles Wilson",
-    "year": "1995年"
+    "author": "ロバート・チャールズ・ウィルスン",
+    "year": "1995年",
+    "id": "mysterium-wilson"
    },
    {
     "rank": "受賞",
     "title": "Headcrash",
-    "author": "Bruce Bethke",
-    "year": "1996年"
+    "author": "ブルース・ベスキ",
+    "year": "1996年",
+    "id": "headcrash"
    },
    {
     "rank": "受賞",
@@ -3571,38 +3596,44 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Troika",
-    "author": "Stepan Chapman",
-    "year": "1998年"
+    "author": "ステパン・チャップマン",
+    "year": "1998年",
+    "id": "troika-chapman"
    },
    {
     "rank": "受賞",
-    "title": "253: The Print Remix",
-    "author": "Geoff Ryman",
-    "year": "1999年"
+    "title": "253（253: The Print Remix）",
+    "author": "ジェフ・ライマン",
+    "year": "1999年",
+    "id": "253-ryman"
    },
    {
     "rank": "受賞",
-    "title": "Vacuum Diagrams",
-    "author": "Stephen Baxter",
-    "year": "2000年"
+    "title": "真空ダイヤグラム（Vacuum Diagrams）",
+    "author": "スティーヴン・バクスター",
+    "year": "2000年",
+    "id": "vacuum-diagrams"
    },
    {
     "rank": "受賞",
-    "title": "Only Forward",
-    "author": "Michael Marshall Smith",
-    "year": "2001年"
+    "title": "オンリー・フォワード（Only Forward）",
+    "author": "マイケル・マーシャル・スミス",
+    "year": "2001年",
+    "id": "only-forward"
    },
    {
     "rank": "受賞",
     "title": "Ship of Fools",
-    "author": "Richard Paul Russo",
-    "year": "2002年"
+    "author": "リチャード・ポール・ルッソ",
+    "year": "2002年",
+    "id": "ship-of-fools-russo"
    },
    {
     "rank": "受賞",
     "title": "The Mount",
-    "author": "Carol Emshwiller",
-    "year": "2003年"
+    "author": "キャロル・エムシュウィラー",
+    "year": "2003年",
+    "id": "mount-emshwiller"
    },
    {
     "rank": "受賞",
@@ -3614,20 +3645,23 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Life",
-    "author": "Gwyneth Jones",
-    "year": "2005年"
+    "author": "グウィネス・ジョーンズ",
+    "year": "2005年",
+    "id": "life-gwyneth-jones"
    },
    {
     "rank": "受賞",
     "title": "War Surf",
-    "author": "M. M. Buckner",
-    "year": "2006年"
+    "author": "M・M・バックナー",
+    "year": "2006年",
+    "id": "war-surf"
    },
    {
     "rank": "受賞",
     "title": "Spin Control",
-    "author": "Chris Moriarty",
-    "year": "2007年"
+    "author": "クリス・モリアーティ",
+    "year": "2007年",
+    "id": "spin-control-moriarty"
    },
    {
     "rank": "受賞",
@@ -3638,117 +3672,136 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞（同時）",
-    "title": "Emissaries from The Dead",
-    "author": "Adam-Troy Castro",
-    "year": "2009年"
+    "title": "Emissaries from the Dead（Emissaries from The Dead）",
+    "author": "アダム＝トロイ・カストロ",
+    "year": "2009年",
+    "id": "emissaries-from-the-dead"
    },
    {
     "rank": "受賞（同時）",
     "title": "Terminal Mind",
-    "author": "David Walton",
-    "year": "2009年"
+    "author": "デイヴィッド・ウォルトン",
+    "year": "2009年",
+    "id": "terminal-mind"
    },
    {
     "rank": "受賞",
     "title": "Bitter Angels",
-    "author": "C. L. Anderson",
-    "year": "2010年"
+    "author": "C・L・アンダースン（サラ・ゼッテル）",
+    "year": "2010年",
+    "id": "bitter-angels"
    },
    {
     "rank": "受賞",
-    "title": "The Strange Affair of Spring-Heeled Jack",
-    "author": "Mark Hodder",
-    "year": "2011年"
+    "title": "バネ足ジャックと時空の罠（The Strange Affair of Spring-Heeled Jack）",
+    "author": "マーク・ホダー",
+    "year": "2011年",
+    "id": "spring-heeled-jack"
    },
    {
     "rank": "受賞",
     "title": "The Samuil Petrovitch Trilogy",
-    "author": "Simon Morden",
-    "year": "2012年"
+    "author": "サイモン・モーデン",
+    "year": "2012年",
+    "id": "samuil-petrovitch-trilogy"
    },
    {
     "rank": "受賞",
     "title": "Lost Everything",
-    "author": "Brian Francis Slattery",
-    "year": "2013年"
+    "author": "ブライアン・フランシス・スラッタリー",
+    "year": "2013年",
+    "id": "lost-everything"
    },
    {
     "rank": "受賞",
-    "title": "Countdown City",
-    "author": "Ben H. Winters",
-    "year": "2014年"
+    "title": "カウントダウン・シティ（Countdown City）",
+    "author": "ベン・H・ウィンタース",
+    "year": "2014年",
+    "id": "countdown-city"
    },
    {
     "rank": "受賞",
     "title": "The Book of the Unnamed Midwife",
-    "author": "Meg Elison",
-    "year": "2015年"
+    "author": "メグ・エリソン",
+    "year": "2015年",
+    "id": "unnamed-midwife"
    },
    {
     "rank": "受賞",
     "title": "Apex",
-    "author": "Ramez Naam",
-    "year": "2016年"
+    "author": "ラメズ・ナム",
+    "year": "2016年",
+    "id": "apex-naam"
    },
    {
     "rank": "受賞",
     "title": "The Mercy Journals",
-    "author": "Claudia Casper",
-    "year": "2017年"
+    "author": "クローディア・キャスパー",
+    "year": "2017年",
+    "id": "mercy-journals"
    },
    {
     "rank": "受賞",
     "title": "Bannerless",
-    "author": "Carrie Vaughn",
-    "year": "2018年"
+    "author": "キャリー・ヴォーン",
+    "year": "2018年",
+    "id": "bannerless"
    },
    {
     "rank": "受賞",
     "title": "Theory of Bastards",
-    "author": "Audrey Schulman",
-    "year": "2019年"
+    "author": "オードリー・シュルマン",
+    "year": "2019年",
+    "id": "theory-of-bastards"
    },
    {
     "rank": "受賞",
-    "title": "Sooner or Later Everything Falls into the Sea",
-    "author": "Sarah Pinsker",
-    "year": "2020年"
+    "title": "いずれすべては海の中に（Sooner or Later Everything Falls into the Sea）",
+    "author": "サラ・ピンスカー",
+    "year": "2020年",
+    "id": "sooner-or-later-pinsker"
    },
    {
     "rank": "受賞",
     "title": "Road Out of Winter",
-    "author": "Alison Stine",
-    "year": "2021年"
+    "author": "アリソン・スタイン",
+    "year": "2021年",
+    "id": "road-out-of-winter"
    },
    {
     "rank": "受賞",
     "title": "Dead Space",
-    "author": "Kali Wallace",
-    "year": "2022年"
+    "author": "カリ・ウォレス",
+    "year": "2022年",
+    "id": "dead-space-wallace"
    },
    {
     "rank": "受賞",
     "title": "The Extractionist",
-    "author": "Kimberly Unger",
-    "year": "2023年"
+    "author": "キンバリー・アンガー",
+    "year": "2023年",
+    "id": "extractionist"
    },
    {
     "rank": "受賞",
     "title": "These Burning Stars",
-    "author": "Bethany Jacobs",
-    "year": "2024年"
+    "author": "ベサニー・ジェイコブズ",
+    "year": "2024年",
+    "id": "these-burning-stars"
    },
    {
     "rank": "受賞",
     "title": "Time's Agent",
-    "author": "Brenda Peynado",
-    "year": "2025年"
+    "author": "ブレンダ・ペイナード",
+    "year": "2025年",
+    "id": "times-agent"
    },
    {
     "rank": "受賞",
     "title": "Outlaw Planet",
-    "author": "M. R. Carey",
-    "year": "2026年"
+    "author": "M・R・ケアリー",
+    "year": "2026年",
+    "id": "outlaw-planet"
    }
   ]
  },
