@@ -82,7 +82,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "かめくん",
     "author": "北野勇作",
-    "year": "2001年"
+    "year": "2001年",
+    "id": "kamekun"
    },
    {
     "rank": 1,
@@ -102,7 +103,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "象られた力",
     "author": "飛浩隆",
-    "year": "2004年"
+    "year": "2004年",
+    "id": "katadorareta-chikara"
    },
    {
     "rank": 1,
@@ -141,7 +143,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "華竜の宮",
     "author": "上田早夕里",
-    "year": "2010年"
+    "year": "2010年",
+    "id": "karyu-no-miya"
    },
    {
     "rank": 1,
@@ -160,7 +163,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "皆勤の徒",
     "author": "酉島伝法",
-    "year": "2013年"
+    "year": "2013年",
+    "id": "kaikin-no-to"
    },
    {
     "rank": 1,
@@ -185,7 +189,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "自生の夢",
     "author": "飛浩隆",
-    "year": "2017年"
+    "year": "2017年",
+    "id": "jisei-no-yume"
    },
    {
     "rank": 1,
@@ -585,19 +590,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第3回（1982年）",
     "title": "最後の敵",
-    "author": "山田正紀"
+    "author": "山田正紀",
+    "id": "saigo-no-teki"
    },
    {
     "rank": "受賞",
     "year": "第4回（1983年）",
     "title": "童夢",
-    "author": "大友克洋"
+    "author": "大友克洋",
+    "id": "domu"
    },
    {
     "rank": "受賞",
     "year": "第5回（1984年）",
     "title": "幻詩狩り",
-    "author": "川又千秋"
+    "author": "川又千秋",
+    "id": "genshigari"
    },
    {
     "rank": "受賞",
@@ -610,7 +618,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第7回（1986年）",
     "title": "笑い宇宙の旅芸人",
-    "author": "かんべむさし"
+    "author": "かんべむさし",
+    "id": "warai-uchu"
    },
    {
     "rank": "受賞",
@@ -623,13 +632,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第9回（1988年）",
     "title": "岬一郎の抵抗",
-    "author": "半村良"
+    "author": "半村良",
+    "id": "misaki-ichiro"
    },
    {
     "rank": "受賞",
     "year": "第9回（1988年）",
     "title": "快男児・押川春浪",
-    "author": "横田順彌・會津信吾"
+    "author": "横田順彌・會津信吾",
+    "id": "kaidanji-oshikawa"
    },
    {
     "rank": "受賞",
@@ -649,7 +660,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第12回（1991年）",
     "title": "サラマンダー殲滅",
-    "author": "梶尾真治"
+    "author": "梶尾真治",
+    "id": "salamander-senmetsu"
    },
    {
     "rank": "受賞",
@@ -669,25 +681,29 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第15回（1994年）",
     "title": "戦争を演じた神々たち",
-    "author": "大原まり子"
+    "author": "大原まり子",
+    "id": "senso-wo-enjita"
    },
    {
     "rank": "受賞",
     "year": "第15回（1994年）",
     "title": "女性状無意識",
-    "author": "小谷真理"
+    "author": "小谷真理",
+    "id": "josei-jo-muishiki"
    },
    {
     "rank": "受賞",
     "year": "第16回（1995年）",
     "title": "言壷",
-    "author": "神林長平"
+    "author": "神林長平",
+    "id": "kotodama-tsubo"
    },
    {
     "rank": "受賞",
     "year": "第17回（1996年）",
     "title": "ガメラ2 レギオン襲来",
-    "author": "金子修介"
+    "author": "金子修介",
+    "id": "gamera2"
    },
    {
     "rank": "受賞",
@@ -700,7 +716,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第18回（1997年）",
     "title": "新世紀エヴァンゲリオン",
-    "author": "庵野秀明"
+    "author": "庵野秀明",
+    "id": "evangelion"
    },
    {
     "rank": "受賞",
@@ -720,25 +737,29 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第21回（2000年）",
     "title": "日本SF論争史",
-    "author": "巽孝之編"
+    "author": "巽孝之編",
+    "id": "nihon-sf-ronsoshi"
    },
    {
     "rank": "受賞",
     "year": "第22回（2001年）",
     "title": "かめくん",
-    "author": "北野勇作"
+    "author": "北野勇作",
+    "id": "kamekun"
    },
    {
     "rank": "受賞",
     "year": "第23回（2002年）",
     "title": "アラビアの夜の種族",
-    "author": "古川日出男"
+    "author": "古川日出男",
+    "id": "arabia-no-yoru"
    },
    {
     "rank": "受賞",
     "year": "第23回（2002年）",
     "title": "傀儡后",
-    "author": "牧野修"
+    "author": "牧野修",
+    "id": "kugutsu-kisaki"
    },
    {
     "rank": "受賞",
@@ -751,25 +772,29 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第25回（2004年）",
     "title": "イノセンス",
-    "author": "押井守"
+    "author": "押井守",
+    "id": "innocence-oshii"
    },
    {
     "rank": "受賞",
     "year": "第26回（2005年）",
     "title": "象られた力",
-    "author": "飛浩隆"
+    "author": "飛浩隆",
+    "id": "katadorareta-chikara"
    },
    {
     "rank": "受賞",
     "year": "第27回（2006年）",
     "title": "バルバラ異界",
-    "author": "萩尾望都"
+    "author": "萩尾望都",
+    "id": "barbara-ikai"
    },
    {
     "rank": "受賞",
     "year": "第28回（2007年）",
     "title": "星新一 一〇〇一話をつくった人",
-    "author": "最相葉月"
+    "author": "最相葉月",
+    "id": "hoshi-shinichi-1001"
    },
    {
     "rank": "受賞",
@@ -782,7 +807,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第29回（2008年）",
     "title": "電脳コイル",
-    "author": "磯光雄"
+    "author": "磯光雄",
+    "id": "dennou-coil"
    },
    {
     "rank": "受賞",
@@ -795,7 +821,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第31回（2010年）",
     "title": "日本SF精神史",
-    "author": "長山靖生"
+    "author": "長山靖生",
+    "id": "nihon-sf-seishinshi"
    },
    {
     "rank": "受賞",
@@ -808,7 +835,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第32回（2011年）",
     "title": "華竜の宮",
-    "author": "上田早夕里"
+    "author": "上田早夕里",
+    "id": "karyu-no-miya"
    },
    {
     "rank": "受賞",
@@ -821,13 +849,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第33回（2012年）",
     "title": "盤上の夜",
-    "author": "宮内悠介"
+    "author": "宮内悠介",
+    "id": "banjo-no-yoru"
    },
    {
     "rank": "受賞",
     "year": "第34回（2013年）",
     "title": "皆勤の徒",
-    "author": "酉島伝法"
+    "author": "酉島伝法",
+    "id": "kaikin-no-to"
    },
    {
     "rank": "受賞",
@@ -840,49 +870,57 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第35回（2014年）",
     "title": "My Humanity",
-    "author": "長谷敏司"
+    "author": "長谷敏司",
+    "id": "my-humanity"
    },
    {
     "rank": "受賞",
     "year": "第36回（2015年）",
     "title": "コロンビア・ゼロ 新・航空宇宙軍史",
-    "author": "谷甲州"
+    "author": "谷甲州",
+    "id": "kouku-uchugun-shi"
    },
    {
     "rank": "受賞",
     "year": "第36回（2015年）",
     "title": "突変",
-    "author": "森岡浩之"
+    "author": "森岡浩之",
+    "id": "toppen"
    },
    {
     "rank": "受賞",
     "year": "第37回（2016年）",
     "title": "WOMBS（ウームズ）",
-    "author": "白井弓子"
+    "author": "白井弓子",
+    "id": "wombs"
    },
    {
     "rank": "受賞",
     "year": "第38回（2017年）",
     "title": "ゲームの王国",
-    "author": "小川哲"
+    "author": "小川哲",
+    "id": "game-no-oukoku"
    },
    {
     "rank": "受賞",
     "year": "第38回（2017年）",
     "title": "自生の夢",
-    "author": "飛浩隆"
+    "author": "飛浩隆",
+    "id": "jisei-no-yume"
    },
    {
     "rank": "受賞",
     "year": "第39回（2018年）",
     "title": "飛ぶ孔雀",
-    "author": "山尾悠子"
+    "author": "山尾悠子",
+    "id": "tobu-kujaku"
    },
    {
     "rank": "受賞",
     "year": "第39回（2018年）",
     "title": "文字渦",
-    "author": "円城塔"
+    "author": "円城塔",
+    "id": "mojika"
    },
    {
     "rank": "受賞",
@@ -895,13 +933,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第40回（2019年）",
     "title": "宿借りの星",
-    "author": "酉島伝法"
+    "author": "酉島伝法",
+    "id": "yadokari-no-hoshi"
    },
    {
     "rank": "受賞",
     "year": "第41回（2020年）",
     "title": "歓喜の歌 博物館惑星III",
-    "author": "菅浩江"
+    "author": "菅浩江",
+    "id": "kanki-no-uta"
    },
    {
     "rank": "受賞",
@@ -914,19 +954,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第42回（2021年）",
     "title": "大奥",
-    "author": "よしながふみ"
+    "author": "よしながふみ",
+    "id": "ooku-yoshinaga"
    },
    {
     "rank": "受賞",
     "year": "第43回（2022年）",
     "title": "SFする思考 荒巻義雄評論集成",
-    "author": "荒巻義雄"
+    "author": "荒巻義雄",
+    "id": "sf-suru-shiko"
    },
    {
     "rank": "受賞",
     "year": "第43回（2022年）",
     "title": "残月記",
-    "author": "小田雅久仁"
+    "author": "小田雅久仁",
+    "id": "zangetsuki"
    },
    {
     "rank": "受賞",
@@ -939,13 +982,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第45回（2024年）",
     "title": "宝石の国",
-    "author": "市川春子"
+    "author": "市川春子",
+    "id": "houseki-no-kuni"
    },
    {
     "rank": "受賞",
     "year": "第46回（2025年）",
     "title": "伊藤典夫評論集成",
-    "author": "伊藤典夫"
+    "author": "伊藤典夫",
+    "id": "ito-norio-hyoron"
    }
   ]
  },
@@ -2847,90 +2892,104 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "11",
+    "title": "大奥",
+    "author": "よしながふみ",
+    "id": "ooku-yoshinaga",
+    "figure": "累計700万部突破（電子版を含む）（シリーズ累計・2023年6月時点）"
+   },
+   {
+    "rank": "12",
     "title": "図書館戦争",
     "author": "有川浩",
     "id": "toshokan-sensou",
     "figure": "640万部突破（シリーズ累計・2020年6月時点）"
    },
    {
-    "rank": "12",
+    "rank": "13",
     "title": "ブギーポップは笑わない",
     "author": "上遠野浩平",
     "id": "boogiepop",
     "figure": "500万部突破（シリーズ累計・2026年5月時点）"
    },
    {
-    "rank": "13",
+    "rank": "14",
     "title": "日本沈没",
     "author": "小松左京",
     "id": "japan-sinks",
     "figure": "490万部超（刊行50年の2023年時点での累計部数）"
    },
    {
-    "rank": "14",
+    "rank": "15",
     "title": "日本沈没",
     "author": "小松左京",
     "id": "japan-sinks",
     "figure": "385万部（光文社カッパ・ノベルス版の発行部数（上巻204万部＋下巻181万部））"
    },
    {
-    "rank": "15",
+    "rank": "16",
     "title": "ボッコちゃん",
     "author": "星新一",
     "id": "bokko-chan",
     "figure": "265万部（新潮文庫版『ボッコちゃん』の発行部数（2022年11月時点、129刷））"
    },
    {
-    "rank": "16",
+    "rank": "17",
     "title": "星界の紋章",
     "author": "森岡浩之",
     "id": "crest-of-the-stars",
     "figure": "200万部超（星界シリーズの関連書籍の累計発行部数）"
    },
    {
-    "rank": "17",
+    "rank": "18",
     "title": "小説 君の名は。",
     "author": "新海誠",
     "id": "kimi-no-na-wa-novel",
     "figure": "175万部（日本、小説（角川文庫）、2019年7月時点）"
    },
    {
-    "rank": "18",
+    "rank": "19",
+    "title": "宝石の国",
+    "author": "市川春子",
+    "id": "houseki-no-kuni",
+    "figure": "累計140万部突破（シリーズ累計・2017年10月時点）"
+   },
+   {
+    "rank": "20",
     "title": "パラサイト・イヴ",
     "author": "瀬名秀明",
     "id": "parasite-eve",
     "figure": "100万部突破（単行本と文庫の合計発行部数）"
    },
    {
-    "rank": "19",
+    "rank": "21",
     "title": "人類は衰退しました",
     "author": "田中ロミオ",
     "id": "jinrui-suitai",
     "figure": "70万部突破（シリーズ累計・2012年7月時点）"
    },
    {
-    "rank": "20",
+    "rank": "22",
     "title": "イリヤの空、UFOの夏",
     "author": "秋山瑞人",
     "id": "iriya-no-sora",
     "figure": "70万部（シリーズ累計・2008年10月時点）"
    },
    {
-    "rank": "21",
+    "rank": "23",
     "title": "マルドゥック・スクランブル",
     "author": "冲方丁",
     "id": "mardock-scramble",
     "figure": "50万部（シリーズ累計部数（2010年3月時点））"
    },
    {
-    "rank": "22",
+    "rank": "24",
     "title": "天冥の標",
     "author": "小川一水",
     "id": "tenmei-no-shirube",
     "figure": "40万部に迫る（シリーズ累計部数（2018年12月時点の発表））"
    },
    {
-    "rank": "23",
+    "rank": "25",
     "title": "旅のラゴス",
     "author": "筒井康隆",
     "id": "tabi-no-ragos",
