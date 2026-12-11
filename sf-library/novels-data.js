@@ -44308,7 +44308,9 @@ window.SF_NOVELS = [
    "フィリップ・K・ディック賞（2013年）"
   ],
   "translations": [],
-  "related": [],
+  "related": [
+   "the-road"
+  ],
   "sources": [
    {
     "title": "Wikipedia英語版：Lost Everything（版番号 1384397384）",
