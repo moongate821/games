@@ -6315,6 +6315,135 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "elric-saga",
+  "title": "エルリック・サーガ",
+  "originalTitle": "Elric of Melniboné",
+  "author": "マイケル・ムアコック",
+  "authorOriginal": "Michael Moorcock",
+  "aliases": [
+   "メルニボネの皇子",
+   "永遠の戦士エルリック",
+   "メルニボネのエルリック"
+  ],
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1961,
+  "published": "最初の作品は中編「夢見る都」（『サイエンス・ファンタジー』1961年6月号）。",
+  "form": "連作小説（剣と魔法）",
+  "themes": [
+   "滅びゆく帝国の皇帝",
+   "魔剣",
+   "アンチヒーロー",
+   "永遠の戦士"
+  ],
+  "summary": "1万年以上世界を支配してきたメルニボネ帝国の、第428代にして最後の皇帝エルリック。白子で病弱な彼は、魔剣の力にすがって生きる。剣と魔法の物語で最もよく知られたアンチヒーローの一人。",
+  "plot": [
+   {
+    "text": "メルニボネは「竜の島」とも呼ばれる島国。エルリックが生まれる何世紀も前、メルニボネは魔術と力で世界を支配していたが、彼が生まれたころには、多くの国のひとつにまで落ちぶれていた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "メルニボネの人々は完全な人間ではなく、魔法にすぐれ美しいが、猫に似た冷淡な気質を持つ。エルリックはその第428代皇帝、エルリック8世で、白子の破滅の運命を背負った主人公である。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "のちの作品でエルリックは、ムアコックの「永遠の戦士（エターナル・チャンピオン）」の数ある姿のひとつとされた。マンガ、音楽、映画、ロールプレイングゲームなど、さまざまなメディアに広がっている。",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "剣と魔法（ソード・アンド・ソーサリー）の物語で、SFではなくファンタジーにあたる。星雲賞の海外長編部門を受けた。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳のシリーズは1986年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（1986年）"
+  ],
+  "translations": [
+   {
+    "title": "メルニボネの皇子（エルリック・サーガ1）",
+    "translator": "安田均",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1984年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "ストームブリンガー（エルリック・サーガ6）",
+    "translator": "井辻朱美",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1985年",
+    "src": [
+     5
+    ]
+   },
+   {
+    "title": "エルリック・サーガ",
+    "translator": "井辻朱美",
+    "publisher": "KADOKAWA",
+    "year": "2020年",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "related": [
+   "dragon-masters",
+   "lord-of-light"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Elric of Melniboné（版番号 1384539419）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Elric_of_Melnibon%C3%A9&oldid=1384539419",
+    "note": "二次資料（版を固定）。作者、エルリック8世と第428代皇帝、永遠の戦士、1961年6月の「夢見る都」、白子のアンチヒーロー、メディア展開、メルニボネの設定を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1986年の海外長編部門（エルリック・サーガ）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：メルニボネのエルリック（版番号 111761121）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%A1%E3%83%AB%E3%83%8B%E3%83%9C%E3%83%8D%E3%81%AE%E3%82%A8%E3%83%AB%E3%83%AA%E3%83%83%E3%82%AF&oldid=111761121",
+    "note": "二次資料（版を固定）。エルリック・サーガの主人公、デビュー作、メルニボネ帝国の最後の皇帝、永遠のチャンピオンを確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：メルニボネの皇子（ハヤカワ文庫SF、1984年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001714622",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ストームブリンガー（ハヤカワ文庫SF、1985年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001764823",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：エルリック・サーガ（KADOKAWA、2020年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030581189",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "solaris",
   "title": "ソラリス",
   "originalTitle": "Solaris",
@@ -11275,6 +11404,113 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "tsugu-no-wa-dareka",
+  "title": "継ぐのは誰か?",
+  "originalTitle": "継ぐのは誰か?",
+  "author": "小松左京",
+  "authorOriginal": "小松左京",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1970,
+  "published": "『S-Fマガジン』1968年6月号から12月号に連載。1970年6月に早川書房『世界SF全集』第29巻に収められ、のち単行本・文庫に。",
+  "form": "長編小説（SFミステリ）",
+  "themes": [
+   "SFミステリ",
+   "人類の次に来るもの",
+   "青春小説"
+  ],
+  "summary": "小松左京の初期長編のSFミステリ。娯楽性と思索性を高い水準で両立させた作品として人気が高く、山田正紀は青春小説として評価している。1971年の第2回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "小松左京の初期の長編で、娯楽色と思索性を高い水準で両立させたSFミステリとして人気が高い。山田正紀はこの作品を青春小説として評価している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1971年の第2回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1971年）"
+  ],
+  "translations": [
+   {
+    "title": "継ぐのは誰か?",
+    "translator": "単行本",
+    "publisher": "早川書房〈日本SFノヴェルズ〉",
+    "year": "1972年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "継ぐのは誰か?",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫〉",
+    "year": "1974年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "継ぐのは誰か?",
+    "translator": "文庫",
+    "publisher": "角川書店〈角川文庫〉",
+    "year": "1977年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "japan-sinks"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：小松左京（版番号 111622309）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E6%9D%BE%E5%B7%A6%E4%BA%AC&oldid=111622309",
+    "note": "二次資料（版を固定）。初期長編のSFミステリとしての評価と山田正紀の評、1971年の第2回星雲賞、『S-Fマガジン』の連載期間と世界SF全集を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1971年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：継ぐのは誰か?（日本SFノヴェルズ、1972年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001264884",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：継ぐのは誰か?（ハヤカワ文庫、1974年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001311471",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：継ぐのは誰か?（角川文庫、1977年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001351556",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "継ぐのは誰か"
+  ]
+ },
+ {
   "id": "time-of-changes",
   "title": "A Time of Changes",
   "originalTitle": "A Time of Changes",
@@ -12899,6 +13135,125 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "ore-no-chi",
+  "title": "おれの血は他人の血",
+  "originalTitle": "おれの血は他人の血",
+  "author": "筒井康隆",
+  "authorOriginal": "筒井康隆",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1974,
+  "published": "1974年2月、河出書房新社から刊行。のち新潮文庫。",
+  "form": "長編小説",
+  "themes": [
+   "輸血で得た力",
+   "ヤクザの抗争",
+   "超人",
+   "ドタバタ"
+  ],
+  "summary": "幼いころにヤクザの男の血を輸血された男が、ある日とつぜん超人になり、ヤクザの抗争が激しい街で騒ぎに巻きこまれていく。1974年に映画にもなった、筒井康隆のアクションSF。",
+  "plot": [
+   {
+    "text": "幼いころにヤクザの男の血を輸血された絹川良介は、ある日突然、超人になる。ヤクザの抗争が激しくなっている街で抗争に巻きこまれるが、超人的な力でヤクザを蹴散らしていく。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "1974年に松竹で映画化された（監督・脚本は舛田利雄、主演は火野正平）。ドイツ語訳もある。",
+    "src": [
+     3,
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1975年の第6回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1975年）"
+  ],
+  "translations": [
+   {
+    "title": "おれの血は他人の血",
+    "translator": "単行本",
+    "publisher": "河出書房新社",
+    "year": "1974年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "おれの血は他人の血",
+    "translator": "文庫",
+    "publisher": "新潮社〈新潮文庫〉",
+    "year": "1979年",
+    "src": [
+     5
+    ]
+   },
+   {
+    "title": "筒井康隆コレクションIV おれの血は他人の血",
+    "translator": "単行本",
+    "publisher": "出版芸術社",
+    "year": "2016年",
+    "src": [
+     6
+    ]
+   }
+  ],
+  "related": [
+   "reichorui-minami-e"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：筒井康隆（版番号 111981256）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E7%AD%92%E4%BA%95%E5%BA%B7%E9%9A%86&oldid=111981256",
+    "note": "二次資料（版を固定）。1975年の第6回星雲賞、1974年2月の河出書房新社と新潮文庫、筒井康隆コレクションIV、ドイツ語訳を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1975年の日本長編部門を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：俺の血は他人の血（版番号 108768951）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E4%BF%BA%E3%81%AE%E8%A1%80%E3%81%AF%E4%BB%96%E4%BA%BA%E3%81%AE%E8%A1%80&oldid=108768951",
+    "note": "二次資料（版を固定）。1974年の松竹の映画、監督と主演、原作が筒井康隆『おれの血は他人の血』（河出書房新社）であること、ストーリー（絹川良介、輸血、超人、ヤクザの抗争）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：おれの血は他人の血（河出書房新社、1974年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001255261",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：おれの血は他人の血（新潮文庫、1979年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001414749",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：筒井康隆コレクション（出版芸術社、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027048053",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "adaptations": [
+   "映画『俺の血は他人の血』（1974年）"
+  ],
+  "aliases": [
+   "俺の血は他人の血"
+  ]
+ },
+ {
   "id": "the-dispossessed",
   "title": "所有せざる人々",
   "originalTitle": "The Dispossessed: An Ambiguous Utopia",
@@ -14000,6 +14355,99 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "saikoro-tokkoutai",
+  "title": "サイコロ特攻隊",
+  "originalTitle": "サイコロ特攻隊",
+  "author": "かんべむさし",
+  "authorOriginal": "かんべむさし",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1976,
+  "published": "1976年、早川書房から刊行。のちハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "近未来の日本",
+   "海上封鎖",
+   "戦争への道",
+   "笑いと奇想"
+  ],
+  "summary": "アジアの国々と対立した末に海上封鎖を受け、ふたたび戦争への道を歩み出した近未来の日本を描く、かんべむさしの長編。1977年の第8回星雲賞を受けた。",
+  "plot": [
+   {
+    "text": "近未来、アジア諸国と対立した末に海上封鎖を受け、ふたたび戦争への道を歩み出した日本を描く。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "かんべむさしは初期、独自の言語感覚で奇想と笑いにあふれる短編を次々に書いた。筒井康隆編のアンソロジー『'75日本SFベスト集成』には短編版の「サイコロ特攻隊」が収められている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1977年の第8回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1977年）"
+  ],
+  "translations": [
+   {
+    "title": "サイコロ特攻隊",
+    "translator": "単行本",
+    "publisher": "早川書房〈日本SFノヴェルズ〉",
+    "year": "1976年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "サイコロ特攻隊",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1977年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "japan-sinks"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：かんべむさし（版番号 109123042）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%81%8B%E3%82%93%E3%81%B9%E3%82%80%E3%81%95%E3%81%97&oldid=109123042",
+    "note": "二次資料（版を固定）。『サイコロ特攻隊』の内容の紹介と第8回星雲賞、初期の作風、短編版のアンソロジー収録、早川書房の刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1977年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：サイコロ特攻隊（日本SFノヴェルズ、1976年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001251665",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：サイコロ特攻隊（ハヤカワ文庫JA、1977年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001351177",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "children-of-dune",
   "title": "デューン 砂丘の子供たち",
   "originalTitle": "Children of Dune",
@@ -14679,6 +15127,114 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "eld-analysis",
+  "title": "地球・精神分析記録 エルド・アナリュシス",
+  "originalTitle": "地球・精神分析記録 エルド・アナリュシス",
+  "author": "山田正紀",
+  "authorOriginal": "山田正紀",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1977,
+  "published": "1977年12月、徳間書店から刊行。のち徳間文庫、徳間デュアル文庫。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "山田正紀の長編。1978年の第9回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1978年の第9回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1978年）"
+  ],
+  "translations": [
+   {
+    "title": "地球・精神分析記録 エルド・アナリュシス",
+    "translator": "単行本",
+    "publisher": "徳間書店",
+    "year": "1977年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "地球・精神分析記録 エルド・アナリュシス",
+    "translator": "文庫",
+    "publisher": "徳間書店〈徳間文庫〉",
+    "year": "1981年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "地球・精神分析記録",
+    "translator": "文庫",
+    "publisher": "徳間書店〈徳間デュアル文庫〉",
+    "year": "2001年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "kishin-heidan",
+   "kamigari"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：山田正紀（版番号 110184708）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B1%B1%E7%94%B0%E6%AD%A3%E7%B4%80&oldid=110184708",
+    "note": "二次資料（版を固定）。1978年の第9回星雲賞、刊行（1977年徳間書店、徳間文庫、徳間デュアル文庫）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1978年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：地球・精神分析記録（徳間書店、1977年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001360088",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：地球・精神分析記録（徳間文庫、1981年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001488309",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：地球・精神分析記録（徳間デュアル文庫、2001年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003014520",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "地球・精神分析記録",
+   "地球・精神分析記録（エルド・アナリュシス）"
+  ]
+ },
+ {
   "id": "lucifers-hammer",
   "title": "悪魔のハンマー",
   "originalTitle": "Lucifer's Hammer",
@@ -15181,6 +15737,107 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：キンドレッド グラフィック・ノベル版（フィルムアート社、2023年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033111159",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "guin-saga",
+  "title": "グイン・サーガ",
+  "originalTitle": "グイン・サーガ",
+  "author": "栗本薫",
+  "authorOriginal": "栗本薫",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1979,
+  "published": "1979年9月、第1巻『豹頭の仮面』をハヤカワ文庫JAから刊行。2009年の作者の死後は、複数の作家が書き継いでいる。",
+  "form": "長編小説シリーズ（ヒロイック・ファンタジー）",
+  "themes": [
+   "豹頭の戦士",
+   "架空の国々の興亡",
+   "大河小説",
+   "ヒロイック・ファンタジー"
+  ],
+  "summary": "自分の生まれさえわからない豹頭の戦士グインを主人公に、架空の世界の国々の戦争と策謀、そこに生きる人々の生と死を描く大河小説。100巻を超えるベストセラーで、累計3300万部を突破している。",
+  "plot": [
+   {
+    "text": "首都クリスタルにモンゴール軍の奇襲を受け、中原の古い国パロは滅亡の危機にあった。国王も王妃も殺される中、家臣はパロ王家に伝わる古代機械（物質転送装置）で、王太子レムスと双子の姉リンダを友好国アルゴスへ送ろうとする。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ところが座標が狂い、二人は敵のまっただ中、モンゴール辺境の魔物がうろつくルードの森へ飛ばされてしまう。やがて二人はモンゴール軍の小隊に見つかり、絶体絶命の危機に追いつめられる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ヒロイック・ファンタジーで、SFではなくファンタジーにあたるが、古代機械など SF の道具立ても使われる。2009年5月に栗本薫が亡くなり、130巻で未完となった。その後は複数の作家が書き継いでいる。2022年1月時点で累計発行部数は3300万部を突破した。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2009年12月に日本SF大賞特別賞を、2010年8月に星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "日本SF大賞特別賞（2009年）",
+   "星雲賞 日本長編部門（2010年）"
+  ],
+  "translations": [
+   {
+    "title": "豹頭の仮面 グイン・サーガ1",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1979年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "Im Auge des Leoparden",
+    "translator": "ドイツ語訳",
+    "publisher": "Blanvalet",
+    "year": "2005年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "elric-saga",
+   "dragon-masters"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：グイン・サーガ（版番号 111870446）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B0%E3%82%A4%E3%83%B3%E3%83%BB%E3%82%B5%E3%83%BC%E3%82%AC&oldid=111870446",
+    "note": "二次資料（版を固定）。ヒロイック・ファンタジー、1979年9月の第1巻『豹頭の仮面』、書き継ぎ、累計3300万部、あらすじ（パロ、モンゴール、古代機械、レムスとリンダ、ルードの森）、作者の死と未完、日本SF大賞特別賞と星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2010年の日本長編部門（グイン・サーガ）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：豹頭の仮面（ハヤカワ文庫JA、1979年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001426380",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：Im Auge des Leoparden（Blanvalet、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008822811",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -16183,6 +16840,110 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "houseki-dorobou",
+  "title": "宝石泥棒",
+  "originalTitle": "宝石泥棒",
+  "author": "山田正紀",
+  "authorOriginal": "山田正紀",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1980,
+  "published": "1980年、早川書房から刊行。のち角川文庫、ハヤカワ文庫JA、ハルキ文庫。続編『宝石泥棒II』（1989年）。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "山田正紀の長編。1980年の第11回星雲賞日本長編部門を受けた。続編に『宝石泥棒II』がある。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1980年の第11回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1980年）"
+  ],
+  "translations": [
+   {
+    "title": "宝石泥棒",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1980年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "宝石泥棒",
+    "translator": "文庫",
+    "publisher": "角川書店〈角川文庫〉",
+    "year": "1982年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "宝石泥棒",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1986年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "eld-analysis",
+   "kishin-heidan"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：山田正紀（版番号 110184708）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B1%B1%E7%94%B0%E6%AD%A3%E7%B4%80&oldid=110184708",
+    "note": "二次資料（版を固定）。1980年の第11回星雲賞、刊行の歴史（1980年早川書房、角川文庫、ハヤカワ文庫JA、ハルキ文庫）、続編を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1980年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：宝石泥棒（早川書房、1980年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001443021",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：宝石泥棒（角川文庫、1982年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001550710",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：宝石泥棒（ハヤカワ文庫JA、1986年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001804477",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "shadow-of-the-torturer",
   "title": "拷問者の影",
   "originalTitle": "The Shadow of the Torturer",
@@ -16739,6 +17500,110 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：吉里吉里人（新潮文庫、1985年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001766062",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "kaseijin-senshi",
+  "title": "火星人先史",
+  "originalTitle": "火星人先史",
+  "author": "川又千秋",
+  "authorOriginal": "川又千秋",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1981,
+  "published": "1981年2月、早川書房から刊行。のち角川文庫、徳間デュアル文庫。",
+  "form": "長編小説",
+  "themes": [
+   "火星",
+   "星雲賞の受賞作"
+  ],
+  "summary": "川又千秋の長編。1981年の星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1981年の星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1981年）"
+  ],
+  "translations": [
+   {
+    "title": "火星人先史",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1981年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "火星人先史",
+    "translator": "文庫",
+    "publisher": "角川書店〈角川文庫〉",
+    "year": "1984年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "火星人先史",
+    "translator": "文庫",
+    "publisher": "徳間書店〈徳間デュアル文庫〉",
+    "year": "2000年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "martian-chronicles"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：川又千秋（版番号 108218445）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B7%9D%E5%8F%88%E5%8D%83%E7%A7%8B&oldid=108218445",
+    "note": "二次資料（版を固定）。作品一覧の『火星人先史』（星雲賞受賞）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1981年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：火星人先史（早川書房、1981年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001492796",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：火星人先史（角川文庫、1984年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001701838",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：火星人先史（徳間デュアル文庫、2000年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002946123",
     "note": "書誌（日本での刊行記録）。"
    }
   ]
@@ -17424,6 +18289,106 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "mcandrew-chronicles",
+  "title": "マッカンドルー航宙記",
+  "originalTitle": "The McAndrew Chronicles",
+  "author": "チャールズ・シェフィールド",
+  "authorOriginal": "Charles Sheffield",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1983,
+  "published": "1983年6月にトーから連作短編集『The McAndrew Chronicles』として刊行。最初の話「Killing Vector」は『ギャラクシー』1978年3月号に載った。2000年に話を足した『The Compleat McAndrew』が出た。",
+  "form": "連作短編集",
+  "themes": [
+   "天才物理学者",
+   "宇宙航行",
+   "ハードSF",
+   "宇宙の謎"
+  ],
+  "summary": "天才物理学者アーサー・モートン・マッカンドルーを主人公にした連作。科学者でもあった作者による、物理学の発想を生かしたハードSFで、邦訳は星雲賞を受けた。",
+  "plot": [
+   {
+    "text": "物理学者アーサー・モートン・マッカンドルーを主人公にした、つながりのある短編のシリーズ。各話は主に『アナログ』誌に発表された。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "この棚ではまだ作品自体の記事を確認できていないため、作者の記事の作品一覧と星雲賞の記録から書いている。続編の邦訳『太陽レンズの彼方へ』もある。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳が1992年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（1992年）"
+  ],
+  "translations": [
+   {
+    "title": "マッカンドルー航宙記",
+    "translator": "酒井昭伸",
+    "publisher": "東京創元社〈創元推理文庫〉",
+    "year": "1991年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "太陽レンズの彼方へ マッカンドルー航宙記",
+    "translator": "酒井昭伸",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2005年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "dragons-egg",
+   "tau-zero"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Charles Sheffield（版番号 1372610212）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Charles_Sheffield&oldid=1372610212",
+    "note": "二次資料（版を固定）。作品一覧（アーサー・モートン・マッカンドルーの連作、The Compleat McAndrew、各話の掲載誌）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1992年の海外長編部門（マッカンドルー航宙記）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：チャールズ・シェフィールド（版番号 111669457）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%81%E3%83%A3%E3%83%BC%E3%83%AB%E3%82%BA%E3%83%BB%E3%82%B7%E3%82%A7%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89&oldid=111669457",
+    "note": "二次資料（版を固定）。代表作、『マッカンドルー航宙記』の1992年度星雲賞、続編『太陽レンズの彼方へ』を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：マッカンドルー航宙記（創元推理文庫、1991年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002106805",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：太陽レンズの彼方へ（創元SF文庫、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007975123",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "teki-wa-kaizoku",
   "title": "敵は海賊",
   "originalTitle": "敵は海賊",
@@ -17549,6 +18514,10 @@ window.SF_NOVELS = [
   "id": "zen-gun",
   "title": "禅銃",
   "originalTitle": "The Zen Gun",
+  "aliases": [
+   "禅〈ゼン・ガン〉銃",
+   "ゼン・ガン"
+  ],
   "author": "バリントン・J・ベイリー",
   "authorOriginal": "Barrington J. Bayley",
   "language": "英語",
@@ -17942,6 +18911,7 @@ window.SF_NOVELS = [
    "戦闘妖精・雪風〈改〉",
    "グッドラック",
    "アンブロークンアロー",
+   "グッドラック、戦闘妖精・雪風",
    "アグレッサーズ"
   ],
   "language": "日本語",
@@ -19208,6 +20178,82 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "prism-kanbayashi",
+  "title": "プリズム",
+  "originalTitle": "プリズム",
+  "author": "神林長平",
+  "authorOriginal": "神林長平",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1986,
+  "published": "1986年8月、ハヤカワ文庫JAから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "神林長平の長編。1987年の第18回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1987年の第18回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1987年）"
+  ],
+  "translations": [
+   {
+    "title": "プリズム",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1986年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "yukikaze",
+   "teki-wa-kaizoku"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：神林長平（版番号 111591588）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E7%A5%9E%E6%9E%97%E9%95%B7%E5%B9%B3&oldid=111591588",
+    "note": "二次資料（版を固定）。1987年の第18回星雲賞、1986年8月のハヤカワ文庫JAを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1987年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：プリズム（ハヤカワ文庫JA、1986年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001816054",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "fiasco-lem",
   "title": "大失敗",
   "originalTitle": "Fiasko",
@@ -19501,6 +20547,95 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：死者の代弁者（中原尚哉訳、ハヤカワ文庫SF、2015年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026282192",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "falling-woman",
+  "title": "落ちゆく女",
+  "originalTitle": "The Falling Woman",
+  "author": "パット・マーフィー",
+  "authorOriginal": "Pat Murphy",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1986,
+  "published": "1986年刊行。",
+  "form": "長編小説（現代ファンタジー）",
+  "themes": [
+   "マヤ文明",
+   "考古学者",
+   "古代の霊",
+   "母と娘"
+  ],
+  "summary": "考古学者エリザベスには、夕暮れと夜明けに歩くとき、古代の人々の霊が見えるという不思議な力がある。マヤの遺跡ジビルチャルトゥンでの発掘のさなかに、物語は始まる。",
+  "plot": [
+   {
+    "text": "エリザベス・バトラーは、マヤ文明についての同僚たちの考えに挑む一般向けの本を何冊も書いた考古学者。若いころの自殺未遂とつながる不思議な力があり、夕暮れと夜明けに歩くと、古代の人々の霊が見える。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "物語は、エリザベスがジビルチャルトゥンで8週間の発掘調査をしている最中に始まる。チームは、今後の調査への関心と資金を集めるような劇的な遺物を見つけたいと願っていた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "現代を舞台にした心理的なファンタジー。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "1987年のネビュラ賞長編小説部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（1987年）"
+  ],
+  "translations": [
+   {
+    "title": "落ちゆく女",
+    "translator": "友枝康子",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1990年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "there-and-back-again"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Falling Woman（版番号 1384284475）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Falling_Woman&oldid=1384284475",
+    "note": "二次資料（版を固定）。作者、1986年、ジャンル、1987年のネビュラ賞、あらすじ（エリザベス・バトラー、マヤ文明、霊が見える力、ジビルチャルトゥンの発掘）を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。1987年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：落ちゆく女（ハヤカワ文庫SF、1990年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002079717",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -20319,6 +21454,96 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "babylonia-wave",
+  "title": "バビロニア・ウェーブ",
+  "originalTitle": "バビロニア・ウェーブ",
+  "author": "堀晃",
+  "authorOriginal": "堀晃",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1988,
+  "published": "1988年、徳間書店から刊行。のち創元SF文庫。",
+  "form": "長編小説（ハードSF）",
+  "themes": [
+   "宇宙",
+   "ハードSF",
+   "作者唯一の長編"
+  ],
+  "summary": "ハードSFの書き手、堀晃のただ一つの長編。1989年の第20回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "堀晃の唯一の長編である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1989年の第20回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1989年）"
+  ],
+  "translations": [
+   {
+    "title": "バビロニア・ウェーブ",
+    "translator": "単行本",
+    "publisher": "徳間書店",
+    "year": "1988年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "バビロニア・ウェーブ",
+    "translator": "文庫",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2007年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "rendezvous-with-rama"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：堀晃（版番号 110581996）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%A0%80%E6%99%83&oldid=110581996",
+    "note": "二次資料（版を固定）。唯一の長編であること、1989年の第20回星雲賞、刊行（徳間書店1988年、創元SF文庫）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1989年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バビロニア・ウェーブ（徳間書店、1988年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001956973",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バビロニア・ウェーブ（創元SF文庫、2007年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008451322",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "mona-lisa-overdrive",
   "title": "モナリザ・オーヴァドライヴ",
   "originalTitle": "Mona Lisa Overdrive",
@@ -20903,6 +22128,106 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "hybrid-child",
+  "title": "ハイブリッド・チャイルド",
+  "originalTitle": "ハイブリッド・チャイルド",
+  "author": "大原まり子",
+  "authorOriginal": "大原まり子",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1990,
+  "published": "1990年6月、早川書房から刊行。1993年8月にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "大原まり子の代表作。1991年の第22回星雲賞日本長編部門を受けた。2025年にはイタリア語訳も出た。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の代表作のひとつに挙げられる。大原まり子はデビュー以降、旺盛な執筆で日本のSF全体を引っぱった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1991年の第22回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1991年）"
+  ],
+  "translations": [
+   {
+    "title": "ハイブリッド・チャイルド",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1990年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ハイブリッド・チャイルド",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1993年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "Hybrid child",
+    "translator": "イタリア語訳",
+    "publisher": "Atmosphere Libri",
+    "year": "2025年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：大原まり子（版番号 110905840）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%A4%A7%E5%8E%9F%E3%81%BE%E3%82%8A%E5%AD%90&oldid=110905840",
+    "note": "二次資料（版を固定）。代表作、日本SFを引っぱった活動、1991年の第22回星雲賞、刊行（1990年6月早川書房、1993年8月ハヤカワ文庫JA）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1991年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ハイブリッド・チャイルド（早川書房、1990年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002049440",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ハイブリッド・チャイルド（ハヤカワ文庫JA、1993年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002273320",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：Hybrid child（Atmosphere Libri、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034086659",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "fall-of-hyperion",
   "title": "ハイペリオンの没落",
   "originalTitle": "The Fall of Hyperion",
@@ -21083,6 +22408,122 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：ヴォル・ゲーム（創元SF文庫、1996年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002531486",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "tehanu",
+  "title": "帰還 ゲド戦記最後の書",
+  "originalTitle": "Tehanu",
+  "author": "アーシュラ・K・ル＝グウィン",
+  "authorOriginal": "Ursula K. Le Guin",
+  "series": "ゲド戦記",
+  "aliases": [
+   "帰還",
+   "テハヌー",
+   "Tehanu: The Last Book of Earthsea"
+  ],
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1990,
+  "published": "1990年2月、アシニーアムから刊行。初版の副題は「アースシー最後の書」。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "力を失った魔法使い",
+   "老い",
+   "女性の視点",
+   "竜"
+  ],
+  "summary": "すべての力を失い、大賢人の座を降りて故郷ゴントに帰ってきたゲド。そこでは寡婦となったテナーが、親に焼き殺されかけた少女テルーを引き取っていた。最初の三部作から20年近くたって書かれたゲド戦記の第4作。",
+  "plot": [
+   {
+    "text": "ゲドは前の旅ですべての力を失い、自ら大賢人の地位を降りて故郷の島に帰ってきた。そこでは、子どもを産み育てて寡婦となったテナー（ゴハ）が、親に焼き殺されかけたところを救われた少女を引き取っていた。",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "物語の中心となるのは、アースシーの王となったレバンネン（アレン）、ゲドの妻となるテナー、そして二人の養女となるテハヌー（テルー）である。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "アースシーの物語の第4作で、最初の三作（1968〜1972年）からほぼ20年後に出た。初版の副題では「最後の書」とされたが、のちに続きが書かれ、副題は外された。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "1990年のネビュラ賞長編小説部門を受け、ル＝グウィンはネビュラ賞長編部門を3回受けた最初の作家になった。1991年のローカス賞ファンタジー長編部門も受けた。マイケル・ダーダは、最初の三部作ほど刺激的ではないが、ゲドとテナーが老いと向き合う、もっとも胸を打つ巻かもしれないと評した。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（1990年）"
+  ],
+  "translations": [
+   {
+    "title": "帰還 ゲド戦記最後の書",
+    "translator": "清水真砂子",
+    "publisher": "岩波書店",
+    "year": "1993年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "帰還",
+    "translator": "清水真砂子",
+    "publisher": "岩波書店〈ゲド戦記 ソフトカバー版〉",
+    "year": "2006年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "left-hand-of-darkness",
+   "the-dispossessed",
+   "powers-le-guin"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Tehanu（版番号 1384226528）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Tehanu&oldid=1384226528",
+    "note": "二次資料（版を固定）。作者、1990年2月のアシニーアム、副題、第4作と刊行の間隔、登場人物、ネビュラ賞とル＝グウィンの3回目、ローカス賞、ダーダの評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。1990年の受賞作を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ゲド戦記（版番号 107597521）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B2%E3%83%89%E6%88%A6%E8%A8%98&oldid=107597521",
+    "note": "二次資料（版を固定）。日本語版の題（帰還 -ゲド戦記最後の書-、日本語版1993年）、あらすじ（力を失ったゲド、テナー、焼き殺されかけた少女、レバンネン、テハヌー）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：帰還（岩波書店、1993年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002240344",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：帰還（岩波書店 ソフトカバー版、2006年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008210784",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -21336,6 +22777,99 @@ window.SF_NOVELS = [
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002950354",
     "note": "書誌（日本語訳の刊行記録）。"
    }
+  ]
+ },
+ {
+  "id": "mersas-no-shounen",
+  "title": "メルサスの少年 「螺旋の街」の物語",
+  "originalTitle": "メルサスの少年 「螺旋の街」の物語",
+  "author": "菅浩江",
+  "authorOriginal": "菅浩江",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1991,
+  "published": "1991年12月、新潮文庫（ファンタジーノベル・シリーズ）から刊行。のち徳間デュアル文庫。",
+  "form": "長編小説",
+  "themes": [
+   "螺旋の街",
+   "星雲賞の受賞作"
+  ],
+  "summary": "菅浩江の長編。副題は「螺旋の街」の物語。1992年の第23回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1992年の第23回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（1992年）"
+  ],
+  "translations": [
+   {
+    "title": "メルサスの少年 「螺旋の街」の物語",
+    "translator": "文庫",
+    "publisher": "新潮社〈新潮文庫〉",
+    "year": "1991年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "メルサスの少年 「螺旋の街」の物語",
+    "translator": "文庫",
+    "publisher": "徳間書店〈徳間デュアル文庫〉",
+    "year": "2001年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "eien-no-mori"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：菅浩江（版番号 109516887）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E8%8F%85%E6%B5%A9%E6%B1%9F&oldid=109516887",
+    "note": "二次資料（版を固定）。1992年の第23回星雲賞、新潮文庫の刊行と副題、徳間デュアル文庫を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1992年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：メルサスの少年（新潮文庫、1991年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002155234",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：メルサスの少年（徳間デュアル文庫、2001年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002955108",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "メルサスの少年"
   ]
  },
  {
@@ -21843,6 +23377,99 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：レッド・マーズ（創元SF文庫、1999年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002808067",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "venus-city",
+  "title": "ヴィーナス・シティ",
+  "originalTitle": "ヴィーナス・シティ",
+  "author": "柾悟郎",
+  "authorOriginal": "柾悟郎",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1992,
+  "published": "『S-Fマガジン』1992年7月号から9月号に連載。1992年に早川書房から刊行、1995年12月にハヤカワ文庫JA。",
+  "form": "長編小説（サイバーパンク）",
+  "themes": [
+   "電脳都市",
+   "仮想空間",
+   "サイバーパンク"
+  ],
+  "summary": "電脳都市を舞台にした柾悟郎の長編。1993年に日本SF大賞と星雲賞日本長編部門をそろって受けた。作風は巽孝之らに高く評価されている。",
+  "plot": [
+   {
+    "text": "電脳都市を舞台にした長編である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "柾悟郎は寡作の作家で、その作風は巽孝之らに高く評価されている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1993年に第14回日本SF大賞と、第24回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "日本SF大賞（1993年）",
+   "星雲賞 日本長編部門（1993年）"
+  ],
+  "translations": [
+   {
+    "title": "ヴィーナス・シティ",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1992年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ヴィーナス・シティ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1995年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "neuromancer"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：柾悟郎（版番号 107424256）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9F%BE%E6%82%9F%E9%83%8E&oldid=107424256",
+    "note": "二次資料（版を固定）。電脳都市を舞台にした長編、第14回日本SF大賞と第24回星雲賞、巽孝之らの評価、連載と刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。1993年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ヴィーナス・シティ（早川書房、1992年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002215320",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ヴィーナス・シティ（ハヤカワ文庫JA、1995年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002464318",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -24667,6 +26294,93 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "frameshift",
+  "title": "フレームシフト",
+  "originalTitle": "Frameshift",
+  "author": "ロバート・J・ソウヤー",
+  "authorOriginal": "Robert J. Sawyer",
+  "language": "英語",
+  "country": "カナダ",
+  "area": "海外",
+  "year": 1997,
+  "published": "1997年、トーから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "遺伝子",
+   "ハンチントン病",
+   "殺人事件",
+   "SFとミステリの融合"
+  ],
+  "summary": "主人公はハンチントン病を抱えた科学者。遺伝子をめぐるSFに殺人の謎をからめた、ソウヤーらしいSFミステリ。",
+  "plot": [
+   {
+    "text": "主人公はハンチントン病という重い病を抱えている。作品は、ソウヤーのほかの多くの長編と同じく、殺人の謎を含む物語である。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ソウヤーの作品には、主人公が命にかかわる障害を抱えていること、それでも明るい終わり方が多いことが特徴として挙げられる。この棚ではまだ作品自体の記事を確認できていないため、作者の記事から書いている。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "星雲賞の海外長編部門を受けた。日本語版ウィキペディアの星雲賞の一覧では2001年（第32回）、英語版の作者の記事では2000年とされている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（2001年）"
+  ],
+  "translations": [
+   {
+    "title": "フレームシフト",
+    "translator": "内田昌之",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2000年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "illegal-alien-sawyer",
+   "terminal-experiment",
+   "hominids"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Robert J. Sawyer（版番号 1384605411）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Robert_J._Sawyer&oldid=1384605411",
+    "note": "二次資料（版を固定）。作品一覧（Frameshift、Tor、1997年）、殺人の謎を含む作品群、2000年の星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2001年の海外長編部門（フレームシフト）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ロバート・J・ソウヤー（版番号 109949803）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBJ%E3%83%BB%E3%82%BD%E3%82%A6%E3%83%A4%E3%83%BC&oldid=109949803",
+    "note": "二次資料（版を固定）。主人公がハンチントン病を抱えていること、明るい終わり方が多いという特徴を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：フレームシフト（ハヤカワ文庫SF、2000年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002871283",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "lightgene-legacy",
   "title": "ライトジーンの遺産",
   "originalTitle": "ライトジーンの遺産",
@@ -24758,6 +26472,94 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：ライトジーンの遺産（ハヤカワ文庫JA、2008年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009745739",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "moon-and-the-sun",
+  "title": "太陽の王と月の妖獣",
+  "originalTitle": "The Moon and the Sun",
+  "author": "ヴォンダ・N・マッキンタイア",
+  "authorOriginal": "Vonda N. McIntyre",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1997,
+  "published": "1997年刊行。2021年に映画にあわせて『The King’s Daughter』の題で出し直された。",
+  "form": "長編小説（歴史改変）",
+  "themes": [
+   "ルイ14世の宮廷",
+   "海の怪物",
+   "不死の伝説",
+   "17世紀の科学"
+  ],
+  "summary": "17世紀フランス、太陽王ルイ14世の宮廷。王の命で探検に出た兄イヴが、食べれば不死になると噂される海の怪物を連れ帰る。王の姪の侍女マリー＝ジョゼフは、その怪物と向き合うことになる。",
+  "plot": [
+   {
+    "text": "舞台は17世紀フランス、太陽王ルイ14世の宮廷。植民地で育った世間知らずの若い女性マリー＝ジョゼフ・ド・ラ・クロワは、王の姪の侍女をしている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "兄のイヴ神父は博物学者で探検家。王に命じられた任務、つまり、その肉を食べれば不死になると噂される、絶滅しかけた海の怪物を連れ帰る任務から戻ってきたところだった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "SFの一分野である歴史改変と、歴史ロマンスを組み合わせた作品。マッキンタイアの短編で、百科事典の記事の形をとった「海の民の博物誌と絶滅」がもとになっている。その短編にはル＝グウィンが挿絵を描いた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1997年のネビュラ賞長編小説部門を受け、ジョージ・R・R・マーティン『七王国の玉座』をおさえた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（1997年）"
+  ],
+  "translations": [
+   {
+    "title": "太陽の王と月の妖獣（上・下）",
+    "translator": "幹遥子",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2000年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "adaptations": [
+   "映画『The King’s Daughter』"
+  ],
+  "related": [
+   "dreamsnake"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Moon and the Sun（版番号 1387960793）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Moon_and_the_Sun&oldid=1387960793",
+    "note": "二次資料（版を固定）。作者、1997年、歴史改変と歴史ロマンス、ネビュラ賞と『七王国の玉座』、もとの短編とル＝グウィンの挿絵、2021年の改題、あらすじ（ルイ14世の宮廷、マリー＝ジョゼフ、イヴ神父、海の怪物と不死）を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。1997年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：太陽の王と月の妖獣 上（ハヤカワ文庫SF、2000年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002858999",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -25864,6 +27666,9 @@ window.SF_NOVELS = [
   "id": "there-and-back-again",
   "title": "ノービットの冒険 ゆきて帰りし物語",
   "originalTitle": "There and Back Again",
+  "aliases": [
+   "ノービットの冒険"
+  ],
   "author": "パット・マーフィー",
   "authorOriginal": "Pat Murphy",
   "language": "英語",
@@ -26093,6 +27898,114 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "goblet-of-fire",
+  "title": "ハリー・ポッターと炎のゴブレット",
+  "originalTitle": "Harry Potter and the Goblet of Fire",
+  "author": "J・K・ローリング",
+  "authorOriginal": "J. K. Rowling",
+  "series": "ハリー・ポッター",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2000,
+  "published": "2000年7月8日、イギリス（ブルームズベリー）とアメリカ（スコラスティック）で同時に刊行。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "魔法学校",
+   "三大魔法学校対抗試合",
+   "偏見",
+   "闇の帝王の復活"
+  ],
+  "summary": "ホグワーツ魔法魔術学校の4年生になったハリー・ポッターは、なぜか名前が選ばれて、危険な「三大魔法学校対抗試合」に出場させられる。いったい誰が名前を入れたのか。シリーズ第4作で、ハリー・ポッターの中でただ一作、ヒューゴー賞を受けた。",
+  "plot": [
+   {
+    "text": "夏、クィディッチ・ワールドカップの会場が襲撃される。覆面の襲撃者たちは、ヴォルデモートの手下「死喰い人」に似ていた。新学期が始まると、闇の魔術に対する防衛術の新しい先生として「マッド-アイ」ムーディが紹介される。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ダンブルドアは、外国の魔法学校ボーバトンとダームストラングの生徒がホグワーツに来て、三大魔法学校対抗試合に参加すると発表する。年齢の条件を満たす生徒だけが名前を入れられるはずだったが、ハリーの名前が選ばれてしまう。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シリーズの第4作で、最初の3作のほぼ2倍の長さがある。ローリングは「最初の4作で一番大きくなることは初めからわかっていた」と述べた。インタビューでは、ヴォルデモートたちのマグルへの偏見や、ハーマイオニーが屋敷しもべ妖精を解放しようとする会など、偏見がこの巻の大きな主題だと指摘されている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2001年のヒューゴー賞長編小説部門を受けた。ハリー・ポッターのシリーズでヒューゴー賞を受けたのはこの巻だけである。スティーヴン・キングは『ニューヨーク・タイムズ』の書評で、1〜3巻にまったく劣らないとほめた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2001年）"
+  ],
+  "translations": [
+   {
+    "title": "ハリー・ポッターと炎のゴブレット（上・下）",
+    "translator": "松岡佑子",
+    "publisher": "静山社",
+    "year": "2002年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ハリー・ポッターと炎のゴブレット",
+    "translator": "松岡佑子",
+    "publisher": "静山社〈静山社ペガサス文庫〉",
+    "year": "2014年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "adaptations": [
+   "映画（2005年）"
+  ],
+  "related": [
+   "american-gods",
+   "graveyard-book"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Harry Potter and the Goblet of Fire（版番号 1387529647）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Harry_Potter_and_the_Goblet_of_Fire&oldid=1387529647",
+    "note": "二次資料（版を固定）。作者、シリーズ第4作、2000年7月8日の英米同時刊行、ヒューゴー賞（シリーズで唯一）、あらすじ（ワールドカップの襲撃、ムーディ、三大魔法学校対抗試合）、分量と作者の言葉、偏見の主題、キングの書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2001年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ハリー・ポッターと炎のゴブレット 上（静山社、2002年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004018570",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ハリー・ポッターと炎のゴブレット 7（静山社ペガサス文庫、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025554864",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "perdido-street-station",
   "title": "ペルディード・ストリート・ステーション",
   "originalTitle": "Perdido Street Station",
@@ -26270,6 +28183,100 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "eien-no-mori",
+  "title": "永遠の森 博物館惑星",
+  "originalTitle": "永遠の森 博物館惑星",
+  "author": "菅浩江",
+  "authorOriginal": "菅浩江",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2000,
+  "published": "2000年、早川書房から刊行。2004年にハヤカワ文庫JA。",
+  "form": "連作短編集",
+  "themes": [
+   "博物館",
+   "芸術",
+   "星雲賞と推理作家協会賞"
+  ],
+  "summary": "菅浩江の連作。2001年に日本推理作家協会賞（長編および連作短編集部門）と星雲賞日本長編部門をそろって受け、NHKでラジオドラマにもなった。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "表題作「永遠の森」は、日本SF作家クラブ創立50周年記念のアンソロジー『日本SF短篇50』にも収められた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2001年に第54回日本推理作家協会賞（長編および連作短編集部門）と、第32回星雲賞日本長編部門を受けた。NHKの「青春アドベンチャー」でラジオドラマになった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2001年）",
+   "日本推理作家協会賞（2001年）"
+  ],
+  "translations": [
+   {
+    "title": "永遠の森 博物館惑星",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2000年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "永遠の森 博物館惑星",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2004年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "mersas-no-shounen"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：菅浩江（版番号 109516887）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E8%8F%85%E6%B5%A9%E6%B1%9F&oldid=109516887",
+    "note": "二次資料（版を固定）。2001年の日本推理作家協会賞と第32回星雲賞、ラジオドラマ、刊行、アンソロジー収録を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2001年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：永遠の森 博物館惑星（早川書房、2000年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002910625",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：永遠の森 博物館惑星（ハヤカワ文庫JA、2004年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004387557",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "永遠の森"
+  ]
+ },
+ {
   "id": "yomigaeri",
   "title": "黄泉がえり",
   "originalTitle": "黄泉がえり",
@@ -26357,6 +28364,220 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：黄泉がえり（新潮文庫、2002年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003985127",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "fuwafuwa-no-izumi",
+  "title": "ふわふわの泉",
+  "originalTitle": "ふわふわの泉",
+  "author": "野尻抱介",
+  "authorOriginal": "野尻抱介",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2001,
+  "published": "2001年、ファミ通文庫から刊行。2012年にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "夢の新物質",
+   "高校の化学部",
+   "宇宙への道",
+   "技術と社会"
+  ],
+  "summary": "高校の化学部の部長・浅倉泉が、文化祭の展示物を作ろうとして、ダイヤモンドより硬く空気より軽い夢の物質を発明してしまう。2002年の第33回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "浜松西高校で化学部の部長をしている天才少女・浅倉泉は、文化祭の展示物を作ろうと化学実験をしているうちに、とんでもないものを発明してしまう。ダイヤモンドよりも硬く、中が空洞で空気よりも軽い、まさに夢の物質だった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "「ふわふわ」と名づけられたこの物質は立方晶窒化炭素で、ダイヤモンドの炭素の一部が窒素に置きかわったものである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ライトノベルのレーベルから出て、のちにハヤカワ文庫に入った。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2002年の第33回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2002年）"
+  ],
+  "translations": [
+   {
+    "title": "ふわふわの泉",
+    "translator": "文庫",
+    "publisher": "エンターブレイン〈ファミ通文庫〉",
+    "year": "2001年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ふわふわの泉",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2012年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "rocket-girl",
+   "taiyou-no-sandatsusha"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：野尻抱介（版番号 109491176）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%87%8E%E5%B0%BB%E6%8A%B1%E4%BB%8B&oldid=109491176",
+    "note": "二次資料（版を固定）。『ふわふわの泉』の紹介（浅倉泉、化学部、夢の物質、立方晶窒化炭素）、刊行、2002年の第33回星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2002年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ふわふわの泉（ファミ通文庫、2001年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003058124",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ふわふわの泉（ハヤカワ文庫JA、2012年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I023763433",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "american-gods",
+  "title": "アメリカン・ゴッズ",
+  "originalTitle": "American Gods",
+  "author": "ニール・ゲイマン",
+  "authorOriginal": "Neil Gaiman",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2001,
+  "published": "2001年、イギリスのヘッドラインとアメリカのウィリアム・モローから刊行。2011年に1万2000語を足した「作者が好む版」が出た。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "古い神々と新しい神々",
+   "アメリカという土地",
+   "神話",
+   "喪失"
+  ],
+  "summary": "出所を2日後に控えたシャドウは、妻ローラが事故で死んだと知らされる。行くあてのない彼は、謎めいた男の用心棒の仕事を引き受ける。アメリカの風景に、古今の神話を織りまぜた物語。",
+  "plot": [
+   {
+    "text": "シャドウ・ムーンは、出所を控えた囚人だった。出所の2日前、妻のローラが自動車事故で死んだと知らされ、早めに釈放される。しかもローラは、親友ロビーと浮気をしていて、一緒に死んだのだった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "出所したらロビーのもとで働くはずだったシャドウは、行き場をなくす。そして、謎めいた男の用心棒の仕事を引き受ける。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "アメリカの風景、ファンタジー、古代と現代のさまざまな神話をまぜた作品。執筆中、出版社は宣伝用のサイトを作り、ゲイマンは書いて直して出版するまでを日々ブログに記した。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2002年のヒューゴー賞、ネビュラ賞、ローカス賞、ブラム・ストーカー賞などの長編部門を受けた。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2002年）",
+   "ネビュラ賞 長編小説部門（2002年）"
+  ],
+  "translations": [
+   {
+    "title": "アメリカン・ゴッズ（上・下）",
+    "translator": "野沢佳織",
+    "publisher": "角川書店",
+    "year": "2009年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "アメリカン・ゴッズ（上・下）",
+    "translator": "野沢佳織",
+    "publisher": "KADOKAWA〈角川文庫〉",
+    "year": "2020年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "adaptations": [
+   "テレビドラマ"
+  ],
+  "related": [
+   "graveyard-book",
+   "goblet-of-fire"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：American Gods（版番号 1390273376）",
+    "url": "https://en.wikipedia.org/w/index.php?title=American_Gods&oldid=1390273376",
+    "note": "二次資料（版を固定）。作者、2001年の英米の刊行、作者が好む版、あらすじ（シャドウ・ムーン、ローラの死とロビー、用心棒の仕事）、宣伝用サイトとブログ、受賞（ヒューゴー、ネビュラ、ローカス、ブラム・ストーカーほか）を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2002年の受賞作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2002年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：アメリカン・ゴッズ 上（角川書店、2009年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010053790",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：アメリカン・ゴッズ 上（角川文庫、2020年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030487335",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -27123,6 +29344,107 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "taiyou-no-sandatsusha",
+  "title": "太陽の簒奪者",
+  "originalTitle": "太陽の簒奪者",
+  "author": "野尻抱介",
+  "authorOriginal": "野尻抱介",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2002,
+  "published": "2002年4月、ハヤカワSFシリーズJコレクションから刊行。2005年3月にハヤカワ文庫JA。",
+  "form": "長編小説（ファーストコンタクト）",
+  "themes": [
+   "太陽を囲むリング",
+   "ファーストコンタクト",
+   "人類文明の危機",
+   "科学者の生涯"
+  ],
+  "summary": "ある日、水星から鉱物が舞い上がり、太陽を取りまく巨大なリングができる。地球は日の光を奪われ、文明は滅亡の危機に。リングを作ったのは誰で、何のためなのか。科学者・白石亜紀が人生をかけて謎に挑む。",
+  "plot": [
+   {
+    "text": "近未来のある日、水星の地表から突然鉱物資源が舞い上げられ、太陽を取りまく直径数千万kmのリングが作られる。ダイソン球のように太陽を囲むそのリングは地球から日照を奪い、人類文明は破滅の危機に陥る。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "リングを作ったのは何者で、何のために人類から太陽を奪おうとしているのか。科学者の白石亜紀は、人生をかけてこの謎に挑む。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "短編版と長編版の両方で星雲賞を受けた、野尻抱介の代表作である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "短編版が2000年の第31回星雲賞日本短編部門を、長編が2003年の星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2003年）",
+   "星雲賞 日本短編部門（2000年、短編版）"
+  ],
+  "translations": [
+   {
+    "title": "太陽の簒奪者",
+    "translator": "単行本",
+    "publisher": "早川書房〈ハヤカワSFシリーズJコレクション〉",
+    "year": "2002年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "太陽の簒奪者",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2005年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "fuwafuwa-no-izumi",
+   "rendezvous-with-rama"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：野尻抱介（版番号 109491176）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%87%8E%E5%B0%BB%E6%8A%B1%E4%BB%8B&oldid=109491176",
+    "note": "二次資料（版を固定）。『太陽の簒奪者』の紹介（水星、リング、日照、白石亜紀）、短編版と長編版の星雲賞、代表作、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2003年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：太陽の簒奪者（Jコレクション、2002年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004206101",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：太陽の簒奪者（ハヤカワ文庫JA、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007680790",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "ilium-simmons",
   "title": "イリアム",
   "originalTitle": "Ilium",
@@ -27416,6 +29738,105 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：マルドゥック・スクランブル〔完全版〕（ハヤカワ文庫JA、2010年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011006988",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "paladin-of-souls",
+  "title": "影の棲む城",
+  "originalTitle": "Paladin of Souls",
+  "author": "ロイス・マクマスター・ビジョルド",
+  "authorOriginal": "Lois McMaster Bujold",
+  "series": "五神教シリーズ",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2003,
+  "published": "2003年刊行。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "巡礼の旅",
+   "中年の女性の再出発",
+   "五柱の神",
+   "中世の王国"
+  ],
+  "summary": "若き女王の母イスタは、一族の呪いが解け、老いた母も亡くなって、退屈と落ち着かなさを持てあましていた。半ば狂っていると思っている後見人たちから逃れるため、彼女は巡礼の旅に出る。",
+  "plot": [
+   {
+    "text": "物語は、チャリオンの若い統治者イセーレの母イスタを追う。一族にかかった呪いが解け、老いた母が亡くなると、イスタは退屈で落ち着かない日々を送るようになる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "彼女を半ば狂っていると思っている後見人たちから逃げるため、イスタは巡礼に出る。護衛は前作の脇役だったドゥ・グラ兄弟、勇ましく利口な伝令の娘リス、そして「霊的な導き手」として、五柱の神の一人「庶子神」に仕える太った神官ドゥ・カボンである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "『チャリオンの影』（2001年）の続編で、約3年後の話。舞台の内陸の王国チャリオンは、レコンキスタのころのカスティーリャとレオンにあたる架空の国である。シリーズ「五神教」は2018年にヒューゴー賞のシリーズ部門を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2004年のヒューゴー賞、ネビュラ賞、ローカス賞（ファンタジー長編）を受けた。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2004年）",
+   "ネビュラ賞 長編小説部門（2004年）"
+  ],
+  "translations": [
+   {
+    "title": "影の棲む城（上・下）",
+    "translator": "鍛治靖子",
+    "publisher": "東京創元社〈創元推理文庫〉",
+    "year": "2008年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "barrayar",
+   "mirror-dance",
+   "falling-free"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Paladin of Souls（版番号 1384240089）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Paladin_of_Souls&oldid=1384240089",
+    "note": "二次資料（版を固定）。作者、2003年、受賞（ヒューゴー、ローカス、ネビュラ）、前作との関係、シリーズのヒューゴー賞、チャリオンの設定、あらすじ（イスタ、イセーレ、巡礼、ドゥ・グラ兄弟、リス、ドゥ・カボンと庶子神）を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2004年の受賞作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2004年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：影の棲む城 上（創元推理文庫、2008年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009235655",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -27901,6 +30322,99 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：クラウド・アトラス（河出書房新社、2013年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024182225",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "jonathan-strange",
+  "title": "ジョナサン・ストレンジとミスター・ノレル",
+  "originalTitle": "Jonathan Strange & Mr Norrell",
+  "author": "スザンナ・クラーク",
+  "authorOriginal": "Susanna Clarke",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2004,
+  "published": "2004年刊行。作者のデビュー長編。",
+  "form": "長編小説（歴史改変ファンタジー）",
+  "themes": [
+   "魔術の復活",
+   "ナポレオン戦争",
+   "妖精との取引",
+   "英国らしさ"
+  ],
+  "summary": "19世紀のイングランド。何百年も本物の魔術を使える者がいなかったこの国に、二人の魔術師、ギルバート・ノレルとジョナサン・ストレンジが現れる。ナポレオン戦争の時代を舞台にした歴史改変の物語。",
+  "plot": [
+   {
+    "text": "1806年、北イングランドのヨーク魔術師協会。会員の「魔術師」たちは理論家にすぎず、イングランドでは何世紀も本物の魔術を使える者がいなかった。そこへ「実践魔術師」ノレル氏が現れ、ヨーク大聖堂の像に口をきかせて腕前を示し、協会を解散させる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ノレルはイングランドの実践魔術を復活させるためロンドンに移り、閣僚のサー・ウォルター・ポールに近づく。気に入られようと、ポールの亡くなった婚約者エマを生き返らせるため、彼は「アザミの冠毛のような髪の紳士」という妖精を呼び出し、取引をしてしまう。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "クラークは、スペインのビルバオで英語を教えていた1年の間に、この物語の着想を得た。小説は二人の関係を中心に、「英国らしさ」や、理性と非理性の境目を探る。ファンタジー、歴史改変、歴史小説のいずれとも言われる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2005年のヒューゴー賞長編小説部門を受けた。出版社ブルームズベリーは、出版史上でも最大級といわれる宣伝を行った。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2005年）"
+  ],
+  "translations": [
+   {
+    "title": "ジョナサン・ストレンジとミスター・ノレル（全3巻）",
+    "translator": "中村浩美",
+    "publisher": "ヴィレッジブックス",
+    "year": "2008年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "adaptations": [
+   "テレビドラマ"
+  ],
+  "related": [
+   "paladin-of-souls",
+   "among-others"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Jonathan Strange & Mr Norrell（版番号 1390700602）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Jonathan_Strange_%26_Mr_Norrell&oldid=1390700602",
+    "note": "二次資料（版を固定）。作者のデビュー作、2004年、歴史改変の前提、主題、ジャンルの扱い、あらすじ（1806年のヨーク魔術師協会、ノレル、大聖堂の像、ロンドン、サー・ウォルター・ポール、エマ、妖精との取引）、着想、宣伝を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2005年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ジョナサン・ストレンジとミスター・ノレル 1（ヴィレッジブックス、2008年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010183389",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -28623,6 +31137,89 @@ window.SF_NOVELS = [
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010048767",
     "note": "書誌（日本語訳の刊行記録）。"
    }
+  ]
+ },
+ {
+  "id": "summer-time-traveller",
+  "title": "サマー/タイム/トラベラー",
+  "originalTitle": "サマー/タイム/トラベラー",
+  "author": "新城カズマ",
+  "authorOriginal": "新城カズマ",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2005,
+  "published": "2005年6月と7月、ハヤカワ文庫JAから全2巻で刊行。",
+  "form": "長編小説（全2巻）",
+  "themes": [
+   "時間旅行",
+   "星雲賞の受賞作"
+  ],
+  "summary": "新城カズマの長編。2006年の第37回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "新城カズマは、架空世界の設定や作中の言語についての考察に特色のある作品を多く書いている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2006年の第37回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2006年）"
+  ],
+  "translations": [
+   {
+    "title": "サマー/タイム/トラベラー 1・2",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2005年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "girl-who-leapt"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：新城カズマ（版番号 108014468）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%96%B0%E5%9F%8E%E3%82%AB%E3%82%BA%E3%83%9E&oldid=108014468",
+    "note": "二次資料（版を固定）。作風の特色、2006年の第37回星雲賞、ハヤカワ文庫JAの全2巻を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2006年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：サマー/タイム/トラベラー 1（ハヤカワ文庫JA、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007796731",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：サマー/タイム/トラベラー 2（ハヤカワ文庫JA、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007845529",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "サマー／タイム／トラベラー"
   ]
  },
  {
@@ -29651,6 +32248,114 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "powers-le-guin",
+  "title": "パワー 西のはての年代記3",
+  "originalTitle": "Powers",
+  "author": "アーシュラ・K・ル＝グウィン",
+  "authorOriginal": "Ursula K. Le Guin",
+  "series": "西のはての年代記",
+  "aliases": [
+   "パワー"
+  ],
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2007,
+  "published": "2007年刊行（アメリカ）。",
+  "form": "長編小説（ヤングアダルト、ファンタジー）",
+  "themes": [
+   "奴隷制",
+   "自由",
+   "並はずれた記憶力",
+   "居場所を探す旅"
+  ],
+  "summary": "古代ローマのような都市国家エトラで、裕福な一家の奴隷として育ったガヴィア。並はずれた記憶力を持つ彼は、主人たちの善意を信じていた。だが姉が殺されたことで、すべてが崩れる。",
+  "plot": [
+   {
+    "text": "ガヴィアには並はずれた記憶力と、ときどき未来が見える力がある。幼いころは未来の出来事を「思い出す」が、姉のサロは、その力を秘密にするよう言い聞かせる。一家の子どもたちは、自由な者も奴隷も、年老いた奴隷の教師エヴァラから教育を受け、ガヴィアはその後継ぎとして育てられる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "姉が乱暴されて殺されると、悲しみに打ちのめされたガヴィアは都市を去る。奴隷狩りに追われながら、さまざまな社会を旅して、自分の居場所を探す。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "三部作「西のはての年代記」の第3作で、『ギフト』『ヴォイス』に続く。自由、力、社会の仕組み、そして奴隷制、正義、女性の立場を扱う。題名はガヴィアの能力と、「力」そのものの性質の両方を指している。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2008年のネビュラ賞長編小説部門を受けた。ジョー・ウォルトンは、ヤングアダルト向けの本がネビュラ賞を受けるのは珍しいと述べている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2008年）"
+  ],
+  "translations": [
+   {
+    "title": "パワー 西のはての年代記3",
+    "translator": "谷垣暁美",
+    "publisher": "河出書房新社",
+    "year": "2008年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "パワー 西のはての年代記3（上・下）",
+    "translator": "谷垣暁美",
+    "publisher": "河出書房新社〈河出文庫〉",
+    "year": "2011年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "tehanu",
+   "left-hand-of-darkness"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Powers (novel)（版番号 1387173135）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Powers_%28novel%29&oldid=1387173135",
+    "note": "二次資料（版を固定）。作者、2007年、三部作の第3作、エトラと奴隷制、あらすじ（ガヴィアの記憶力と予知、姉サロ、教師エヴァラ、姉の死と逃亡、奴隷狩り）、主題と題名、ネビュラ賞とウォルトンの言葉を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2008年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：パワー（河出書房新社、2008年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009467952",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：パワー 上（河出文庫、2011年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011162588",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "yiddish-policemen",
   "title": "ユダヤ警官同盟",
   "originalTitle": "The Yiddish Policemen's Union",
@@ -30599,6 +33304,115 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "graveyard-book",
+  "title": "墓場の少年 ノーボディ・オーエンズの奇妙な生活",
+  "originalTitle": "The Graveyard Book",
+  "author": "ニール・ゲイマン",
+  "authorOriginal": "Neil Gaiman",
+  "aliases": [
+   "墓場の少年"
+  ],
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2008,
+  "published": "2008年、イギリスとアメリカで同時に刊行。",
+  "form": "長編小説（ヤングアダルト、ファンタジー）",
+  "themes": [
+   "墓地で育つ子ども",
+   "幽霊の家族",
+   "成長",
+   "殺し屋からの逃亡"
+  ],
+  "summary": "家族を殺し屋に殺された赤ん坊は、丘の上の墓地へ這っていき、幽霊たちに育てられることになる。名前はノーボディ・オーエンズ、略して「ボド」。キプリング『ジャングル・ブック』を墓地に置き換えて書かれた物語。",
+  "plot": [
+   {
+    "text": "ジャックという男が一家三人を殺すが、一番下の1歳半の男の子だけは殺しそこねる。赤ん坊は家を這い出して丘の上の墓地へ行き、そこで幽霊たちに見つけられる。幽霊になった母親が子どもを守ってほしいと頼み、幽霊たちは彼を育てることにする。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "最初に赤ん坊を見つけたオーエンズ夫人とその夫が養い親になる。赤ん坊はノーボディ・オーエンズ（「誰のものでもない」のもじり）と名づけられ、墓地の中を自由に通り抜けられる「墓地の自由」を与えられる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ゲイマンは1985年、当時2歳の息子が墓地で三輪車をこいでいるのを見て、「『ジャングル・ブック』のような話を墓地を舞台に書ける」と考えた。まだ腕が足りないと何度も見送り、2008年に出した。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "イギリスのカーネギー賞とアメリカのニューベリー賞を受けた。両方が同じ作品に贈られたのは初めてだった。2009年のヒューゴー賞長編小説部門と、ローカス賞のヤングアダルト部門も受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2009年）",
+   "ニューベリー賞",
+   "カーネギー賞"
+  ],
+  "translations": [
+   {
+    "title": "墓場の少年 ノーボディ・オーエンズの奇妙な生活",
+    "translator": "金原瑞人",
+    "publisher": "角川書店",
+    "year": "2010年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "墓場の少年 ノーボディ・オーエンズの奇妙な生活",
+    "translator": "金原瑞人",
+    "publisher": "KADOKAWA〈角川文庫〉",
+    "year": "2019年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "american-gods",
+   "goblet-of-fire"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Graveyard Book（版番号 1388342305）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Graveyard_Book&oldid=1388342305",
+    "note": "二次資料（版を固定）。作者、2008年の英米同時刊行、カーネギー賞とニューベリー賞、ヒューゴー賞とローカス賞、着想（1985年、息子と墓地、ジャングル・ブック）、あらすじ（ジャック、一家の殺害、墓地の幽霊、オーエンズ夫妻、名前、墓地の自由）を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2009年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：墓場の少年（角川書店、2010年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010997330",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：墓場の少年（角川文庫、2019年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029502942",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "from-the-new-world",
   "title": "新世界より",
   "originalTitle": "新世界より",
@@ -31541,6 +34355,92 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "kyonen-wa-iitoshi",
+  "title": "去年はいい年になるだろう",
+  "originalTitle": "去年はいい年になるだろう",
+  "author": "山本弘",
+  "authorOriginal": "山本弘",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2010,
+  "published": "2010年4月、PHP研究所から刊行。2012年にPHP文芸文庫（上・下）。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "山本弘の長編。2011年の第42回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "山本弘は2003年以降SF作品を精力的に発表し、正統派のSF作家として評価を急速に高めた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2011年の第42回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2011年）"
+  ],
+  "translations": [
+   {
+    "title": "去年はいい年になるだろう",
+    "translator": "単行本",
+    "publisher": "PHP研究所",
+    "year": "2010年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "去年はいい年になるだろう（上・下）",
+    "translator": "文庫",
+    "publisher": "PHP研究所〈PHP文芸文庫〉",
+    "year": "2012年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：山本弘 (作家)（版番号 110759964）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B1%B1%E6%9C%AC%E5%BC%98_%28%E4%BD%9C%E5%AE%B6%29&oldid=110759964",
+    "note": "二次資料（版を固定）。2011年の第42回星雲賞、作家としての評価、刊行（PHP研究所2010年4月、PHP文芸文庫）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2011年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：去年はいい年になるだろう（PHP研究所、2010年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010832299",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：去年はいい年になるだろう 上（PHP文芸文庫、2012年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I023917096",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "kiryu-keisatsu",
   "title": "機龍警察",
   "originalTitle": "機龍警察",
@@ -32131,6 +35031,178 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：ダイバージェント 上（角川文庫、2014年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025439047",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "among-others",
+  "title": "図書室の魔法",
+  "originalTitle": "Among Others",
+  "author": "ジョー・ウォルトン",
+  "authorOriginal": "Jo Walton",
+  "language": "英語",
+  "country": "カナダ",
+  "area": "海外",
+  "year": 2011,
+  "published": "2011年、トー・ブックスから刊行。",
+  "form": "長編小説（ファンタジー、日記体）",
+  "themes": [
+   "SFを読むことで生きのびる少女",
+   "妖精と魔法",
+   "双子の喪失",
+   "寄宿学校"
+  ],
+  "summary": "1979年、15歳のウェールズの少女モリは、SFとファンタジーが大好き。魔女だった母との戦いで双子の姉妹を失い、イングランドの寄宿学校に送られた彼女は、本を友として日記を書き続ける。",
+  "plot": [
+   {
+    "text": "小説は、1979年から1980年にかけての、15歳のウェールズの少女モルガナの日記として書かれている。彼女は双子の姉妹モルウェンナとともに、ウェールズの丘で「妖精」と呼ぶ存在と遊び、ときに魔法を使って育った。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "物語が始まる数か月前、正気を失った魔女として描かれる母が、世界を支配する力を得ようとした。姉妹はそれを止めたが、その代償は大きかった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ウォルトンは、「人の代わりに本を友とし慰めとする成長の体験」を描いた半自伝的な小説だと説明している。2008年の36日間で書かれた。モリが魔法や妖精を見ているのが本当かどうかは、はっきりさせずに描かれる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2011年のネビュラ賞、2012年のヒューゴー賞と英国幻想文学大賞を受けた。ル＝グウィンは『ガーディアン』で「おかしくて、思慮深く、鋭く、最後まで引きこまれる」と評した。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2012年）",
+   "ネビュラ賞 長編小説部門（2011年）"
+  ],
+  "translations": [
+   {
+    "title": "図書室の魔法（上・下）",
+    "translator": "茂木健",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2014年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "the-dispossessed",
+   "left-hand-of-darkness"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Among Others（版番号 1384376568）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Among_Others&oldid=1384376568",
+    "note": "二次資料（版を固定）。作者、2011年、受賞（ネビュラ、ヒューゴー、英国幻想文学大賞）、半自伝の説明と執筆期間、あらすじ（1979〜80年の日記、モルガナと双子のモルウェンナ、妖精、母との戦い）、魔法の扱い、ル＝グウィンの評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2012年の受賞作を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2011年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：図書室の魔法 上（創元SF文庫、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025397120",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "tengoku-to-chikoku",
+  "title": "天獄と地国",
+  "originalTitle": "天獄と地国",
+  "author": "小林泰三",
+  "authorOriginal": "小林泰三",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2011,
+  "published": "2011年4月、ハヤカワ文庫JAから刊行。表題の中編は『S-Fマガジン』1999年5月号に掲載。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "小林泰三の作品。表題作は1999年に『S-Fマガジン』に載った。2012年の第43回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2012年の第43回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2012年）"
+  ],
+  "translations": [
+   {
+    "title": "天獄と地国",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2011年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "ultraman-f"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：小林泰三（版番号 111138733）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E6%9E%97%E6%B3%B0%E4%B8%89&oldid=111138733",
+    "note": "二次資料（版を固定）。2012年の第43回星雲賞、ハヤカワ文庫JAの刊行と初出を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2012年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：天獄と地国（ハヤカワ文庫JA、2011年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011173600",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -32893,6 +35965,82 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "kororogi-dake",
+  "title": "コロロギ岳から木星トロヤへ",
+  "originalTitle": "コロロギ岳から木星トロヤへ",
+  "author": "小川一水",
+  "authorOriginal": "小川一水",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2013,
+  "published": "2013年、ハヤカワ文庫JAから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "時間",
+   "星雲賞の受賞作"
+  ],
+  "summary": "小川一水の長編。2014年の第45回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2014年の第45回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2014年）"
+  ],
+  "translations": [
+   {
+    "title": "コロロギ岳から木星トロヤへ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2013年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "tenmei-no-shirube"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：小川一水（版番号 111998521）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E5%B7%9D%E4%B8%80%E6%B0%B4&oldid=111998521",
+    "note": "二次資料（版を固定）。作品一覧（ハヤカワ文庫JA、2013年）と第45回星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2014年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：コロロギ岳から木星トロヤへ（ハヤカワ文庫JA、2013年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024340451",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "ancillary-justice",
   "title": "叛逆航路",
   "originalTitle": "Ancillary Justice",
@@ -32986,6 +36134,98 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：叛逆航路（創元SF文庫、2015年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026854265",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "orbital-cloud",
+  "title": "オービタル・クラウド",
+  "originalTitle": "オービタル・クラウド",
+  "author": "藤井太洋",
+  "authorOriginal": "藤井太洋",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2014,
+  "published": "2014年2月、早川書房から刊行。2016年5月にハヤカワ文庫（上・下）。",
+  "form": "長編小説",
+  "themes": [
+   "宇宙開発",
+   "スペースデブリ",
+   "テクノスリラー"
+  ],
+  "summary": "藤井太洋の長編。『SFが読みたい! 2015年版』の国内篇1位に選ばれ、日本SF大賞と星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい! 2015年版』の「ベストSF2014［国内篇］」1位に選ばれた。2015年に第35回日本SF大賞（長谷敏司『My Humanity』と同時受賞）と、第46回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "日本SF大賞（2015年）",
+   "星雲賞 日本長編部門（2015年）"
+  ],
+  "translations": [
+   {
+    "title": "オービタル・クラウド",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2014年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "オービタル・クラウド（上・下）",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2016年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "man-kind"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：藤井太洋（版番号 112021432）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E8%97%A4%E4%BA%95%E5%A4%AA%E6%B4%8B&oldid=112021432",
+    "note": "二次資料（版を固定）。『SFが読みたい!』の1位、第35回日本SF大賞と第46回星雲賞、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2015年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：オービタル・クラウド（早川書房、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025250149",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：オービタル・クラウド 上（ハヤカワ文庫JA、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027260720",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -33256,6 +36496,96 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "uprooted",
+  "title": "ドラゴンの塔",
+  "originalTitle": "Uprooted",
+  "author": "ナオミ・ノヴィク",
+  "authorOriginal": "Naomi Novik",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2015,
+  "published": "2015年、ニューヨークのデル・レイとロンドンのパン・ブックスから刊行。",
+  "form": "長編小説（ハイ・ファンタジー）",
+  "themes": [
+   "ポーランドの民話",
+   "魔法使いの塔",
+   "邪悪な森",
+   "友情"
+  ],
+  "summary": "谷を守る魔法使い「ドラゴン」は、10年ごとに村の娘を一人、塔へ連れていく。誰もが美しい親友カシアが選ばれると思っていたのに、選ばれたのは不器用なアグニシュカだった。ポーランドの民話をもとにしたファンタジー。",
+  "plot": [
+   {
+    "text": "アグニシュカはポルニャ王国のドヴェルニク村に住んでいる。土地の魔法使い「ドラゴン」は10年ごとに十代の娘を一人連れていく。それが、谷を魔法の森「ウッド」から守ってもらう代価だった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "アグニシュカは不器用でだらしなく、美しい親友カシアこそ選ばれるよう育てられていた。ところがドラゴンはアグニシュカを選び、塔へ連れていく。ドラゴンは、彼女に隠れた魔法の力があるから選んだのだと明かす。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ポーランドの民話をもとにしている。少なくとも9つの言語に訳された。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2015年のネビュラ賞長編小説部門、2016年のローカス賞ファンタジー長編部門、神話創造賞を受け、ヒューゴー賞の最終候補にもなった。アマル・エル＝モフタールは、感動的で胸が張り裂けそうで、まったく満足のいく作品だと評した。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2015年）"
+  ],
+  "translations": [
+   {
+    "title": "ドラゴンの塔（上・下）",
+    "translator": "那波かおり",
+    "publisher": "静山社",
+    "year": "2016年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "nettle-and-bone",
+   "tehanu"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Uprooted (novel)（版番号 1384415829）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Uprooted_%28novel%29&oldid=1384415829",
+    "note": "二次資料（版を固定）。作者、2015年、ポーランドの民話、受賞と候補、あらすじ（ドヴェルニク村、ドラゴン、10年ごとの娘、ウッド、カシア、隠れた力）、刊行と翻訳、エル＝モフタールの評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2015年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ドラゴンの塔 上（静山社、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027750285",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "seveneves",
   "title": "七人のイヴ",
   "originalTitle": "Seveneves",
@@ -33515,6 +36845,95 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "honzuki",
+  "title": "本好きの下剋上 司書になるためには手段を選んでいられません",
+  "originalTitle": "本好きの下剋上 司書になるためには手段を選んでいられません",
+  "author": "香月美夜",
+  "authorOriginal": "香月美夜",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2015,
+  "published": "「小説家になろう」に2013年9月から連載され、2017年3月に全5部677話で完結。TOブックスから単行本が2015年1月から刊行。",
+  "form": "長編小説シリーズ（ライトノベル、異世界ファンタジー）",
+  "themes": [
+   "本への愛",
+   "異世界転生",
+   "ものづくり",
+   "身分制度"
+  ],
+  "summary": "図書館への就職が決まった日に亡くなった本好きの女性が、本のない異世界で幼女マインとして生まれ変わる。本を手に入れるため、彼女は自分で本を作ろうと奮闘し、成り行きで出世していく。",
+  "plot": [
+   {
+    "text": "現代日本に暮らす本須麗乃は、念願の図書館への就職が決まった日に亡くなってしまう。もっと本を読みたかったという未練を抱いた彼女は、気がつくと異世界の幼女マインになっていた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "舞台は、魔法の力を持つ貴族が支配する中世のような異世界の都市エーレンフェスト。厳しい身分制度の中で、現代日本の知識を持つマインが、本を手に入れるために成り行きで出世していく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "小説投稿サイト「小説家になろう」に多い、異世界でのものづくりのよろこびを描いた作品のひとつ。イラストは椎名優。アニメなどのメディアミックスもある。異世界ファンタジーで、SFではなくファンタジーにあたる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2025年の第56回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2025年）"
+  ],
+  "translations": [
+   {
+    "title": "本好きの下剋上 第一部 兵士の娘I",
+    "translator": "単行本",
+    "publisher": "TOブックス",
+    "year": "2015年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：本好きの下剋上（版番号 111088020）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9C%AC%E5%A5%BD%E3%81%8D%E3%81%AE%E4%B8%8B%E5%89%8B%E4%B8%8A&oldid=111088020",
+    "note": "二次資料（版を固定）。正式な題、作者、「小説家になろう」での連載期間と話数、TOブックスの刊行、イラスト、あらすじ（本須麗乃、マイン、エーレンフェスト、身分制度）、第56回星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2025年の日本長編部門（本好きの下剋上）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：本好きの下剋上 第一部（TOブックス、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026022670",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "本好きの下剋上"
+  ],
+  "adaptations": [
+   "アニメ"
+  ]
+ },
+ {
   "id": "fifth-season",
   "title": "第五の季節",
   "originalTitle": "The Fifth Season",
@@ -33604,6 +37023,96 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：第五の季節（創元SF文庫、2020年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030431483",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "ultraman-f",
+  "title": "ウルトラマンF",
+  "originalTitle": "ウルトラマンF",
+  "author": "小林泰三",
+  "authorOriginal": "小林泰三",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2016,
+  "published": "『S-Fマガジン』2015年12月号から2016年6月号に連載。2016年7月に早川書房から刊行（TSUBURAYA×HAYAKAWA UNIVERSE）、2018年にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "ウルトラマン",
+   "特撮"
+  ],
+  "summary": "円谷プロと早川書房の企画「TSUBURAYA×HAYAKAWA UNIVERSE」の一冊として書かれた、小林泰三のウルトラマン小説。2017年の第48回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2017年の第48回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2017年）"
+  ],
+  "translations": [
+   {
+    "title": "ウルトラマンF",
+    "translator": "単行本",
+    "publisher": "早川書房〈TSUBURAYA×HAYAKAWA UNIVERSE〉",
+    "year": "2016年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ウルトラマンF",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2018年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "tengoku-to-chikoku"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：小林泰三（版番号 111138733）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E6%9E%97%E6%B3%B0%E4%B8%89&oldid=111138733",
+    "note": "二次資料（版を固定）。2017年の第48回星雲賞、連載と刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2017年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ウルトラマンF（早川書房、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027447262",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ウルトラマンF（ハヤカワ文庫JA、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029200201",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -33973,6 +37482,87 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "sleeping-giants",
+  "title": "巨神計画",
+  "originalTitle": "Sleeping Giants",
+  "author": "シルヴァン・ヌーヴェル",
+  "authorOriginal": "Sylvain Neuvel",
+  "series": "テーミス・ファイル",
+  "language": "英語",
+  "country": "カナダ",
+  "area": "海外",
+  "year": 2016,
+  "published": "2016年、デル・レイから刊行。作者のデビュー長編。",
+  "form": "長編小説",
+  "themes": [
+   "巨大ロボット",
+   "謎の起源",
+   "記録文書の形式",
+   "科学者チーム"
+  ],
+  "summary": "世界中にばらばらに埋まっていた、正体不明の巨大ロボットの部品。科学者たちはそれを探し出し、組み立てようとする。会話、日誌、記録文書だけで語られる「テーミス・ファイル」三部作の第1作。",
+  "plot": [
+   {
+    "text": "物語は、科学者たちのグループが、地球のあちこちに散らばった、起源のわからない巨大ロボットの部品を探し出し、組み立てていく様子を追う。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "息子におもちゃのロボットを作って、その背景の物語もつけてほしいと頼まれたことが、着想のきっかけだった。ふつうの語りではなく、やりとりの会話、日誌、記録文書で書かれている。この棚ではまだ作品自体の記事を確認できていないため、作者の記事から書いている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳が2018年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（2018年）"
+  ],
+  "translations": [
+   {
+    "title": "巨神計画（上・下）",
+    "translator": "佐田千織",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2017年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "usj-tieryas",
+   "mecha-samurai-empire",
+   "world-war-z"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Sylvain Neuvel（版番号 1372512328）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Sylvain_Neuvel&oldid=1372512328",
+    "note": "二次資料（版を固定）。テーミス・ファイル三部作とデビュー作、あらすじ（巨大ロボットの部品を探して組み立てる）、着想、記録文書の形式、Del Rey 2016年を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2018年の海外長編部門（巨神計画）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：巨神計画 上（創元SF文庫、2017年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028130669",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "tsuki-to-laika",
   "title": "月とライカと吸血姫",
   "originalTitle": "月とライカと吸血姫",
@@ -34247,6 +37837,93 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "ato-wa-no-to-nare",
+  "title": "あとは野となれ大和撫子",
+  "originalTitle": "あとは野となれ大和撫子",
+  "author": "宮内悠介",
+  "authorOriginal": "宮内悠介",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2017,
+  "published": "『文芸カドカワ』2015年10月号から2016年7月号に連載。2017年4月にKADOKAWAから刊行、2020年に角川文庫。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "宮内悠介の長編。直木賞の候補になり、2018年の第49回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "第157回直木三十五賞の候補になり、2018年の第49回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2018年）"
+  ],
+  "translations": [
+   {
+    "title": "あとは野となれ大和撫子",
+    "translator": "単行本",
+    "publisher": "KADOKAWA",
+    "year": "2017年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "あとは野となれ大和撫子",
+    "translator": "文庫",
+    "publisher": "KADOKAWA〈角川文庫〉",
+    "year": "2020年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：宮内悠介（版番号 111894590）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%AE%AE%E5%86%85%E6%82%A0%E4%BB%8B&oldid=111894590",
+    "note": "二次資料（版を固定）。直木賞候補、第49回星雲賞、連載と刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2018年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：あとは野となれ大和撫子（KADOKAWA、2017年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028101107",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：あとは野となれ大和撫子（角川文庫、2020年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030726944",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "artemis-weir",
   "title": "アルテミス",
   "originalTitle": "Artemis",
@@ -34505,6 +38182,87 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "mecha-samurai-empire",
+  "title": "メカ・サムライ・エンパイア",
+  "originalTitle": "Mecha Samurai Empire",
+  "author": "ピーター・トライアス",
+  "authorOriginal": "Peter Tieryas",
+  "series": "ユナイテッド・ステイツ・オブ・ジャパン",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2018,
+  "published": "2018年刊行。",
+  "form": "長編小説（歴史改変）",
+  "themes": [
+   "日本が勝った世界",
+   "巨大ロボット",
+   "ナチス・ドイツとの戦争",
+   "歴史改変"
+  ],
+  "summary": "第二次世界大戦で日独が勝った世界のアメリカ、「日本合衆国」。ナチス・ドイツとの間で続く、巨大ロボット「メカ」の戦いを描く、『ユナイテッド・ステイツ・オブ・ジャパン』と同じ世界の独立した長編。",
+  "plot": [
+   {
+    "text": "『ユナイテッド・ステイツ・オブ・ジャパン』と同じ世界を舞台にした独立した作品で、ナチスと日本合衆国のあいだのメカ（巨大ロボット）の戦いに焦点をあてている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "三部作「メカ・サムライ・エンパイア」は、『ユナイテッド・ステイツ・オブ・ジャパン』『メカ・サムライ・エンパイア』『サイバー・ショーグン・レボリューション』からなる。アマゾンの書評では、日本の文化がアメリカに溶けこんだ細部と、ナチスとの緊張を楽しめると評された。この棚ではまだ作品自体の記事を確認できていないため、作者の記事から書いている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳が2019年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（2019年）"
+  ],
+  "translations": [
+   {
+    "title": "メカ・サムライ・エンパイア（上・下）",
+    "translator": "中原尚哉",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2018年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "usj-tieryas",
+   "man-in-high-castle",
+   "sleeping-giants"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Peter Tieryas（版番号 1387567749）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Peter_Tieryas&oldid=1387567749",
+    "note": "二次資料（版を固定）。三部作の構成、Mecha Samurai Empire（2018年、USJの世界の独立作、ナチスと日本合衆国のメカの戦い）、アマゾンの評を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2019年の海外長編部門（メカ・サムライ・エンパイア）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：メカ・サムライ・エンパイア 上（ハヤカワ文庫SF）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028927097",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "calculating-stars",
   "title": "宇宙へ",
   "originalTitle": "The Calculating Stars",
@@ -34586,6 +38344,169 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：宇宙へ 上（ハヤカワ文庫SF、2020年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030557928",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "seikei-izumo",
+  "title": "星系出雲の兵站",
+  "originalTitle": "星系出雲の兵站",
+  "author": "林譲治",
+  "authorOriginal": "林譲治",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2018,
+  "published": "2018年から2019年にハヤカワ文庫JAで全4巻、続く『星系出雲の兵站-遠征-』が2019年から2020年に全5巻。",
+  "form": "長編小説シリーズ（全9巻）",
+  "themes": [
+   "兵站",
+   "宇宙戦争",
+   "ミリタリーSF"
+  ],
+  "summary": "林譲治のミリタリーSFシリーズ。続編『-遠征-』とあわせた全9巻で、2021年に日本SF大賞と星雲賞日本長編部門をそろって受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2021年、≪星系出雲の兵站≫全9巻で第41回日本SF大賞と第52回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "日本SF大賞（2021年）",
+   "星雲賞 日本長編部門（2021年）"
+  ],
+  "translations": [
+   {
+    "title": "星系出雲の兵站 1〜4",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2018〜2019年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：林譲治 (作家)（版番号 112021443）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9E%97%E8%AD%B2%E6%B2%BB_%28%E4%BD%9C%E5%AE%B6%29&oldid=112021443",
+    "note": "二次資料（版を固定）。全9巻での第41回日本SF大賞と第52回星雲賞、刊行（全4巻と-遠征-全5巻）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2021年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：星系出雲の兵站 1（ハヤカワ文庫JA、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029137168",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "reigoukin",
+  "title": "零號琴",
+  "originalTitle": "零號琴",
+  "author": "飛浩隆",
+  "authorOriginal": "飛浩隆",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2018,
+  "published": "2018年10月、早川書房から刊行。2021年8月にハヤカワ文庫JA（上・下）。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "飛浩隆の長編。2019年の第50回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2019年7月、第50回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2019年）"
+  ],
+  "translations": [
+   {
+    "title": "零號琴",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2018年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "零號琴（上・下）",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2021年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：飛浩隆（版番号 110077288）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%A3%9B%E6%B5%A9%E9%9A%86&oldid=110077288",
+    "note": "二次資料（版を固定）。代表作、2019年の第50回星雲賞、刊行と連載版を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2019年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：零號琴（早川書房、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029264531",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：零號琴 上（ハヤカワ文庫JA、2021年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I031597438",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -35303,6 +39224,469 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "master-of-djinn",
+  "title": "精霊を統べる者",
+  "originalTitle": "A Master of Djinn",
+  "author": "P・ジェリ・クラーク",
+  "authorOriginal": "P. Djèlí Clark",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2021,
+  "published": "2021年、Tor.comから刊行。",
+  "form": "長編小説（ファンタジー、スチームパンク）",
+  "themes": [
+   "魔法がよみがえった世界",
+   "1912年のカイロ",
+   "捜査官",
+   "植民地主義への批判"
+  ],
+  "summary": "40年ほど前、神秘家アル＝ジャーヒズが世界に魔法を呼び戻した。1912年のカイロで、錬金術・魔術・超自然存在省の捜査官ファトマは、アル＝ジャーヒズを名乗る金の仮面の男による連続殺人を追う。",
+  "plot": [
+   {
+    "text": "1912年のカイロ。ファトマ・エル＝シャアラウィは、錬金術・魔術・超自然存在省の捜査官である。アル＝ジャーヒズ同胞団は、40年ほど前に世界に魔法を呼び戻した神秘家アル＝ジャーヒズをたたえる、イギリス人の秘密結社だった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "同胞団の会員の多くが、自分こそアル＝ジャーヒズだと名乗る金の仮面の男に殺される。犠牲者の中には、同胞団の創設者アリステア・ワージントンもいた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "クラークの「死せるジン」の世界の作品で、中編「カイロの死せるジン」と『Tram Car 015の怪』に続く。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2021年のネビュラ賞長編小説部門のほか、イグナイト賞、ローカス賞第一長編部門、コンプトン・クルック賞を受けた。『パブリッシャーズ・ウィークリー』は、ポストコロニアルの想像力の見事な成果と評した。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2021年）"
+  ],
+  "translations": [
+   {
+    "title": "精霊を統べる者",
+    "translator": "鍛治靖子",
+    "publisher": "東京創元社〈創元海外SF叢書〉",
+    "year": "2024年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "精霊を統べる者（上・下）",
+    "translator": "鍛治靖子",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2026年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "tainted-cup",
+   "babel-kuang"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：A Master of Djinn（版番号 1384481491）",
+    "url": "https://en.wikipedia.org/w/index.php?title=A_Master_of_Djinn&oldid=1384481491",
+    "note": "二次資料（版を固定）。作者、2021年、Tor.com、ファンタジーとスチームパンク、先行作、受賞、あらすじ（1912年のカイロ、ファトマ、省、アル＝ジャーヒズ同胞団、金の仮面の男、ワージントン）、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2021年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：精霊を統べる者（創元海外SF叢書、2024年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033529760",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：精霊を統べる者 上（創元SF文庫、2026年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034635116",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "nettle-and-bone",
+  "title": "イラクサ姫と骨の犬",
+  "originalTitle": "Nettle & Bone",
+  "author": "T・キングフィッシャー",
+  "authorOriginal": "T. Kingfisher（Ursula Vernon）",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2022,
+  "published": "2022年刊行。作者アーシュラ・ヴァーノンがT・キングフィッシャーの名で書いた。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "暗いおとぎ話",
+   "姉を救う旅",
+   "不可能な課題",
+   "暴力からの解放"
+  ],
+  "summary": "三人姉妹の末娘マーラ。長姉は王子に嫁いで亡くなり、次の姉もその王子に嫁がされて、暴力を受けている。修道院にいたマーラは姉を救うため、イラクサの外套を編み、骨で犬を作るという、不可能に思える課題に挑む。",
+  "plot": [
+   {
+    "text": "マーラは三人の王女の末娘。長姉のダミアはヴォーリング王子に嫁ぎ、数か月後に亡くなる。次の姉カニアがヴォーリングに嫁ぎ、マーラは修道院に送られる。カニアの娘が亡くなった葬儀で、カニアはマーラに、ヴォーリングから虐待を受けていると打ち明ける。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "マーラは修道院を出て姉を救おうと決める。「ダスト・ワイフ」に助けを求めると、イラクサで外套を編むこと、骨で犬を作ること、月の光を瓶に捕まえることという、三つの不可能に思える課題を与えられる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "「暗いおとぎ話」とも評される。登場人物と世界は、作者の以前の短編「Godmother」で初めて描かれた。おとぎ話が若い女性をどれほど痛めつけてきたかに正面から向き合った作品だと評された。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2023年のヒューゴー賞長編小説部門を受けた。ネビュラ賞とローカス賞の最終候補にもなった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2023年）"
+  ],
+  "translations": [
+   {
+    "title": "イラクサ姫と骨の犬",
+    "translator": "原島文世",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "2025年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "nest-wiswell",
+   "uprooted"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Nettle & Bone（版番号 1384491133）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nettle_%26_Bone&oldid=1384491133",
+    "note": "二次資料（版を固定）。作者と筆名、2022年、暗いおとぎ話、受賞と候補、あらすじ（三人の王女、ダミアとカニア、ヴォーリング王子、修道院、虐待、ダスト・ワイフの三つの課題）、主題の評、短編「Godmother」を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2023年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：イラクサ姫と骨の犬（ハヤカワ文庫FT、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034104928",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "babel-kuang",
+  "title": "バベル オックスフォード翻訳家革命秘史",
+  "originalTitle": "Babel, or The Necessity of Violence",
+  "author": "R・F・クァン",
+  "authorOriginal": "R. F. Kuang",
+  "aliases": [
+   "バベル",
+   "Babel",
+   "Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators' Revolution"
+  ],
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2022,
+  "published": "2022年刊行。",
+  "form": "長編小説（歴史改変、ファンタジー）",
+  "themes": [
+   "翻訳",
+   "言語に宿る力",
+   "大英帝国と植民地主義",
+   "学問の加担"
+  ],
+  "summary": "1830年代のオックスフォード。訳すときに「失われるもの」の力を銀の棒に込める魔法が、大英帝国の繁栄を支えている。広東から引き取られた孤児ロビンは、翻訳研究所「バベル」に入るため育てられる。",
+  "plot": [
+   {
+    "text": "広東の孤児が、バベルの教授リチャード・ラヴェルに引き取られ、ロビン・スウィフトという英語の名前を与えられる。ラヴェルはバベルへの入学に備えて、ロビンにラテン語、ギリシャ語、中国語を学ばせる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ラヴェルがロビンの実の父であることはすぐにわかるが、どちらもそれを口にしようとはしない。ある日、授業に遅れて恥をかかせたロビンを、ラヴェルはひどく打ちすえて脅す。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "1830年代（終わりは1840年）の、空想のオックスフォードが舞台。この世界では、英国の経済と植民地の支配が、魔法の銀の棒で支えられている。その力は、言語の間で訳すときに「失われるもの」から生まれる。作品は、英国の帝国主義、人種差別、資本主義、そしてそれを支える学問や知識、言語の加担を批判している。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2022年のネビュラ賞長編小説部門を受けた。邦訳は2026年の星雲賞海外長編部門を受けた。2023年のヒューゴー賞では、説明なく候補から外されていたことが、のちに問題になった。",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2022年）",
+   "星雲賞 海外長編部門（2026年）"
+  ],
+  "translations": [
+   {
+    "title": "バベル オックスフォード翻訳家革命秘史（上・下）",
+    "translator": "古沢嘉通",
+    "publisher": "東京創元社〈海外文学セレクション〉",
+    "year": "2025年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "master-of-djinn",
+   "jonathan-strange"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Babel, or the Necessity of Violence（版番号 1390540189）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Babel%2C_or_the_Necessity_of_Violence&oldid=1390540189",
+    "note": "二次資料（版を固定）。作者、2022年、舞台と年代、銀の棒と翻訳の魔法、批判の主題、あらすじ（広東の孤児、ラヴェル、ロビン・スウィフト、語学、実の父、体罰）、2023年ヒューゴー賞の扱いを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2022年の受賞作を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2026年の海外長編部門（バベル オックスフォード翻訳家革命秘史）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バベル 上（東京創元社、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033916554",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "protocol-of-humanity",
+  "title": "プロトコル・オブ・ヒューマニティ",
+  "originalTitle": "プロトコル・オブ・ヒューマニティ",
+  "author": "長谷敏司",
+  "authorOriginal": "長谷敏司",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2022,
+  "published": "2022年10月、早川書房から刊行。2025年7月にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "人間らしさ",
+   "AI",
+   "星雲賞と日本SF大賞"
+  ],
+  "summary": "長谷敏司の長編。2023年の第54回星雲賞日本長編部門と、2024年の第44回日本SF大賞を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2023年に第54回星雲賞日本長編部門を、2024年に第44回日本SF大賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2023年）",
+   "日本SF大賞（2024年）"
+  ],
+  "translations": [
+   {
+    "title": "プロトコル・オブ・ヒューマニティ",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2022年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "プロトコル・オブ・ヒューマニティ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2025年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "beatless"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：長谷敏司（版番号 110495280）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%95%B7%E8%B0%B7%E6%95%8F%E5%8F%B8&oldid=110495280",
+    "note": "二次資料（版を固定）。第54回星雲賞と第44回日本SF大賞、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2023年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：プロトコル・オブ・ヒューマニティ（早川書房、2022年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I032419928",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：プロトコル・オブ・ヒューマニティ（ハヤカワ文庫JA、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034176829",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "eversion-reynolds",
+  "title": "反転領域",
+  "originalTitle": "Eversion",
+  "author": "アレステア・レナルズ",
+  "authorOriginal": "Alastair Reynolds",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2022,
+  "published": "2022年、ロンドンのゴランツから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "『啓示空間』のアレステア・レナルズの長編。邦訳は2026年の星雲賞海外長編部門を受けた。この棚では、作品の内容を書いた出典をまだ確認できていないため、書誌と受賞の記録だけを載せる。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容を書いた出典をまだ確認できていない。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "英語版・日本語版の作者の記事の作品一覧に載っている。",
+    "src": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳が2026年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（2026年）"
+  ],
+  "translations": [
+   {
+    "title": "反転領域",
+    "translator": "中原尚哉",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2025年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "revelation-space"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Alastair Reynolds（版番号 1377312079）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Alastair_Reynolds&oldid=1377312079",
+    "note": "二次資料（版を固定）。作品一覧（Eversion、ゴランツ、2022年）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2026年の海外長編部門（反転領域）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：アレステア・レナルズ（版番号 109799502）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A2%E3%83%AC%E3%82%B9%E3%83%86%E3%82%A2%E3%83%BB%E3%83%AC%E3%83%8A%E3%83%AB%E3%82%BA&oldid=109799502",
+    "note": "二次資料（版を固定）。作品一覧（『反転領域』創元SF文庫 2025、中原尚哉訳）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：反転領域（創元SF文庫、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034165301",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "kaiju-preservation",
   "title": "怪獣保護協会",
   "originalTitle": "The Kaiju Preservation Society",
@@ -35470,6 +39854,723 @@ window.SF_NOVELS = [
     "title": "Wikipedia英語版：Some Desperate Glory (novel)（版番号 1384492430）",
     "url": "https://en.wikipedia.org/w/index.php?title=Some_Desperate_Glory_%28novel%29&oldid=1384492430",
     "note": "二次資料（版を固定）。2023年の作品、最初の長編と先行作、あらすじ（マジョ戦争、140億人、ガイア・ステーション、カイア、アウルス・ジョール、真実の発見）、受賞と候補、タトルの評を確認。"
+   }
+  ]
+ },
+ {
+  "id": "saint-of-bright-doors",
+  "title": "The Saint of Bright Doors",
+  "originalTitle": "The Saint of Bright Doors",
+  "author": "ヴァジュラ・チャンドラセケラ",
+  "authorOriginal": "Vajra Chandrasekera",
+  "language": "英語",
+  "country": "スリランカ",
+  "area": "海外",
+  "year": 2023,
+  "published": "2023年刊行。作者のデビュー長編。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "暗殺者として育てられた子",
+   "救世主と信仰",
+   "記憶と歴史",
+   "超自然の「明るい扉」"
+  ],
+  "translationNote": "邦訳の書誌は、この棚ではまだ国立国会図書館サーチで確認できていない。題名は原題のまま載せる。",
+  "summary": "救世主として崇められる「完全にして慈しみ深き者」の息子フェターは、生まれる前に父に捨てられた。母は彼を、父を暗殺するために育てる。超自然の「明るい扉」がある都市を舞台にした物語。",
+  "plot": [
+   {
+    "text": "現代の技術と超自然の力が共存する世界。フェターは、「栄光の母」と呼ばれる狂信者と、神のような不在の父「完全にして慈しみ深き者」の息子である。父は救世主として崇められる教団の指導者で、フェターが生まれる前に彼を捨てた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "フェターは、目に見えない「悪魔」が見えるただ一人の者で、アクスダブの村で育ち、母から魔法と暗殺の訓練を受ける。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "スリランカの作家のデビュー長編。作者は、歴史がどのように形づくられ、整理され、記録されるかについての本だと語っている。世代、宗教、政治のトラウマや、記憶がどう悪用されるかが主題として指摘されている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2023年のネビュラ賞長編小説部門、クロフォード賞、イグナイト賞、ローカス賞第一長編部門を受け、ヒューゴー賞の最終候補にもなった。アマル・エル＝モフタールは『ニューヨーク・タイムズ』で、その年に読んだ最高の本だと書いた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2023年）"
+  ],
+  "related": [
+   "dune",
+   "lord-of-light"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Saint of Bright Doors（版番号 1384496772）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Saint_of_Bright_Doors&oldid=1384496772",
+    "note": "二次資料（版を固定）。作者、2023年のデビュー作、明るい扉、受賞と候補、あらすじ（フェター、栄光の母、完全にして慈しみ深き者、悪魔が見える力、アクスダブ、暗殺の訓練）、主題、エル＝モフタールの評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2023年の受賞作を確認。"
+   }
+  ]
+ },
+ {
+  "id": "graf-zeppelin",
+  "title": "グラーフ・ツェッペリン あの夏の飛行船",
+  "originalTitle": "グラーフ・ツェッペリン あの夏の飛行船",
+  "author": "高野史緒",
+  "authorOriginal": "高野史緒",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2023,
+  "published": "2023年7月、ハヤカワ文庫JAから刊行。もとになった短編「グラーフ・ツェッペリン 夏の飛行」は2018年にAmazon Singleで出た。",
+  "form": "長編小説",
+  "themes": [
+   "飛行船",
+   "あの夏",
+   "星雲賞の受賞作"
+  ],
+  "summary": "高野史緒の長編。『SFが読みたい! 2024年版』の国内篇1位に選ばれ、2024年の第55回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい! 2024年版』の国内篇第1位に選ばれ、第44回日本SF大賞の候補になり、第55回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2024年）"
+  ],
+  "translations": [
+   {
+    "title": "グラーフ・ツェッペリン あの夏の飛行船",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2023年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：高野史緒（版番号 111812220）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%AB%98%E9%87%8E%E5%8F%B2%E7%B7%92&oldid=111812220",
+    "note": "二次資料（版を固定）。『SFが読みたい!』1位、日本SF大賞候補、第55回星雲賞、刊行と短編版を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2024年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：グラーフ・ツェッペリン あの夏の飛行船（ハヤカワ文庫JA、2023年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I032922451",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "system-collapse",
+  "title": "システム・クラッシュ",
+  "originalTitle": "System Collapse",
+  "author": "マーサ・ウェルズ",
+  "authorOriginal": "Martha Wells",
+  "series": "マーダーボット・ダイアリー",
+  "aliases": [
+   "システム・クラッシュ マーダーボット・ダイアリー"
+  ],
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2023,
+  "published": "2023年刊行。",
+  "form": "長編小説",
+  "themes": [
+   "警備ユニット",
+   "企業と植民者",
+   "トラウマからの回復",
+   "外交"
+  ],
+  "summary": "『ネットワーク・エフェクト』の続き。弊機たちは、新しく見つかった植民者の集団を守るため、企業バリッシュ＝エストランザと渡り合う。そのあいだも弊機は、＜削除済み＞と記された出来事に悩まされている。",
+  "plot": [
+   {
+    "text": "『ネットワーク・エフェクト』の事件のあと、企業バリッシュ＝エストランザの探査隊が自前の警備ユニットを連れて現れ、マーダーボット（弊機）やARTの乗組員、プリザベーションの人々と小競り合いになる。両者はそれぞれ、分離派の植民者の集団を見つけ、企業の利益と植民者の自由を守ろうと動く。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "弊機は物語を通して、＜削除済み＞と記された出来事に気を取られ、調子を崩している。『ネットワーク・エフェクト』以来、弊機は機械にとってのパニック発作や幻覚にあたるものを経験していて、トラウマからの回復が必要だと気づく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シリーズ「マーダーボット・ダイアリー」の一作。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "邦訳が2025年の星雲賞海外長編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 海外長編部門（2025年）"
+  ],
+  "translations": [
+   {
+    "title": "システム・クラッシュ",
+    "translator": "中原尚哉",
+    "publisher": "東京創元社〈創元SF文庫〉",
+    "year": "2024年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "murderbot",
+   "network-effect"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Murderbot Diaries（版番号 1385418730）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Murderbot_Diaries&oldid=1385418730",
+    "note": "二次資料（版を固定）。System Collapse（2023年）の節（バリッシュ＝エストランザ、ART、プリザベーション、分離派の植民者、＜削除済み＞、パニック発作と幻覚、トラウマの回復）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2025年の海外長編部門（システム・クラッシュ マーダーボット・ダイアリー）を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：システム・クラッシュ（創元SF文庫、2024年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033719953",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "man-kind",
+  "title": "マン・カインド",
+  "originalTitle": "マン・カインド",
+  "author": "藤井太洋",
+  "authorOriginal": "藤井太洋",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2024,
+  "published": "『S-Fマガジン』に前年8月まで連載。2024年9月19日に早川書房から刊行。",
+  "form": "長編小説",
+  "themes": [
+   "星雲賞の受賞作"
+  ],
+  "summary": "藤井太洋の長編。雑誌連載の段階で、2022年の第53回星雲賞日本長編部門を受けた（牧野圭祐『月とライカと吸血姫』と同時受賞）。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2022年の第53回星雲賞日本長編部門を受けた。『S-Fマガジン』での連載が前年8月に終わったばかりで、受賞の時点ではまだ本になっていなかった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2022年）"
+  ],
+  "translations": [
+   {
+    "title": "マン・カインド",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2024年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "orbital-cloud",
+   "tsuki-to-laika"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：藤井太洋（版番号 112021432）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E8%97%A4%E4%BA%95%E5%A4%AA%E6%B4%8B&oldid=112021432",
+    "note": "二次資料（版を固定）。第53回星雲賞と同時受賞、受賞時に単行本化されていなかったこと、2024年9月19日の刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2022年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：マン・カインド（早川書房、2024年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033686125",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "nest-wiswell",
+  "title": "モンスターは怪物ハンターと巣づくりしたい",
+  "originalTitle": "Someone You Can Build a Nest In",
+  "author": "ジョン・ウィズウェル",
+  "authorOriginal": "John Wiswell",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2024,
+  "published": "2024年刊行。作者のデビュー長編。",
+  "form": "長編小説（ファンタジー）",
+  "themes": [
+   "怪物の視点",
+   "怪物ハンター",
+   "恋と巣作り",
+   "神経多様性"
+  ],
+  "summary": "捨てられた屋敷で冬眠していた、姿を変える怪物シェシェシェン。怪物ハンターたちに起こされた彼女は、人間に化けて近くの村へ食べ物を探しに行く。怪物の側から描いた、ちょっと不思議な恋の物語。",
+  "plot": [
+   {
+    "text": "シェシェシェンは、捨てられた屋敷に住む、姿を変えられる怪物。三人の人間の怪物ハンターに冬眠から起こされ、そのリーダーを食べてしまう。残る二人は逃げる。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "戦いの中で、シェシェシェンは自分には毒になるローズマリーを塗った矢を受ける。人間に化けた彼女は、食べ物を探しに近くの村アンダールックへ向かうが、生き残ったハンターに見つかってしまう。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "神経多様性や、アセクシュアルの視点からの恋の描き方が評価された。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2024年のネビュラ賞長編小説部門と、2025年のローカス賞第一長編部門を受け、ヒューゴー賞の最終候補にもなった。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2024年）"
+  ],
+  "translations": [
+   {
+    "title": "モンスターは怪物ハンターと巣づくりしたい",
+    "translator": "原島文世",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "2026年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "nettle-and-bone",
+   "murderbot"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Someone You Can Build a Nest In（版番号 1384507258）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Someone_You_Can_Build_a_Nest_In&oldid=1384507258",
+    "note": "二次資料（版を固定）。作者のデビュー作、2024年、受賞と候補、あらすじ（シェシェシェン、冬眠、三人のハンター、ローズマリーの矢、アンダールック）、主題の評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2024年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：モンスターは怪物ハンターと巣づくりしたい（ハヤカワ文庫FT、2026年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034989336",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "tainted-cup",
+  "title": "記銘師ディンの事件録 木に殺された男",
+  "originalTitle": "The Tainted Cup",
+  "author": "ロバート・ジャクソン・ベネット",
+  "authorOriginal": "Robert Jackson Bennett",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2024,
+  "published": "2024年刊行。続編は『A Drop of Corruption』（2025年）。",
+  "form": "長編小説（ファンタジー、ミステリ）",
+  "themes": [
+   "名探偵と助手",
+   "海の巨獣と防壁",
+   "体を改造された人々",
+   "密室の毒殺"
+  ],
+  "summary": "海から巨獣が押し寄せる帝国。若い記銘師ディンは、変わり者の捜査官アナの助手に選ばれる。最初の事件は、体の中から一瞬で木が生えて死んだ技術者の謎。ホームズとワトソンを思わせる、異世界の本格ミステリ。",
+  "plot": [
+   {
+    "text": "ハヌム帝国は海の防壁に囲まれている。雨季になるたび巨獣が海から現れ、帝国の兵器で追い返される。帝国には、捜査、軍、技術、植物の改造などを担う部門があり、巨獣から得た技術で植物や人間に特別な力を与えている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "若い記銘師ディニオス（ディン）・コルは、変わり者の捜査官アナゴサ（アナ）・ドラブラの助手に選ばれる。ディンは重い読み書きの障害を隠している。最初の事件は、裕福なハザ家の屋敷で見つかった技術者ブラスの死。毒で、体の中から一瞬にして植物が生えていた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "シリーズ「アナとディンの事件簿」の第1作。『カーカス・レビュー』は、アナをアイリーン・アドラーの策略とシャーロック・ホームズの奇癖をあわせ持つ人物だと評した。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "2025年のヒューゴー賞長編小説部門と世界幻想文学大賞を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2025年）",
+   "世界幻想文学大賞（2025年）"
+  ],
+  "translations": [
+   {
+    "title": "記銘師ディンの事件録 木に殺された男",
+    "translator": "桐谷知未",
+    "publisher": "早川書房",
+    "year": "2026年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "caves-of-steel",
+   "master-of-djinn"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Tainted Cup（版番号 1387866048）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Tainted_Cup&oldid=1387866048",
+    "note": "二次資料（版を固定）。作者、2024年、シリーズと続編、受賞、設定（ハヌム帝国、防壁、巨獣、部門、改造）、あらすじ（ディン、アナ、読み書きの障害、ハザ家、ブラスの毒殺）、カーカスの評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2025年の受賞作を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：記銘師ディンの事件録 木に殺された男（早川書房、2026年）。書誌に原題 THE TAINTED CUP とある",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034597178",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "buffalo-hunter-hunter",
+  "title": "The Buffalo Hunter Hunter",
+  "originalTitle": "The Buffalo Hunter Hunter",
+  "author": "スティーヴン・グレアム・ジョーンズ",
+  "authorOriginal": "Stephen Graham Jones",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2025,
+  "published": "2025年刊行。",
+  "form": "長編小説（ホラー）",
+  "themes": [
+   "先住民の歴史",
+   "虐殺",
+   "吸血鬼",
+   "告解の手記"
+  ],
+  "translationNote": "邦訳の書誌は、この棚ではまだ国立国会図書館サーチで確認できていない。題名は原題のまま載せる。",
+  "summary": "2012年、教会の牧師館で古い手記が見つかる。書いたのは1912年のモンタナで暮らしたルター派の牧師。彼のもとに、謎めいた過去を持つブラックフット族の男グッド・スタッブが告解に訪れていた。",
+  "plot": [
+   {
+    "text": "2012年、作業員が牧師館で手記を見つける。書いたのはルター派の牧師アーサー・ボーカーン。子孫で大学教授のエッツィ・ボーカーンが、それを書き起こす。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "手記には、1912年のモンタナ州マイルズシティでの出来事が書かれていた。町で、皮をはがれたよそ者の死体が見つかる。まもなく、一人の先住民の男が牧師の教会に通い始める。グッド・スタッブと名乗るその男は、告解をしたいと申し出る。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "先住民の作家による作品で、先住民の歴史とジェノサイドを、吸血鬼という題材を独自に使って描いたと評された。ホラーの長編である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "ブラム・ストーカー賞、ローカス賞ホラー長編部門、そして2025年のネビュラ賞長編小説部門を受けた。オバマ元大統領の2025年夏の読書リストにも入った。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ネビュラ賞 長編小説部門（2025年）",
+   "ブラム・ストーカー賞"
+  ],
+  "related": [
+   "american-gods",
+   "i-am-legend"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Buffalo Hunter Hunter（版番号 1384519991）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Buffalo_Hunter_Hunter&oldid=1384519991",
+    "note": "二次資料（版を固定）。作者、2025年、あらすじ（2012年の手記、アーサーとエッツィ・ボーカーン、1912年のマイルズシティ、皮をはがれた死体、グッド・スタッブ、告解）、先住民の歴史と吸血鬼、受賞、オバマの読書リストを確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Nebula Award for Best Novel（版番号 1386767489）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Nebula_Award_for_Best_Novel&oldid=1386767489",
+    "note": "二次資料（版を固定）。2025年の受賞作を確認。"
+   }
+  ]
+ },
+ {
+  "id": "everlasting-harrow",
+  "title": "The Everlasting",
+  "originalTitle": "The Everlasting",
+  "author": "アリックス・E・ハーロウ",
+  "authorOriginal": "Alix E. Harrow",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2025,
+  "published": "2025年10月28日、トー・パブリッシング・グループから刊行。",
+  "form": "長編小説（ファンタジー、タイムトラベル）",
+  "themes": [
+   "伝説の騎士",
+   "時間をさかのぼる学者",
+   "物語と歴史",
+   "英雄と人間"
+  ],
+  "translationNote": "邦訳の書誌は、この棚ではまだ国立国会図書館サーチで確認できていない。題名は原題のまま載せる。",
+  "summary": "戦争から帰った学者オーウェン・マロリーは、女王に命をささげた伝説の騎士サー・ウナ・エヴァーラスティングの歴史を調べている。失われた原本を手にした彼の使命は、翻訳することではなく、過去へ行き、ウナを伝説の出来事へ導くことだった。",
+  "plot": [
+   {
+    "text": "戦争から帰ってきた学者オーウェン・マロリーは、女王イヴァンとともにドミニオンという国を作り、女王と国のために死んだ騎士、サー・ウナ・エヴァーラスティングの歴史を研究し始める。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "長く失われていたウナの物語の原本を渡された彼は、自分の使命がそれを訳すことではなく、時間をさかのぼって、伝説のもとになる出来事へウナを導くことだと知る。そうするうちに、オーウェンはウナを伝説の英雄ではなく、一人の人間として見るようになる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "2026年6月、Netflixがテレビドラマ化の開発を発表した。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーの両方を対象とする賞の受賞作で、作品そのものはファンタジーにあたる。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "『パブリッシャーズ・ウィークリー』は星つきの書評で、見事に組み立てられた筋をほめた。2026年のヒューゴー賞長編小説部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "ヒューゴー賞 長編小説部門（2026年）"
+  ],
+  "related": [
+   "jonathan-strange",
+   "time-ships"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Everlasting (novel)（版番号 1384518729）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Everlasting_%28novel%29&oldid=1384518729",
+    "note": "二次資料（版を固定）。作者、2025年10月28日の刊行、Netflixの発表、あらすじ（オーウェン・マロリー、サー・ウナ、女王イヴァン、ドミニオン、原本、時間をさかのぼる使命）、書評を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Hugo Award for Best Novel（版番号 1386767047）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Hugo_Award_for_Best_Novel&oldid=1386767047",
+    "note": "二次資料（版を固定）。2026年の受賞作を確認。"
+   }
+  ]
+ },
+ {
+  "id": "rakuin-no-na-wa-hito",
+  "title": "烙印の名はヒト",
+  "originalTitle": "烙印の名はヒト",
+  "author": "人間六度",
+  "authorOriginal": "人間六度",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2025,
+  "published": "2025年3月、早川書房から刊行。もとの短編は『AIとSF 2』（2024年）に収められた。",
+  "form": "長編小説",
+  "themes": [
+   "AI",
+   "人間らしさ"
+  ],
+  "summary": "人間六度の長編。日本SF大賞の最終候補になり、2026年の第57回星雲賞日本長編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と星雲賞の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の受賞歴と作品一覧、星雲賞の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "第46回日本SF大賞の最終候補になり、2026年に第57回星雲賞日本長編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "星雲賞 日本長編部門（2026年）"
+  ],
+  "translations": [
+   {
+    "title": "烙印の名はヒト",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2025年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：人間六度（版番号 111488446）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E4%BA%BA%E9%96%93%E5%85%AD%E5%BA%A6&oldid=111488446",
+    "note": "二次資料（版を固定）。代表作、日本SF大賞の最終候補、第57回星雲賞、刊行と短編の収録を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：星雲賞（版番号 111948931）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+    "note": "二次資料（版を固定）。2026年の日本長編部門を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：烙印の名はヒト（早川書房、2025年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033980935",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  }

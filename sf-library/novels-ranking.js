@@ -22,7 +22,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "ヴィーナス・シティ",
     "author": "柾悟郎",
-    "year": "1992年"
+    "year": "1992年",
+    "id": "venus-city"
    },
    {
     "rank": 1,
@@ -74,7 +75,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "永遠の森 博物館惑星",
     "author": "菅浩江",
-    "year": "2000年"
+    "year": "2000年",
+    "id": "eien-no-mori"
    },
    {
     "rank": 1,
@@ -86,7 +88,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "太陽の簒奪者",
     "author": "野尻抱介",
-    "year": "2002年"
+    "year": "2002年",
+    "id": "taiyou-no-sandatsusha"
    },
    {
     "rank": 1,
@@ -163,7 +166,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "オービタル・クラウド",
     "author": "藤井太洋",
-    "year": "2014年"
+    "year": "2014年",
+    "id": "orbital-cloud"
    },
    {
     "rank": 1,
@@ -187,7 +191,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "零號琴",
     "author": "飛浩隆",
-    "year": "2018年"
+    "year": "2018年",
+    "id": "reigoukin"
    },
    {
     "rank": 1,
@@ -218,7 +223,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "グラーフ・ツェッペリン あの夏の飛行船",
     "author": "高野史緒",
-    "year": "2023年"
+    "year": "2023年",
+    "id": "graf-zeppelin"
    },
    {
     "rank": 1,
@@ -459,7 +465,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "精霊を統べる者",
     "author": "P・ジェリ・クラーク",
-    "year": "2024年"
+    "year": "2024年",
+    "id": "master-of-djinn"
    }
   ]
  },
@@ -655,7 +662,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第14回（1993年）",
     "title": "ヴィーナス・シティ",
-    "author": "柾悟郎"
+    "author": "柾悟郎",
+    "id": "venus-city"
    },
    {
     "rank": "受賞",
@@ -825,7 +833,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第35回（2014年）",
     "title": "オービタル・クラウド",
-    "author": "藤井太洋"
+    "author": "藤井太洋",
+    "id": "orbital-cloud"
    },
    {
     "rank": "受賞",
@@ -898,7 +907,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第41回（2020年）",
     "title": "星系出雲の兵站",
-    "author": "林譲治"
+    "author": "林譲治",
+    "id": "seikei-izumo"
    },
    {
     "rank": "受賞",
@@ -922,7 +932,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第44回（2023年）",
     "title": "プロトコル・オブ・ヒューマニティ",
-    "author": "長谷敏司"
+    "author": "長谷敏司",
+    "id": "protocol-of-humanity"
    },
    {
     "rank": "受賞",
@@ -1282,15 +1293,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Harry Potter and the Goblet of Fire",
-    "author": "J. K. Rowling",
-    "year": "2001年"
+    "title": "ハリー・ポッターと炎のゴブレット（Harry Potter and the Goblet of Fire）",
+    "author": "J・K・ローリング",
+    "year": "2001年",
+    "id": "goblet-of-fire"
    },
    {
     "rank": "受賞",
-    "title": "American Gods",
-    "author": "Neil Gaiman",
-    "year": "2002年"
+    "title": "アメリカン・ゴッズ（American Gods）",
+    "author": "ニール・ゲイマン",
+    "year": "2002年",
+    "id": "american-gods"
    },
    {
     "rank": "受賞",
@@ -1301,15 +1314,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Paladin of Souls",
-    "author": "Lois McMaster Bujold",
-    "year": "2004年"
+    "title": "影の棲む城（Paladin of Souls）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "2004年",
+    "id": "paladin-of-souls"
    },
    {
     "rank": "受賞",
-    "title": "Jonathan Strange & Mr Norrell",
-    "author": "Susanna Clarke",
-    "year": "2005年"
+    "title": "ジョナサン・ストレンジとミスター・ノレル（Jonathan Strange & Mr Norrell）",
+    "author": "スザンナ・クラーク",
+    "year": "2005年",
+    "id": "jonathan-strange"
    },
    {
     "rank": "受賞",
@@ -1334,9 +1349,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Graveyard Book",
-    "author": "Neil Gaiman",
-    "year": "2009年"
+    "title": "墓場の少年 ノーボディ・オーエンズの奇妙な生活（The Graveyard Book）",
+    "author": "ニール・ゲイマン",
+    "year": "2009年",
+    "id": "graveyard-book"
    },
    {
     "rank": "受賞",
@@ -1361,9 +1377,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Among Others",
-    "author": "Jo Walton",
-    "year": "2012年"
+    "title": "図書室の魔法（Among Others）",
+    "author": "ジョー・ウォルトン",
+    "year": "2012年",
+    "id": "among-others"
    },
    {
     "rank": "受賞",
@@ -1437,9 +1454,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Nettle & Bone",
-    "author": "Ursula Vernon (as T. Kingfisher)",
-    "year": "2023年"
+    "title": "イラクサ姫と骨の犬（Nettle & Bone）",
+    "author": "T・キングフィッシャー",
+    "year": "2023年",
+    "id": "nettle-and-bone"
    },
    {
     "rank": "受賞",
@@ -1450,15 +1468,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Tainted Cup",
-    "author": "Robert Jackson Bennett",
-    "year": "2025年"
+    "title": "記銘師ディンの事件録 木に殺された男（The Tainted Cup）",
+    "author": "ロバート・ジャクソン・ベネット",
+    "year": "2025年",
+    "id": "tainted-cup"
    },
    {
     "rank": "受賞",
     "title": "The Everlasting",
-    "author": "Alix E. Harrow",
-    "year": "2026年"
+    "author": "アリックス・E・ハーロウ",
+    "year": "2026年",
+    "id": "everlasting-harrow"
    }
   ]
  },
@@ -1631,9 +1651,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Falling Woman",
-    "author": "Pat Murphy",
-    "year": "1987年"
+    "title": "落ちゆく女（The Falling Woman）",
+    "author": "パット・マーフィー",
+    "year": "1987年",
+    "id": "falling-woman"
    },
    {
     "rank": "受賞",
@@ -1651,9 +1672,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Tehanu: The Last Book of Earthsea",
-    "author": "Ursula K. Le Guin",
-    "year": "1990年"
+    "title": "帰還 ゲド戦記最後の書（Tehanu: The Last Book of Earthsea）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "1990年",
+    "id": "tehanu"
    },
    {
     "rank": "受賞",
@@ -1699,9 +1721,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Moon and the Sun",
-    "author": "Vonda N. McIntyre",
-    "year": "1997年"
+    "title": "太陽の王と月の妖獣（The Moon and the Sun）",
+    "author": "ヴォンダ・N・マッキンタイア",
+    "year": "1997年",
+    "id": "moon-and-the-sun"
    },
    {
     "rank": "受賞",
@@ -1733,9 +1756,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "American Gods",
-    "author": "Neil Gaiman",
-    "year": "2002年"
+    "title": "アメリカン・ゴッズ（American Gods）",
+    "author": "ニール・ゲイマン",
+    "year": "2002年",
+    "id": "american-gods"
    },
    {
     "rank": "受賞",
@@ -1746,9 +1770,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Paladin of Souls",
-    "author": "Lois McMaster Bujold",
-    "year": "2004年"
+    "title": "影の棲む城（Paladin of Souls）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "2004年",
+    "id": "paladin-of-souls"
    },
    {
     "rank": "受賞",
@@ -1773,9 +1798,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Powers",
-    "author": "Ursula K. Le Guin",
-    "year": "2008年"
+    "title": "パワー 西のはての年代記3（Powers）",
+    "author": "アーシュラ・K・ル＝グウィン",
+    "year": "2008年",
+    "id": "powers-le-guin"
    },
    {
     "rank": "受賞",
@@ -1793,9 +1819,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Among Others",
-    "author": "Jo Walton",
-    "year": "2011年"
+    "title": "図書室の魔法（Among Others）",
+    "author": "ジョー・ウォルトン",
+    "year": "2011年",
+    "id": "among-others"
    },
    {
     "rank": "受賞",
@@ -1820,9 +1847,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Uprooted",
-    "author": "Naomi Novik",
-    "year": "2015年"
+    "title": "ドラゴンの塔（Uprooted）",
+    "author": "ナオミ・ノヴィク",
+    "year": "2015年",
+    "id": "uprooted"
    },
    {
     "rank": "受賞",
@@ -1861,33 +1889,38 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "A Master of Djinn",
-    "author": "P. Djèlí Clark",
-    "year": "2021年"
+    "title": "精霊を統べる者（A Master of Djinn）",
+    "author": "P・ジェリ・クラーク",
+    "year": "2021年",
+    "id": "master-of-djinn"
    },
    {
     "rank": "受賞",
-    "title": "Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators' Revolution",
-    "author": "R. F. Kuang",
-    "year": "2022年"
+    "title": "バベル オックスフォード翻訳家革命秘史（Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators' Revolution）",
+    "author": "R・F・クァン",
+    "year": "2022年",
+    "id": "babel-kuang"
    },
    {
     "rank": "受賞",
     "title": "The Saint of Bright Doors",
-    "author": "Vajra Chandrasekera",
-    "year": "2023年"
+    "author": "ヴァジュラ・チャンドラセケラ",
+    "year": "2023年",
+    "id": "saint-of-bright-doors"
    },
    {
     "rank": "受賞",
-    "title": "Someone You Can Build a Nest In",
-    "author": "John Wiswell",
-    "year": "2024年"
+    "title": "モンスターは怪物ハンターと巣づくりしたい（Someone You Can Build a Nest In）",
+    "author": "ジョン・ウィズウェル",
+    "year": "2024年",
+    "id": "nest-wiswell"
    },
    {
     "rank": "受賞",
     "title": "The Buffalo Hunter Hunter",
-    "author": "Stephen Graham Jones",
-    "year": "2025年"
+    "author": "スティーヴン・グレアム・ジョーンズ",
+    "year": "2025年",
+    "id": "buffalo-hunter-hunter"
    }
   ]
  },
@@ -1908,7 +1941,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "継ぐのは誰か?",
     "author": "小松左京",
-    "year": "1971年"
+    "year": "1971年",
+    "id": "tsugu-no-wa-dareka"
    },
    {
     "rank": "受賞",
@@ -1935,7 +1969,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "おれの血は他人の血",
     "author": "筒井康隆",
-    "year": "1975年"
+    "year": "1975年",
+    "id": "ore-no-chi"
    },
    {
     "rank": "受賞",
@@ -1948,13 +1983,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "サイコロ特攻隊",
     "author": "かんべむさし",
-    "year": "1977年"
+    "year": "1977年",
+    "id": "saikoro-tokkoutai"
    },
    {
     "rank": "受賞",
     "title": "地球・精神分析記録（エルド・アナリュシス）",
     "author": "山田正紀",
-    "year": "1978年"
+    "year": "1978年",
+    "id": "eld-analysis"
    },
    {
     "rank": "受賞",
@@ -1967,13 +2004,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "宝石泥棒",
     "author": "山田正紀",
-    "year": "1980年"
+    "year": "1980年",
+    "id": "houseki-dorobou"
    },
    {
     "rank": "受賞",
     "title": "火星人先史",
     "author": "川又千秋",
-    "year": "1981年"
+    "year": "1981年",
+    "id": "kaseijin-senshi"
    },
    {
     "rank": "受賞",
@@ -2014,7 +2053,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "プリズム",
     "author": "神林長平",
-    "year": "1987年"
+    "year": "1987年",
+    "id": "prism-kanbayashi"
    },
    {
     "rank": "受賞",
@@ -2027,7 +2067,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "バビロニア・ウェーブ",
     "author": "堀晃",
-    "year": "1989年"
+    "year": "1989年",
+    "id": "babylonia-wave"
    },
    {
     "rank": "受賞",
@@ -2040,19 +2081,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "ハイブリッド・チャイルド",
     "author": "大原まり子",
-    "year": "1991年"
+    "year": "1991年",
+    "id": "hybrid-child"
    },
    {
     "rank": "受賞",
     "title": "メルサスの少年",
     "author": "菅浩江",
-    "year": "1992年"
+    "year": "1992年",
+    "id": "mersas-no-shounen"
    },
    {
     "rank": "受賞",
     "title": "ヴィーナス・シティ",
     "author": "柾悟郎",
-    "year": "1993年"
+    "year": "1993年",
+    "id": "venus-city"
    },
    {
     "rank": "受賞",
@@ -2100,25 +2144,29 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "グッドラック、戦闘妖精・雪風",
     "author": "神林長平",
-    "year": "2000年"
+    "year": "2000年",
+    "id": "yukikaze"
    },
    {
     "rank": "受賞",
     "title": "永遠の森 博物館惑星",
     "author": "菅浩江",
-    "year": "2001年"
+    "year": "2001年",
+    "id": "eien-no-mori"
    },
    {
     "rank": "受賞",
     "title": "ふわふわの泉",
     "author": "野尻抱介",
-    "year": "2002年"
+    "year": "2002年",
+    "id": "fuwafuwa-no-izumi"
    },
    {
     "rank": "受賞",
     "title": "太陽の簒奪者",
     "author": "野尻抱介",
-    "year": "2003年"
+    "year": "2003年",
+    "id": "taiyou-no-sandatsusha"
    },
    {
     "rank": "受賞",
@@ -2138,7 +2186,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "サマー/タイム/トラベラー",
     "author": "新城カズマ",
-    "year": "2006年"
+    "year": "2006年",
+    "id": "summer-time-traveller"
    },
    {
     "rank": "受賞",
@@ -2165,19 +2214,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "グイン・サーガ",
     "author": "栗本薫",
-    "year": "2010年"
+    "year": "2010年",
+    "id": "guin-saga"
    },
    {
     "rank": "受賞",
     "title": "去年はいい年になるだろう",
     "author": "山本弘",
-    "year": "2011年"
+    "year": "2011年",
+    "id": "kyonen-wa-iitoshi"
    },
    {
     "rank": "受賞",
     "title": "天獄と地国",
     "author": "小林泰三",
-    "year": "2012年"
+    "year": "2012年",
+    "id": "tengoku-to-chikoku"
    },
    {
     "rank": "受賞",
@@ -2190,13 +2242,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "コロロギ岳から木星トロヤへ",
     "author": "小川一水",
-    "year": "2014年"
+    "year": "2014年",
+    "id": "kororogi-dake"
    },
    {
     "rank": "受賞",
     "title": "オービタル・クラウド",
     "author": "藤井太洋",
-    "year": "2015年"
+    "year": "2015年",
+    "id": "orbital-cloud"
    },
    {
     "rank": "受賞",
@@ -2209,19 +2263,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "ウルトラマンF",
     "author": "小林泰三",
-    "year": "2017年"
+    "year": "2017年",
+    "id": "ultraman-f"
    },
    {
     "rank": "受賞",
     "title": "あとは野となれ大和撫子",
     "author": "宮内悠介",
-    "year": "2018年"
+    "year": "2018年",
+    "id": "ato-wa-no-to-nare"
    },
    {
     "rank": "受賞",
     "title": "零號琴",
     "author": "飛浩隆",
-    "year": "2019年"
+    "year": "2019年",
+    "id": "reigoukin"
    },
    {
     "rank": "受賞",
@@ -2234,7 +2291,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "星系出雲の兵站",
     "author": "林譲治",
-    "year": "2021年"
+    "year": "2021年",
+    "id": "seikei-izumo"
    },
    {
     "rank": "受賞",
@@ -2247,31 +2305,36 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "マン・カインド",
     "author": "藤井太洋",
-    "year": "2022年"
+    "year": "2022年",
+    "id": "man-kind"
    },
    {
     "rank": "受賞",
     "title": "プロトコル・オブ・ヒューマニティ",
     "author": "長谷敏司",
-    "year": "2023年"
+    "year": "2023年",
+    "id": "protocol-of-humanity"
    },
    {
     "rank": "受賞",
     "title": "グラーフ・ツェッペリン あの夏の飛行船",
     "author": "高野史緒",
-    "year": "2024年"
+    "year": "2024年",
+    "id": "graf-zeppelin"
    },
    {
     "rank": "受賞",
     "title": "本好きの下剋上",
     "author": "香月美夜",
-    "year": "2025年"
+    "year": "2025年",
+    "id": "honzuki"
    },
    {
     "rank": "受賞",
     "title": "烙印の名はヒト",
     "author": "人間六度",
-    "year": "2026年"
+    "year": "2026年",
+    "id": "rakuin-no-na-wa-hito"
    }
   ]
  },
@@ -2390,13 +2453,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "禅〈ゼン・ガン〉銃",
     "author": "バリントン・J・ベイリー/酒井昭伸",
-    "year": "1985年"
+    "year": "1985年",
+    "id": "zen-gun"
    },
    {
     "rank": "受賞",
     "title": "エルリック・サーガ",
     "author": "マイケル・ムアコック/安田均、酒井昭伸",
-    "year": "1986年"
+    "year": "1986年",
+    "id": "elric-saga"
    },
    {
     "rank": "受賞",
@@ -2437,7 +2502,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "マッカンドルー航宙記",
     "author": "チャールズ・シェフィールド/酒井昭伸",
-    "year": "1992年"
+    "year": "1992年",
+    "id": "mcandrew-chronicles"
    },
    {
     "rank": "受賞",
@@ -2513,13 +2579,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "フレームシフト",
     "author": "ロバート・J・ソウヤー/内田昌之",
-    "year": "2001年"
+    "year": "2001年",
+    "id": "frameshift"
    },
    {
     "rank": "受賞",
     "title": "ノービットの冒険",
     "author": "パット・マーフィー/浅倉久志",
-    "year": "2002年"
+    "year": "2002年",
+    "id": "there-and-back-again"
    },
    {
     "rank": "受賞",
@@ -2630,13 +2698,15 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "巨神計画",
     "author": "シルヴァン・ヌーヴェル/佐田千織",
-    "year": "2018年"
+    "year": "2018年",
+    "id": "sleeping-giants"
    },
    {
     "rank": "受賞",
     "title": "メカ・サムライ・エンパイア",
     "author": "ピーター・トライアス/中原尚哉",
-    "year": "2019年"
+    "year": "2019年",
+    "id": "mecha-samurai-empire"
    },
    {
     "rank": "受賞",
@@ -2677,19 +2747,22 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "title": "システム・クラッシュ マーダーボット・ダイアリー",
     "author": "マーサ・ウェルズ/中原尚哉",
-    "year": "2025年"
+    "year": "2025年",
+    "id": "system-collapse"
    },
    {
     "rank": "受賞",
     "title": "反転領域",
     "author": "アレステア・レナルズ/中原尚哉",
-    "year": "2026年"
+    "year": "2026年",
+    "id": "eversion-reynolds"
    },
    {
     "rank": "受賞",
     "title": "バベル オックスフォード翻訳家革命秘史",
     "author": "R・F・クァン/古沢嘉通",
-    "year": "2026年"
+    "year": "2026年",
+    "id": "babel-kuang"
    }
   ]
  },
