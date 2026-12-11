@@ -3,6 +3,8 @@ const input = document.getElementById('q');
 const results = document.getElementById('results');
 const status = document.getElementById('status');
 const more = document.getElementById('more');
+const category = document.getElementById('category');
+const hayakawa = document.getElementById('hayakawa');
 const pageSize = 24;
 const books = window.SF_TRANSLATIONS;
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s・･]+/g, '');
@@ -11,16 +13,18 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
 })[c]);
 const entries = (books ?? []).map(book => ({
   book,
-  terms: [book.title, book.originalTitle, book.author, book.authorOriginal,
-    ...[...book.editions, ...book.sources].flatMap(edition => [edition.title, edition.translator])
+  terms: [book.title, book.originalTitle, book.author, book.authorOriginal, book.series, ...(book.aliases ?? []),
+    ...[...book.editions, ...book.sources].flatMap(edition => [edition.title, edition.author, edition.translator, edition.isbn])
   ].filter(Boolean).map(normalize)
 }));
+const kinds = [...new Set(entries.map(({ book }) => book.category))];
+for (const kind of kinds) category.add(new Option(kind, kind));
 let filtered = entries;
 let shown = 0;
 
 function card({ book }) {
   const editions = book.editions.map(edition => {
-    const credit = [edition.title, edition.translator && '訳 ' + edition.translator, edition.publisher, edition.year]
+    const credit = [edition.title, edition.translator && '訳 ' + edition.translator, edition.publisher, edition.year, edition.isbn && 'ISBN ' + edition.isbn]
       .filter(Boolean).map(escape).join(' ／ ');
     return `<li><a href="${escape(edition.source)}">${credit}</a></li>`;
   }).join('');
@@ -32,6 +36,7 @@ function card({ book }) {
     : '';
   return `<article class="bibliography-card">
     <h2>${escape(book.title)}</h2>
+    <p class="translation-meta">${escape(book.category)}${book.series ? ' ／ ' + escape(book.series) : ''}</p>
     <p>${escape(book.author)}${book.originalTitle ? ' ／ ' + escape(book.originalTitle) : ''}</p>
     <p>${escape(book.intro)}</p>
     ${detail}
@@ -46,12 +51,16 @@ function appendPage() {
   more.hidden = shown >= filtered.length;
   status.textContent = !books ? '邦訳のデータを読み込めませんでした。'
     : !filtered.length ? '条件に合う作品がありません。'
-    : `${filtered.length}作品が該当（${shown}作品を表示 ／ 全${books.length}作品）`;
+    : `${filtered.length}件が該当（${shown}件を表示 ／ 全${books.length}件）`;
 }
 
 function search() {
   const query = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-  filtered = entries.filter(entry => query.every(term => entry.terms.some(value => value.includes(term))));
+  filtered = entries.filter(({ book, terms }) =>
+    (!category.value || book.category === category.value) &&
+    (!hayakawa.checked || book.hayakawa) &&
+    query.every(term => terms.some(value => value.includes(term)))
+  );
   results.replaceChildren();
   shown = 0;
   appendPage();
@@ -62,8 +71,10 @@ form.addEventListener('submit', event => {
   search();
 });
 input.addEventListener('input', search);
+category.addEventListener('change', search);
+hayakawa.addEventListener('change', search);
 document.getElementById('clear').addEventListener('click', () => {
-  input.value = '';
+  form.reset();
   search();
   input.focus();
 });
@@ -72,5 +83,7 @@ more.addEventListener('click', () => {
   appendPage();
   results.children[index]?.querySelector('a')?.focus();
 });
-input.value = new URLSearchParams(location.search).get('q') ?? '';
+const params = new URLSearchParams(location.search);
+input.value = params.get('q') ?? '';
+hayakawa.checked = params.get('source') === 'hayakawa';
 search();

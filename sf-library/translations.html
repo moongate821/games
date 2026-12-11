@@ -8,8 +8,15 @@
   <style>
     body { font:16px/1.7 system-ui; max-width:1040px; margin:auto; padding:clamp(16px,4vw,24px); }
     header { padding-bottom:16px; border-bottom:1px solid var(--edge); }
-    #search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:end; }
-    #search label { grid-column:1/-1; }
+    #search { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto; gap:8px 12px; align-items:end; }
+    #search label { display:grid; gap:4px; min-width:0; }
+    #search .hayakawa-filter { display:flex; align-items:center; grid-column:1/-1; }
+    select { font:inherit; color:inherit; padding:8px 12px; border:1px solid var(--edge); border-radius:6px; }
+    .translation-meta { color:var(--muted); }
+    @media(max-width:660px) {
+      #search { grid-template-columns:minmax(0,1fr) auto; }
+      #search .query { grid-column:1/-1; }
+    }
     #q, button { font:inherit; color:inherit; padding:8px 12px; border:1px solid var(--edge); border-radius:6px; }
     button { cursor:pointer; }
     .bibliography-card summary { cursor:pointer; }
@@ -28,11 +35,16 @@
   </header>
   <main>
     <h1>邦訳SFの棚</h1>
-    <p>国立国会図書館や出版社などの刊行記録を参照できる翻訳小説を集めました。作品ごとに紹介文と邦訳の書誌を読めます。</p>
+    <p>国立国会図書館や出版社などの刊行記録を参照できる翻訳小説を集めました。紹介文と邦訳の書誌を掲載します。資料の形式を選ぶと、長編・作品集・シリーズ巻などを絞り込めます。</p>
     <form id="search" role="search">
-      <label for="q">邦題・原題・作家・訳者</label>
-      <input id="q" name="q" type="search" placeholder="フランケンシュタイン、Shelley、小林章夫">
-      <button id="clear" type="button">検索を解除</button>
+      <label class="query">邦題・原題・作家・訳者
+        <input id="q" name="q" type="search" placeholder="荒潮、Shelley、中原尚哉">
+      </label>
+      <label>資料の形式
+        <select id="category" name="category"><option value="">すべて</option></select>
+      </label>
+      <button id="clear" type="button">条件を解除</button>
+      <label class="hayakawa-filter"><input id="hayakawa" type="checkbox"> 早川書房の2020〜2024年目録から</label>
     </form>
     <p id="status" role="status"></p>
     <noscript><p>作品の表示と検索にはJavaScriptが必要です。</p></noscript>
@@ -44,7 +56,7 @@
       <li><a href="https://ndlsearch.ndl.go.jp/rnavi/humanities/post_493">外国文学の邦訳を探す（国立国会図書館）</a></li>
     </ul>
   </main>
-  <script src="translations-data.js?v=bf1cda4107" defer></script>
+  <script src="translations-data.js?v=8db0ebf9a0" defer></script>
   <script src="translations.js" defer></script>
   <script src="to-top.js" defer></script>
 </body>

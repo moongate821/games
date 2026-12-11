@@ -30,7 +30,8 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.books.or.jp/book-details/9784150120498"
    }
-  ]
+  ],
+  "category": "長編"
  },
  {
   "id": "androids-electric-sheep",
@@ -70,7 +71,8 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.hayakawa-online.co.jp/shop/g/g0000010229/"
    }
-  ]
+  ],
+  "category": "長編"
  },
  {
   "id": "foundation",
@@ -110,7 +112,8 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.hayakawa-online.co.jp/shop/g/g0000010555/"
    }
-  ]
+  ],
+  "category": "長編"
  },
  {
   "id": "solaris",
@@ -150,7 +153,8 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012000/"
    }
-  ]
+  ],
+  "category": "長編"
  },
  {
   "id": "project-hail-mary",
@@ -160,7 +164,7 @@ window.SF_TRANSLATIONS = [
   "author": "アンディ・ウィアー",
   "authorOriginal": "Andy Weir",
   "form": "長編小説",
-  "intro": "記憶を失って宇宙船で目覚めた男が、周囲の手掛かりから自分の任務を探る。",
+  "intro": "記憶を失った男が宇宙船で目を覚ます。実験と観察を重ね、自分が背負った任務と地球の危機に行き着く。",
   "editions": [
    {
     "title": "プロジェクト・ヘイル・メアリー（上・下）",
@@ -175,6 +179,22 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2026年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034497963"
+   },
+   {
+    "title": "プロジェクト・ヘイル・メアリー 上",
+    "author": "アンディ・ウィアー",
+    "translator": "小野田 和子",
+    "publisher": "早川書房",
+    "year": "2021-12-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613891/"
+   },
+   {
+    "title": "プロジェクト・ヘイル・メアリー 下",
+    "author": "アンディ・ウィアー",
+    "translator": "小野田 和子",
+    "publisher": "早川書房",
+    "year": "2021-12-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613892/"
    }
   ],
   "sources": [
@@ -183,6 +203,12 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012506/"
    }
+  ],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "プロジェクト・ヘイル・メアリー"
   ]
  },
  {
@@ -193,7 +219,7 @@ window.SF_TRANSLATIONS = [
   "author": "劉慈欣",
   "authorOriginal": "Liu Cixin（刘慈欣）",
   "form": "長編小説",
-  "intro": "文化大革命期に下された選択と、現代の科学者を取り巻く異変を結ぶ物語。書誌の2006年は中国での連載開始で、単行本は2008年。",
+  "intro": "文化大革命期の選択と、現代の研究者の周囲で起きる異変が、地球と別の文明との接触へつながる。",
   "editions": [
    {
     "title": "三体",
@@ -208,6 +234,15 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2024年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033527431"
+   },
+   {
+    "title": "三体（ハヤカワ文庫SF）",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2024-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012434/",
+    "isbn": "9784150124342"
    }
   ],
   "sources": [
@@ -216,6 +251,12 @@ window.SF_TRANSLATIONS = [
     "translator": "",
     "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012434/"
    }
+  ],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "三体"
   ]
  },
  {
@@ -234,7 +275,8 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "スター・ウォーズ 最後の指令",
   "author": "ティモシイ・ザーン",
-  "intro": "スローン三部作の完結編。新共和国がスローン率いる帝国軍の攻勢に直面する。"
+  "intro": "スローン三部作の完結編。新共和国がスローン率いる帝国軍の攻勢に直面する。",
+  "category": "長編"
  },
  {
   "id": "book-5df4299ed111",
@@ -242,7 +284,24 @@ window.SF_TRANSLATIONS = [
   "originalTitle": "",
   "authorOriginal": "",
   "form": "",
-  "editions": [],
+  "editions": [
+   {
+    "title": "妄想感染体 上",
+    "author": "デイヴィッド・ウェリントン",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2024-01-10",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614465/"
+   },
+   {
+    "title": "妄想感染体 下",
+    "author": "デイヴィッド・ウェリントン",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2024-01-10",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614466/"
+   }
+  ],
   "sources": [
    {
     "title": "妄想感染体",
@@ -252,7 +311,13 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "妄想感染体",
   "author": "デイヴィッド・ウェリントン",
-  "intro": "植民惑星の周辺で連絡を絶った宇宙船を調べる一行が、乗員を襲う異変に遭遇する。"
+  "intro": "植民惑星の調査に向かった一行が、軌道上の船で乗員を襲う異常に出会う。感染と意思をめぐる宇宙ホラー。",
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "妄想感染体"
+  ]
  },
  {
   "id": "children-of-dune",
@@ -262,7 +327,7 @@ window.SF_TRANSLATIONS = [
   "author": "フランク・ハーバート",
   "authorOriginal": "Frank Herbert",
   "form": "長編小説",
-  "intro": "ポールが姿を消した後のアラキスを舞台に、双子の後継者と帝国の行方を描く。新訳版は上下巻。",
+  "intro": "ポールの後を継ぐ双子が、アラキスの生態系の変化と帝国の権力争いの両方に直面する。",
   "editions": [
    {
     "title": "デューン 砂丘の子供たち",
@@ -277,6 +342,22 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2024年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033343306"
+   },
+   {
+    "title": "デューン 砂丘の子供たち〔新訳版〕 上",
+    "author": "フランク・ハーバート",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2024-03-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614503/"
+   },
+   {
+    "title": "デューン 砂丘の子供たち〔新訳版〕 下",
+    "author": "フランク・ハーバート",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2024-03-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614504/"
    }
   ],
   "sources": [
@@ -285,6 +366,12 @@ window.SF_TRANSLATIONS = [
     "translator": "酒井昭伸",
     "source": "https://www.hayakawabooks.com/n/n141fdf5832c4"
    }
+  ],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "デューン 砂丘の子供たち"
   ]
  },
  {
@@ -293,7 +380,16 @@ window.SF_TRANSLATIONS = [
   "originalTitle": "",
   "authorOriginal": "",
   "form": "",
-  "editions": [],
+  "editions": [
+   {
+    "title": "戦士強制志願",
+    "author": "Ｊ・Ｎ・チェイニー ジョナサン・Ｐ・ブレイジー",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2024-04-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614517/"
+   }
+  ],
   "sources": [
    {
     "title": "戦士強制志願",
@@ -303,7 +399,13 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "戦士強制志願",
   "author": "J・N・チェイニー／ジョナサン・P・ブレイジー",
-  "intro": "異星の勢力が人類の惑星を襲うなか、辺境の若者が戦いに巻き込まれる。"
+  "intro": "人類側の惑星が異星の勢力に襲われ、辺境の若者が戦場に入る。兵士の目から宇宙戦争を描くシリーズの開幕巻。",
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "戦士強制志願"
+  ]
  },
  {
   "id": "dark-forest",
@@ -313,7 +415,7 @@ window.SF_TRANSLATIONS = [
   "author": "劉慈欣",
   "authorOriginal": "刘慈欣 (Liu Cixin)",
   "form": "長編小説",
-  "intro": "異星文明の侵攻に備え、地球は作戦の意図を敵から隠すために「面壁者」を選ぶ。上下巻。",
+  "intro": "地球が異星文明の侵攻を知り、計画を誰にも明かさずに対抗策を練る「面壁者」を選ぶ。三体三部作の第2作。",
   "editions": [
    {
     "title": "三体II 黒暗森林（上・下）",
@@ -328,6 +430,40 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2024年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033425197"
+   },
+   {
+    "title": "三体Ⅱ 黒暗森林 上",
+    "author": "劉 慈欣",
+    "translator": "大森 望 立原 透耶 上原 かおり 泊 功",
+    "publisher": "早川書房",
+    "year": "2020-06-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005209948/",
+    "isbn": "9784152099488"
+   },
+   {
+    "title": "三体Ⅱ 黒暗森林 下",
+    "author": "劉 慈欣",
+    "translator": "大森 望 立原 透耶 上原 かおり 泊 功",
+    "publisher": "早川書房",
+    "year": "2020-06-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005209949/",
+    "isbn": "9784152099495"
+   },
+   {
+    "title": "三体Ⅱ 黒暗森林 上",
+    "author": "劉 慈欣",
+    "translator": "大森 望 立原 透耶 上原 かおり 泊 功",
+    "publisher": "早川書房",
+    "year": "2024-04-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614524/"
+   },
+   {
+    "title": "三体Ⅱ 黒暗森林 下",
+    "author": "劉 慈欣",
+    "translator": "大森 望 立原 透耶 上原 かおり 泊 功",
+    "publisher": "早川書房",
+    "year": "2024-04-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614525/"
    }
   ],
   "sources": [
@@ -336,6 +472,13 @@ window.SF_TRANSLATIONS = [
     "translator": "大森望・立原透耶・上原かおり・泊功",
     "source": "https://www.hayakawabooks.com/n/n141fdf5832c4"
    }
+  ],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "三体Ⅱ 黒暗森林",
+   "三体Ⅱ 黒暗森林"
   ]
  },
  {
@@ -346,7 +489,7 @@ window.SF_TRANSLATIONS = [
   "author": "劉慈欣",
   "authorOriginal": "刘慈欣 (Liu Cixin)",
   "form": "長編小説",
-  "intro": "三体三部作の完結編。侵攻に備える人類の選択を起点に、二つの文明の行方を描く。上下巻。",
+  "intro": "異星艦隊に人類側の協力者を送り込む計画を起点に、文明の生き残りをめぐる選択が長い時間にわたって響く。三体三部作の完結編。",
   "editions": [
    {
     "title": "三体III 死神永生（上・下）",
@@ -361,6 +504,40 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2024年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033527430"
+   },
+   {
+    "title": "三体Ⅲ 死神永生 上",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ 泊 功",
+    "publisher": "早川書房",
+    "year": "2021-05-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005210020/",
+    "isbn": "9784152100207"
+   },
+   {
+    "title": "三体Ⅲ 死神永生 下",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ 泊 功",
+    "publisher": "早川書房",
+    "year": "2021-05-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005210021/",
+    "isbn": "9784152100214"
+   },
+   {
+    "title": "三体Ⅲ 死神永生 上",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ 泊 功",
+    "publisher": "早川書房",
+    "year": "2024-06-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614563/"
+   },
+   {
+    "title": "三体Ⅲ 死神永生 下",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ 泊 功",
+    "publisher": "早川書房",
+    "year": "2024-06-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614564/"
    }
   ],
   "sources": [
@@ -369,6 +546,13 @@ window.SF_TRANSLATIONS = [
     "translator": "大森望・光吉さくら・ワン チャイ・泊功",
     "source": "https://www.hayakawabooks.com/n/n141fdf5832c4"
    }
+  ],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "三体Ⅲ 死神永生",
+   "三体Ⅲ 死神永生"
   ]
  },
  {
@@ -377,7 +561,16 @@ window.SF_TRANSLATIONS = [
   "originalTitle": "",
   "authorOriginal": "",
   "form": "",
-  "editions": [],
+  "editions": [
+   {
+    "title": "デシベル・ジョーンズの【銀河／スペース】オペラ",
+    "author": "キャサリン・Ｍ・ヴァレンテ",
+    "translator": "小野田 和子",
+    "publisher": "早川書房",
+    "year": "2024-07-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614584/"
+   }
+  ],
   "sources": [
    {
     "title": "デシベル・ジョーンズの銀河スペースオペラ",
@@ -387,7 +580,13 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "デシベル・ジョーンズの銀河スペースオペラ",
   "author": "キャサリン・M・ヴァレンテ",
-  "intro": "人類の存続が銀河の音楽コンテストに懸かり、地球代表にロックスターが選ばれる。"
+  "intro": "銀河の音楽大会で知性を証明できなければ、人類は滅ぼされる。地球を代表するのは、かつて人気を集めた音楽家だ。",
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "デシベル・ジョーンズの銀河スペースオペラ"
+  ]
  },
  {
   "id": "book-6c9ed79177fd",
@@ -395,7 +594,24 @@ window.SF_TRANSLATIONS = [
   "originalTitle": "",
   "authorOriginal": "",
   "form": "",
-  "editions": [],
+  "editions": [
+   {
+    "title": "銀河之心【ぎんがのこころ】Ⅰ 天垂星防衛 上",
+    "author": "江 波",
+    "translator": "中原 尚哉 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2024-11-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614677/"
+   },
+   {
+    "title": "銀河之心【ぎんがのこころ】Ⅰ 天垂星防衛 下",
+    "author": "江 波",
+    "translator": "中原 尚哉 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2024-11-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614678/"
+   }
+  ],
   "sources": [
    {
     "title": "銀河之心Ⅰ 天垂星防衛",
@@ -405,7 +621,13 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "銀河之心Ⅰ 天垂星防衛",
   "author": "江波",
-  "intro": "中国の宇宙SFシリーズ『銀河之心』の第1作。日本語版は上下巻。"
+  "intro": "宇宙を放浪する李約素が支配一族の巨大船を発見し、冷凍睡眠中の男を救い出す。中国スペースオペラの第1作。",
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "銀河之心Ⅰ 天垂星防衛"
+  ]
  },
  {
   "id": "book-a5815b808dda",
@@ -413,7 +635,16 @@ window.SF_TRANSLATIONS = [
   "originalTitle": "",
   "authorOriginal": "",
   "form": "",
-  "editions": [],
+  "editions": [
+   {
+    "title": "彷徨える艦隊１３ 戦艦ウォースパイト",
+    "author": "ジャック・キャンベル",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2024-05-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614537/"
+   }
+  ],
   "sources": [
    {
     "title": "彷徨える艦隊13 戦艦ウォースパイト",
@@ -423,7 +654,13 @@ window.SF_TRANSLATIONS = [
   ],
   "title": "彷徨える艦隊13 戦艦ウォースパイト",
   "author": "ジャック・キャンベル",
-  "intro": "ギアリーが率いる艦隊が、人類の勢力圏の辺境で任務に就くシリーズ作品。"
+  "intro": "ギアリーたちは異星種族への使節団を送り届ける任務に就く。航路には人類に敵対する勢力の宙域が横たわる。",
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "彷徨える艦隊１３ 戦艦ウォースパイト"
+  ]
  },
  {
   "id": "frankenstein",
@@ -457,7 +694,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026095494"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "journey-center-earth",
@@ -491,7 +729,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024775043"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "earth-to-moon",
@@ -525,7 +764,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027831834"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "twenty-thousand-leagues",
@@ -552,7 +792,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023872801"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "erewhon",
@@ -579,7 +820,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030519548"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "looking-backward",
@@ -599,7 +841,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000898430"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "island-doctor-moreau",
@@ -633,7 +876,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002534594"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "lost-world",
@@ -667,7 +911,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030517306"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "herland",
@@ -687,7 +932,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001664439"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "princess-of-mars",
@@ -721,7 +967,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023427808"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "we-zamyatin",
@@ -755,7 +1002,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I029906102"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "last-and-first-men",
@@ -782,7 +1030,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033510354"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "brave-new-world",
@@ -809,7 +1058,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027803237"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "war-with-the-newts",
@@ -850,7 +1100,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002742048"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "star-maker",
@@ -877,7 +1128,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031773513"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "invention-of-morel",
@@ -904,7 +1156,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009607142"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "slan",
@@ -931,7 +1184,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353634"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "nineteen-eighty-four",
@@ -958,7 +1212,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033696995"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "earth-abides",
@@ -978,7 +1233,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001115074"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "martian-chronicles",
@@ -998,7 +1254,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010921374"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "day-of-the-triffids",
@@ -1025,7 +1282,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I029097019"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "city-simak",
@@ -1052,7 +1310,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001311085"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "more-than-human",
@@ -1072,7 +1331,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001393517"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "demolished-man",
@@ -1092,7 +1352,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001072410"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "space-merchants",
@@ -1119,7 +1380,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001685359"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "childhoods-end",
@@ -1146,7 +1408,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009164444"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "kraken-wakes",
@@ -1180,7 +1443,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010045218"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fahrenheit-451",
@@ -1207,7 +1471,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025515939"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "i-am-legend",
@@ -1241,7 +1506,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009174727"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "brain-wave",
@@ -1268,7 +1534,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001385305"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mission-of-gravity",
@@ -1295,7 +1562,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001734175"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "caves-of-steel",
@@ -1322,7 +1590,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001407547"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "chrysalids",
@@ -1349,7 +1618,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001398950"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "end-of-eternity",
@@ -1376,7 +1646,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353456"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "double-star",
@@ -1396,7 +1667,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002338348"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "stars-my-destination",
@@ -1423,7 +1695,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001363868"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "city-and-the-stars",
@@ -1450,7 +1723,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010558466"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "andromeda-yefremov",
@@ -1477,7 +1751,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001753826"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "midwich-cuckoos",
@@ -1504,7 +1779,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001371830"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "door-into-summer",
@@ -1514,7 +1790,7 @@ window.SF_TRANSLATIONS = [
   "author": "ロバート・A・ハインライン",
   "authorOriginal": "Robert A. Heinlein",
   "form": "長編小説",
-  "intro": "仲間と恋人に裏切られ、発明も会社も失った技術者ダンが、冷凍睡眠と時間旅行を使って人生を取り戻そうとする。猫のピートとともに「夏への扉」を探す物語は、日本で特に愛読されてきた。",
+  "intro": "発明を奪われた技術者が冷凍睡眠で未来へ送られ、失った仕事と暮らしを取り戻す手掛かりを探す。",
   "editions": [
    {
     "title": "夏への扉",
@@ -1529,9 +1805,23 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房",
     "year": "2009年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010470088"
+   },
+   {
+    "title": "夏への扉〔新版〕",
+    "author": "ロバート・Ａ・ハインライン",
+    "translator": "福島 正実",
+    "publisher": "早川書房",
+    "year": "2020-12-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613076/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "夏への扉"
+  ]
  },
  {
   "id": "black-cloud",
@@ -1551,7 +1841,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000987508"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "on-the-beach",
@@ -1585,7 +1876,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010114299"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "non-stop",
@@ -1605,7 +1897,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026518093"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "case-of-conscience",
@@ -1625,7 +1918,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001102684"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "sirens-of-titan",
@@ -1652,7 +1946,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353656"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "starship-troopers",
@@ -1672,7 +1967,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026793532"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "canticle-leibowitz",
@@ -1692,7 +1988,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001292780"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "stranger-strange-land",
@@ -1712,7 +2009,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001289287"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "wrinkle-in-time",
@@ -1732,7 +2030,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I035038421"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hothouse",
@@ -1759,7 +2058,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353666"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "clockwork-orange",
@@ -1793,7 +2093,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009520064"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "drowned-world",
@@ -1813,7 +2114,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001113255"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "man-in-high-castle",
@@ -1840,7 +2142,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001691393"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "way-station",
@@ -1874,7 +2177,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026975695"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "man-who-fell-to-earth",
@@ -1894,7 +2198,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027811534"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "cats-cradle",
@@ -1921,7 +2226,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001420353"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "planet-of-the-apes",
@@ -1955,7 +2261,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002864194"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "wanderer-leiber",
@@ -1975,7 +2282,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001291868"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "martian-time-slip",
@@ -2002,7 +2310,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001462287"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-invincible",
@@ -2029,7 +2338,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031676773"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "palmer-eldritch",
@@ -2056,7 +2366,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001722313"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "this-immortal",
@@ -2076,7 +2387,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001302647"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "flowers-for-algernon",
@@ -2103,7 +2415,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001976214"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "moon-harsh-mistress",
@@ -2123,7 +2436,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010778064"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "crystal-world",
@@ -2143,7 +2457,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001288073"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "einstein-intersection",
@@ -2163,7 +2478,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002516648"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "lord-of-light",
@@ -2190,7 +2506,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001762329"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "2001-space-odyssey",
@@ -2217,7 +2534,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002241920"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "nova-delany",
@@ -2237,7 +2555,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001905376"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "his-masters-voice",
@@ -2264,7 +2583,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007992874"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "rite-of-passage",
@@ -2291,7 +2611,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001379343"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "andromeda-strain",
@@ -2318,7 +2639,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001305108"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "slaughterhouse-five",
@@ -2338,7 +2660,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001398952"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dune-messiah",
@@ -2348,7 +2671,7 @@ window.SF_TRANSLATIONS = [
   "author": "フランク・ハーバート",
   "authorOriginal": "Frank Herbert",
   "form": "長編小説",
-  "intro": "皇帝となって12年。フレメンの救世主となったポールの名のもとに始まった聖戦は、既知宇宙の大半を征服し、610億人が死んだ。それでも予知が示すほかの未来はもっと悪い。ポールを玉座から引きずり下ろそうとする陰謀が動き出す。『デューン』の続編。",
+  "intro": "帝位を得たポールのもとで聖戦が広がり、旧勢力は彼の支配を崩す陰謀を進める。『デューン』シリーズ第2作。",
   "editions": [
    {
     "title": "デューン 砂漠の救世主",
@@ -2363,9 +2686,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2023年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032751090"
+   },
+   {
+    "title": "デューン 砂漠の救世主〔新訳版〕 上",
+    "author": "フランク・ハーバート",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2023-04-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614259/"
+   },
+   {
+    "title": "デューン 砂漠の救世主〔新訳版〕 下",
+    "author": "フランク・ハーバート",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2023-04-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614260/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "デューン 砂漠の救世主"
+  ]
  },
  {
   "id": "ubik",
@@ -2392,7 +2737,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004088532"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "nightwings",
@@ -2419,7 +2765,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353822"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "up-the-line",
@@ -2446,7 +2793,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002588551"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "left-hand-of-darkness",
@@ -2473,7 +2821,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353806"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "tau-zero",
@@ -2493,7 +2842,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002165440"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "ringworld",
@@ -2520,7 +2870,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001753808"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fear-no-evil",
@@ -2540,7 +2891,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001353424"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "lathe-of-heaven",
@@ -2560,7 +2912,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001417284"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "scattered-bodies",
@@ -2580,7 +2933,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001373640"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "futurological-congress",
@@ -2607,7 +2961,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026379327"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "roadside-picnic",
@@ -2627,7 +2982,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001605877"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dying-inside",
@@ -2647,7 +3003,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001495464"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "gods-themselves",
@@ -2674,7 +3031,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001800211"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "rendezvous-with-rama",
@@ -2708,7 +3066,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025170775"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "collision-chronos",
@@ -2735,7 +3094,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027597268"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-dispossessed",
@@ -2762,7 +3122,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001811475"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "flow-my-tears",
@@ -2789,7 +3150,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001966814"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mote-in-gods-eye",
@@ -2809,7 +3171,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001370893"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "forever-war",
@@ -2836,7 +3199,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001770852"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dhalgren",
@@ -2856,7 +3220,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011225436"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "norstrilia",
@@ -2883,7 +3248,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010558473"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hello-summer-goodbye",
@@ -2903,7 +3269,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001482507"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "female-man",
@@ -2923,7 +3290,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001532035"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "garments-of-caean",
@@ -2950,7 +3318,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027164318"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "man-plus",
@@ -2977,7 +3346,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002000730"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "woman-edge-of-time",
@@ -2997,7 +3367,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002623217"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "sweet-birds",
@@ -3024,7 +3395,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030371349"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "gateway",
@@ -3051,7 +3423,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001921675"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "scanner-darkly",
@@ -3085,7 +3458,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008009513"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "lucifers-hammer",
@@ -3105,7 +3479,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001463240"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "inherit-the-stars",
@@ -3132,7 +3507,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032900979"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "genesis-machine",
@@ -3152,7 +3528,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001527320"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dreamsnake",
@@ -3179,7 +3556,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001931120"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "kindred-butler",
@@ -3213,7 +3591,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033111159"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "titan-varley",
@@ -3233,7 +3612,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001569297"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fountains-of-paradise",
@@ -3260,7 +3640,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001874157"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hitchhikers-guide",
@@ -3287,7 +3668,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007904714"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "timescape",
@@ -3314,7 +3696,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001927092"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "shadow-of-the-torturer",
@@ -3334,7 +3717,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001826803"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dragons-egg",
@@ -3354,7 +3738,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001567116"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "snow-queen-vinge",
@@ -3381,7 +3766,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001882543"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "downbelow-station",
@@ -3401,7 +3787,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001731578"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "valis",
@@ -3435,7 +3822,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025414905"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "claw-conciliator",
@@ -3462,7 +3850,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010154591"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "software-rucker",
@@ -3482,7 +3871,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002010242"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "foundations-edge",
@@ -3509,7 +3899,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002625287"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fevre-dream",
@@ -3529,7 +3920,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002074091"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "no-enemy-but-time",
@@ -3549,7 +3941,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031452696"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "anubis-gates",
@@ -3569,7 +3962,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002267313"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "startide-rising",
@@ -3589,7 +3983,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001773404"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "tik-tok-sladek",
@@ -3609,7 +4004,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032989577"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "zen-gun",
@@ -3629,7 +4025,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001708215"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "integral-trees",
@@ -3649,7 +4046,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001832954"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "neuromancer",
@@ -3676,7 +4074,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034230374"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "enders-game",
@@ -3703,7 +4102,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024959526"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "contact-sagan",
@@ -3730,7 +4130,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001997203"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "schismatrix",
@@ -3750,7 +4151,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001897996"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "blood-music",
@@ -3770,7 +4172,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001847801"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "postman-brin",
@@ -3797,7 +4200,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002665271"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "handmaids-tale",
@@ -3824,7 +4228,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003039155"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dinner-at-deviants-palace",
@@ -3844,7 +4249,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001940424"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "brightness-falls",
@@ -3864,7 +4270,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008774031"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "footfall",
@@ -3884,7 +4291,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001958175"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "count-zero",
@@ -3904,7 +4312,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001882536"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hardwired-williams",
@@ -3924,7 +4333,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001980342"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "homunculus-blaylock",
@@ -3944,7 +4354,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001981670"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fiasco-lem",
@@ -3964,7 +4375,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008473886"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "speaker-for-the-dead",
@@ -3991,7 +4403,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026282192"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "falling-woman",
@@ -4011,7 +4424,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002079717"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "sphere-crichton",
@@ -4038,7 +4452,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002234775"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "uplift-war",
@@ -4058,7 +4473,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002050767"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "when-gravity-fails",
@@ -4078,7 +4494,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002004413"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "four-hundred-billion-stars",
@@ -4098,7 +4515,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007829619"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "wetware-rucker",
@@ -4118,7 +4536,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002016145"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "player-of-games",
@@ -4138,7 +4557,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003035655"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "islands-in-the-net",
@@ -4158,7 +4578,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002078081"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mona-lisa-overdrive",
@@ -4178,7 +4599,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001965450"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "desolation-road",
@@ -4198,7 +4620,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002623359"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "falling-free",
@@ -4218,7 +4641,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002131402"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hyperion",
@@ -4238,7 +4662,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002942408"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "jurassic-park",
@@ -4258,7 +4683,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002240283"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fall-of-hyperion",
@@ -4285,7 +4711,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002975860"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "vor-game",
@@ -4305,7 +4732,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002531486"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "tehanu",
@@ -4332,7 +4760,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008210784"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "barrayar",
@@ -4352,7 +4781,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002950354"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "entoverse",
@@ -4379,7 +4809,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002627984"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fallen-angels-niven",
@@ -4399,7 +4830,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002612121"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "king-of-morning-queen-of-day",
@@ -4419,7 +4851,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002395514"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "snow-crash",
@@ -4429,7 +4862,7 @@ window.SF_TRANSLATIONS = [
   "author": "ニール・スティーヴンスン",
   "authorOriginal": "Neal Stephenson",
   "form": "長編小説",
-  "intro": "国家が力を失い、企業とフランチャイズが支配する近未来アメリカ。ピザ配達人でハッカーのヒロ・プロタゴニストは、仮想空間「メタヴァース」で、人の脳を壊す謎のデータ「スノウ・クラッシュ」に出会う。「メタヴァース」と「アバター」という言葉を広めた作品。",
+  "intro": "仮想空間の開発に関わったハッカーが、現実でも仮想世界でも被害をもたらす謎に挑む。企業が国土を分け合う近未来を描く。",
   "editions": [
    {
     "title": "スノウ・クラッシュ",
@@ -4444,9 +4877,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2001年（2022年に新版）",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002982260"
+   },
+   {
+    "title": "スノウ・クラッシュ〔新版〕 上",
+    "author": "ニール・スティーヴンスン",
+    "translator": "日暮 雅通",
+    "publisher": "早川書房",
+    "year": "2022-01-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613910/"
+   },
+   {
+    "title": "スノウ・クラッシュ〔新版〕 下",
+    "author": "ニール・スティーヴンスン",
+    "translator": "日暮 雅通",
+    "publisher": "早川書房",
+    "year": "2022-01-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613911/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "スノウ・クラッシュ"
+  ]
  },
  {
   "id": "doomsday-book",
@@ -4473,7 +4928,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004066879"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "red-mars",
@@ -4493,7 +4949,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002808067"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "children-of-men",
@@ -4527,7 +4984,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008325348"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "quarantine-egan",
@@ -4547,7 +5005,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002816777"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "timelike-infinity",
@@ -4567,7 +5026,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002400465"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fire-upon-the-deep",
@@ -4587,7 +5047,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002461018"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-giver",
@@ -4614,7 +5075,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010667003"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "green-mars",
@@ -4634,7 +5096,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003054715"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "virtual-light",
@@ -4668,7 +5131,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034630870"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "vurt",
@@ -4688,7 +5152,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002467704"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "moving-mars",
@@ -4708,7 +5173,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002591643"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "end-of-an-era",
@@ -4728,7 +5194,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002531497"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "only-forward",
@@ -4748,7 +5215,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003008223"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mirror-dance",
@@ -4768,7 +5236,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003668778"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "permutation-city",
@@ -4788,7 +5257,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002834215"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "slow-river",
@@ -4808,7 +5278,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002675481"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "time-ships",
@@ -4835,7 +5306,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026379326"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "terminal-experiment",
@@ -4855,7 +5327,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002607582"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "diamond-age",
@@ -4882,7 +5355,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008142961"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fairyland-mcauley",
@@ -4909,7 +5383,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008052391"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "lost-world-crichton",
@@ -4936,7 +5411,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002606389"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "distress-egan",
@@ -4956,7 +5432,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007541776"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "blue-mars",
@@ -4976,7 +5453,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028098631"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "illegal-alien-sawyer",
@@ -4996,7 +5474,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003687784"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "diaspora-egan",
@@ -5016,7 +5495,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007922545"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "frameshift",
@@ -5036,7 +5516,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002871283"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "moon-and-the-sun",
@@ -5056,7 +5537,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002858999"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "say-nothing-of-the-dog",
@@ -5083,7 +5565,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010113653"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "forever-peace",
@@ -5103,7 +5586,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002853548"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "kirinyaga",
@@ -5123,7 +5607,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002787420"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "heavens-reach",
@@ -5143,7 +5628,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004265811"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "enders-shadow",
@@ -5163,7 +5649,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002935648"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "cryptonomicon",
@@ -5183,7 +5670,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003633624"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "timeline-crichton",
@@ -5210,7 +5698,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004310532"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "darwins-radio",
@@ -5237,7 +5726,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004008146"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "there-and-back-again",
@@ -5257,7 +5747,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002995941"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "deepness-in-the-sky",
@@ -5277,7 +5768,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003645685"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "goblet-of-fire",
@@ -5304,7 +5796,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025554864"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "perdido-street-station",
@@ -5331,7 +5824,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023623674"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "revelation-space",
@@ -5351,7 +5845,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007942795"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "telling-le-guin",
@@ -5371,7 +5866,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003648112"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "american-gods",
@@ -5398,7 +5894,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030487335"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mortal-engines",
@@ -5418,7 +5915,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008312247"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "passage-willis",
@@ -5445,7 +5943,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024717748"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "speed-of-dark",
@@ -5472,7 +5971,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009919648"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "altered-carbon",
@@ -5499,7 +5999,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I029840283"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "prey-crichton",
@@ -5526,7 +6027,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008128955"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hominids",
@@ -5546,7 +6048,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007659193"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "separation-priest",
@@ -5573,7 +6076,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026642266"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "ilium-simmons",
@@ -5600,7 +6104,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010836346"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "oryx-and-crake",
@@ -5620,7 +6125,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011062272"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "paladin-of-souls",
@@ -5640,7 +6146,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009235655"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "air-ryman",
@@ -5660,7 +6167,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010248765"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "cloud-atlas",
@@ -5680,7 +6188,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024182225"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "jonathan-strange",
@@ -5700,7 +6209,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010183389"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "ball-lightning",
@@ -5710,7 +6220,7 @@ window.SF_TRANSLATIONS = [
   "author": "劉慈欣",
   "authorOriginal": "刘慈欣 (Liu Cixin)",
   "form": "長編小説",
-  "intro": "少年の日、目の前で両親を球電（球状の雷）に焼き殺された陳は、その現象の研究に人生をささげる。大気物理学者になった彼は、球電を兵器にしようとする軍の少佐・林雲と組み、やがて球電が雷とはまったく別のものであることを突き止める。『三体』の前日譚ともいえる作品。",
+  "intro": "球電を追い続ける青年が、その性質を利用しようとする研究計画に加わる。『三体』とつながる劉慈欣の長編。",
   "editions": [
    {
     "title": "三体0 球状閃電",
@@ -5725,9 +6235,23 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2025年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033980932"
+   },
+   {
+    "title": "三体０【ゼロ】 球状閃電",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2022-12-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614171/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "三体0 球状閃電"
+  ]
  },
  {
   "id": "camouflage-haldeman",
@@ -5747,7 +6271,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008546627"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-swarm",
@@ -5757,7 +6282,7 @@ window.SF_TRANSLATIONS = [
   "author": "フランク・シェッツィング",
   "authorOriginal": "Frank Schätzing",
   "form": "長編小説",
-  "intro": "新種のゴカイが大陸棚を崩して巨大津波を起こし、クジラが船を襲い、汚染されたロブスターがフランスで疫病を広げる。世界の海で起きる異変はすべてつながっていた。深海に、人類の知らない知的な種がいるのではないか。",
+  "intro": "各地の海で生物の異変が連鎖する。研究者たちが手掛かりを集め、原因と人類の活動の関係を探る海洋SF。",
   "editions": [
    {
     "title": "深海のYrr（上・中・下）",
@@ -5772,9 +6297,47 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫NV〉",
     "year": "2023年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032666353"
+   },
+   {
+    "title": "深海のＹｒｒ〔新版〕 １",
+    "author": "フランク・シェッツィング",
+    "translator": "北川 和代",
+    "publisher": "早川書房",
+    "year": "2023-03-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614219/"
+   },
+   {
+    "title": "深海のＹｒｒ〔新版〕 ２",
+    "author": "フランク・シェッツィング",
+    "translator": "北川 和代",
+    "publisher": "早川書房",
+    "year": "2023-03-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614220/"
+   },
+   {
+    "title": "深海のＹｒｒ〔新版〕 ３",
+    "author": "フランク・シェッツィング",
+    "translator": "北川 和代",
+    "publisher": "早川書房",
+    "year": "2023-03-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614238/"
+   },
+   {
+    "title": "深海のＹｒｒ〔新版〕 ４",
+    "author": "フランク・シェッツィング",
+    "translator": "北川 和代",
+    "publisher": "早川書房",
+    "year": "2023-03-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614239/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "深海のＹｒｒ"
+  ]
  },
  {
   "id": "never-let-me-go",
@@ -5801,7 +6364,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009468182"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "uglies",
@@ -5821,7 +6385,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008402874"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "accelerando",
@@ -5841,7 +6406,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010048767"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "spin",
@@ -5861,7 +6427,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000009760486"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "old-mans-war",
@@ -5881,7 +6448,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008458164"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "world-war-z",
@@ -5908,7 +6476,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024270662"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "androids-dream",
@@ -5928,7 +6497,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023963755"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-road",
@@ -5955,7 +6525,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010873531"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "blindsight",
@@ -5975,7 +6546,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024935426"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "rainbows-end",
@@ -5995,7 +6567,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010084915"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "eifelheim",
@@ -6015,7 +6588,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011020856"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "powers-le-guin",
@@ -6042,7 +6616,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011162588"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "yiddish-policemen",
@@ -6062,7 +6637,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010113612"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "last-colony",
@@ -6082,7 +6658,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010300782"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "hunger-games",
@@ -6109,7 +6686,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030615296"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "graveyard-book",
@@ -6136,7 +6714,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I029502942"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "windup-girl",
@@ -6156,7 +6735,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011190846"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "boneshaker",
@@ -6176,7 +6756,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023591511"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "maze-runner",
@@ -6196,7 +6777,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026316109"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "city-and-the-city",
@@ -6216,7 +6798,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I023229412"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "zoo-city",
@@ -6236,7 +6819,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024575338"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "spring-heeled-jack",
@@ -6256,7 +6840,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026037081"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "blackout-all-clear",
@@ -6290,7 +6875,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026583169"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "quantum-thief",
@@ -6317,7 +6903,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025328976"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "wool-silo",
@@ -6337,7 +6924,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024822780"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "ready-player-one",
@@ -6357,7 +6945,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025430239"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "divergent-roth",
@@ -6384,7 +6973,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025439047"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "among-others",
@@ -6404,7 +6994,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025397120"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "islanders-priest",
@@ -6424,7 +7015,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024717757"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "leviathan-wakes",
@@ -6444,7 +7036,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024387558"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "the-martian",
@@ -6471,7 +7064,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026949058"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "embassytown",
@@ -6491,7 +7085,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I024259573"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "robinson-2312",
@@ -6511,7 +7106,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025760986"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "redshirts",
@@ -6538,7 +7134,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028309057"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "countdown-city",
@@ -6558,7 +7155,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025871825"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "ancillary-justice",
@@ -6578,7 +7176,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026854265"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "adjacent-priest",
@@ -6598,7 +7197,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028563271"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "station-eleven",
@@ -6618,7 +7218,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026055017"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "red-rising",
@@ -6638,7 +7239,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I026092543"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "annihilation",
@@ -6658,7 +7260,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I025842997"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "uprooted",
@@ -6678,7 +7281,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027750285"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "seveneves",
@@ -6688,7 +7292,7 @@ window.SF_TRANSLATIONS = [
   "author": "ニール・スティーヴンスン",
   "authorOriginal": "Neal Stephenson",
   "form": "長編小説",
-  "intro": "ある日、原因不明のまま月が砕け散った。2年後には破片が「ハード・レイン」となって地球に降り注ぎ、地上は何千年も住めなくなる。人類は国際宇宙ステーションのまわりに「雲の箱舟」を作り、宇宙で生き延びようとする。",
+  "intro": "月が崩壊し、地表に住める時間が残りわずかになる。人類は国際宇宙ステーションを足場に、文明と人間を宇宙へ移そうとする。",
   "editions": [
    {
     "title": "七人のイヴ（全3巻）",
@@ -6703,9 +7307,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2020年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030324378"
+   },
+   {
+    "title": "七人のイヴ 上",
+    "author": "ニール・スティーヴンスン",
+    "translator": "日暮 雅通",
+    "publisher": "早川書房",
+    "year": "2020-04-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612912/"
+   },
+   {
+    "title": "七人のイヴ 下",
+    "author": "ニール・スティーヴンスン",
+    "translator": "日暮 雅通",
+    "publisher": "早川書房",
+    "year": "2020-04-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612913/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "七人のイヴ"
+  ]
  },
  {
   "id": "children-of-time",
@@ -6725,7 +7351,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031544760"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "fifth-season",
@@ -6745,7 +7372,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030431483"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "obelisk-gate",
@@ -6765,7 +7393,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031644957"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "dark-matter-crouch",
@@ -6785,7 +7414,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028526162"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "usj-tieryas",
@@ -6812,7 +7442,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I027651076"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "underground-railroad",
@@ -6839,7 +7470,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030671692"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "sleeping-giants",
@@ -6859,7 +7491,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028130669"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "all-the-birds",
@@ -6879,7 +7512,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030378771"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "artemis-weir",
@@ -6899,7 +7533,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028754949"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "stone-sky",
@@ -6919,7 +7554,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032628027"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "mecha-samurai-empire",
@@ -6939,7 +7575,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I028927097"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "calculating-stars",
@@ -6949,7 +7586,7 @@ window.SF_TRANSLATIONS = [
   "author": "メアリ・ロビネット・コワル",
   "authorOriginal": "Mary Robinette Kowal",
   "form": "長編小説",
-  "intro": "1952年、巨大な隕石がアメリカ東海岸を襲った。数学者で元陸軍の女性パイロットのエルマは、地球がやがて人の住めない星になると計算する。人類が宇宙へ出るしかないとき、彼女は女性も宇宙飛行士になれるよう闘い始める。",
+  "intro": "巨大隕石の落下で宇宙開発が急がれる改変史。数学者エルマが、女性の宇宙飛行を阻む壁に挑む。",
   "editions": [
    {
     "title": "宇宙へ（上・下）",
@@ -6957,9 +7594,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2020年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I030557928"
+   },
+   {
+    "title": "宇宙【そら】へ 上",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2020-08-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612997/"
+   },
+   {
+    "title": "宇宙【そら】へ 下",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2020-08-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612998/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "宇宙へ"
+  ]
  },
  {
   "id": "memory-called-empire",
@@ -6969,7 +7628,7 @@ window.SF_TRANSLATIONS = [
   "author": "アーカディ・マーティーン",
   "authorOriginal": "Arkady Martine",
   "form": "長編小説",
-  "intro": "小さな独立ステーションから、巨大なテイクスカラアン帝国へ大使として送られたマヒート。前任の大使の死の謎を追う彼女の頭の中には、15年前の前任者の記憶と人格が埋め込まれていた。",
+  "intro": "小さな宇宙居住地から帝国に赴任した大使が、前任者の死と皇位をめぐる争いを調べる。言葉と文化が政治の武器になる宇宙SF。",
   "editions": [
    {
     "title": "帝国という名の記憶（上・下）",
@@ -6977,9 +7636,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2021年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031599754"
+   },
+   {
+    "title": "帝国という名の記憶 上",
+    "author": "アーカディ・マーティーン",
+    "translator": "内田 昌之",
+    "publisher": "早川書房",
+    "year": "2021-08-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613747/"
+   },
+   {
+    "title": "帝国という名の記憶 下",
+    "author": "アーカディ・マーティーン",
+    "translator": "内田 昌之",
+    "publisher": "早川書房",
+    "year": "2021-08-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613748/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "帝国という名の記憶"
+  ]
  },
  {
   "id": "city-in-the-middle-of-the-night",
@@ -6999,7 +7680,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031999508"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "network-effect",
@@ -7019,7 +7701,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I031706336"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "klara-and-the-sun",
@@ -7029,7 +7712,7 @@ window.SF_TRANSLATIONS = [
   "author": "カズオ・イシグロ",
   "authorOriginal": "Kazuo Ishiguro",
   "form": "長編小説",
-  "intro": "太陽の光で動く「人工親友（AF）」のクララは、病弱な少女ジョジーに選ばれ、その家で暮らし始める。太陽を「お日さま」と呼び、命あるもののように信じるクララの目を通して、人を愛するとはどういうことかが描かれる。",
+  "intro": "人工の友だちであるクララが病弱な少女の家で暮らし、人間の親子や愛情のあり方を独特の視点から観察する。",
   "editions": [
    {
     "title": "クララとお日さま",
@@ -7044,9 +7727,33 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワepi文庫〉",
     "year": "2023年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032922455"
+   },
+   {
+    "title": "クララとお日さま",
+    "author": "カズオ・イシグロ",
+    "translator": "土屋 政雄",
+    "publisher": "早川書房",
+    "year": "2021-02-26",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005210006/",
+    "isbn": "9784152100061"
+   },
+   {
+    "title": "クララとお日さま",
+    "author": "カズオ・イシグロ",
+    "translator": "土屋 政雄",
+    "publisher": "早川書房",
+    "year": "2023-07-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614346/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "クララとお日さま",
+   "クララとお日さま"
+  ]
  },
  {
   "id": "desolation-called-peace",
@@ -7056,7 +7763,7 @@ window.SF_TRANSLATIONS = [
   "author": "アーカディ・マーティーン",
   "authorOriginal": "Arkady Martine",
   "form": "長編小説",
-  "intro": "『帝国という名の記憶』の数か月後、テイクスカラアン帝国の工業植民地が異星の勢力に虐殺される。迎え撃つ提督九ハイビスカスは、正体の知れない敵と意思を通わせるため、情報省の専門家を呼び寄せる。やってきたのは三海草だった。",
+  "intro": "帝国が未知の異星勢力に直面し、大使マヒートと通訳役が交渉に関わる。互いを理解する方法そのものが戦争の行方を左右する。",
   "editions": [
    {
     "title": "平和という名の廃墟（上・下）",
@@ -7064,9 +7771,31 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2022年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I032417777"
+   },
+   {
+    "title": "平和という名の廃墟 上",
+    "author": "アーカディ・マーティーン",
+    "translator": "内田 昌之",
+    "publisher": "早川書房",
+    "year": "2022-10-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614107/"
+   },
+   {
+    "title": "平和という名の廃墟 下",
+    "author": "アーカディ・マーティーン",
+    "translator": "内田 昌之",
+    "publisher": "早川書房",
+    "year": "2022-10-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614108/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "平和という名の廃墟"
+  ]
  },
  {
   "id": "master-of-djinn",
@@ -7093,7 +7822,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034635116"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "nettle-and-bone",
@@ -7113,7 +7843,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034104928"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "babel-kuang",
@@ -7133,7 +7864,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033916554"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "eversion-reynolds",
@@ -7153,7 +7885,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034165301"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "kaiju-preservation",
@@ -7163,7 +7896,7 @@ window.SF_TRANSLATIONS = [
   "author": "ジョン・スコルジー",
   "authorOriginal": "John Scalzi",
   "form": "長編小説",
-  "intro": "コロナ禍のニューヨークで料理配達の会社をクビになったジェイミー。配達先で再会した旧友に誘われて入った秘密の動物保護団体「KPS」の仕事場は、グリーンランドの基地の奥にある、怪獣の住む平行世界の地球だった。",
+  "intro": "失職した青年が向かった新しい職場は、巨大生物が暮らす別世界の保護区だった。怪獣の世話から始まる異世界生態SF。",
   "editions": [
    {
     "title": "怪獣保護協会",
@@ -7178,9 +7911,23 @@ window.SF_TRANSLATIONS = [
     "publisher": "早川書房〈ハヤカワ文庫SF〉",
     "year": "2025年",
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034176827"
+   },
+   {
+    "title": "怪獣保護協会",
+    "author": "ジョン・スコルジー",
+    "translator": "内田 昌之",
+    "publisher": "早川書房",
+    "year": "2023-08-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614355/"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "怪獣保護協会"
+  ]
  },
  {
   "id": "system-collapse",
@@ -7200,7 +7947,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I033719953"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "nest-wiswell",
@@ -7220,7 +7968,8 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034989336"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
  },
  {
   "id": "tainted-cup",
@@ -7240,6 +7989,5651 @@ window.SF_TRANSLATIONS = [
     "source": "https://ndlsearch.ndl.go.jp/books/R100000002-I034597178"
    }
   ],
-  "sources": []
+  "sources": [],
+  "category": "長編"
+ },
+ {
+  "id": "hayakawa-1",
+  "detailId": "",
+  "title": "荒潮",
+  "author": "陳楸帆",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "荒潮",
+    "author": "陳 楸帆",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2020-01-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612872/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "中国の電子廃棄物処理の島で働く米米の暮らしは、外資の再生事業と島の権力争いが交わるなかで変わっていく。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "荒潮"
+  ]
+ },
+ {
+  "id": "hayakawa-3",
+  "detailId": "",
+  "title": "書架の探偵",
+  "author": "ジーン・ウルフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "書架の探偵",
+    "author": "ジーン・ウルフ",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2020-02-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612880/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "図書館の蔵書として貸し出される作家の複製人間が、依頼された失踪調査で自分と同じ記憶を持つ存在の死に出くわす。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "書架の探偵"
+  ]
+ },
+ {
+  "id": "hayakawa-4",
+  "detailId": "",
+  "title": "月の光 現代中国ＳＦアンソロジー",
+  "author": "ケン・リュウ編",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "月の光 現代中国ＳＦアンソロジー（新☆ハヤカワ・ＳＦ・シリーズ）",
+    "author": "",
+    "translator": "大森 望 中原 尚哉 大谷 真弓 鳴庭 真人 古沢 嘉通",
+    "publisher": "早川書房",
+    "year": "2020-03-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000235047/",
+    "isbn": "9784153350472"
+   }
+  ],
+  "sources": [],
+  "category": "アンソロジー",
+  "intro": "ケン・リュウが編んだ現代中国SF選集。劉慈欣の表題作を含み、未来社会を見つめる複数の作家を一冊で読める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "月の光 現代中国ＳＦアンソロジー"
+  ]
+ },
+ {
+  "id": "hayakawa-5",
+  "detailId": "",
+  "title": "地球防衛戦線１──スカム襲来",
+  "author": "ダニエル・アレンソン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "地球防衛戦線１ ―スカム襲来―",
+    "author": "ダニエル・アレンソン",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2020-03-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612897/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "宇宙から襲来したスカムに対し、人類の生き残りをかけた戦闘が始まるミリタリーSFの開幕巻。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "地球防衛戦線１──スカム襲来"
+  ]
+ },
+ {
+  "id": "hayakawa-6",
+  "detailId": "",
+  "title": "タイタンのゲーム・プレーヤー",
+  "author": "フィリップ・K・ディック",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "タイタンのゲーム・プレーヤー",
+    "author": "フィリップ・Ｋ・ディック",
+    "translator": "大森 望",
+    "publisher": "早川書房",
+    "year": "2020-03-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612892/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "土地の所有がゲームで決まる未来。住んでいた街を賭けで失った男が、異星人も関わる勝負で取り戻そうとする。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "タイタンのゲーム・プレーヤー"
+  ]
+ },
+ {
+  "id": "hayakawa-7",
+  "detailId": "",
+  "title": "鉄の竜騎兵──新兵選抜試験、開始",
+  "author": "リチャード・フォックス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "鉄の竜騎兵 ―新兵選抜試験、開始―",
+    "author": "リチャード・フォックス",
+    "translator": "置田 房子",
+    "publisher": "早川書房",
+    "year": "2020-04-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612922/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "兵士を志す若者たちが、機動兵器を運用する部隊の過酷な選抜に挑むミリタリーSF。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "鉄の竜騎兵──新兵選抜試験、開始"
+  ]
+ },
+ {
+  "id": "hayakawa-9",
+  "detailId": "",
+  "title": "アンドロメダ病原体－変異－",
+  "author": "マイクル・クライトン&ダニエル・H・ウィルソン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "アンドロメダ病原体－変異－ 上",
+    "author": "ダニエル・Ｈ・ウィルソン マイクル・クライトン",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2020-05-26",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612937/"
+   },
+   {
+    "title": "アンドロメダ病原体－変異－ 下",
+    "author": "ダニエル・Ｈ・ウィルソン マイクル・クライトン",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2020-05-26",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612938/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "最初の事件から半世紀後、新たな異変の調査でアンドロメダ因子の変化が浮かび上がる。マイクル・クライトンの小説を受けた続編。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "アンドロメダ病原体－変異－"
+  ]
+ },
+ {
+  "id": "hayakawa-11",
+  "detailId": "",
+  "title": "地球防衛戦線 ２──アゾス鉱山救出作戦",
+  "author": "ダニエル・アレンソン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "地球防衛戦線 ２ ―アゾス鉱山救出作戦―",
+    "author": "ダニエル・アレンソン",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2020-06-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612958/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "スカムとの戦争が続くなか、アゾス鉱山での救出任務が動き出す。地球防衛戦線の第2作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "地球防衛戦線 ２──アゾス鉱山救出作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-13",
+  "detailId": "",
+  "title": "メアリ・ジキルとマッド・サイエンティストの娘たち",
+  "author": "シオドラ・ゴス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "メアリ・ジキルとマッド・サイエンティストの娘たち",
+    "author": "シオドラ・ゴス",
+    "translator": "鈴木 潤 原島 文世 市田 泉 大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2020-07-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612985/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "メアリ・ジキルが、科学者の実験で生まれた女性たちと連続殺人を調べる。古典の怪奇小説を読み替えた冒険譚。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "メアリ・ジキルとマッド・サイエンティストの娘たち"
+  ]
+ },
+ {
+  "id": "hayakawa-14",
+  "detailId": "",
+  "title": "タイムラインの殺人者",
+  "author": "アナリー・ニューイッツ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "タイムラインの殺人者",
+    "author": "アナリー・ニューイッツ",
+    "translator": "幹 遙子",
+    "publisher": "早川書房",
+    "year": "2020-07-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612975/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "時間移動が可能な世界で、歴史を書き換えようとする旅行者と、過去の事件に巻き込まれた少女の行動がつながる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "タイムラインの殺人者"
+  ]
+ },
+ {
+  "id": "hayakawa-15",
+  "detailId": "",
+  "title": "逆まわりの世界",
+  "author": "フィリップ・K・ディック",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "逆まわりの世界〔改訳版〕",
+    "author": "フィリップ・Ｋ・ディック",
+    "translator": "小尾 芙佐",
+    "publisher": "早川書房",
+    "year": "2020-07-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612969/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "死者が墓から戻り、人が年を経るごとに若返る世界で、逆向きの時間が暮らしと社会の決まりを変えていく。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "逆まわりの世界"
+  ]
+ },
+ {
+  "id": "hayakawa-16",
+  "detailId": "",
+  "title": "ボーン・クロックス",
+  "author": "デイヴィッド・ミッチェル",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ボーン・クロックス",
+    "author": "デイヴィッド・ミッチェル",
+    "translator": "北川 依子",
+    "publisher": "早川書房",
+    "year": "2020-08-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612981/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "超常的な力を持つ少女の家出から、環境と社会が荒廃した2040年代までを、複数の人物の視点でたどる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ボーン・クロックス"
+  ]
+ },
+ {
+  "id": "hayakawa-18",
+  "detailId": "",
+  "title": "伝説の艦隊１──〈コンスティテューション〉",
+  "author": "ニック・ウェブ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "伝説の艦隊１ ―〈コンスティテューション〉―",
+    "author": "ニック・ウェブ",
+    "translator": "置田 房子",
+    "publisher": "早川書房",
+    "year": "2020-08-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612996/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "異星勢力の奇襲で人類の艦隊が崩壊するなか、旧式の艦が生き残りを懸けて反撃に出る宇宙戦争SF。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "伝説の艦隊１──〈コンスティテューション〉"
+  ]
+ },
+ {
+  "id": "hayakawa-19",
+  "detailId": "",
+  "title": "侍女の物語 グラフィックノベル版",
+  "author": "マーガレット・アトウッド原作、ルネー・ノールト",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "侍女の物語 グラフィックノベル版（コミック）",
+    "author": "ルネー・ノールト マーガレット・アトウッド",
+    "translator": "斎藤 英治",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613024/"
+   }
+  ],
+  "sources": [],
+  "category": "漫画",
+  "intro": "ギレアデ共和国の侍女が、監視と生殖の強制のもとで日々を送る。原作小説をルネー・ノールトが漫画化した版。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "侍女の物語 グラフィックノベル版"
+  ]
+ },
+ {
+  "id": "hayakawa-20",
+  "detailId": "",
+  "title": "サイバー・ショーグン・レボリューション",
+  "author": "ピーター・トライアス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "サイバー・ショーグン・レボリューション 上",
+    "author": "ピーター・トライアス",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613018/"
+   },
+   {
+    "title": "サイバー・ショーグン・レボリューション 下",
+    "author": "ピーター・トライアス",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613019/"
+   },
+   {
+    "title": "サイバー・ショーグン・レボリューション（新☆ハヤカワ・ＳＦ・シリーズ）",
+    "author": "ピーター・トライアス",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000235049/",
+    "isbn": "9784153350496"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "特別高等警察の若名とメカパイロットの守川が、別の歴史を歩んだ日本合衆国の体制を揺るがす戦いに巻き込まれる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "サイバー・ショーグン・レボリューション",
+   "サイバー・ショーグン・レボリューション"
+  ]
+ },
+ {
+  "id": "hayakawa-22",
+  "detailId": "",
+  "title": "歴史は不運の繰り返し──セント・メアリー歴史学研究所報告",
+  "author": "ジョディ・テイラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "歴史は不運の繰り返し ―セント・メアリー歴史学研究所報告―",
+    "author": "ジョディ・テイラー",
+    "translator": "田辺 千幸",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613020/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "研究員たちが時間旅行を使って史実を直接調べる。現地で観察に徹するはずの調査は、たびたび計画どおりに進まない。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "歴史は不運の繰り返し──セント・メアリー歴史学研究所報告"
+  ]
+ },
+ {
+  "id": "hayakawa-23",
+  "detailId": "",
+  "title": "誓願",
+  "author": "マーガレット・アトウッド",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "誓願",
+    "author": "マーガレット・アトウッド",
+    "translator": "鴻巣 友季子",
+    "publisher": "早川書房",
+    "year": "2020-10-01",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005209970/",
+    "isbn": "9784152099709"
+   },
+   {
+    "title": "誓願",
+    "author": "マーガレット・アトウッド",
+    "translator": "鴻巣 友季子",
+    "publisher": "早川書房",
+    "year": "2023-09-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614375/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "ギレアデの体制に関わる立場の異なる三人の女性が、制度の内と外からその支配を揺さぶる。『侍女の物語』の続編。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "誓願",
+   "誓願"
+  ]
+ },
+ {
+  "id": "hayakawa-24",
+  "detailId": "",
+  "title": "透明性",
+  "author": "マルク・デュガン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "透明性",
+    "author": "マルク・デュガン",
+    "translator": "中島 さおり",
+    "publisher": "早川書房",
+    "year": "2020-10-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613044/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "個人データを収益に換えられる未来で、データ企業の元経営者が殺人の容疑をかけられる。その背景には気候危機への計画がある。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "透明性"
+  ]
+ },
+ {
+  "id": "hayakawa-25",
+  "detailId": "",
+  "title": "地球防衛戦線３──スカム皇帝殺戮指令",
+  "author": "ダニエル・アレンソン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "地球防衛戦線３ ―スカム皇帝殺戮指令―",
+    "author": "ダニエル・アレンソン",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2020-10-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613039/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "スカムを率いる皇帝を狙う作戦に部隊が向かう。人類と異星勢力の戦いを描く地球防衛戦線の第3作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "地球防衛戦線３──スカム皇帝殺戮指令"
+  ]
+ },
+ {
+  "id": "hayakawa-26",
+  "detailId": "",
+  "title": "黒魚【クロウオ】都市",
+  "author": "サム・J・ミラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "黒魚【クロウオ】都市",
+    "author": "サム・Ｊ・ミラー",
+    "translator": "中村 融",
+    "publisher": "早川書房",
+    "year": "2020-11-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613069/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "感染症が広がる北極圏の浮体都市で、動物と意識を共有する女性が現れる。異なる事情を抱えた住民たちの人生が交差する。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "黒魚【クロウオ】都市"
+  ]
+ },
+ {
+  "id": "hayakawa-29",
+  "detailId": "",
+  "title": "わたしたちが光の速さで進めないなら",
+  "author": "キム・チョヨプ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "わたしたちが光の速さで進めないなら",
+    "author": "キム・チョヨプ",
+    "translator": "カン・バンファ ユン・ジヨン",
+    "publisher": "早川書房",
+    "year": "2020-12-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613083/"
+   },
+   {
+    "title": "わたしたちが光の速さで進めないなら",
+    "author": "キム・チョヨプ",
+    "translator": "カン・バンファ ユン・ジヨン",
+    "publisher": "早川書房",
+    "year": "2024-10-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614654/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "遠い星にいる家族と会うために出航を待つ女性の物語など、科学技術がひらく可能性と、そこからこぼれ落ちる人々を描く。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "わたしたちが光の速さで進めないなら",
+   "わたしたちが光の速さで進めないなら"
+  ]
+ },
+ {
+  "id": "hayakawa-31",
+  "detailId": "",
+  "title": "深淵の騎士たち",
+  "author": "エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "深淵の騎士たち（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2020-01-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012264/",
+    "isbn": "9784150122645"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "謎の力が惑星スタルセンを孤立させるなか、アトランたちは「鋼の支配者」と呼ばれる人物に近づこうとする。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第608巻",
+  "aliases": [
+   "深淵の騎士たち"
+  ]
+ },
+ {
+  "id": "hayakawa-32",
+  "detailId": "",
+  "title": "ハルト人ソクラテス",
+  "author": "ペーター・テリド H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ハルト人ソクラテス（ハヤカワ文庫SF）",
+    "author": "ペーター・テリド Ｈ・Ｇ・フランシス",
+    "translator": "増田 久美子",
+    "publisher": "早川書房",
+    "year": "2020-01-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012265/",
+    "isbn": "9784150122652"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "危地にあるエネルギー生命体を救おうとした三騎士は、転送先が目指した場所と違うことに気づく。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第609巻",
+  "aliases": [
+   "ハルト人ソクラテス"
+  ]
+ },
+ {
+  "id": "hayakawa-33",
+  "detailId": "",
+  "title": "〈つむじ風〉ミュータント",
+  "author": "H・G・フランシス H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "〈つむじ風〉ミュータント（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス Ｈ・Ｇ・エーヴェルス",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2020-02-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012268/",
+    "isbn": "9784150122683"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "アトランらが身分を偽ってムータンの乗り物に潜り込み、別行動の仲間も深淵作用の手掛かりを追う。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第610巻",
+  "aliases": [
+   "〈つむじ風〉ミュータント"
+  ]
+ },
+ {
+  "id": "hayakawa-34",
+  "detailId": "",
+  "title": "オクストーン人と提督",
+  "author": "H・G・エーヴェルス アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "オクストーン人と提督（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス アルント・エルマー",
+    "translator": "赤根 洋子",
+    "publisher": "早川書房",
+    "year": "2020-02-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012269/",
+    "isbn": "9784150122690"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "オクストーン人ダヴは仲間の救出後、十戒に対して兵を挙げた提督から援軍を頼まれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第611巻",
+  "aliases": [
+   "オクストーン人と提督"
+  ]
+ },
+ {
+  "id": "hayakawa-35",
+  "detailId": "",
+  "title": "フロストルービンふたたび",
+  "author": "デトレフ・G・ヴィンター トーマス・ツィーグラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "フロストルービンふたたび（ハヤカワ文庫SF）",
+    "author": "デトレフ・Ｇ・ヴィンター トーマス・ツィーグラー",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2020-03-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012272/",
+    "isbn": "9784150122720"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "クロノフォシルの一つが目覚めた直後にローダンが船を離れ、指揮官を失った〈バジス〉が次の局面を迎える。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第612巻",
+  "aliases": [
+   "フロストルービンふたたび"
+  ]
+ },
+ {
+  "id": "hayakawa-36",
+  "detailId": "",
+  "title": "シャツェンの博物館",
+  "author": "クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "シャツェンの博物館（ハヤカワ文庫SF）",
+    "author": "クルト・マール",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2020-03-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012273/",
+    "isbn": "9784150122737"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "深淵の騎士たちは領主から奪ったゴンドラで先を急ぎ、ソクラトが以前訪れた土地を目指す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第613巻",
+  "aliases": [
+   "シャツェンの博物館"
+  ]
+ },
+ {
+  "id": "hayakawa-37",
+  "detailId": "",
+  "title": "玩具職人クリオ",
+  "author": "アルント・エルマー H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "玩具職人クリオ（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・フランシス",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2020-04-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012276/",
+    "isbn": "9784150122768"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "洞窟を抜けてムータン領へ向かう一行。ボンシンが力の源を探り当て、仲間の道を切り開く。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第614巻",
+  "aliases": [
+   "玩具職人クリオ"
+  ]
+ },
+ {
+  "id": "hayakawa-38",
+  "detailId": "",
+  "title": "プシオン・ルーレット",
+  "author": "エルンスト・ヴルチェク トーマス・ツィーグラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "プシオン・ルーレット（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク トーマス・ツィーグラー",
+    "translator": "稲田 久美",
+    "publisher": "早川書房",
+    "year": "2020-04-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012277/",
+    "isbn": "9784150122775"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "自らの身体の一部から機器を作るサイリン族のクリオが、移住先のムータン領でアトランと出会う。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第615巻",
+  "aliases": [
+   "プシオン・ルーレット"
+  ]
+ },
+ {
+  "id": "hayakawa-39",
+  "detailId": "",
+  "title": "惑星チョルト奪還作戦",
+  "author": "トーマス・ツィーグラー クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "惑星チョルト奪還作戦（ハヤカワ文庫SF）",
+    "author": "トーマス・ツィーグラー クルト・マール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2020-05-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012281/",
+    "isbn": "9784150122812"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "姿を消したチョルトが船団とともに航路へ戻る。十戒はその位置を使って無限アルマダを足止めしようとする。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第616巻",
+  "aliases": [
+   "惑星チョルト奪還作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-40",
+  "detailId": "",
+  "title": "マイナス宇宙へ",
+  "author": "クルト・マール エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "マイナス宇宙へ（ハヤカワ文庫SF）",
+    "author": "クルト・マール エルンスト・ヴルチェク",
+    "translator": "増田 久美子",
+    "publisher": "早川書房",
+    "year": "2020-05-26",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012282/",
+    "isbn": "9784150122829"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "指導者ヴァリーになりすました存在が冷気生物を扇動し、本物のヴァリーがそれを阻もうと立ち上がる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第617巻",
+  "aliases": [
+   "マイナス宇宙へ"
+  ]
+ },
+ {
+  "id": "hayakawa-41",
+  "detailId": "",
+  "title": "ネガ・プシの虹",
+  "author": "クラーク・ダールトン H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ネガ・プシの虹（ハヤカワ文庫SF）",
+    "author": "クラーク・ダールトン Ｈ・Ｇ・エーヴェルス",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2020-06-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012284/",
+    "isbn": "9784150122843"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "地球に現れた柱を通じて新たな存在と接触する試みが続く。調査に入ったエラートが戻らない。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第618巻",
+  "aliases": [
+   "ネガ・プシの虹"
+  ]
+ },
+ {
+  "id": "hayakawa-42",
+  "detailId": "",
+  "title": "大気工場の反乱",
+  "author": "H・G・エーヴェルス アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "大気工場の反乱（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス アルント・エルマー",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2020-06-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012285/",
+    "isbn": "9784150122850"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "行き先を変えられたアトランたちは技術者の国に着き、そこに住むジャシェムと時空エンジニアとの対立を知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第619巻",
+  "aliases": [
+   "大気工場の反乱"
+  ]
+ },
+ {
+  "id": "hayakawa-43",
+  "detailId": "",
+  "title": "深淵の独居者",
+  "author": "アルント・エルマー ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "深淵の独居者（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー ペーター・グリーゼ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2020-07-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012287/",
+    "isbn": "9784150122874"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "超越者から託された再建の計画と、技術者が独力で進めた代替案の対立が、深淵の争いの起源にさかのぼる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第620巻",
+  "aliases": [
+   "深淵の独居者"
+  ]
+ },
+ {
+  "id": "hayakawa-44",
+  "detailId": "",
+  "title": "スマイラーとスフィンクス",
+  "author": "エルンスト・ヴルチェク ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "スマイラーとスフィンクス（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク ペーター・グリーゼ",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2020-07-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012288/",
+    "isbn": "9784150122881"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "地球の電波を乗っ取って恐ろしい未来を流す海賊放送が出現する。艦隊司令テケナーが調査に呼ばれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第621巻",
+  "aliases": [
+   "スマイラーとスフィンクス"
+  ]
+ },
+ {
+  "id": "hayakawa-45",
+  "detailId": "",
+  "title": "十戒の《マシン》船",
+  "author": "ペーター・グリーゼ クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "十戒の《マシン》船（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ クルト・マール",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2020-08-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012291/",
+    "isbn": "9784150122911"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "地球で重要な活性化が迫る太陽系に、十二隻の巨大船が展開する。外見上は静かな船団の狙いを探る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第622巻",
+  "aliases": [
+   "十戒の《マシン》船"
+  ]
+ },
+ {
+  "id": "hayakawa-46",
+  "detailId": "",
+  "title": "夢見者カッツェンカット",
+  "author": "クルト・マール トーマス・ツィーグラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "夢見者カッツェンカット（ハヤカワ文庫SF）",
+    "author": "クルト・マール トーマス・ツィーグラー",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2020-08-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012292/",
+    "isbn": "9784150122928"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "通信を掌握した人工的な生命が地球住民の意識に働きかけ、多数の人々が異常な状態に陥る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第623巻",
+  "aliases": [
+   "夢見者カッツェンカット"
+  ]
+ },
+ {
+  "id": "hayakawa-47",
+  "detailId": "",
+  "title": "ヴァジェンダへの旅立ち",
+  "author": "H・G・フランシス H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ヴァジェンダへの旅立ち（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス Ｈ・Ｇ・エーヴェルス",
+    "translator": "鵜田 良江 星谷 馨",
+    "publisher": "早川書房",
+    "year": "2020-09-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012296/",
+    "isbn": "9784150122966"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "攻防戦を終えた騎士たちが、新たな仲間とゴンドラに乗り込み、遠いヴァジェンダへ急ぐ。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第624巻",
+  "aliases": [
+   "ヴァジェンダへの旅立ち"
+  ]
+ },
+ {
+  "id": "hayakawa-48",
+  "detailId": "",
+  "title": "美しき女アコン人",
+  "author": "H・G・エーヴェルス トーマス・ツィーグラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "美しき女アコン人（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス トーマス・ツィーグラー",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2020-09-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012297/",
+    "isbn": "9784150122973"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ヴァジェンダの中枢に着いた騎士たちは、ガラスの迷宮で彼らの正体を知らない守護者たちに阻まれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第625巻",
+  "aliases": [
+   "美しき女アコン人"
+  ]
+ },
+ {
+  "id": "hayakawa-49",
+  "detailId": "",
+  "title": "異銀河のストーカー",
+  "author": "エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "異銀河のストーカー（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2020-10-01",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012301/",
+    "isbn": "9784150123017"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "地球のクロノフォシルが活性化し、体験した人々の銀河に対する意識と仲間同士のつながりが変わる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第626巻",
+  "aliases": [
+   "異銀河のストーカー"
+  ]
+ },
+ {
+  "id": "hayakawa-50",
+  "detailId": "",
+  "title": "希望なき惑星",
+  "author": "クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "希望なき惑星（ハヤカワ文庫SF）",
+    "author": "クルト・マール",
+    "translator": "増田 久美子",
+    "publisher": "早川書房",
+    "year": "2020-10-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012302/",
+    "isbn": "9784150123024"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "各地へ散ったヴィールス・インペリウムが旅人に船を与え、地球を離れた人々が未知の目的地へ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第627巻",
+  "aliases": [
+   "希望なき惑星"
+  ]
+ },
+ {
+  "id": "hayakawa-51",
+  "detailId": "",
+  "title": "隔離バリア",
+  "author": "アルント・エルマー ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "隔離バリア（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー ペーター・グリーゼ",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2020-11-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012304/",
+    "isbn": "9784150123048"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブルがたどり着こうとする惑星クロレオンでは、住民が数千年前に予告された闘争に備えている。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第628巻",
+  "aliases": [
+   "隔離バリア"
+  ]
+ },
+ {
+  "id": "hayakawa-52",
+  "detailId": "",
+  "title": "永遠の戦士ブル",
+  "author": "H・G・フランシス H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "永遠の戦士ブル（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス Ｈ・Ｇ・エーヴェルス",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2020-11-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012305/",
+    "isbn": "9784150123055"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "争いを防ぎたいブルは、通行証として受け取った物が惑星クロレオンの出来事に作用していると知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第629巻",
+  "aliases": [
+   "永遠の戦士ブル"
+  ]
+ },
+ {
+  "id": "hayakawa-53",
+  "detailId": "",
+  "title": "最後のクロノフォシル",
+  "author": "H・G・エーヴェルス マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "最後のクロノフォシル（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス マリアンネ・シドウ",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2020-12-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012307/",
+    "isbn": "9784150123079"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "最後のクロノフォシルを目指すローダンは、エデンⅡの位置を探るため球状星団の住人に力を借りる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第630巻",
+  "aliases": [
+   "最後のクロノフォシル"
+  ]
+ },
+ {
+  "id": "hayakawa-54",
+  "detailId": "",
+  "title": "デヴォリューションの虜囚",
+  "author": "エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "デヴォリューションの虜囚（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2020-12-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012308/",
+    "isbn": "9784150123086"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "エデンⅡでの活性化を妨害する超越知性体の由来が明らかになり、争いは特殊な武器が使われる局面に進む。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第631巻",
+  "aliases": [
+   "デヴォリューションの虜囚"
+  ]
+ },
+ {
+  "id": "hayakawa-55",
+  "detailId": "",
+  "title": "アトランティス滅亡",
+  "author": "クリスチャン・モンティロン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ローダンＮＥＯ２３ アトランティス滅亡",
+    "author": "クリスチャン・モンティロン",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2020-01-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612863/"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "遷移の行き先を失ったクレストたちの救難信号を、対立する複数の艦隊が受信してしまう。再始動版NEOの第23巻。",
+  "hayakawa": true,
+  "series": "ローダンNEO 第23巻",
+  "aliases": [
+   "アトランティス滅亡"
+  ]
+ },
+ {
+  "id": "hayakawa-56",
+  "detailId": "",
+  "title": "永遠の世界",
+  "author": "フランク・ボルシュ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ローダンＮＥＯ２４ 永遠の世界",
+    "author": "フランク・ボルシュ",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2020-02-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000612879/"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "古代地球のアトランティス基地の最期を見届けたクレストたちは、転送機で不老の星ワンダラーに着く。NEOの第24巻。",
+  "hayakawa": true,
+  "series": "ローダンNEO 第24巻",
+  "aliases": [
+   "永遠の世界"
+  ]
+ },
+ {
+  "id": "hayakawa-57",
+  "detailId": "",
+  "title": "人之彼岸",
+  "author": "郝 景芳",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "人之彼岸【ひとのひがん】",
+    "author": "郝 景芳",
+    "translator": "立原 透耶 浅田 雅美",
+    "publisher": "早川書房",
+    "year": "2021-01-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613121/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "荒廃した村でロボットと小型の機械が出会う物語など、人工知能と人間の関係をめぐる小説と随筆を集めた本。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "人之彼岸"
+  ]
+ },
+ {
+  "id": "hayakawa-60",
+  "detailId": "",
+  "title": "神々は繋がれてはいない",
+  "author": "ケン・リュウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "神々は繋がれてはいない",
+    "author": "ケン・リュウ",
+    "translator": "古沢 嘉通 幹 遙子 大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2021-02-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613627/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "絵文字だけのメッセージを受け取った少女の物語など、技術や異文化が日常に入り込む短編を収める。『生まれ変わり』の分冊後編。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "神々は繋がれてはいない"
+  ]
+ },
+ {
+  "id": "hayakawa-61",
+  "detailId": "",
+  "title": "伝説の艦隊２──〈ウォリアー〉",
+  "author": "ニック・ウェブ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "伝説の艦隊２ ―〈ウォリアー〉―",
+    "author": "ニック・ウェブ",
+    "translator": "置田 房子",
+    "publisher": "早川書房",
+    "year": "2021-02-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613634/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "異星艦隊が地球の植民星系を襲う。グレンジャー艦長は〈ウォリアー〉で救援へ向かう。伝説の艦隊の第2作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "伝説の艦隊２──〈ウォリアー〉"
+  ]
+ },
+ {
+  "id": "hayakawa-62",
+  "detailId": "",
+  "title": "最終人類",
+  "author": "ザック・ジョーダン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "最終人類 上",
+    "author": "ザック・ジョーダン",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2021-03-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613656/"
+   },
+   {
+    "title": "最終人類 下",
+    "author": "ザック・ジョーダン",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2021-03-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613657/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "滅ぼされた人類の生き残りサーヤは、追っ手から逃れて宇宙に出る。人類がなぜ狙われたのかを追う冒険譚。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "最終人類"
+  ]
+ },
+ {
+  "id": "hayakawa-63",
+  "detailId": "",
+  "title": "宇宙の春",
+  "author": "ケン・リュウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "宇宙の春",
+    "author": "ケン・リュウ",
+    "translator": "古沢 嘉通",
+    "publisher": "早川書房",
+    "year": "2021-03-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613667/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "星が消えゆく宇宙を旅する放浪者の物語をはじめ、技術と人生の先に何が残るのかを描く日本独自編集の作品集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "宇宙の春"
+  ]
+ },
+ {
+  "id": "hayakawa-64",
+  "detailId": "",
+  "title": "マザーコード",
+  "author": "キャロル・スタイヴァース",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "マザーコード",
+    "author": "キャロル・スタイヴァース",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2021-04-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613675/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "感染症で人類の存続が危うくなり、子どもの誕生と育児を機械に託す計画が動く。ロボットと親子の関係を描く。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "マザーコード"
+  ]
+ },
+ {
+  "id": "hayakawa-66",
+  "detailId": "",
+  "title": "１２歳のロボット ぼくとエマの希望の旅",
+  "author": "リー・ベーコン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "１２歳のロボット ぼくとエマの希望の旅",
+    "author": "リー・ベーコン",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2021-05-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613698/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "人類が排除された世界で、少年型ロボットが人間の少女に出会う。大人たちが残した対立を背負う子ども二人の旅。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "１２歳のロボット ぼくとエマの希望の旅"
+  ]
+ },
+ {
+  "id": "hayakawa-67",
+  "detailId": "",
+  "title": "Ａｒｃ アーク ベスト・オブ・ケン・リュウ",
+  "author": "ケン・リュウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "Ａｒｃ アーク ベスト・オブ・ケン・リュウ",
+    "author": "ケン・リュウ",
+    "translator": "古沢 嘉通",
+    "publisher": "早川書房",
+    "year": "2021-05-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005210033/",
+    "isbn": "9784152100337"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "死者の身体を保存する仕事から死と生の意味を問う表題作や、「紙の動物園」を収めるケン・リュウの選集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "Ａｒｃ アーク ベスト・オブ・ケン・リュウ"
+  ]
+ },
+ {
+  "id": "hayakawa-68",
+  "detailId": "",
+  "title": "蜂の物語",
+  "author": "ラリーン・ポール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "蜂の物語",
+    "author": "ラリーン・ポール",
+    "translator": "川野 靖子",
+    "publisher": "早川書房",
+    "year": "2021-06-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613714/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "厳しい階級を持つミツバチの巣で、最下層に生まれたフローラが群れの危機に直面する。昆虫の生態をもとにした寓話。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "蜂の物語"
+  ]
+ },
+ {
+  "id": "hayakawa-69",
+  "detailId": "",
+  "title": "こうしてあなたたちは時間戦争に負ける",
+  "author": "アマル・エル=モフタール&マックス・グラッドストーン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "こうしてあなたたちは時間戦争に負ける",
+    "author": "アマル・エル＝モフタール マックス・グラッドストーン",
+    "translator": "山田 和子",
+    "publisher": "早川書房",
+    "year": "2021-06-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613719/"
+   }
+  ],
+  "sources": [],
+  "category": "中編",
+  "intro": "異なる未来を勝ち取るため時間の流れを操作する敵同士の工作員が、作戦の痕跡に秘密の手紙を残し始める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "こうしてあなたたちは時間戦争に負ける"
+  ]
+ },
+ {
+  "id": "hayakawa-70",
+  "detailId": "",
+  "title": "火星へ",
+  "author": "メアリ・ロビネット・コワル",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "火星へ 上",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2021-07-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613725/"
+   },
+   {
+    "title": "火星へ 下",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2021-07-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613726/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "改変された1961年、航法計算士のエルマは火星への長期航行に加わるか迷う。女性宇宙飛行士を描いたシリーズの第2作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "火星へ"
+  ]
+ },
+ {
+  "id": "hayakawa-71",
+  "detailId": "",
+  "title": "ビンティ─調和師の旅立ち─",
+  "author": "ンネディ・オコラフォー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ビンティ─調和師の旅立ち─",
+    "author": "ンネディ・オコラフォー",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2021-08-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613756/"
+   }
+  ],
+  "sources": [],
+  "category": "中編集",
+  "intro": "数学に秀でた調和師ビンティが故郷を離れて銀河の大学を目指す。旅の途中で、対立する種族の間を取り持つことになる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ビンティ─調和師の旅立ち─"
+  ]
+ },
+ {
+  "id": "hayakawa-73",
+  "detailId": "",
+  "title": "時間の王",
+  "author": "宝樹",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "時間の王",
+    "author": "宝樹",
+    "translator": "稲村 文吾 阿井 幸作",
+    "publisher": "早川書房",
+    "year": "2021-09-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613836/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "自分の記憶を通路として過去に戻れる男が、幼いころに出会った少女を救おうとする。表題作を含む宝樹の作品集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "時間の王"
+  ]
+ },
+ {
+  "id": "hayakawa-75",
+  "detailId": "",
+  "title": "伝説の艦隊３──〈ヴィクトリー〉",
+  "author": "ニック・ウェブ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "伝説の艦隊３ ―〈ヴィクトリー〉―",
+    "author": "ニック・ウェブ",
+    "translator": "置田 房子",
+    "publisher": "早川書房",
+    "year": "2021-09-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613742/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "グレンジャーが艦長を引き継いだ〈ヴィクトリー〉は、人類の存亡を懸けてペナンブラ星系に向かう。伝説の艦隊の第3作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "伝説の艦隊３──〈ヴィクトリー〉"
+  ]
+ },
+ {
+  "id": "hayakawa-76",
+  "detailId": "",
+  "title": "千個の青",
+  "author": "チョン・ソンラン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "千個の青",
+    "author": "チョン・ソンラン",
+    "translator": "カン・バンファ",
+    "publisher": "早川書房",
+    "year": "2021-10-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613855/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "廃棄されかけたヒューマノイド騎手と引退を迫られた競走馬を、周囲の人々が支える。速さを競う社会で取り残された者たちの物語。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "千個の青"
+  ]
+ },
+ {
+  "id": "hayakawa-78",
+  "detailId": "",
+  "title": "円 ―劉慈欣短篇集―",
+  "author": "劉慈欣",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "円 ―劉慈欣短篇集―",
+    "author": "劉 慈欣",
+    "translator": "大森 望 泊 功 齊藤 正高",
+    "publisher": "早川書房",
+    "year": "2021-11-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0005210062/",
+    "isbn": "9784152100627"
+   },
+   {
+    "title": "円 ―劉慈欣短篇集―（ハヤカワ文庫SF）",
+    "author": "劉 慈欣",
+    "translator": "大森 望 泊 功 齊藤 正高",
+    "publisher": "早川書房",
+    "year": "2023-03-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012401/",
+    "isbn": "9784150124014"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "古代中国の権力者に計算の力を示す表題作など、歴史と科学をさまざまな尺度で組み合わせた劉慈欣の短編を収める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "円 ―劉慈欣短篇集―",
+   "円──劉慈欣短篇集"
+  ]
+ },
+ {
+  "id": "hayakawa-79",
+  "detailId": "",
+  "title": "クロストーク",
+  "author": "コニー・ウィリス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "クロストーク 上",
+    "author": "コニー・ウィリス",
+    "translator": "大森 望",
+    "publisher": "早川書房",
+    "year": "2021-11-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613870/"
+   },
+   {
+    "title": "クロストーク 下",
+    "author": "コニー・ウィリス",
+    "translator": "大森 望",
+    "publisher": "早川書房",
+    "year": "2021-11-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613871/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "恋人と気持ちを共有できる手術を受けた女性が、思いがけない形で他人の内面とつながる。親密さとプライバシーをめぐる喜劇。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "クロストーク"
+  ]
+ },
+ {
+  "id": "hayakawa-82",
+  "detailId": "",
+  "title": "《ラヴリー・ボシック》発進！",
+  "author": "ペーター・グリーゼ アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "《ラヴリー・ボシック》発進！（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ アルント・エルマー",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-01-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012311/",
+    "isbn": "9784150123116"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "テケナー夫妻がヴィールス船で地球を去る。テケナーが本当に追っているのは、行方不明の艦隊についての手掛かりだ。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第632巻",
+  "aliases": [
+   "《ラヴリー・ボシック》発進！"
+  ]
+ },
+ {
+  "id": "hayakawa-83",
+  "detailId": "",
+  "title": "疫病惑星の女神",
+  "author": "H・G・フランシス クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "疫病惑星の女神（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス クルト・マール",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2021-01-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012312/",
+    "isbn": "9784150123123"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "治療の能力を持つコチストワは、病人を助けるためエスタルトゥへ旅立ち、途中の惑星に降り立つ。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第633巻",
+  "aliases": [
+   "疫病惑星の女神"
+  ]
+ },
+ {
+  "id": "hayakawa-84",
+  "detailId": "",
+  "title": "エリュシオン脱出",
+  "author": "クルト・マール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エリュシオン脱出（ハヤカワ文庫SF）",
+    "author": "クルト・マール ペーター・グリーゼ",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-02-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012314/",
+    "isbn": "9784150123147"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "セポル星系付近で永遠の戦士の一派が暗躍し、ブルらヴィールス船の乗り手も事件に引き込まれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第634巻",
+  "aliases": [
+   "エリュシオン脱出"
+  ]
+ },
+ {
+  "id": "hayakawa-85",
+  "detailId": "",
+  "title": "カルフェシュからの指令",
+  "author": "デトレフ・G・ヴィンター アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カルフェシュからの指令（ハヤカワ文庫SF）",
+    "author": "デトレフ・Ｇ・ヴィンター アルント・エルマー",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2021-02-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012315/",
+    "isbn": "9784150123154"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "銀河系を出発した一行のもとにカルフェシュが出現し、通常宇宙から深淵へ通じる場所をめぐって指示を出す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第635巻",
+  "aliases": [
+   "カルフェシュからの指令"
+  ]
+ },
+ {
+  "id": "hayakawa-86",
+  "detailId": "",
+  "title": "叛逆の騎士たち",
+  "author": "クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "叛逆の騎士たち（ハヤカワ文庫SF）",
+    "author": "クルト・マール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-03-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012318/",
+    "isbn": "9784150123185"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "任務を終えた深淵の騎士たちが地位を返上すると宣言するが、彼らを任じた側はその離脱を認めない。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第636巻",
+  "aliases": [
+   "叛逆の騎士たち"
+  ]
+ },
+ {
+  "id": "hayakawa-87",
+  "detailId": "",
+  "title": "ウパニシャドの修行",
+  "author": "H・G・エーヴェルス H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ウパニシャドの修行（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス Ｈ・Ｇ・フランシス",
+    "translator": "赤根 洋子 星谷 馨",
+    "publisher": "早川書房",
+    "year": "2021-03-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012319/",
+    "isbn": "9784150123192"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "エベレストに新設された学校でティフラーが修行に加わり、外交上の儀礼だと考えていた参加の意味が変わる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第637巻",
+  "aliases": [
+   "ウパニシャドの修行"
+  ]
+ },
+ {
+  "id": "hayakawa-88",
+  "detailId": "",
+  "title": "法典分子大感染",
+  "author": "ペーター・グリーゼ アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "法典分子大感染（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ アルント・エルマー",
+    "translator": "増田 久美子",
+    "publisher": "早川書房",
+    "year": "2021-04-01",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012322/",
+    "isbn": "9784150123222"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "身体に法典分子を取り込んだ隊員を治療するコチストワ。共同で作業していたキドは途中で行方をくらます。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第638巻",
+  "aliases": [
+   "法典分子大感染"
+  ]
+ },
+ {
+  "id": "hayakawa-89",
+  "detailId": "",
+  "title": "エルファード人の野望",
+  "author": "H・G・エーヴェルス クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エルファード人の野望（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス クルト・マール",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2021-04-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012323/",
+    "isbn": "9784150123239"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "別の銀河から来たカピン族がブルを訪ね、エスタルトゥの使者の侵略を退けた過去を語る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第639巻",
+  "aliases": [
+   "エルファード人の野望"
+  ]
+ },
+ {
+  "id": "hayakawa-90",
+  "detailId": "",
+  "title": "星々の息子たちの島",
+  "author": "H・G・フランシス エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "星々の息子たちの島（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス エルンスト・ヴルチェク",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-04-28",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012325/",
+    "isbn": "9784150123253"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "パラ露を奪ったカルタン人が損傷した船を島に下ろし、修理を進めるうちに現地の住民とも対立する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第640巻",
+  "aliases": [
+   "星々の息子たちの島"
+  ]
+ },
+ {
+  "id": "hayakawa-91",
+  "detailId": "",
+  "title": "テレポート・プロジェクト",
+  "author": "アルント・エルマー H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "テレポート・プロジェクト（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・エーヴェルス",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-05-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012326/",
+    "isbn": "9784150123260"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "カルタン人との緊張が高まるなか、アルコンで惑星規模のテレポート実験が準備される。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第641巻",
+  "aliases": [
+   "テレポート・プロジェクト"
+  ]
+ },
+ {
+  "id": "hayakawa-92",
+  "detailId": "",
+  "title": "カルタン人の葛藤",
+  "author": "H・G・エーヴェルス クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カルタン人の葛藤（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス クルト・マール",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2021-06-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012327/",
+    "isbn": "9784150123277"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "カルタン人はパラ露によって対外戦争で優位に立つが、内側では有力家門のあいだに利害のずれが生じる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第642巻",
+  "aliases": [
+   "カルタン人の葛藤"
+  ]
+ },
+ {
+  "id": "hayakawa-93",
+  "detailId": "",
+  "title": "生命ゲームの勝者",
+  "author": "クルト・マール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "生命ゲームの勝者（ハヤカワ文庫SF）",
+    "author": "クルト・マール ペーター・グリーゼ",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2021-06-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012328/",
+    "isbn": "9784150123284"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "生命ゲームの決勝へ進んだダントンとテケナーは、敵味方に分かれた役を演じることになる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第643巻",
+  "aliases": [
+   "生命ゲームの勝者"
+  ]
+ },
+ {
+  "id": "hayakawa-94",
+  "detailId": "",
+  "title": "シオム・ソム銀河の凪ゾーン",
+  "author": "ペーター・グリーゼ H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "シオム・ソム銀河の凪ゾーン（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ Ｈ・Ｇ・フランシス",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2021-07-01",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012329/",
+    "isbn": "9784150123291"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "新しい門の落成式へ向かう二人が法典分子にさらされる危険を知り、ポリネーゼが対抗する血清を携えて出発する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第644巻",
+  "aliases": [
+   "シオム・ソム銀河の凪ゾーン"
+  ]
+ },
+ {
+  "id": "hayakawa-95",
+  "detailId": "",
+  "title": "スリマヴォの冒険",
+  "author": "エルンスト・ヴルチェク アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "スリマヴォの冒険（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク アルント・エルマー",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-07-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012330/",
+    "isbn": "9784150123307"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "パラ露をめぐり諸勢力の思惑がぶつかるころ、銀河団へ向かうスリマヴォの航行も思わぬ異変に巻き込まれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第645巻",
+  "aliases": [
+   "スリマヴォの冒険"
+  ]
+ },
+ {
+  "id": "hayakawa-96",
+  "detailId": "",
+  "title": "カルタン人の秘密基地",
+  "author": "H・G・エーヴェルス マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カルタン人の秘密基地（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス マリアンネ・シドウ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-08-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012333/",
+    "isbn": "9784150123338"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ウパニシャドの課程を進むティフラーの前へ、平和運動家や実態のつかめない団体が現れる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第646巻",
+  "aliases": [
+   "カルタン人の秘密基地"
+  ]
+ },
+ {
+  "id": "hayakawa-97",
+  "detailId": "",
+  "title": "エルファード人からのメッセージ",
+  "author": "H・G・フランシス アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エルファード人からのメッセージ（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス アルント・エルマー",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2021-08-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012334/",
+    "isbn": "9784150123345"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "惑星どうしを結ぶ門を通ったダントン一行のもとに、エルファードの案内役が姿を見せる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第647巻",
+  "aliases": [
+   "エルファード人からのメッセージ"
+  ]
+ },
+ {
+  "id": "hayakawa-98",
+  "detailId": "",
+  "title": "新生ソト任命",
+  "author": "クルト・マール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "新生ソト任命（ハヤカワ文庫SF）",
+    "author": "クルト・マール ペーター・グリーゼ",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2021-09-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012337/",
+    "isbn": "9784150123376"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "砂漠惑星に永遠の戦士が集まるなか、十三番目の人物が新たな指導者を名乗り、銀河系の掌握を宣言する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第648巻",
+  "aliases": [
+   "新生ソト任命"
+  ]
+ },
+ {
+  "id": "hayakawa-99",
+  "detailId": "",
+  "title": "アクアマリンの再会",
+  "author": "H・G・エーヴェルス クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "アクアマリンの再会（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス クルト・マール",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-09-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012338/",
+    "isbn": "9784150123383"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "人員を求めて旧流刑惑星へ着いたソクラトは、住人のハルト人が徹底した平和主義者に変わったことを知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第649巻",
+  "aliases": [
+   "アクアマリンの再会"
+  ]
+ },
+ {
+  "id": "hayakawa-100",
+  "detailId": "",
+  "title": "ネットウォーカー",
+  "author": "エルンスト・ヴルチェク クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ネットウォーカー（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クルト・マール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-10-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012340/",
+    "isbn": "9784150123406"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ダントンとテケナーの一行が、超越知性体の居所と伝えられる惑星エトゥスタルへ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第650巻",
+  "aliases": [
+   "ネットウォーカー"
+  ]
+ },
+ {
+  "id": "hayakawa-101",
+  "detailId": "",
+  "title": "エイレーネの行方",
+  "author": "H・G・フランシス H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エイレーネの行方（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス Ｈ・Ｇ・エーヴェルス",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-10-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012341/",
+    "isbn": "9784150123413"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "十六歳でドリフェルを守る組織に入ったエイレーネが、その近くから別の惑星へ飛ばされる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第651巻",
+  "aliases": [
+   "エイレーネの行方"
+  ]
+ },
+ {
+  "id": "hayakawa-102",
+  "detailId": "",
+  "title": "被告人ブル",
+  "author": "ペーター・グリーゼ アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "被告人ブル（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ アルント・エルマー",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2021-11-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012343/",
+    "isbn": "9784150123437"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "娘を見つけたローダンはその後拘束され、収容先でシアコンと名乗る猫型の謎めいた存在に出会う。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第652巻",
+  "aliases": [
+   "被告人ブル"
+  ]
+ },
+ {
+  "id": "hayakawa-103",
+  "detailId": "",
+  "title": "チャヌカーの秘密洞窟",
+  "author": "アルント・エルマー クラーク・ダールトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "チャヌカーの秘密洞窟（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー クラーク・ダールトン",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2021-11-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012344/",
+    "isbn": "9784150123444"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブルたちが久しぶりに訪れる惑星では、住民を争いへ駆り立てる勢力と独立派の抗争が続いている。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第653巻",
+  "aliases": [
+   "チャヌカーの秘密洞窟"
+  ]
+ },
+ {
+  "id": "hayakawa-104",
+  "detailId": "",
+  "title": "暗黒空間突入",
+  "author": "エルンスト・ヴルチェク クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "暗黒空間突入（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クルト・マール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2021-12-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012347/",
+    "isbn": "9784150123475"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "二つの銀河が重なる暗い領域の惑星を、永遠の戦士二人が取り合う。その争いに住民の名誉もかかる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第654巻",
+  "aliases": [
+   "暗黒空間突入"
+  ]
+ },
+ {
+  "id": "hayakawa-105",
+  "detailId": "",
+  "title": "神聖寺院作戦",
+  "author": "クルト・マール H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "神聖寺院作戦（ハヤカワ文庫SF）",
+    "author": "クルト・マール Ｈ・Ｇ・エーヴェルス",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2021-12-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012348/",
+    "isbn": "9784150123482"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ソトの支配に対抗する組織へ到着したスラッチは、ティフラーから新たな任務を託される。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第655巻",
+  "aliases": [
+   "神聖寺院作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-106",
+  "detailId": "",
+  "title": "とうもろこし倉の幽霊",
+  "author": "R・A・ラファティ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "とうもろこし倉の幽霊",
+    "author": "Ｒ・Ａ・ラファティ",
+    "translator": "井上 央",
+    "publisher": "早川書房",
+    "year": "2022-01-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613909/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "幽霊のうわさを確かめようとする少年たちの表題作など、日常の筋道が思いもよらない方向に曲がる九つの短編。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "とうもろこし倉の幽霊"
+  ]
+ },
+ {
+  "id": "hayakawa-108",
+  "detailId": "",
+  "title": "ＮＳＡ",
+  "author": "アンドレアス・エシュバッハ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ＮＳＡ 上",
+    "author": "アンドレアス・エシュバッハ",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2022-01-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613897/"
+   },
+   {
+    "title": "ＮＳＡ 下",
+    "author": "アンドレアス・エシュバッハ",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2022-01-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613898/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "ナチス政権下にネットと携帯端末が普及したと仮定し、集められた個人情報が迫害と監視にどう使われるかを描く改変史。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ＮＳＡ"
+  ]
+ },
+ {
+  "id": "hayakawa-111",
+  "detailId": "",
+  "title": "異常【アノマリー】",
+  "author": "エルヴェ・ル・テリエ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "異常【アノマリー】",
+    "author": "エルヴェ・ル・テリエ",
+    "translator": "加藤 かおり",
+    "publisher": "早川書房",
+    "year": "2022-02-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613921/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "乱気流を抜けた旅客機が引き起こす説明不能な出来事により、乗客たちは自分の人生や世界の成り立ちを問われる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "異常【アノマリー】"
+  ]
+ },
+ {
+  "id": "hayakawa-112",
+  "detailId": "",
+  "title": "男たちを知らない女",
+  "author": "クリスティーナ・スウィーニー=ビアード",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "男たちを知らない女",
+    "author": "クリスティーナ・スウィーニー＝ビアード",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2022-02-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613919/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "男性に致命的な感染症が流行する。医療現場や家庭など複数の視点から、別れと社会の変化を描く。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "男たちを知らない女"
+  ]
+ },
+ {
+  "id": "hayakawa-113",
+  "detailId": "",
+  "title": "流浪蒼穹",
+  "author": "郝景芳",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "流浪蒼穹",
+    "author": "郝 景芳",
+    "translator": "及川 茜 大久保 洋子",
+    "publisher": "早川書房",
+    "year": "2022-03-26",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613956/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "地球と火星の戦争後、火星から地球へ送られた若者たちが、両方の社会を知ることで自分の帰属を問うようになる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "流浪蒼穹"
+  ]
+ },
+ {
+  "id": "hayakawa-117",
+  "detailId": "",
+  "title": "われらはレギオン４──驚異のシリンダー世界",
+  "author": "デニス・E・テイラー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "われらはレギオン４ 上 ―驚異のシリンダー世界―（ハヤカワ文庫SF）",
+    "author": "デニス・Ｅ・テイラー",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2022-04-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012363/",
+    "isbn": "9784150123635"
+   },
+   {
+    "title": "われらはレギオン４ 下 ―驚異のシリンダー世界―（ハヤカワ文庫SF）",
+    "author": "デニス・Ｅ・テイラー",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2022-04-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012364/",
+    "isbn": "9784150123642"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "自己複製する探査機たちが、内部に世界が広がる巨大な円筒構造物を見つける。ボブたちの探検は内部の住民にも影響する。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "われらはレギオン４──驚異のシリンダー世界"
+  ]
+ },
+ {
+  "id": "hayakawa-118",
+  "detailId": "",
+  "title": "最後の宇宙飛行士",
+  "author": "デイヴィッド・ウェリントン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "最後の宇宙飛行士",
+    "author": "デイヴィッド・ウェリントン",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2022-05-10",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000613985/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "地球に近づく異星の巨大物体へ調査隊が向かう。宇宙開発が長く停滞した社会で始まる、恐怖を伴う初接触。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "最後の宇宙飛行士"
+  ]
+ },
+ {
+  "id": "hayakawa-119",
+  "detailId": "",
+  "title": "極めて私的な超能力",
+  "author": "チャン・ガンミョン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "極めて私的な超能力",
+    "author": "チャン ガンミョン",
+    "translator": "吉良 佳奈江",
+    "publisher": "早川書房",
+    "year": "2022-06-22",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614016/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "未来を見通せるという別れた恋人や、交際の先行きを計算する仕組みなど、身近な関係を奇妙な仮定から描く短編集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "極めて私的な超能力"
+  ]
+ },
+ {
+  "id": "hayakawa-120",
+  "detailId": "",
+  "title": "デスパーク",
+  "author": "ガイ・モーパス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "デスパーク",
+    "author": "ガイ・モーパス",
+    "translator": "田辺 千幸",
+    "publisher": "早川書房",
+    "year": "2022-06-22",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614010/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "五人で一つの身体を使う社会で、寿命を延ばす競技に加わった仲間に殺人が起こる。身体の共有を前提にしたSFミステリ。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "デスパーク"
+  ]
+ },
+ {
+  "id": "hayakawa-121",
+  "detailId": "",
+  "title": "三体X 観想之宙",
+  "author": "宝樹",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "三体Ｘ 観想之宙（かんそうのそら）",
+    "author": "宝樹",
+    "translator": "大森 望 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2022-07-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614029/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "『三体』の雲天明を中心に、太陽系を失った後の時代や遠い宇宙の秘密を描く、宝樹によるシリーズの派生小説。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "三体X 観想之宙"
+  ]
+ },
+ {
+  "id": "hayakawa-122",
+  "detailId": "",
+  "title": "ギデオン―第九王家の騎士―",
+  "author": "タムシン・ミュア",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ギデオン―第九王家の騎士― 上",
+    "author": "タムシン・ミュア",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2022-07-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614032/"
+   },
+   {
+    "title": "ギデオン―第九王家の騎士― 下",
+    "author": "タムシン・ミュア",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2022-07-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614033/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "銀河帝国の皇帝が側近を選ぶため、死霊術師と従者を招集する。剣士ギデオンは第九王家の代表に付き従う。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ギデオン―第九王家の騎士―"
+  ]
+ },
+ {
+  "id": "hayakawa-124",
+  "detailId": "",
+  "title": "アポロ１８号の殺人",
+  "author": "クリス・ハドフィールド",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "アポロ18号の殺人 上",
+    "author": "クリス・ハドフィールド",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2022-08-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614045/"
+   },
+   {
+    "title": "アポロ18号の殺人 下",
+    "author": "クリス・ハドフィールド",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2022-08-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614046/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "架空のアポロ18号を舞台に、軍の連絡将校が任務の裏で進む計画を追う。宇宙開発史を組み替えたスリラー。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "アポロ１８号の殺人"
+  ]
+ },
+ {
+  "id": "hayakawa-126",
+  "detailId": "",
+  "title": "無情の月",
+  "author": "メアリ・ロビネット・コワル",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "無情の月 上",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2022-09-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614076/"
+   },
+   {
+    "title": "無情の月 下",
+    "author": "メアリ・ロビネット・コワル",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2022-09-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614077/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "宇宙進出を急いだ改変史の1963年。火星船が航行する一方、月面基地を支える計画は打ち上げ事故から揺らぎ始める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "無情の月"
+  ]
+ },
+ {
+  "id": "hayakawa-129",
+  "detailId": "",
+  "title": "時ありて",
+  "author": "イアン・マクドナルド",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "時ありて",
+    "author": "イアン・マクドナルド",
+    "translator": "下楠 昌哉",
+    "publisher": "早川書房",
+    "year": "2022-11-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614142/"
+   }
+  ],
+  "sources": [],
+  "category": "中編",
+  "intro": "古本を扱う男が一冊の詩集と挟まれていた手紙を手に入れ、戦時下に生きた二人と時間をまたぐ関係をたどる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "時ありて"
+  ]
+ },
+ {
+  "id": "hayakawa-130",
+  "detailId": "",
+  "title": "マシンフッド宣言",
+  "author": "S・B・ディヴィヤ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "マシンフッド宣言 上",
+    "author": "Ｓ・Ｂ・ディヴィヤ",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2022-11-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614134/"
+   },
+   {
+    "title": "マシンフッド宣言 下",
+    "author": "Ｓ・Ｂ・ディヴィヤ",
+    "translator": "金子 浩",
+    "publisher": "早川書房",
+    "year": "2022-11-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614135/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "機械に対抗して能力増強薬を使う社会で、ある護衛の依頼人が襲撃される。事件は労働と機械の権利をめぐる運動につながる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "マシンフッド宣言"
+  ]
+ },
+ {
+  "id": "hayakawa-131",
+  "detailId": "",
+  "title": "金色昔日【こんじきせきじつ】──現代中国ＳＦアンソロジー",
+  "author": "ケン・リュウ編",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "金色昔日【こんじきせきじつ】 ―現代中国ＳＦアンソロジー―",
+    "author": "",
+    "translator": "大森 望 中原 尚哉 大谷 真弓 鳴庭 真人 古沢 嘉通",
+    "publisher": "早川書房",
+    "year": "2022-11-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614124/"
+   }
+  ],
+  "sources": [],
+  "category": "アンソロジー",
+  "intro": "宝樹の表題作を含む現代中国SFの選集。個人の人生と歴史を重ねた作品から、異なる発想の短編までを収める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "金色昔日【こんじきせきじつ】──現代中国ＳＦアンソロジー"
+  ]
+ },
+ {
+  "id": "hayakawa-133",
+  "detailId": "",
+  "title": "フォワード 未来を視る６つのＳＦ",
+  "author": "ブレイク・クラウチ、ベロニカ・ロス、N・K・ジェミシン、エイモア・トールズ、ポール・トレンブレイ、アンディ・ウィアー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "フォワード 未来を視る６つのＳＦ",
+    "author": "ブレイク・クラウチ ベロニカ・ロス Ｎ・Ｋ・ジェミシン エイモア・トールズ ポール・トレンブレイ アンディ・ウィアー",
+    "translator": "東野 さやか 幹 遙子 川野 靖子 宇佐川 晶子 鳴庭 真人 小野田 和子",
+    "publisher": "早川書房",
+    "year": "2022-12-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614153/"
+   }
+  ],
+  "sources": [],
+  "category": "アンソロジー",
+  "intro": "六人の作家が、科学や技術によって日常が変わった未来をそれぞれの設定で描く。アンディ・ウィアーらの短編を収録。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "フォワード 未来を視る６つのＳＦ"
+  ]
+ },
+ {
+  "id": "hayakawa-134",
+  "detailId": "",
+  "title": "地獄のソトム",
+  "author": "H・G・エーヴェルス アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "地獄のソトム（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス アルント・エルマー",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2022-01-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012350/",
+    "isbn": "9784150123505"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ティフラーとセレグリスは仲間と神聖寺院の作戦に入る。別経路を取ったティンタ・ラエは正体を見破られる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第656巻",
+  "aliases": [
+   "地獄のソトム"
+  ]
+ },
+ {
+  "id": "hayakawa-135",
+  "detailId": "",
+  "title": "盗聴拠点ピンホイール",
+  "author": "マリアンネ・シドウ H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "盗聴拠点ピンホイール（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ Ｈ・Ｇ・フランシス",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2022-01-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012351/",
+    "isbn": "9784150123512"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "カルタン人が伝承の約束の地ラオ＝シンへ移住しようとする。開拓が進む一方、その計画を取り巻く緊張も高まる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第657巻",
+  "aliases": [
+   "盗聴拠点ピンホイール"
+  ]
+ },
+ {
+  "id": "hayakawa-136",
+  "detailId": "",
+  "title": "カリュドンの狩り",
+  "author": "ペーター・グリーゼ エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カリュドンの狩り（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ エルンスト・ヴルチェク",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2022-02-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012356/",
+    "isbn": "9784150123567"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ドリフェル近くに現れた正体不明の人工物に、ネットウォーカーたちが接近し、その由来を調べる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第658巻",
+  "aliases": [
+   "カリュドンの狩り"
+  ]
+ },
+ {
+  "id": "hayakawa-137",
+  "detailId": "",
+  "title": "ドリフェルへの密航者",
+  "author": "エルンスト・ヴルチェク クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ドリフェルへの密航者（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クルト・マール",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2022-02-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012357/",
+    "isbn": "9784150123574"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "シェーデレーアは迷宮に囚われた仲間を助けるため、傭兵としてカリュドンの狩りに加わる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第659巻",
+  "aliases": [
+   "ドリフェルへの密航者"
+  ]
+ },
+ {
+  "id": "hayakawa-138",
+  "detailId": "",
+  "title": "銀河ギャンブラー",
+  "author": "ペーター・グリーゼ K・H・シェール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "銀河ギャンブラー（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ Ｋ・Ｈ・シェール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2022-03-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012359/",
+    "isbn": "9784150123598"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "エスタルトゥが十二銀河を去ったといううわさが広がり、永遠の戦士たちのあいだで対応をめぐる論争が始まる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第660巻",
+  "aliases": [
+   "銀河ギャンブラー"
+  ]
+ },
+ {
+  "id": "hayakawa-139",
+  "detailId": "",
+  "title": "焦点のビッグ・プラネット",
+  "author": "H・G・フランシス H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "焦点のビッグ・プラネット（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス Ｈ・Ｇ・エーヴェルス",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2022-03-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012360/",
+    "isbn": "9784150123604"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "新たなソトの台頭でテルツロックに閉じ込められたソクラトたちが、脱出の手段を探る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第661巻",
+  "aliases": [
+   "焦点のビッグ・プラネット"
+  ]
+ },
+ {
+  "id": "hayakawa-140",
+  "detailId": "",
+  "title": "パラディンVIの真実",
+  "author": "H・G・エーヴェルス クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "パラディンVIの真実（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス クルト・マール",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-04-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012361/",
+    "isbn": "9784150123611"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ソトの護衛部隊に襲われた抵抗組織のメンバーは船を自ら破壊し、敵の拘束下に置かれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第662巻",
+  "aliases": [
+   "パラディンVIの真実"
+  ]
+ },
+ {
+  "id": "hayakawa-141",
+  "detailId": "",
+  "title": "カルタン人の逆襲",
+  "author": "クルト・マール アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カルタン人の逆襲（ハヤカワ文庫SF）",
+    "author": "クルト・マール アルント・エルマー",
+    "translator": "赤根 洋子",
+    "publisher": "早川書房",
+    "year": "2022-04-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012362/",
+    "isbn": "9784150123628"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ムウン銀河を治める戦士が、大艦隊と強い力を持つ「贈り物」を銀河系に送り込もうとする。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第663巻",
+  "aliases": [
+   "カルタン人の逆襲"
+  ]
+ },
+ {
+  "id": "hayakawa-142",
+  "detailId": "",
+  "title": "死者のハーモニー",
+  "author": "マリアンネ・シドウ ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "死者のハーモニー（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ ロベルト・フェルトホフ",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2022-05-10",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012365/",
+    "isbn": "9784150123659"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "カルタン人の指導層を探るため、情報局のフリッケルが通信を聞き取る能力者と調査に出る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第664巻",
+  "aliases": [
+   "死者のハーモニー"
+  ]
+ },
+ {
+  "id": "hayakawa-143",
+  "detailId": "",
+  "title": "ハイブリッド植物強奪",
+  "author": "エルンスト・ヴルチェク K・H・シェール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ハイブリッド植物強奪（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク Ｋ・Ｈ・シェール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2022-05-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012366/",
+    "isbn": "9784150123666"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "シェーデレーアは共生体テスタレを捜す。唯一残された伝言は、仲間の家族の救出を優先するよう告げていた。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第665巻",
+  "aliases": [
+   "ハイブリッド植物強奪"
+  ]
+ },
+ {
+  "id": "hayakawa-144",
+  "detailId": "",
+  "title": "イジャルコルの栄光のために",
+  "author": "H・G・フランシス ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "イジャルコルの栄光のために（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス ペーター・グリーゼ",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2022-06-08",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012368/",
+    "isbn": "9784150123680"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "生命のゲームへ向かう大規模な合唱団が、門を通過した先で目的地とは別の惑星に出てしまう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第666巻",
+  "aliases": [
+   "イジャルコルの栄光のために"
+  ]
+ },
+ {
+  "id": "hayakawa-145",
+  "detailId": "",
+  "title": "グッキー、危機一髪！",
+  "author": "クルト・マール クラーク・ダールトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "グッキー、危機一髪！（ハヤカワ文庫SF）",
+    "author": "クルト・マール クラーク・ダールトン",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-06-22",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012369/",
+    "isbn": "9784150123697"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "カルタン人の故郷を捜すブルは、グッキーから手掛かりを得られるかもしれないという知らせを受け取る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第667巻",
+  "aliases": [
+   "グッキー、危機一髪！"
+  ]
+ },
+ {
+  "id": "hayakawa-146",
+  "detailId": "",
+  "title": "番人の失われた贈り物",
+  "author": "アルント・エルマー H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "番人の失われた贈り物（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・エーヴェルス",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2022-07-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012371/",
+    "isbn": "9784150123710"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "迎撃をすり抜けた多数の物体が銀河東部に現れ、放射の影響でブルー族の行動が攻撃的になる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第668巻",
+  "aliases": [
+   "番人の失われた贈り物"
+  ]
+ },
+ {
+  "id": "hayakawa-147",
+  "detailId": "",
+  "title": "エスパー大戦",
+  "author": "エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エスパー大戦（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2022-07-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012372/",
+    "isbn": "9784150123727"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "捕虜を乗せたフリッケルの船は、長く続くカルタン人の追跡を振り切りながら修理場所を探す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第669巻",
+  "aliases": [
+   "エスパー大戦"
+  ]
+ },
+ {
+  "id": "hayakawa-148",
+  "detailId": "",
+  "title": "イジャルコル最後の戦い",
+  "author": "クルト・マール アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "イジャルコル最後の戦い（ハヤカワ文庫SF）",
+    "author": "クルト・マール アルント・エルマー",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-08-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012373/",
+    "isbn": "9784150123734"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "門の崩壊で敗れたイジャルコルに、数万年も前に別の名前で生きていたころの記憶が戻ってくる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第670巻",
+  "aliases": [
+   "イジャルコル最後の戦い"
+  ]
+ },
+ {
+  "id": "hayakawa-149",
+  "detailId": "",
+  "title": "潜入捜査官ブル",
+  "author": "ロベルト・フェルトホフ H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "潜入捜査官ブル（ハヤカワ文庫SF）",
+    "author": "ロベルト・フェルトホフ Ｈ・Ｇ・フランシス",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2022-08-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012374/",
+    "isbn": "9784150123741"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブルがカルタン人の秘密を追い、現地人に姿を似せる装具を使って惑星クマイに入り込む。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第671巻",
+  "aliases": [
+   "潜入捜査官ブル"
+  ]
+ },
+ {
+  "id": "hayakawa-150",
+  "detailId": "",
+  "title": "コマンザタラの冒険",
+  "author": "K・H・シェール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "コマンザタラの冒険（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール ペーター・グリーゼ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2022-09-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012377/",
+    "isbn": "9784150123772"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "謎の人工物から脱出した二人を救出したローダンは、失われた十五年の記憶に何があるのか調べる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第672巻",
+  "aliases": [
+   "コマンザタラの冒険"
+  ]
+ },
+ {
+  "id": "hayakawa-151",
+  "detailId": "",
+  "title": "決戦！ 宇宙要塞三二〇一",
+  "author": "マリアンネ・シドウ クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "決戦！ 宇宙要塞三二〇一（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ クルト・マール",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-09-14",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012378/",
+    "isbn": "9784150123789"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "破局が迫るラオ＝シンで、危機を止められるという眠り手を捜し、ダオ・リンたちが霊廟へ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第673巻",
+  "aliases": [
+   "決戦！ 宇宙要塞三二〇一"
+  ]
+ },
+ {
+  "id": "hayakawa-152",
+  "detailId": "",
+  "title": "ブラックホール攻防戦",
+  "author": "クルト・マール エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ブラックホール攻防戦（ハヤカワ文庫SF）",
+    "author": "クルト・マール エルンスト・ヴルチェク",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2022-10-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012381/",
+    "isbn": "9784150123819"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "艦隊を失ったティグ・イアンが、巨大ブラックホールを使って銀河系を滅ぼすと宣言する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第674巻",
+  "aliases": [
+   "ブラックホール攻防戦"
+  ]
+ },
+ {
+  "id": "hayakawa-153",
+  "detailId": "",
+  "title": "滅びゆく宇宙タルカン",
+  "author": "エルンスト・ヴルチェク クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "滅びゆく宇宙タルカン（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クルト・マール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2022-10-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012382/",
+    "isbn": "9784150123826"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "戦いが一段落した銀河で、パラ露に反応して能力者を死に至らせる現象が新たな問題として残る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第675巻",
+  "aliases": [
+   "滅びゆく宇宙タルカン"
+  ]
+ },
+ {
+  "id": "hayakawa-154",
+  "detailId": "",
+  "title": "謎の黒船あらわる",
+  "author": "H・G・エーヴェルス ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "謎の黒船あらわる（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス ロベルト・フェルトホフ",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-11-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012385/",
+    "isbn": "9784150123857"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "赤い恒星を回る惑星で未知の施設を調査中に爆発が起き、救助隊は異様な六面体を発見する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第676巻",
+  "aliases": [
+   "謎の黒船あらわる"
+  ]
+ },
+ {
+  "id": "hayakawa-155",
+  "detailId": "",
+  "title": "伝令船《コルドバ》遭難！",
+  "author": "K・H・シェール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "伝令船《コルドバ》遭難！（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール ペーター・グリーゼ",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2022-11-16",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012386/",
+    "isbn": "9784150123864"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "救助された二人を乗せた伝令船が、母船へ向かう途中、超空間で衝撃波にぶつかる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第677巻",
+  "aliases": [
+   "伝令船《コルドバ》遭難！"
+  ]
+ },
+ {
+  "id": "hayakawa-156",
+  "detailId": "",
+  "title": "皇帝の帰還",
+  "author": "アルント・エルマー クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "皇帝の帰還（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー クルト・マール",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2022-12-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012390/",
+    "isbn": "9784150123901"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "オリンプの皇帝が率いる交易船団が、エスタルトゥへ向かう航路でソトの巨大艦隊に行く手を阻まれる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第678巻",
+  "aliases": [
+   "皇帝の帰還"
+  ]
+ },
+ {
+  "id": "hayakawa-157",
+  "detailId": "",
+  "title": "次元監獄の虜囚",
+  "author": "マリアンネ・シドウ H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "次元監獄の虜囚（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ Ｈ・Ｇ・エーヴェルス",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2022-12-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012391/",
+    "isbn": "9784150123918"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "パラ露の大規模な爆発で甚大な被害が出た星域を前に、グッキーたちが打開の道を探す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第679巻",
+  "aliases": [
+   "次元監獄の虜囚"
+  ]
+ },
+ {
+  "id": "hayakawa-158",
+  "detailId": "",
+  "title": "地球の果ての温室で",
+  "author": "キム・チョヨプ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "地球の果ての温室で",
+    "author": "キム・チョヨプ",
+    "translator": "カン・バンファ",
+    "publisher": "早川書房",
+    "year": "2023-01-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614186/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "粉塵で生態系が壊れたあとの地球で、植物の異常な増殖を調べる研究者が、昔の温室にまつわる証言をたどる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "地球の果ての温室で"
+  ]
+ },
+ {
+  "id": "hayakawa-159",
+  "detailId": "",
+  "title": "メアリ・ジキルと怪物淑女たちの欧州旅行",
+  "author": "シオドラ・ゴス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "メアリ・ジキルと怪物淑女たちの欧州旅行 Ⅰウィーン篇（新☆ハヤカワ・ＳＦ・シリーズ）",
+    "author": "シオドラ・ゴス",
+    "translator": "原島 文世",
+    "publisher": "早川書房",
+    "year": "2023-01-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000235058/",
+    "isbn": "9784153350588"
+   },
+   {
+    "title": "メアリ・ジキルと怪物淑女たちの欧州旅行 Ⅱブダペスト篇（新☆ハヤカワ・ＳＦ・シリーズ）",
+    "author": "シオドラ・ゴス",
+    "translator": "原島 文世",
+    "publisher": "早川書房",
+    "year": "2023-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000235059/",
+    "isbn": "9784153350595"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "メアリたちが欧州に渡り、怪異の背後にある組織と女性たちに施された実験の手掛かりを追う。ウィーン篇とブダペスト篇に分けて刊行された冒険。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "メアリ・ジキルと怪物淑女たちの欧州旅行",
+   "メアリ・ジキルと怪物淑女たちの欧州旅行２ ブダペスト篇"
+  ]
+ },
+ {
+  "id": "hayakawa-160",
+  "detailId": "",
+  "title": "ミッキー７",
+  "author": "エドワード・アシュトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ミッキー７",
+    "author": "エドワード・アシュトン",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2023-01-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614180/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "危険な仕事で死ぬたびに複製される移民団の作業員が、死んだと思われて次の個体が作られたあとで基地に生還する。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ミッキー７"
+  ]
+ },
+ {
+  "id": "hayakawa-163",
+  "detailId": "",
+  "title": "ガーンズバック変換",
+  "author": "陸秋槎",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ガーンズバック変換",
+    "author": "陸 秋槎",
+    "translator": "稲村 文吾 大久保 洋子 阿井 幸作",
+    "publisher": "早川書房",
+    "year": "2023-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614224/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "中国の作家・陸秋槎が、日本のSFやミステリとも交わる仕掛けを使い、虚構と現実の境界を探る作品を収める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ガーンズバック変換"
+  ]
+ },
+ {
+  "id": "hayakawa-165",
+  "detailId": "",
+  "title": "巡航船〈ヴェネチアの剣〉奪還！",
+  "author": "スザンヌ・パーマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "巡航船〈ヴェネチアの剣〉奪還！",
+    "author": "スザンヌ・パーマー",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2023-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614217/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "宇宙船を盗み出す仕事に向かった回収屋が、船をめぐる争いに巻き込まれる。辺境の宇宙を舞台にした冒険SF。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "巡航船〈ヴェネチアの剣〉奪還！"
+  ]
+ },
+ {
+  "id": "hayakawa-169",
+  "detailId": "",
+  "title": "鏖戦／凍月",
+  "author": "グレッグ・ベア",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "鏖戦【おうせん】／凍月【いてづき】",
+    "author": "グレッグ・ベア",
+    "translator": "酒井 昭伸 小野田 和子",
+    "publisher": "早川書房",
+    "year": "2023-04-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614271/"
+   }
+  ],
+  "sources": [],
+  "category": "中編集",
+  "intro": "人類と異星種族の長い戦争を描く「鏖戦」と、月面の居住地で行われる実験を描く「凍月」の二作を収める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "鏖戦／凍月"
+  ]
+ },
+ {
+  "id": "hayakawa-172",
+  "detailId": "",
+  "title": "鋼鉄紅女",
+  "author": "シーラン・ジェイ・ジャオ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "鋼鉄紅女",
+    "author": "シーラン・ジェイ・ジャオ",
+    "translator": "中原 尚哉",
+    "publisher": "早川書房",
+    "year": "2023-05-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614298/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "女性の搭乗者を使い捨てにする巨大兵器の部隊に、姉を失った少女が入る。機械兵器と中華風の世界を組み合わせた小説。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "鋼鉄紅女"
+  ]
+ },
+ {
+  "id": "hayakawa-173",
+  "detailId": "",
+  "title": "蒸気駆動の男──朝鮮王朝スチームパンク年代記",
+  "author": "キム・イファン、パク・エジン、パク・ハル、イ・ソヨン、チョン・ミョンソプ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "蒸気駆動の男 ―朝鮮王朝スチームパンク年代記―",
+    "author": "キム・イファン パク・エジン パク・ハル イ・ソヨン チョン・ミョンソプ",
+    "translator": "吉良 佳奈江",
+    "publisher": "早川書房",
+    "year": "2023-06-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614334/"
+   }
+  ],
+  "sources": [],
+  "category": "アンソロジー",
+  "intro": "蒸気機関が発達したもう一つの朝鮮王朝を、韓国の複数の作家が人物や事件を変えて描くスチームパンク選集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "蒸気駆動の男──朝鮮王朝スチームパンク年代記"
+  ]
+ },
+ {
+  "id": "hayakawa-174",
+  "detailId": "",
+  "title": "ブレーキング・デイ―減速の日―",
+  "author": "アダム・オイェバンジ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ブレーキング・デイ―減速の日― 上",
+    "author": "アダム・オイェバンジ",
+    "translator": "金子 司",
+    "publisher": "早川書房",
+    "year": "2023-06-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614311/"
+   },
+   {
+    "title": "ブレーキング・デイ―減速の日― 下",
+    "author": "アダム・オイェバンジ",
+    "translator": "金子 司",
+    "publisher": "早川書房",
+    "year": "2023-06-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614312/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "世代を重ねて航行してきた宇宙船が減速を始める時期に、技術者見習いが説明のつかない異変に出会う。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ブレーキング・デイ―減速の日―"
+  ]
+ },
+ {
+  "id": "hayakawa-175",
+  "detailId": "",
+  "title": "超新星紀元",
+  "author": "劉慈欣",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "超新星紀元",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2023-07-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614348/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "超新星の影響で大人が生きられなくなった地球で、子どもだけが国家と社会の運営を引き継ぐことになる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "超新星紀元"
+  ]
+ },
+ {
+  "id": "hayakawa-176",
+  "detailId": "",
+  "title": "ハリウッドの悪魔",
+  "author": "ジョッシュ・ワイス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ハリウッドの悪魔",
+    "author": "ジョッシュ・ワイス",
+    "translator": "北野 寿美枝",
+    "publisher": "早川書房",
+    "year": "2023-07-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614339/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "マッカーシーが大統領となった別の1958年。ロサンゼルスの刑事が、映画監督と記者が殺された事件を追う改変歴史スリラー。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "ハリウッドの悪魔"
+  ]
+ },
+ {
+  "id": "exhalation-chiang",
+  "detailId": "exhalation-chiang",
+  "title": "息吹",
+  "author": "テッド・チャン",
+  "originalTitle": "Exhalation: Stories",
+  "authorOriginal": "Ted Chiang",
+  "form": "短編集",
+  "editions": [
+   {
+    "title": "息吹",
+    "author": "テッド・チャン",
+    "translator": "大森 望",
+    "publisher": "早川書房",
+    "year": "2023-08-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614341/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "空気で動く身体を持つ住人の探究を描く表題作など、時間・記憶・自由意志を異なる仮定から考えるテッド・チャンの作品集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "息吹"
+  ]
+ },
+ {
+  "id": "hayakawa-183",
+  "detailId": "",
+  "title": "この世界からは出ていくけれど",
+  "author": "キム・チョヨプ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "この世界からは出ていくけれど",
+    "author": "キム・チョヨプ",
+    "translator": "カン・バンファ ユン・ジヨン",
+    "publisher": "早川書房",
+    "year": "2023-09-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614387/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "人が生きられる身体や場所の条件を問い、異なる存在との距離を描くキム・チョヨプの短編集。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "この世界からは出ていくけれど"
+  ]
+ },
+ {
+  "id": "hayakawa-184",
+  "detailId": "",
+  "title": "書架の探偵、貸出中",
+  "author": "ジーン・ウルフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "書架の探偵、貸出中",
+    "author": "ジーン・ウルフ",
+    "translator": "大谷 真弓",
+    "publisher": "早川書房",
+    "year": "2023-10-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614392/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "推理作家の記憶を持つ複製人間が再び図書館から貸し出される。父親捜しを頼んだ少女と、自分の旧い複製の死が謎の中心となる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "書架の探偵、貸出中"
+  ]
+ },
+ {
+  "id": "hayakawa-187",
+  "detailId": "",
+  "title": "彷徨える艦隊１２ 特使船バウンドレス",
+  "author": "ジャック・キャンベル",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "彷徨える艦隊１２ 特使船バウンドレス",
+    "author": "ジャック・キャンベル",
+    "translator": "月岡 小穂",
+    "publisher": "早川書房",
+    "year": "2023-10-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614409/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "敵の艦隊を撃破したギアリーは、陰謀の証拠を政府に提出するため首都星系へ帰還する。シリーズ第12巻。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "彷徨える艦隊１２ 特使船バウンドレス"
+  ]
+ },
+ {
+  "id": "hayakawa-189",
+  "detailId": "",
+  "title": "白亜紀往事",
+  "author": "劉慈欣",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "白亜紀往事",
+    "author": "劉 慈欣",
+    "translator": "大森 望 古市 雅子",
+    "publisher": "早川書房",
+    "year": "2023-11-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614437/"
+   }
+  ],
+  "sources": [],
+  "category": "中編",
+  "intro": "恐竜とアリが協力して文明を築く。体の大きさも考え方も異なる二つの種が、互いを必要としながら対立していく。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "白亜紀往事"
+  ]
+ },
+ {
+  "id": "hayakawa-190",
+  "detailId": "",
+  "title": "赦しへの四つの道",
+  "author": "アーシュラ・K・ル・グィン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "赦しへの四つの道",
+    "author": "アーシュラ・Ｋ・ル・グィン",
+    "translator": "小尾 芙佐 鳴庭 真人",
+    "publisher": "早川書房",
+    "year": "2023-11-15",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614416/"
+   }
+  ],
+  "sources": [],
+  "category": "中編集",
+  "intro": "異なる世界の人々を通じ、奴隷制が終わる前後の暮らしと、自由を獲得したあとの社会を描く連作。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "赦しへの四つの道"
+  ]
+ },
+ {
+  "id": "hayakawa-193",
+  "detailId": "",
+  "title": "メアリ・ジキルと囚われのシャーロック・ホームズ",
+  "author": "シオドラ・ゴス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "メアリ・ジキルと囚われのシャーロック・ホームズ",
+    "author": "シオドラ・ゴス",
+    "translator": "鈴木 潤",
+    "publisher": "早川書房",
+    "year": "2023-12-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614464/"
+   }
+  ],
+  "sources": [],
+  "category": "境界作品",
+  "intro": "メアリと仲間たちが、行方を追っていたシャーロック・ホームズをめぐる事件に挑む。古典の登場人物を組み替えた冒険。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "メアリ・ジキルと囚われのシャーロック・ホームズ"
+  ]
+ },
+ {
+  "id": "hayakawa-194",
+  "detailId": "",
+  "title": "ヴィーロ宙航士の帰郷",
+  "author": "エルンスト・ヴルチェク ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ヴィーロ宙航士の帰郷（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク ロベルト・フェルトホフ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-01-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012393/",
+    "isbn": "9784150123932"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "超光速航行が止まりかけ、技術の基盤を失った十二銀河の文明が揺らぐ。異郷にいる宙航士にも影響が及ぶ。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第680巻",
+  "aliases": [
+   "ヴィーロ宙航士の帰郷"
+  ]
+ },
+ {
+  "id": "hayakawa-195",
+  "detailId": "",
+  "title": "アンクラム・プロジェクト",
+  "author": "クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "アンクラム・プロジェクト（ハヤカワ文庫SF）",
+    "author": "クルト・マール",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2023-01-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012394/",
+    "isbn": "9784150123949"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "秘密基地を脱したローダンは、未知の計画を守る小型艇の一団に包囲され、身元を疑われる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第681巻",
+  "aliases": [
+   "アンクラム・プロジェクト"
+  ]
+ },
+ {
+  "id": "hayakawa-196",
+  "detailId": "",
+  "title": "都市間戦争",
+  "author": "アルント・エルマー ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "都市間戦争（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー ペーター・グリーゼ",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-02-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012396/",
+    "isbn": "9784150123963"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンは見知らぬ法廷で支配者への服従を求められるが拒絶する。彼はそこから外の都市へ出る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第682巻",
+  "aliases": [
+   "都市間戦争"
+  ]
+ },
+ {
+  "id": "hayakawa-197",
+  "detailId": "",
+  "title": "ハンガイ銀河の占星術師",
+  "author": "エルンスト・ヴルチェク クラーク・ダールトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ハンガイ銀河の占星術師（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クラーク・ダールトン",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2023-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012397/",
+    "isbn": "9784150123970"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンらが手掛かりを追って降りた惑星には、人の姿が見えない。町を支配する占星術師たちが浮かび上がる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第683巻",
+  "aliases": [
+   "ハンガイ銀河の占星術師"
+  ]
+ },
+ {
+  "id": "hayakawa-198",
+  "detailId": "",
+  "title": "焦点の三角座銀河",
+  "author": "H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "焦点の三角座銀河（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-03-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012399/",
+    "isbn": "9784150123994"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "暗黒空間から帰還したロコシャンが、三角座銀河でイルナを捜している途中、ハウリの船に遭遇する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第684巻",
+  "aliases": [
+   "焦点の三角座銀河"
+  ]
+ },
+ {
+  "id": "hayakawa-199",
+  "detailId": "",
+  "title": "ストレンジネス狂詩曲",
+  "author": "K・H・シェール マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ストレンジネス狂詩曲（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール マリアンネ・シドウ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-03-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012400/",
+    "isbn": "9784150124007"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "〈ツナミ＝コルドバ〉が新たに現れたハンガイ銀河を測量し、別宇宙へ移れる航路を探す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第685巻",
+  "aliases": [
+   "ストレンジネス狂詩曲"
+  ]
+ },
+ {
+  "id": "hayakawa-200",
+  "detailId": "",
+  "title": "〈九月の朝〉作戦",
+  "author": "アルント・エルマー クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "〈九月の朝〉作戦（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー クルト・マール",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2023-04-11",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012402/",
+    "isbn": "9784150124021"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "放棄された秘密基地を訪れた直後、アトランの小艦隊は居住惑星への攻撃を知り、救援に出る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第686巻",
+  "aliases": [
+   "〈九月の朝〉作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-201",
+  "detailId": "",
+  "title": "カルタン人揺籃の地",
+  "author": "クルト・マール エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カルタン人揺籃の地（ハヤカワ文庫SF）",
+    "author": "クルト・マール エルンスト・ヴルチェク",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-04-25",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012403/",
+    "isbn": "9784150124038"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "大船団がアンクラム宙域に現れ、ある存在が近くにいると主張する。ローダンはその代表と会う。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第687巻",
+  "aliases": [
+   "カルタン人揺籃の地"
+  ]
+ },
+ {
+  "id": "hayakawa-202",
+  "detailId": "",
+  "title": "ナックの墓場",
+  "author": "エルンスト・ヴルチェク ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ナックの墓場（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク ロベルト・フェルトホフ",
+    "translator": "渡辺 広佐",
+    "publisher": "早川書房",
+    "year": "2023-05-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012406/",
+    "isbn": "9784150124069"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "失踪したベオドゥを追うローダンは、伝説の墓場というわずかな手掛かりを頼りに施設へ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第688巻",
+  "aliases": [
+   "ナックの墓場"
+  ]
+ },
+ {
+  "id": "hayakawa-203",
+  "detailId": "",
+  "title": "秘密惑星チェオバド",
+  "author": "ロベルト・フェルトホフ ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "秘密惑星チェオバド（ハヤカワ文庫SF）",
+    "author": "ロベルト・フェルトホフ ペーター・グリーゼ",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-05-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012407/",
+    "isbn": "9784150124076"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "暗殺者の攻撃をかわした一行は、別の惑星の訓練施設で技能を学びながら、物質移動装置の情報を集める。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第689巻",
+  "aliases": [
+   "秘密惑星チェオバド"
+  ]
+ },
+ {
+  "id": "hayakawa-204",
+  "detailId": "",
+  "title": "目標、アンクラム星系",
+  "author": "アルント・エルマー H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "目標、アンクラム星系（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・エーヴェルス",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2023-06-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012409/",
+    "isbn": "9784150124090"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "別宇宙のアンクラムに着いた遠征隊が託された通信を送ると、衛星を囲む大船団から応答がある。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第690巻",
+  "aliases": [
+   "目標、アンクラム星系"
+  ]
+ },
+ {
+  "id": "hayakawa-205",
+  "detailId": "",
+  "title": "支配者ヘプタメルへの讃歌",
+  "author": "マリアンネ・シドウ K・H・シェール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "支配者ヘプタメルへの讃歌（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ Ｋ・Ｈ・シェール",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-06-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012410/",
+    "isbn": "9784150124106"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ハウリが守る星系を突破するため、アトランはその地で崇められる支配者への歌を利用する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第691巻",
+  "aliases": [
+   "支配者ヘプタメルへの讃歌"
+  ]
+ },
+ {
+  "id": "hayakawa-206",
+  "detailId": "",
+  "title": "パガル特務コマンド",
+  "author": "H・G・エーヴェルス クラーク・ダールトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "パガル特務コマンド（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス クラーク・ダールトン",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-07-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012413/",
+    "isbn": "9784150124137"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "潜入したアトランたちは集合意識が作る夢に閉じ込められ、外では連絡を失った仲間が対応に動く。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第692巻",
+  "aliases": [
+   "パガル特務コマンド"
+  ]
+ },
+ {
+  "id": "hayakawa-207",
+  "detailId": "",
+  "title": "三角座銀河の物質シーソー",
+  "author": "クルト・マール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "三角座銀河の物質シーソー（ハヤカワ文庫SF）",
+    "author": "クルト・マール ペーター・グリーゼ",
+    "translator": "赤根 洋子",
+    "publisher": "早川書房",
+    "year": "2023-07-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012414/",
+    "isbn": "9784150124144"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "敵のデータから重要な装置がある星団を割り出す。ブルは座標の分からない惑星を捜すことになる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第693巻",
+  "aliases": [
+   "三角座銀河の物質シーソー"
+  ]
+ },
+ {
+  "id": "hayakawa-208",
+  "detailId": "",
+  "title": "タルカンへの急使",
+  "author": "エルンスト・ヴルチェク クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "タルカンへの急使（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クルト・マール",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-08-02",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012416/",
+    "isbn": "9784150124168"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "時空の断層を抜けた艦隊が銀河を脱出しようとすると、未来を左右する出来事に立ち会うよう求められる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第694巻",
+  "aliases": [
+   "タルカンへの急使"
+  ]
+ },
+ {
+  "id": "hayakawa-209",
+  "detailId": "",
+  "title": "スカラベの道",
+  "author": "H・G・フランシス ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "スカラベの道（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス ロベルト・フェルトホフ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-08-17",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012417/",
+    "isbn": "9784150124175"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "謎の通信を追ってローダンたちが惑星ラムに降り立つ。目当ての手掛かりが得られぬうちに、仲間が廃墟で襲われる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第695巻",
+  "aliases": [
+   "スカラベの道"
+  ]
+ },
+ {
+  "id": "hayakawa-210",
+  "detailId": "",
+  "title": "集結ポイントＹゲート",
+  "author": "エルンスト・ヴルチェク ペーター・グリーゼ K・H・シェール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "集結ポイントＹゲート（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク ペーター・グリーゼ Ｋ・Ｈ・シェール",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2023-09-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012419/",
+    "isbn": "9784150124199"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンとベオドゥが門の向こうに逃れるが、迎えられた巨大船では、思いがけない人物が待ち受ける。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第696巻",
+  "aliases": [
+   "集結ポイントＹゲート"
+  ]
+ },
+ {
+  "id": "hayakawa-211",
+  "detailId": "",
+  "title": "ローダン救出作戦",
+  "author": "アルント・エルマー H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ローダン救出作戦（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・エーヴェルス",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-09-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012420/",
+    "isbn": "9784150124205"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "別宇宙への移動に成功した〈シマロン〉は、数十の宇宙要塞が守る星系へ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第697巻",
+  "aliases": [
+   "ローダン救出作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-212",
+  "detailId": "",
+  "title": "戦闘部隊ラグナロク",
+  "author": "ペーター・グリーゼ マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "戦闘部隊ラグナロク（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ マリアンネ・シドウ",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2023-10-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012421/",
+    "isbn": "9784150124212"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "宇宙ステーションの報告を受けて部隊ラグナロクが組まれ、観測の難しい時空断層へ派遣される。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第698巻",
+  "aliases": [
+   "戦闘部隊ラグナロク"
+  ]
+ },
+ {
+  "id": "hayakawa-213",
+  "detailId": "",
+  "title": "炎の嵐",
+  "author": "ロベルト・フェルトホフ ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "炎の嵐（ハヤカワ文庫SF）",
+    "author": "ロベルト・フェルトホフ ペーター・グリーゼ",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2023-10-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012422/",
+    "isbn": "9784150124229"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "合同艦隊が、別宇宙に最後まで残った銀河の部分へ急ぐ。その領域も通常宇宙へ移る期限が迫る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第699巻",
+  "aliases": [
+   "炎の嵐"
+  ]
+ },
+ {
+  "id": "hayakawa-214",
+  "detailId": "",
+  "title": "エスタルトゥ",
+  "author": "クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "エスタルトゥ（ハヤカワ文庫SF）",
+    "author": "クルト・マール",
+    "translator": "星谷 馨",
+    "publisher": "早川書房",
+    "year": "2023-11-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012424/",
+    "isbn": "9784150124243"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンとアトランの船団は、ハンガイ銀河の最後の領域とともに通常宇宙へ帰還する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第700巻",
+  "aliases": [
+   "エスタルトゥ"
+  ]
+ },
+ {
+  "id": "hayakawa-215",
+  "detailId": "",
+  "title": "廃墟の王",
+  "author": "アルント・エルマー H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "廃墟の王（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー Ｈ・Ｇ・エーヴェルス",
+    "translator": "若松 宣子 林 啓子",
+    "publisher": "早川書房",
+    "year": "2023-11-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012425/",
+    "isbn": "9784150124250"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "およそ七百年先へ送られた艦隊が状況を確かめようとするが、頼みにした母船も観測機器もその場にない。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第701巻",
+  "aliases": [
+   "廃墟の王"
+  ]
+ },
+ {
+  "id": "hayakawa-216",
+  "detailId": "",
+  "title": "未来から来た盗賊",
+  "author": "マリアンネ・シドウ K・H・シェール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "未来から来た盗賊（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ Ｋ・Ｈ・シェール",
+    "translator": "井口 富美子 増田 久美子",
+    "publisher": "早川書房",
+    "year": "2023-12-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012426/",
+    "isbn": "9784150124267"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "約七百年前の記録を得るため、ローダンらは「テラの子供たち」を率いるコヴァルを追う。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第702巻",
+  "aliases": [
+   "未来から来た盗賊"
+  ]
+ },
+ {
+  "id": "hayakawa-217",
+  "detailId": "",
+  "title": "ポスビの継承者",
+  "author": "H・G・エーヴェルス ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ポスビの継承者（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス ロベルト・フェルトホフ",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2023-12-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012427/",
+    "isbn": "9784150124274"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "失われた数百年の記録を機械から引き出そうとするイルナたちだが、はっきりした説明を得られない。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第703巻",
+  "aliases": [
+   "ポスビの継承者"
+  ]
+ },
+ {
+  "id": "hayakawa-229",
+  "detailId": "",
+  "title": "無限病院",
+  "author": "韓 松",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "無限病院",
+    "author": "韓 松",
+    "translator": "山田 和子",
+    "publisher": "早川書房",
+    "year": "2024-10-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614664/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "病院に入った男が終わりの見えない診療と管理の仕組みに取り込まれる。医療制度が独自の世界を成す中国SF。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "無限病院"
+  ]
+ },
+ {
+  "id": "hayakawa-234",
+  "detailId": "",
+  "title": "派遣者たち",
+  "author": "キム・チョヨプ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "派遣者たち",
+    "author": "キム・チョヨプ",
+    "translator": "カン・バンファ",
+    "publisher": "早川書房",
+    "year": "2024-11-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614675/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "人間が地下都市へ退いた世界で、テリンは地上を訪れる資格を得ようとする。試験を前に聞こえ始めた声が彼女の行く末を変える。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "派遣者たち"
+  ]
+ },
+ {
+  "id": "hayakawa-235",
+  "detailId": "",
+  "title": "時間移民 劉慈欣短篇集Ⅱ",
+  "author": "劉 慈欣",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "時間移民 劉慈欣短篇集Ⅱ",
+    "author": "劉 慈欣",
+    "translator": "大森 望 光吉 さくら ワン チャイ",
+    "publisher": "早川書房",
+    "year": "2024-12-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614709/"
+   }
+  ],
+  "sources": [],
+  "category": "短編集",
+  "intro": "時間移民を描く表題作など、社会の問題が科学の力で思いがけない形に変わる劉慈欣の短編を収める。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "時間移民 劉慈欣短篇集Ⅱ"
+  ]
+ },
+ {
+  "id": "hayakawa-236",
+  "detailId": "",
+  "title": "タイタン・ノワール",
+  "author": "ニック・ハーカウェイ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "タイタン・ノワール",
+    "author": "ニック・ハーカウェイ",
+    "translator": "酒井 昭伸",
+    "publisher": "早川書房",
+    "year": "2024-12-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000614736/"
+   }
+  ],
+  "sources": [],
+  "category": "長編",
+  "intro": "身体を巨大化させる技術が富裕層を別格の存在にした社会で、その一人が死ぬ。捜査が階級と特権の壁に突き当たる。",
+  "hayakawa": true,
+  "series": "",
+  "aliases": [
+   "タイタン・ノワール"
+  ]
+ },
+ {
+  "id": "hayakawa-237",
+  "detailId": "",
+  "title": "サトラングの隠者",
+  "author": "エルンスト・ヴルチェク クラーク・ダールトン",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "サトラングの隠者（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク クラーク・ダールトン",
+    "translator": "鵜田 良江",
+    "publisher": "早川書房",
+    "year": "2024-01-10",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012428/",
+    "isbn": "9784150124281"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "故郷の銀河への突入に失敗した船団は、隠者を名乗る何者かの救難信号を受けてサトラングへ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第704巻",
+  "aliases": [
+   "サトラングの隠者"
+  ]
+ },
+ {
+  "id": "hayakawa-238",
+  "detailId": "",
+  "title": "Ｍ－３の捜索者",
+  "author": "クルト・マール アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "Ｍ－３の捜索者（ハヤカワ文庫SF）",
+    "author": "クルト・マール アルント・エルマー",
+    "translator": "小津 薫",
+    "publisher": "早川書房",
+    "year": "2024-01-24",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012429/",
+    "isbn": "9784150124298"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "失われた数百年の情報と銀河系へ戻るための協力を求め、〈シマロン〉が球状星団M-3へ向かう。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第705巻",
+  "aliases": [
+   "Ｍ－３の捜索者"
+  ]
+ },
+ {
+  "id": "hayakawa-239",
+  "detailId": "",
+  "title": "氷結惑星イッサム＝ユ",
+  "author": "ペーター・グリーゼ マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "氷結惑星イッサム＝ユ（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ マリアンネ・シドウ",
+    "translator": "宮下 潤子",
+    "publisher": "早川書房",
+    "year": "2024-02-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012432/",
+    "isbn": "9784150124328"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "交渉が実らぬまま別の惑星に着いた〈シマロン〉は、そこでフリッケルが誘拐されたことを知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第706巻",
+  "aliases": [
+   "氷結惑星イッサム＝ユ"
+  ]
+ },
+ {
+  "id": "hayakawa-240",
+  "detailId": "",
+  "title": "クロノパルス壁の飛び地",
+  "author": "K・H・シェール H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "クロノパルス壁の飛び地（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール Ｈ・Ｇ・フランシス",
+    "translator": "岡本 朋子",
+    "publisher": "早川書房",
+    "year": "2024-02-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012433/",
+    "isbn": "9784150124335"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "探査船の機器が一斉に故障する。周囲を調べた一行は、クロノパルス壁の隙間に隠れた星系を見つける。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第707巻",
+  "aliases": [
+   "クロノパルス壁の飛び地"
+  ]
+ },
+ {
+  "id": "hayakawa-241",
+  "detailId": "",
+  "title": "神々の掟",
+  "author": "アルント・エルマー ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "神々の掟（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー ロベルト・フェルトホフ",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2024-03-06",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012435/",
+    "isbn": "9784150124359"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "不吉な予言で動揺する仲間に、アトランは〈シマロン〉を探し、ローダンに帰還要請を渡すよう頼む。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第708巻",
+  "aliases": [
+   "神々の掟"
+  ]
+ },
+ {
+  "id": "hayakawa-242",
+  "detailId": "",
+  "title": "永遠への飛行",
+  "author": "クラーク・ダールトン クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "永遠への飛行（ハヤカワ文庫SF）",
+    "author": "クラーク・ダールトン クルト・マール",
+    "translator": "長谷川 圭",
+    "publisher": "早川書房",
+    "year": "2024-03-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012436/",
+    "isbn": "9784150124366"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンらは「永遠」へ向かう人物と同じ船に乗る。船内を調べると、乗員が見当たらない。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第709巻",
+  "aliases": [
+   "永遠への飛行"
+  ]
+ },
+ {
+  "id": "hayakawa-243",
+  "detailId": "",
+  "title": "あるサイノスの死",
+  "author": "H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "あるサイノスの死（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス",
+    "translator": "シドラ 房子",
+    "publisher": "早川書房",
+    "year": "2024-04-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012439/",
+    "isbn": "9784150124397"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ステーションの崩壊に巻き込まれた船が、ブラックホールの事象の地平線の内側へ押し流される。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第710巻",
+  "aliases": [
+   "あるサイノスの死"
+  ]
+ },
+ {
+  "id": "hayakawa-244",
+  "detailId": "",
+  "title": "時の目撃者",
+  "author": "エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "時の目撃者（ハヤカワ文庫SF）",
+    "author": "エルンスト・ヴルチェク",
+    "translator": "嶋田 洋一",
+    "publisher": "早川書房",
+    "year": "2024-04-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012440/",
+    "isbn": "9784150124403"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブラック・スターロードの先で数百年前の銀河へ戻ったローダンたちは、当時の勢力に捕らえられる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第711巻",
+  "aliases": [
+   "時の目撃者"
+  ]
+ },
+ {
+  "id": "hayakawa-245",
+  "detailId": "",
+  "title": "惑星フェニックスの反乱",
+  "author": "K・H・シェール クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "惑星フェニックスの反乱（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール クルト・マール",
+    "translator": "若松 宣子",
+    "publisher": "早川書房",
+    "year": "2024-05-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012444/",
+    "isbn": "9784150124441"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "基地を置ける場所を探すアトランたちの前に、面会を望む見知らぬ人物アドヴォクが現れる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第712巻",
+  "aliases": [
+   "惑星フェニックスの反乱"
+  ]
+ },
+ {
+  "id": "hayakawa-246",
+  "detailId": "",
+  "title": "カンタロ捕獲作戦",
+  "author": "H・G・フランシス ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カンタロ捕獲作戦（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス ペーター・グリーゼ",
+    "translator": "林 啓子",
+    "publisher": "早川書房",
+    "year": "2024-05-22",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012445/",
+    "isbn": "9784150124458"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "手掛かりを受け取った一行が、犯罪組織の支配する惑星に入り、その首領へ近づこうとする。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第713巻",
+  "aliases": [
+   "カンタロ捕獲作戦"
+  ]
+ },
+ {
+  "id": "hayakawa-247",
+  "detailId": "",
+  "title": "アルドゥスタアルへの旅",
+  "author": "マリアンネ・シドウ ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "アルドゥスタアルへの旅（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ ロベルト・フェルトホフ",
+    "translator": "宮下 潤子",
+    "publisher": "早川書房",
+    "year": "2024-06-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012447/",
+    "isbn": "9784150124472"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "大破した〈ナルガ・サント〉の残骸が見つかる。数百年の漂流を経て、船内には乗員の子孫が暮らしていた。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第714巻",
+  "aliases": [
+   "アルドゥスタアルへの旅"
+  ]
+ },
+ {
+  "id": "hayakawa-248",
+  "detailId": "",
+  "title": "《バジス》復活！",
+  "author": "アルント・エルマー",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "《バジス》復活！（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー",
+    "translator": "井口 富美子",
+    "publisher": "早川書房",
+    "year": "2024-06-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012448/",
+    "isbn": "9784150124489"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "母船の残骸が漂う場所で機器の修復が進む。過去のデータが書き換えられていた形跡が見つかる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第715巻",
+  "aliases": [
+   "《バジス》復活！"
+  ]
+ },
+ {
+  "id": "hayakawa-249",
+  "detailId": "",
+  "title": "ヒューマニドローム",
+  "author": "H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ヒューマニドローム（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・フランシス",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2024-07-03",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012451/",
+    "isbn": "9784150124519"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブラックホールで回収した石板の断片を読めず、アラスカたちは別の惑星にいるサトーへ解析を頼む。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第716巻",
+  "aliases": [
+   "ヒューマニドローム"
+  ]
+ },
+ {
+  "id": "hayakawa-250",
+  "detailId": "",
+  "title": "バリアの破壊者",
+  "author": "クルト・マール H・G・エーヴェルス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "バリアの破壊者（ハヤカワ文庫SF）",
+    "author": "クルト・マール Ｈ・Ｇ・エーヴェルス",
+    "translator": "岡本 朋子",
+    "publisher": "早川書房",
+    "year": "2024-07-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012452/",
+    "isbn": "9784150124526"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ローダンらが惑星フェニックスに戻る一方、サトーが障壁を突破するための装置の試験に備える。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第717巻",
+  "aliases": [
+   "バリアの破壊者"
+  ]
+ },
+ {
+  "id": "hayakawa-251",
+  "detailId": "",
+  "title": "惑星キオンのビオント",
+  "author": "クラーク・ダールトン ロベルト・フェルトホフ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "惑星キオンのビオント（ハヤカワ文庫SF）",
+    "author": "クラーク・ダールトン ロベルト・フェルトホフ",
+    "translator": "長谷川 早苗",
+    "publisher": "早川書房",
+    "year": "2024-08-05",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012453/",
+    "isbn": "9784150124533"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブルの船が障壁を突破するが、その際の装置の爆発を利用して拘束されていた人物が逃げる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第718巻",
+  "aliases": [
+   "惑星キオンのビオント"
+  ]
+ },
+ {
+  "id": "hayakawa-252",
+  "detailId": "",
+  "title": "ベントゥ・カラパウへの道",
+  "author": "マリアンネ・シドウ エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ベントゥ・カラパウへの道（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ エルンスト・ヴルチェク",
+    "translator": "安原 実津",
+    "publisher": "早川書房",
+    "year": "2024-08-21",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012454/",
+    "isbn": "9784150124540"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ダオ・リン＝ヘイは、失われた数百年の間にカルタン人の領域が縮み、多くの植民地が放棄されたと知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第719巻",
+  "aliases": [
+   "ベントゥ・カラパウへの道"
+  ]
+ },
+ {
+  "id": "hayakawa-253",
+  "detailId": "",
+  "title": "コードネームはロムルス",
+  "author": "K・H・シェール エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "コードネームはロムルス（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール エルンスト・ヴルチェク",
+    "translator": "嶋田 洋一 宮下 潤子",
+    "publisher": "早川書房",
+    "year": "2024-09-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012455/",
+    "isbn": "9784150124557"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "銀河を支配する勢力に抗う地下組織の工作員が、任務先の惑星で正体の分からない二体を目撃する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第720巻",
+  "aliases": [
+   "コードネームはロムルス"
+  ]
+ },
+ {
+  "id": "hayakawa-254",
+  "detailId": "",
+  "title": "ブラック・スターロード",
+  "author": "アルント・エルマー クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ブラック・スターロード（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー クルト・マール",
+    "translator": "田中 順子",
+    "publisher": "早川書房",
+    "year": "2024-09-19",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012456/",
+    "isbn": "9784150124564"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ブラックホールを経由して銀河系に入る計画を実行するため、ティフラーが船団を連れて出発する。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第721巻",
+  "aliases": [
+   "ブラック・スターロード"
+  ]
+ },
+ {
+  "id": "hayakawa-255",
+  "detailId": "",
+  "title": "《バルバロッサ》離脱！",
+  "author": "アルント・エルマー クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "《バルバロッサ》離脱！（ハヤカワ文庫SF）",
+    "author": "アルント・エルマー クルト・マール",
+    "translator": "長谷川 圭",
+    "publisher": "早川書房",
+    "year": "2024-10-09",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012457/",
+    "isbn": "9784150124571"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "外交交渉の長期化にしびれを切らした〈バルバロッサ〉の副長が、独断でカンタロを捜し始める。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第722巻",
+  "aliases": [
+   "《バルバロッサ》離脱！"
+  ]
+ },
+ {
+  "id": "hayakawa-256",
+  "detailId": "",
+  "title": "ウウレマの遺伝子奴隷",
+  "author": "K・H・シェール ペーター・グリーゼ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "ウウレマの遺伝子奴隷（ハヤカワ文庫SF）",
+    "author": "Ｋ・Ｈ・シェール ペーター・グリーゼ",
+    "translator": "長谷川 圭",
+    "publisher": "早川書房",
+    "year": "2024-10-23",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012458/",
+    "isbn": "9784150124588"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "抵抗組織に合流したローダンは、カンタロがウウレマで大規模な基地を計画していることを知る。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第723巻",
+  "aliases": [
+   "ウウレマの遺伝子奴隷"
+  ]
+ },
+ {
+  "id": "hayakawa-257",
+  "detailId": "",
+  "title": "カラポン帝国の皇帝",
+  "author": "H・G・エーヴェルス マリアンネ・シドウ",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "カラポン帝国の皇帝（ハヤカワ文庫SF）",
+    "author": "Ｈ・Ｇ・エーヴェルス マリアンネ・シドウ",
+    "translator": "長谷川 圭",
+    "publisher": "早川書房",
+    "year": "2024-11-07",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012459/",
+    "isbn": "9784150124595"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "仲間が意識の回復を待つあいだ、イルナは際限なく同じことが起こる状態から抜け出せずにいる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第724巻",
+  "aliases": [
+   "カラポン帝国の皇帝"
+  ]
+ },
+ {
+  "id": "hayakawa-258",
+  "detailId": "",
+  "title": "モトの真珠",
+  "author": "マリアンネ・シドウ H・G・フランシス",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "モトの真珠（ハヤカワ文庫SF）",
+    "author": "マリアンネ・シドウ Ｈ・Ｇ・フランシス",
+    "translator": "岡本 朋子",
+    "publisher": "早川書房",
+    "year": "2024-11-20",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012460/",
+    "isbn": "9784150124601"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "ダオ・リン＝ヘイらがカラポンを脱出し、ソイ・パングは持ち出されたモトの真珠の調査に取りかかる。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第725巻",
+  "aliases": [
+   "モトの真珠"
+  ]
+ },
+ {
+  "id": "hayakawa-259",
+  "detailId": "",
+  "title": "シラグサの公式",
+  "author": "ロベルト・フェルトホフ エルンスト・ヴルチェク",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "シラグサの公式（ハヤカワ文庫SF）",
+    "author": "ロベルト・フェルトホフ エルンスト・ヴルチェク",
+    "translator": "赤坂 桃子",
+    "publisher": "早川書房",
+    "year": "2024-12-04",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012463/",
+    "isbn": "9784150124632"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "回収した真珠の断片から、ダオ・リン＝ヘイはブラック・ゲートを制御する手掛かりを引き出す。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第726巻",
+  "aliases": [
+   "シラグサの公式"
+  ]
+ },
+ {
+  "id": "hayakawa-260",
+  "detailId": "",
+  "title": "サイコテロリスト",
+  "author": "ペーター・グリーゼ クルト・マール",
+  "originalTitle": "",
+  "authorOriginal": "",
+  "form": "",
+  "editions": [
+   {
+    "title": "サイコテロリスト（ハヤカワ文庫SF）",
+    "author": "ペーター・グリーゼ クルト・マール",
+    "translator": "宮下 潤子",
+    "publisher": "早川書房",
+    "year": "2024-12-18",
+    "source": "https://www.hayakawa-online.co.jp/shop/g/g0000012464/",
+    "isbn": "9784150124649"
+   }
+  ],
+  "sources": [],
+  "category": "シリーズ巻",
+  "intro": "損傷した〈シマロン〉が惑星で修理と探査を進めるかたわら、船医がフォッホの記憶を調べ始める。",
+  "hayakawa": true,
+  "series": "宇宙英雄ローダン 第727巻",
+  "aliases": [
+   "サイコテロリスト"
+  ]
  }
 ];
