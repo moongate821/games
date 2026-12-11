@@ -170,6 +170,6 @@ byId('filters').addEventListener('reset',()=>setTimeout(render,0));
 document.addEventListener('click',e=>{if(e.target.dataset.related){byId('query').value='';byId('medium').value='';render();}});
 byId('years').innerHTML=works.filter(w=>w[2]==='小説').sort((a,b)=>a[3]-b[3]).map(w=>'<li>'+w[3]+'年　<a href="#'+w[0]+'" data-related="'+w[0]+'">'+w[1]+'</a> · '+w[4]+'</li>').join('');
 render();
-</script></html>
+</script><script src="to-top.js" defer></script></html>
 
 <script src="shell.js"></script>
