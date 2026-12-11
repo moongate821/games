@@ -288,7 +288,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "タイム・シップ",
     "author": "スティーヴン・バクスター",
-    "year": "1998年"
+    "year": "1998年",
+    "id": "time-ships"
    },
    {
     "rank": 1,
@@ -327,7 +328,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "万物理論",
     "author": "グレッグ・イーガン",
-    "year": "2004年"
+    "year": "2004年",
+    "id": "distress-egan"
    },
    {
     "rank": 1,
@@ -366,7 +368,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "異星人の郷",
     "author": "マイクル・フリン",
-    "year": "2010年"
+    "year": "2010年",
+    "id": "eifelheim"
    },
    {
     "rank": 1,
@@ -695,7 +698,8 @@ window.SF_RANKINGS = [
     "rank": "受賞",
     "year": "第19回（1998年）",
     "title": "BRAIN VALLEY（上・下）",
-    "author": "瀬名秀明"
+    "author": "瀬名秀明",
+    "id": "brain-valley"
    },
    {
     "rank": "受賞",
@@ -950,8 +954,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "They'd Rather Be Right",
-    "author": "Mark Clifton、Frank Riley",
-    "year": "1955年"
+    "author": "マーク・クリフトン、フランク・ライリー",
+    "year": "1955年",
+    "id": "theyd-rather-be-right"
    },
    {
     "rank": "受賞",
@@ -963,8 +968,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Big Time",
-    "author": "Fritz Leiber",
-    "year": "1958年"
+    "author": "フリッツ・ライバー",
+    "year": "1958年",
+    "id": "big-time-leiber"
    },
    {
     "rank": "受賞",
@@ -1010,9 +1016,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Wanderer",
-    "author": "Fritz Leiber",
-    "year": "1965年"
+    "title": "放浪惑星（The Wanderer）",
+    "author": "フリッツ・ライバー",
+    "year": "1965年",
+    "id": "wanderer-leiber"
    },
    {
     "rank": "受賞",
@@ -1023,9 +1030,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "...And Call Me Conrad",
-    "author": "Roger Zelazny",
-    "year": "1966年"
+    "title": "わが名はコンラッド（...And Call Me Conrad）",
+    "author": "ロジャー・ゼラズニイ",
+    "year": "1966年",
+    "id": "this-immortal"
    },
    {
     "rank": "受賞",
@@ -1064,9 +1072,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "To Your Scattered Bodies Go",
-    "author": "Philip José Farmer",
-    "year": "1972年"
+    "title": "果しなき河よ我を誘え（To Your Scattered Bodies Go）",
+    "author": "フィリップ・ホセ・ファーマー",
+    "year": "1972年",
+    "id": "scattered-bodies"
    },
    {
     "rank": "受賞",
@@ -1098,9 +1107,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Where Late the Sweet Birds Sang",
-    "author": "Kate Wilhelm",
-    "year": "1977年"
+    "title": "鳥の歌いまは絶え（Where Late the Sweet Birds Sang）",
+    "author": "ケイト・ウィルヘルム",
+    "year": "1977年",
+    "id": "sweet-birds"
    },
    {
     "rank": "受賞",
@@ -1125,9 +1135,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Snow Queen",
-    "author": "Joan D. Vinge",
-    "year": "1981年"
+    "title": "雪の女王（The Snow Queen）",
+    "author": "ジョーン・D・ヴィンジ",
+    "year": "1981年",
+    "id": "snow-queen-vinge"
    },
    {
     "rank": "受賞",
@@ -1201,9 +1212,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Barrayar",
-    "author": "Lois McMaster Bujold",
-    "year": "1992年"
+    "title": "バラヤー内乱（Barrayar）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1992年",
+    "id": "barrayar"
    },
    {
     "rank": "受賞",
@@ -1221,33 +1233,38 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Green Mars",
-    "author": "Kim Stanley Robinson",
-    "year": "1994年"
+    "title": "グリーン・マーズ（Green Mars）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "1994年",
+    "id": "green-mars"
    },
    {
     "rank": "受賞",
-    "title": "Mirror Dance",
-    "author": "Lois McMaster Bujold",
-    "year": "1995年"
+    "title": "ミラー・ダンス（Mirror Dance）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1995年",
+    "id": "mirror-dance"
    },
    {
     "rank": "受賞",
-    "title": "The Diamond Age",
-    "author": "Neal Stephenson",
-    "year": "1996年"
+    "title": "ダイヤモンド・エイジ（The Diamond Age）",
+    "author": "ニール・スティーヴンスン",
+    "year": "1996年",
+    "id": "diamond-age"
    },
    {
     "rank": "受賞",
-    "title": "Blue Mars",
-    "author": "Kim Stanley Robinson",
-    "year": "1997年"
+    "title": "ブルー・マーズ（Blue Mars）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "1997年",
+    "id": "blue-mars"
    },
    {
     "rank": "受賞",
-    "title": "Forever Peace",
-    "author": "Joe Haldeman",
-    "year": "1998年"
+    "title": "終わりなき平和（Forever Peace）",
+    "author": "ジョー・ホールドマン",
+    "year": "1998年",
+    "id": "forever-peace"
    },
    {
     "rank": "受賞",
@@ -1277,9 +1294,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Hominids",
-    "author": "Robert J. Sawyer",
-    "year": "2003年"
+    "title": "ホミニッド 原人（Hominids）",
+    "author": "ロバート・J・ソウヤー",
+    "year": "2003年",
+    "id": "hominids"
    },
    {
     "rank": "受賞",
@@ -1302,15 +1320,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Rainbows End",
-    "author": "Vernor Vinge",
-    "year": "2007年"
+    "title": "レインボーズ・エンド（Rainbows End）",
+    "author": "ヴァーナー・ヴィンジ",
+    "year": "2007年",
+    "id": "rainbows-end"
    },
    {
     "rank": "受賞",
-    "title": "The Yiddish Policemen's Union",
-    "author": "Michael Chabon",
-    "year": "2008年"
+    "title": "ユダヤ警官同盟（The Yiddish Policemen's Union）",
+    "author": "マイケル・シェイボン",
+    "year": "2008年",
+    "id": "yiddish-policemen"
    },
    {
     "rank": "受賞",
@@ -1334,9 +1354,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Blackout/All Clear",
-    "author": "Connie Willis",
-    "year": "2011年"
+    "title": "ブラックアウト／オール・クリア（Blackout/All Clear）",
+    "author": "コニー・ウィリス",
+    "year": "2011年",
+    "id": "blackout-all-clear"
    },
    {
     "rank": "受賞",
@@ -1346,9 +1367,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Redshirts",
-    "author": "John Scalzi",
-    "year": "2013年"
+    "title": "レッドスーツ（Redshirts）",
+    "author": "ジョン・スコルジー",
+    "year": "2013年",
+    "id": "redshirts"
    },
    {
     "rank": "受賞",
@@ -1373,15 +1395,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Obelisk Gate",
-    "author": "N. K. Jemisin",
-    "year": "2017年"
+    "title": "オベリスクの門（The Obelisk Gate）",
+    "author": "N・K・ジェミシン",
+    "year": "2017年",
+    "id": "obelisk-gate"
    },
    {
     "rank": "受賞",
-    "title": "The Stone Sky",
-    "author": "N. K. Jemisin",
-    "year": "2018年"
+    "title": "輝石の空（The Stone Sky）",
+    "author": "N・K・ジェミシン",
+    "year": "2018年",
+    "id": "stone-sky"
    },
    {
     "rank": "受賞",
@@ -1399,15 +1423,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Network Effect",
-    "author": "Martha Wells",
-    "year": "2021年"
+    "title": "ネットワーク・エフェクト（Network Effect）",
+    "author": "マーサ・ウェルズ",
+    "year": "2021年",
+    "id": "network-effect"
    },
    {
     "rank": "受賞",
-    "title": "A Desolation Called Peace",
-    "author": "Arkady Martine",
-    "year": "2022年"
+    "title": "平和という名の廃墟（A Desolation Called Peace）",
+    "author": "アーカディ・マーティーン",
+    "year": "2022年",
+    "id": "desolation-called-peace"
    },
    {
     "rank": "受賞",
@@ -1418,8 +1444,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Some Desperate Glory",
-    "author": "Emily Tesh",
-    "year": "2024年"
+    "author": "エミリー・テッシュ",
+    "year": "2024年",
+    "id": "some-desperate-glory"
    },
    {
     "rank": "受賞",
@@ -1464,15 +1491,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Einstein Intersection",
-    "author": "Samuel R. Delany",
-    "year": "1967年"
+    "title": "アインシュタイン交点（The Einstein Intersection）",
+    "author": "サミュエル・R・ディレイニー",
+    "year": "1967年",
+    "id": "einstein-intersection"
    },
    {
     "rank": "受賞",
-    "title": "Rite of Passage",
-    "author": "Alexei Panshin",
-    "year": "1968年"
+    "title": "成長の儀式（Rite of Passage）",
+    "author": "アレクセイ・パンシン",
+    "year": "1968年",
+    "id": "rite-of-passage"
    },
    {
     "rank": "受賞",
@@ -1491,8 +1520,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "A Time of Changes",
-    "author": "Robert Silverberg",
-    "year": "1971年"
+    "author": "ロバート・シルヴァーバーグ",
+    "year": "1971年",
+    "id": "time-of-changes"
    },
    {
     "rank": "受賞",
@@ -1559,15 +1589,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "The Claw of the Conciliator",
-    "author": "Gene Wolfe",
-    "year": "1981年"
+    "title": "調停者の鉤爪（The Claw of the Conciliator）",
+    "author": "ジーン・ウルフ",
+    "year": "1981年",
+    "id": "claw-conciliator"
    },
    {
     "rank": "受賞",
-    "title": "No Enemy But Time",
-    "author": "Michael Bishop",
-    "year": "1982年"
+    "title": "時の他に敵なし（No Enemy But Time）",
+    "author": "マイクル・ビショップ",
+    "year": "1982年",
+    "id": "no-enemy-but-time"
    },
    {
     "rank": "受賞",
@@ -1605,15 +1637,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Falling Free",
-    "author": "Lois McMaster Bujold",
-    "year": "1988年"
+    "title": "自由軌道（Falling Free）",
+    "author": "ロイス・マクマスター・ビジョルド",
+    "year": "1988年",
+    "id": "falling-free"
    },
    {
     "rank": "受賞",
     "title": "The Healer's War",
-    "author": "Elizabeth Ann Scarborough",
-    "year": "1989年"
+    "author": "エリザベス・アン・スカボロー",
+    "year": "1989年",
+    "id": "healers-war"
    },
    {
     "rank": "受賞",
@@ -1624,8 +1658,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "Stations of the Tide",
-    "author": "Michael Swanwick",
-    "year": "1991年"
+    "author": "マイクル・スワンウィック",
+    "year": "1991年",
+    "id": "stations-of-the-tide"
    },
    {
     "rank": "受賞",
@@ -1643,21 +1678,24 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Moving Mars",
-    "author": "Greg Bear",
-    "year": "1994年"
+    "title": "火星転移（Moving Mars）",
+    "author": "グレッグ・ベア",
+    "year": "1994年",
+    "id": "moving-mars"
    },
    {
     "rank": "受賞",
-    "title": "The Terminal Experiment",
-    "author": "Robert J. Sawyer",
-    "year": "1995年"
+    "title": "ターミナル・エクスペリメント（The Terminal Experiment）",
+    "author": "ロバート・J・ソウヤー",
+    "year": "1995年",
+    "id": "terminal-experiment"
    },
    {
     "rank": "受賞",
-    "title": "Slow River",
-    "author": "Nicola Griffith",
-    "year": "1996年"
+    "title": "スロー・リバー（Slow River）",
+    "author": "ニコラ・グリフィス",
+    "year": "1996年",
+    "id": "slow-river"
    },
    {
     "rank": "受賞",
@@ -1667,15 +1705,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Forever Peace",
-    "author": "Joe Haldeman",
-    "year": "1998年"
+    "title": "終わりなき平和（Forever Peace）",
+    "author": "ジョー・ホールドマン",
+    "year": "1998年",
+    "id": "forever-peace"
    },
    {
     "rank": "受賞",
     "title": "Parable of the Talents",
-    "author": "Octavia E. Butler",
-    "year": "1999年"
+    "author": "オクテイヴィア・E・バトラー",
+    "year": "1999年",
+    "id": "parable-of-the-talents"
    },
    {
     "rank": "受賞",
@@ -1687,8 +1727,9 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "The Quantum Rose",
-    "author": "Catherine Asaro",
-    "year": "2001年"
+    "author": "キャサリン・アサロ",
+    "year": "2001年",
+    "id": "quantum-rose"
    },
    {
     "rank": "受賞",
@@ -1711,21 +1752,24 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Camouflage",
-    "author": "Joe Haldeman",
-    "year": "2005年"
+    "title": "擬態 カムフラージュ（Camouflage）",
+    "author": "ジョー・ホールドマン",
+    "year": "2005年",
+    "id": "camouflage-haldeman"
    },
    {
     "rank": "受賞",
     "title": "Seeker",
-    "author": "Jack McDevitt",
-    "year": "2006年"
+    "author": "ジャック・マクデヴィット",
+    "year": "2006年",
+    "id": "seeker-mcdevitt"
    },
    {
     "rank": "受賞",
-    "title": "The Yiddish Policemen's Union",
-    "author": "Michael Chabon",
-    "year": "2007年"
+    "title": "ユダヤ警官同盟（The Yiddish Policemen's Union）",
+    "author": "マイケル・シェイボン",
+    "year": "2007年",
+    "id": "yiddish-policemen"
    },
    {
     "rank": "受賞",
@@ -1742,9 +1786,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "Blackout/All Clear",
-    "author": "Connie Willis",
-    "year": "2010年"
+    "title": "ブラックアウト／オール・クリア（Blackout/All Clear）",
+    "author": "コニー・ウィリス",
+    "year": "2010年",
+    "id": "blackout-all-clear"
    },
    {
     "rank": "受賞",
@@ -1754,9 +1799,10 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "2312",
-    "author": "Kim Stanley Robinson",
-    "year": "2012年"
+    "title": "2312 太陽系動乱（2312）",
+    "author": "キム・スタンリー・ロビンスン",
+    "year": "2012年",
+    "id": "robinson-2312"
    },
    {
     "rank": "受賞",
@@ -1780,15 +1826,17 @@ window.SF_RANKINGS = [
    },
    {
     "rank": "受賞",
-    "title": "All the Birds in the Sky",
-    "author": "Charlie Jane Anders",
-    "year": "2016年"
+    "title": "空のあらゆる鳥を（All the Birds in the Sky）",
+    "author": "チャーリー・ジェーン・アンダーズ",
+    "year": "2016年",
+    "id": "all-the-birds"
    },
    {
     "rank": "受賞",
-    "title": "The Stone Sky",
-    "author": "N. K. Jemisin",
-    "year": "2017年"
+    "title": "輝石の空（The Stone Sky）",
+    "author": "N・K・ジェミシン",
+    "year": "2017年",
+    "id": "stone-sky"
    },
    {
     "rank": "受賞",
@@ -1800,14 +1848,16 @@ window.SF_RANKINGS = [
    {
     "rank": "受賞",
     "title": "A Song for a New Day",
-    "author": "Sarah Pinsker",
-    "year": "2019年"
+    "author": "サラ・ピンスカー",
+    "year": "2019年",
+    "id": "song-for-a-new-day"
    },
    {
     "rank": "受賞",
-    "title": "Network Effect",
-    "author": "Martha Wells",
-    "year": "2020年"
+    "title": "ネットワーク・エフェクト（Network Effect）",
+    "author": "マーサ・ウェルズ",
+    "year": "2020年",
+    "id": "network-effect"
    },
    {
     "rank": "受賞",
@@ -1838,6 +1888,808 @@ window.SF_RANKINGS = [
     "title": "The Buffalo Hunter Hunter",
     "author": "Stephen Graham Jones",
     "year": "2025年"
+   }
+  ]
+ },
+ {
+  "title": "星雲賞 日本長編部門 受賞作",
+  "source": "日本語版ウィキペディア「星雲賞」（版 111948931）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+  "note": "日本SF大会の参加者の投票で選ばれる、日本で最も歴史の長いSF賞の日本長編部門。前年に発表された作品が対象で、年は授賞の年。ライトノベルやシリーズ全体が選ばれた年もある。同じ年に2作が受賞した年がある。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "霊長類南へ",
+    "author": "筒井康隆",
+    "year": "1970年",
+    "id": "reichorui-minami-e"
+   },
+   {
+    "rank": "受賞",
+    "title": "継ぐのは誰か?",
+    "author": "小松左京",
+    "year": "1971年"
+   },
+   {
+    "rank": "受賞",
+    "title": "石の血脈",
+    "author": "半村良",
+    "year": "1972年",
+    "id": "ishi-no-ketsumyaku"
+   },
+   {
+    "rank": "受賞",
+    "title": "鏡の国のアリス",
+    "author": "広瀬正",
+    "year": "1973年",
+    "id": "kagami-no-kuni-alice"
+   },
+   {
+    "rank": "受賞",
+    "title": "日本沈没",
+    "author": "小松左京",
+    "year": "1974年",
+    "id": "japan-sinks"
+   },
+   {
+    "rank": "受賞",
+    "title": "おれの血は他人の血",
+    "author": "筒井康隆",
+    "year": "1975年"
+   },
+   {
+    "rank": "受賞",
+    "title": "七瀬ふたたび",
+    "author": "筒井康隆",
+    "year": "1976年",
+    "id": "nanase-again"
+   },
+   {
+    "rank": "受賞",
+    "title": "サイコロ特攻隊",
+    "author": "かんべむさし",
+    "year": "1977年"
+   },
+   {
+    "rank": "受賞",
+    "title": "地球・精神分析記録（エルド・アナリュシス）",
+    "author": "山田正紀",
+    "year": "1978年"
+   },
+   {
+    "rank": "受賞",
+    "title": "消滅の光輪",
+    "author": "眉村卓",
+    "year": "1979年",
+    "id": "shiseikan"
+   },
+   {
+    "rank": "受賞",
+    "title": "宝石泥棒",
+    "author": "山田正紀",
+    "year": "1980年"
+   },
+   {
+    "rank": "受賞",
+    "title": "火星人先史",
+    "author": "川又千秋",
+    "year": "1981年"
+   },
+   {
+    "rank": "受賞",
+    "title": "吉里吉里人",
+    "author": "井上ひさし",
+    "year": "1982年",
+    "id": "kirikirijin"
+   },
+   {
+    "rank": "受賞",
+    "title": "さよならジュピター",
+    "author": "小松左京",
+    "year": "1983年",
+    "id": "sayonara-jupiter"
+   },
+   {
+    "rank": "受賞",
+    "title": "敵は海賊・海賊版",
+    "author": "神林長平",
+    "year": "1984年",
+    "id": "teki-wa-kaizoku"
+   },
+   {
+    "rank": "受賞",
+    "title": "戦闘妖精・雪風",
+    "author": "神林長平",
+    "year": "1985年",
+    "id": "yukikaze"
+   },
+   {
+    "rank": "受賞",
+    "title": "ダーティペアの大逆転",
+    "author": "高千穂遙",
+    "year": "1986年",
+    "id": "dirty-pair"
+   },
+   {
+    "rank": "受賞",
+    "title": "プリズム",
+    "author": "神林長平",
+    "year": "1987年"
+   },
+   {
+    "rank": "受賞",
+    "title": "銀河英雄伝説",
+    "author": "田中芳樹",
+    "year": "1988年",
+    "id": "legend-galactic-heroes"
+   },
+   {
+    "rank": "受賞",
+    "title": "バビロニア・ウェーブ",
+    "author": "堀晃",
+    "year": "1989年"
+   },
+   {
+    "rank": "受賞",
+    "title": "上弦の月を喰べる獅子",
+    "author": "夢枕獏",
+    "year": "1990年",
+    "id": "jougen-no-tsuki"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイブリッド・チャイルド",
+    "author": "大原まり子",
+    "year": "1991年"
+   },
+   {
+    "rank": "受賞",
+    "title": "メルサスの少年",
+    "author": "菅浩江",
+    "year": "1992年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ヴィーナス・シティ",
+    "author": "柾悟郎",
+    "year": "1993年"
+   },
+   {
+    "rank": "受賞",
+    "title": "終わりなき索敵",
+    "author": "谷甲州",
+    "year": "1994年",
+    "id": "kouku-uchugun-shi"
+   },
+   {
+    "rank": "受賞",
+    "title": "機神兵団",
+    "author": "山田正紀",
+    "year": "1995年",
+    "id": "kishin-heidan"
+   },
+   {
+    "rank": "受賞",
+    "title": "引き潮のとき",
+    "author": "眉村卓",
+    "year": "1996年",
+    "id": "shiseikan"
+   },
+   {
+    "rank": "受賞",
+    "title": "星界の紋章",
+    "author": "森岡浩之",
+    "year": "1997年",
+    "id": "crest-of-the-stars"
+   },
+   {
+    "rank": "受賞",
+    "title": "敵は海賊・A級の敵",
+    "author": "神林長平",
+    "year": "1998年",
+    "id": "teki-wa-kaizoku"
+   },
+   {
+    "rank": "受賞",
+    "title": "彗星狩り〜星のパイロット2",
+    "author": "笹本祐一",
+    "year": "1999年",
+    "id": "hoshi-no-pilot"
+   },
+   {
+    "rank": "受賞",
+    "title": "グッドラック、戦闘妖精・雪風",
+    "author": "神林長平",
+    "year": "2000年"
+   },
+   {
+    "rank": "受賞",
+    "title": "永遠の森 博物館惑星",
+    "author": "菅浩江",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ふわふわの泉",
+    "author": "野尻抱介",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "太陽の簒奪者",
+    "author": "野尻抱介",
+    "year": "2003年"
+   },
+   {
+    "rank": "受賞",
+    "title": "第六大陸",
+    "author": "小川一水",
+    "year": "2004年",
+    "id": "dairoku-tairiku"
+   },
+   {
+    "rank": "受賞",
+    "title": "ARIEL",
+    "author": "笹本祐一",
+    "year": "2005年",
+    "id": "ariel-sasamoto"
+   },
+   {
+    "rank": "受賞",
+    "title": "サマー/タイム/トラベラー",
+    "author": "新城カズマ",
+    "year": "2006年"
+   },
+   {
+    "rank": "受賞",
+    "title": "日本沈没・第二部",
+    "author": "小松左京・谷甲州",
+    "year": "2007年",
+    "id": "japan-sinks-part2"
+   },
+   {
+    "rank": "受賞",
+    "title": "図書館戦争シリーズ",
+    "author": "有川浩",
+    "year": "2008年",
+    "id": "toshokan-sensou"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハーモニー",
+    "author": "伊藤計劃",
+    "year": "2009年",
+    "id": "harmony"
+   },
+   {
+    "rank": "受賞",
+    "title": "グイン・サーガ",
+    "author": "栗本薫",
+    "year": "2010年"
+   },
+   {
+    "rank": "受賞",
+    "title": "去年はいい年になるだろう",
+    "author": "山本弘",
+    "year": "2011年"
+   },
+   {
+    "rank": "受賞",
+    "title": "天獄と地国",
+    "author": "小林泰三",
+    "year": "2012年"
+   },
+   {
+    "rank": "受賞",
+    "title": "屍者の帝国",
+    "author": "円城塔・伊藤計劃",
+    "year": "2013年",
+    "id": "empire-of-corpses"
+   },
+   {
+    "rank": "受賞",
+    "title": "コロロギ岳から木星トロヤへ",
+    "author": "小川一水",
+    "year": "2014年"
+   },
+   {
+    "rank": "受賞",
+    "title": "オービタル・クラウド",
+    "author": "藤井太洋",
+    "year": "2015年"
+   },
+   {
+    "rank": "受賞",
+    "title": "怨讐星域",
+    "author": "梶尾真治",
+    "year": "2016年",
+    "id": "onshu-seiiki"
+   },
+   {
+    "rank": "受賞",
+    "title": "ウルトラマンF",
+    "author": "小林泰三",
+    "year": "2017年"
+   },
+   {
+    "rank": "受賞",
+    "title": "あとは野となれ大和撫子",
+    "author": "宮内悠介",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "零號琴",
+    "author": "飛浩隆",
+    "year": "2019年"
+   },
+   {
+    "rank": "受賞",
+    "title": "天冥の標",
+    "author": "小川一水",
+    "year": "2020年",
+    "id": "tenmei-no-shirube"
+   },
+   {
+    "rank": "受賞",
+    "title": "星系出雲の兵站",
+    "author": "林譲治",
+    "year": "2021年"
+   },
+   {
+    "rank": "受賞",
+    "title": "月とライカと吸血姫",
+    "author": "牧野圭祐",
+    "year": "2022年",
+    "id": "tsuki-to-laika"
+   },
+   {
+    "rank": "受賞",
+    "title": "マン・カインド",
+    "author": "藤井太洋",
+    "year": "2022年"
+   },
+   {
+    "rank": "受賞",
+    "title": "プロトコル・オブ・ヒューマニティ",
+    "author": "長谷敏司",
+    "year": "2023年"
+   },
+   {
+    "rank": "受賞",
+    "title": "グラーフ・ツェッペリン あの夏の飛行船",
+    "author": "高野史緒",
+    "year": "2024年"
+   },
+   {
+    "rank": "受賞",
+    "title": "本好きの下剋上",
+    "author": "香月美夜",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "烙印の名はヒト",
+    "author": "人間六度",
+    "year": "2026年"
+   }
+  ]
+ },
+ {
+  "title": "星雲賞 海外長編部門 受賞作",
+  "source": "日本語版ウィキペディア「星雲賞」（版 111948931）",
+  "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%9F%E9%9B%B2%E8%B3%9E&oldid=111948931",
+  "note": "星雲賞の海外長編部門。前年に日本語訳が出た海外作品が対象で、年は授賞の年。作者の後ろは訳者。原著の刊行からかなり後に選ばれる作品も多い。順位ではなく受賞作の一覧です。",
+  "rows": [
+   {
+    "rank": "受賞",
+    "title": "結晶世界",
+    "author": "J・G・バラード/中村保男",
+    "year": "1970年",
+    "id": "crystal-world"
+   },
+   {
+    "rank": "受賞",
+    "title": "アンドロメダ病原体",
+    "author": "マイケル・クライトン/浅倉久志",
+    "year": "1971年",
+    "id": "andromeda-strain"
+   },
+   {
+    "rank": "受賞",
+    "title": "夜の翼",
+    "author": "ロバート・シルヴァーバーグ/佐藤高子",
+    "year": "1972年",
+    "id": "nightwings"
+   },
+   {
+    "rank": "受賞",
+    "title": "タイタンの妖女",
+    "author": "カート・ヴォネガット・ジュニア/浅倉久志",
+    "year": "1973年",
+    "id": "sirens-of-titan"
+   },
+   {
+    "rank": "受賞",
+    "title": "デューン/砂の惑星",
+    "author": "フランク・ハーバート/矢野徹",
+    "year": "1974年",
+    "id": "dune"
+   },
+   {
+    "rank": "受賞",
+    "title": "時間線を遡って",
+    "author": "ロバート・シルヴァーバーグ/中村保男",
+    "year": "1975年",
+    "id": "up-the-line"
+   },
+   {
+    "rank": "受賞",
+    "title": "わが名はコンラッド",
+    "author": "ロジャー・ゼラズニイ/小尾芙佐",
+    "year": "1976年",
+    "id": "this-immortal"
+   },
+   {
+    "rank": "受賞",
+    "title": "竜を駆る種族",
+    "author": "ジャック・ヴァンス/浅倉久志",
+    "year": "1977年",
+    "id": "dragon-masters"
+   },
+   {
+    "rank": "受賞",
+    "title": "悪徳なんかこわくない",
+    "author": "ロバート・A・ハインライン/矢野徹",
+    "year": "1978年",
+    "id": "fear-no-evil"
+   },
+   {
+    "rank": "受賞",
+    "title": "リングワールド",
+    "author": "ラリー・ニーヴン/小隅黎",
+    "year": "1979年",
+    "id": "ringworld"
+   },
+   {
+    "rank": "受賞",
+    "title": "宇宙のランデブー",
+    "author": "アーサー・C・クラーク/南山宏",
+    "year": "1980年",
+    "id": "rendezvous-with-rama"
+   },
+   {
+    "rank": "受賞",
+    "title": "星を継ぐもの",
+    "author": "ジェイムズ・P・ホーガン／池央耿",
+    "year": "1981年",
+    "id": "inherit-the-stars"
+   },
+   {
+    "rank": "受賞",
+    "title": "創世記機械",
+    "author": "ジェイムズ・P・ホーガン／池央耿",
+    "year": "1982年",
+    "id": "genesis-machine"
+   },
+   {
+    "rank": "受賞",
+    "title": "竜の卵",
+    "author": "ロバート・L・フォワード/山高昭",
+    "year": "1983年",
+    "id": "dragons-egg"
+   },
+   {
+    "rank": "受賞",
+    "title": "カエアンの聖衣",
+    "author": "バリントン・J・ベイリー/冬川亘",
+    "year": "1984年",
+    "id": "garments-of-caean"
+   },
+   {
+    "rank": "受賞",
+    "title": "禅〈ゼン・ガン〉銃",
+    "author": "バリントン・J・ベイリー/酒井昭伸",
+    "year": "1985年"
+   },
+   {
+    "rank": "受賞",
+    "title": "エルリック・サーガ",
+    "author": "マイケル・ムアコック/安田均、酒井昭伸",
+    "year": "1986年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ニューロマンサー",
+    "author": "ウィリアム・ギブスン/黒丸尚",
+    "year": "1987年",
+    "id": "neuromancer"
+   },
+   {
+    "rank": "受賞",
+    "title": "ノーストリリア",
+    "author": "コードウェイナー・スミス/浅倉久志",
+    "year": "1988年",
+    "id": "norstrilia"
+   },
+   {
+    "rank": "受賞",
+    "title": "降伏の儀式",
+    "author": "ラリー・ニーヴン&ジェリー・パーネル／酒井昭伸",
+    "year": "1989年",
+    "id": "footfall"
+   },
+   {
+    "rank": "受賞",
+    "title": "時間衝突",
+    "author": "バリントン・J・ベイリー/大森望",
+    "year": "1990年",
+    "id": "collision-chronos"
+   },
+   {
+    "rank": "受賞",
+    "title": "知性化戦争",
+    "author": "デイヴィッド・ブリン/酒井昭伸",
+    "year": "1991年",
+    "id": "uplift-war"
+   },
+   {
+    "rank": "受賞",
+    "title": "マッカンドルー航宙記",
+    "author": "チャールズ・シェフィールド/酒井昭伸",
+    "year": "1992年"
+   },
+   {
+    "rank": "受賞",
+    "title": "タウ・ゼロ",
+    "author": "ポール・アンダースン/浅倉久志",
+    "year": "1993年",
+    "id": "tau-zero"
+   },
+   {
+    "rank": "受賞",
+    "title": "内なる宇宙",
+    "author": "ジェイムズ・P・ホーガン/池央耿",
+    "year": "1994年",
+    "id": "entoverse"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイペリオン",
+    "author": "ダン・シモンズ/酒井昭伸",
+    "year": "1995年",
+    "id": "hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "ハイペリオンの没落",
+    "author": "ダン・シモンズ/酒井昭伸",
+    "year": "1996年",
+    "id": "hyperion"
+   },
+   {
+    "rank": "受賞",
+    "title": "時間的無限大",
+    "author": "スティーヴン・バクスター/小野田和子",
+    "year": "1996年",
+    "id": "timelike-infinity"
+   },
+   {
+    "rank": "受賞",
+    "title": "さよならダイノサウルス",
+    "author": "ロバート・J・ソウヤー/内田昌之",
+    "year": "1997年",
+    "id": "end-of-an-era"
+   },
+   {
+    "rank": "受賞",
+    "title": "天使墜落",
+    "author": "ラリー・ニーヴン&ジェリー・パーネル/浅井修",
+    "year": "1998年",
+    "id": "fallen-angels-niven"
+   },
+   {
+    "rank": "受賞",
+    "title": "タイム・シップ",
+    "author": "スティーヴン・バクスター/中原尚哉",
+    "year": "1999年",
+    "id": "time-ships"
+   },
+   {
+    "rank": "受賞",
+    "title": "レッド・マーズ",
+    "author": "キム・スタンリー・ロビンスン/大島豊",
+    "year": "1999年",
+    "id": "red-mars"
+   },
+   {
+    "rank": "受賞",
+    "title": "キリンヤガ",
+    "author": "マイク・レズニック/内田昌之",
+    "year": "2000年",
+    "id": "kirinyaga"
+   },
+   {
+    "rank": "受賞",
+    "title": "フレームシフト",
+    "author": "ロバート・J・ソウヤー/内田昌之",
+    "year": "2001年"
+   },
+   {
+    "rank": "受賞",
+    "title": "ノービットの冒険",
+    "author": "パット・マーフィー/浅倉久志",
+    "year": "2002年"
+   },
+   {
+    "rank": "受賞",
+    "title": "イリーガル・エイリアン",
+    "author": "ロバート・J・ソウヤー/内田昌之",
+    "year": "2003年",
+    "id": "illegal-alien-sawyer"
+   },
+   {
+    "rank": "受賞",
+    "title": "星海の楽園",
+    "author": "デイヴィッド・ブリン/酒井昭伸",
+    "year": "2004年",
+    "id": "heavens-reach"
+   },
+   {
+    "rank": "受賞",
+    "title": "万物理論",
+    "author": "グレッグ・イーガン/山岸真",
+    "year": "2005年",
+    "id": "distress-egan"
+   },
+   {
+    "rank": "受賞",
+    "title": "ディアスポラ",
+    "author": "グレッグ・イーガン/山岸真",
+    "year": "2006年",
+    "id": "diaspora-egan"
+   },
+   {
+    "rank": "受賞",
+    "title": "移動都市",
+    "author": "フィリップ・リーヴ／安野玲",
+    "year": "2007年",
+    "id": "mortal-engines"
+   },
+   {
+    "rank": "受賞",
+    "title": "輝くもの天より墜ち",
+    "author": "ジェイムズ・ティプトリー・ジュニア/浅倉久志",
+    "year": "2008年",
+    "id": "brightness-falls"
+   },
+   {
+    "rank": "受賞",
+    "title": "時間封鎖",
+    "author": "ロバート・チャールズ・ウィルスン/茂木健",
+    "year": "2009年",
+    "id": "spin"
+   },
+   {
+    "rank": "受賞",
+    "title": "最後の星戦 老人と宇宙3",
+    "author": "ジョン・スコルジー/内田昌之",
+    "year": "2010年",
+    "id": "last-colony"
+   },
+   {
+    "rank": "受賞",
+    "title": "異星人の郷",
+    "author": "マイクル・フリン/嶋田洋一",
+    "year": "2011年",
+    "id": "eifelheim"
+   },
+   {
+    "rank": "受賞",
+    "title": "ねじまき少女",
+    "author": "パオロ・バチガルピ/田中一江、金子浩",
+    "year": "2012年",
+    "id": "windup-girl"
+   },
+   {
+    "rank": "受賞",
+    "title": "アンドロイドの夢の羊",
+    "author": "ジョン・スコルジー/内田昌之",
+    "year": "2013年",
+    "id": "androids-dream"
+   },
+   {
+    "rank": "受賞",
+    "title": "ブラインドサイト",
+    "author": "ピーター・ワッツ/嶋田洋一",
+    "year": "2014年",
+    "id": "blindsight"
+   },
+   {
+    "rank": "受賞",
+    "title": "火星の人",
+    "author": "アンディ・ウィアー/小野田和子",
+    "year": "2015年",
+    "id": "the-martian"
+   },
+   {
+    "rank": "受賞",
+    "title": "叛逆航路",
+    "author": "アン・レッキー/赤尾秀子",
+    "year": "2016年",
+    "id": "ancillary-justice"
+   },
+   {
+    "rank": "受賞",
+    "title": "ユナイテッド・ステイツ・オブ・ジャパン",
+    "author": "ピーター・トライアス/中原尚哉",
+    "year": "2017年",
+    "id": "usj-tieryas"
+   },
+   {
+    "rank": "受賞",
+    "title": "巨神計画",
+    "author": "シルヴァン・ヌーヴェル/佐田千織",
+    "year": "2018年"
+   },
+   {
+    "rank": "受賞",
+    "title": "メカ・サムライ・エンパイア",
+    "author": "ピーター・トライアス/中原尚哉",
+    "year": "2019年"
+   },
+   {
+    "rank": "受賞",
+    "title": "三体",
+    "author": "劉慈欣/立原透耶、大森望、光吉さくら、ワン・チャイ",
+    "year": "2020年",
+    "id": "three-body-problem"
+   },
+   {
+    "rank": "受賞",
+    "title": "三体II 黒暗森林",
+    "author": "劉慈欣/立原透耶、大森望、光吉さくら、ワン・チャイ",
+    "year": "2021年",
+    "id": "dark-forest"
+   },
+   {
+    "rank": "受賞",
+    "title": "プロジェクト・ヘイル・メアリー",
+    "author": "アンディ・ウィアー/小野田和子",
+    "year": "2022年",
+    "id": "project-hail-mary"
+   },
+   {
+    "rank": "受賞",
+    "title": "銀河帝国の興亡",
+    "author": "アイザック・アシモフ/鍛治靖子",
+    "year": "2023年",
+    "id": "foundation"
+   },
+   {
+    "rank": "受賞",
+    "title": "怪獣保護協会",
+    "author": "ジョン・スコルジー/内田昌之",
+    "year": "2024年",
+    "id": "kaiju-preservation"
+   },
+   {
+    "rank": "受賞",
+    "title": "システム・クラッシュ マーダーボット・ダイアリー",
+    "author": "マーサ・ウェルズ/中原尚哉",
+    "year": "2025年"
+   },
+   {
+    "rank": "受賞",
+    "title": "反転領域",
+    "author": "アレステア・レナルズ/中原尚哉",
+    "year": "2026年"
+   },
+   {
+    "rank": "受賞",
+    "title": "バベル オックスフォード翻訳家革命秘史",
+    "author": "R・F・クァン/古沢嘉通",
+    "year": "2026年"
    }
   ]
  },
