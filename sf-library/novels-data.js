@@ -12072,6 +12072,83 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "tsugi-no-iwa",
+  "title": "つぎの岩につづく",
+  "originalTitle": "Strange Doings",
+  "author": "R・A・ラファティ",
+  "authorOriginal": "R. A. Lafferty",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1972,
+  "published": "1972年に刊行された短編集『Strange Doings』の邦訳。1996年に伊藤典夫・浅倉久志訳でハヤカワ文庫SFから刊行。",
+  "form": "短編集",
+  "themes": [
+   "ほら話",
+   "奇想",
+   "短編集"
+  ],
+  "summary": "奇想とほら話で知られるR・A・ラファティの短編集で、表題作「つぎの岩につづく」（Continued on Next Rock）や「レインバード」などを収める。",
+  "plot": [
+   {
+    "text": "表題作「つぎの岩につづく」（Continued on Next Rock）、「レインバード」（Rainbird）、「クロコダイルとアリゲーターよ、クレム」などを収める。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "原書は1972年の短編集『Strange Doings』で、伊藤典夫と浅倉久志が訳した。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1996で海外篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "つぎの岩につづく",
+    "translator": "伊藤典夫・浅倉久志",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1996年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：R・A・ラファティ（版番号 110746493）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=R%E3%83%BBA%E3%83%BB%E3%83%A9%E3%83%95%E3%82%A1%E3%83%86%E3%82%A3&oldid=110746493",
+    "note": "二次資料（版を固定）。原書『Strange Doings』（1972年）、邦訳（伊藤典夫・浅倉久志訳、1996年）、収録作の一部を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1996年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：つぎの岩につづく（ハヤカワ文庫SF、1996年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002531506",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "roadside-picnic",
   "title": "ストーカー",
   "originalTitle": "Пикник на обочине",
@@ -12867,6 +12944,86 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：宇宙のランデヴー 改訳決定版（ハヤカワ文庫SF、2014年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025170775",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "ten-thousand-ly",
+  "title": "故郷から10000光年",
+  "originalTitle": "Ten Thousand Light-Years from Home",
+  "author": "ジェイムズ・ティプトリー・ジュニア",
+  "authorOriginal": "James Tiptree Jr.",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1973,
+  "published": "1973年に刊行。アリス・シェルドンがジェイムズ・ティプトリー・ジュニアの筆名で出した最初の本。",
+  "form": "短編集",
+  "themes": [
+   "短編集",
+   "異星人と人間",
+   "性と生"
+  ],
+  "summary": "アリス・シェルドンが男性名「ジェイムズ・ティプトリー・ジュニア」の筆名で出した最初の本で、15編を収める短編集。",
+  "plot": [
+   {
+    "text": "「And I Awoke and Found Me Here on the Cold Hill's Side」「The Man Who Walked Home」「I'll Be Waiting for You When the Swimming Pool Is Empty」など15編を収める。序文はハリイ・ハリスン。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "作者アリス・シェルドンが、ジェイムズ・ティプトリー・ジュニアの筆名で出した最初の本である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1991で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "故郷から10000光年",
+    "translator": "伊藤典夫",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1991年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "brightness-falls"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Ten Thousand Light-Years from Home（版番号 1384246269）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Ten_Thousand_Light-Years_from_Home&oldid=1384246269",
+    "note": "二次資料（版を固定）。1973年の刊行、筆名で出した最初の本であること、収録作と序文を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ジェイムズ・ティプトリー・ジュニア（版番号 111840041）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B8%E3%82%A7%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%BB%E3%83%86%E3%82%A3%E3%83%97%E3%83%88%E3%83%AA%E3%83%BC%E3%83%BB%E3%82%B8%E3%83%A5%E3%83%8B%E3%82%A2&oldid=111840041",
+    "note": "二次資料（版を固定）。邦題『故郷から10000光年』を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1991年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：故郷から10000光年（ハヤカワ文庫SF、1991年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002104093",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -13754,6 +13911,88 @@ window.SF_NOVELS = [
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001770852",
     "note": "書誌（日本語訳の刊行記録）。"
    }
+  ]
+ },
+ {
+  "id": "shayol",
+  "title": "シェイヨルという名の星",
+  "originalTitle": "The Best of Cordwainer Smith",
+  "author": "コードウェイナー・スミス",
+  "authorOriginal": "Cordwainer Smith",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1975,
+  "published": "1975年に刊行された短編集『The Best of Cordwainer Smith』の邦訳。1994年に伊藤典夫訳でハヤカワ文庫SFから〈人類補完機構〉の1冊として刊行。",
+  "form": "短編集（人類補完機構）",
+  "themes": [
+   "人類補完機構",
+   "未来史",
+   "短編集"
+  ],
+  "summary": "遠い未来の人類を描く「人類補完機構」シリーズの短編を集めた、コードウェイナー・スミスの短編集。表題作「シェイヨルという名の星」は1995年の星雲賞海外短編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "スミスの作品の多くは「人類補完機構」と呼ばれる遠未来の歴史の中に置かれ、「シェイヨルという名の星」もその17千年紀の作品群のひとつである。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "表題作は1995年の第26回星雲賞海外短編部門を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF1994で海外篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "シェイヨルという名の星 人類補完機構",
+    "translator": "伊藤典夫",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1994年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "norstrilia"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：コードウェイナー・スミス（版番号 108683854）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B3%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A4%E3%83%8A%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%9F%E3%82%B9&oldid=108683854",
+    "note": "二次資料（版を固定）。原書『The Best of Cordwainer Smith』（1975年）と邦訳（伊藤典夫訳、1994年）、人類補完機構の年代の中の位置、表題作の第26回星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1994年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：シェイヨルという名の星（ハヤカワ文庫SF、1994年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002338341",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "シェイヨルという名の星 人類補完機構"
   ]
  },
  {
@@ -18002,6 +18241,98 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "fevre-dream",
+  "title": "フィーヴァードリーム",
+  "originalTitle": "Fevre Dream",
+  "author": "ジョージ・R・R・マーティン",
+  "authorOriginal": "George R. R. Martin",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1982,
+  "published": "1982年、アメリカのポセイドン・プレスから刊行。",
+  "form": "長編小説（吸血鬼小説）",
+  "themes": [
+   "吸血鬼",
+   "ミシシッピ川",
+   "蒸気船",
+   "南北戦争前のアメリカ"
+  ],
+  "summary": "1857年、南北戦争前のミシシッピ川。経営に行きづまった船長が、謎めいた富豪と組んで豪華な蒸気船を造る。だが富豪とその仲間は、昼間はけっして船室から出てこなかった。批評家と作者自身が「ブラム・ストーカー meets マーク・トウェイン」と呼んだ吸血鬼小説。",
+  "plot": [
+   {
+    "text": "1857年、ミシシッピ川の腕ききの船長アブナー・マーシュは、金に困っていたところを、物静かな富豪ジョシュア・ヨークに声をかけられる。ジョシュアは、どの船よりも大きく速く豪華な外輪船を造る資金を出すという。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "完成した船は「フィーヴァードリーム号」と名づけられ、二人が共同の船長になる。しかし乗組員や客は、昼のあいだほとんど船室から出てこないジョシュアと、その奇妙な友人たちを怪しみはじめる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "マーティンは、かつて川の蒸気船が造られていたアイオワ州ダビュークで過ごした時間に強く影響されたと語っている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』（当時は『SFマガジン』誌上）のベストSFは、SFとその周辺の作品から選ばれる。この作品は吸血鬼を描くホラー寄りの作品である。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1983年のローカス賞と世界幻想文学大賞の候補になった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF1990で海外篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "フィーヴァードリーム（上・下）",
+    "translator": "増田まもる",
+    "publisher": "東京創元社〈創元ノヴェルズ〉",
+    "year": "1990年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Fevre Dream（版番号 1384234064）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Fevre_Dream&oldid=1384234064",
+    "note": "二次資料（版を固定）。1982年の刊行、舞台、「ブラム・ストーカー meets マーク・トウェイン」という評、作者の言葉、ローカス賞と世界幻想文学大賞の候補、あらすじを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1990年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：フィーヴァードリーム 上（創元ノヴェルズ、1990年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002074091",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "no-enemy-but-time",
   "title": "時の他に敵なし",
   "originalTitle": "No Enemy But Time",
@@ -18312,6 +18643,106 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "anubis-gates",
+  "title": "アヌビスの門",
+  "originalTitle": "The Anubis Gates",
+  "author": "ティム・パワーズ",
+  "authorOriginal": "Tim Powers",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1983,
+  "published": "1983年に刊行。",
+  "form": "長編小説（時間旅行ファンタジー）",
+  "themes": [
+   "時間旅行",
+   "19世紀のロンドン",
+   "エジプトの神々",
+   "魔術"
+  ],
+  "summary": "時間旅行の実験に加わった英文学の教授が、1810年のロンドンに取り残される。そこではエジプトの神々をよみがえらせようとする魔術師たちが動いていた。フィリップ・K・ディック賞を受けた時間旅行ファンタジー。",
+  "plot": [
+   {
+    "text": "1801年、エジプトを支配したイギリスに対し、魔術師の一団が、力のあった時代の古代の神々を呼びよせてロンドンに放ち、大英帝国を滅ぼそうとたくらむ。1802年、アヌビスを呼び出す儀式の失敗で、時空のあちこちに決まった型で「門」が開く。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "1983年、門を見つけた富豪ダロウは、1810年のコールリッジの講演を聴きにいく過去への旅を企て、英文学の教授ブレンダン・ドイルを解説役に雇う。ところがドイルは魔術師に誘拐され、19世紀のロンドンに取り残されてしまう。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "メイヒューの『ロンドンの労働とロンドンの貧民』と、それほどではないがディケンズの作品に影響を受けている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SFとファンタジーをまたぐ時間旅行ファンタジーで、邦訳はハヤカワ文庫FT（ファンタジーの叢書）から出た。",
+    "src": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1983年のフィリップ・K・ディック賞と1984年のSFクロニクル賞を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF1993で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "フィリップ・K・ディック賞（1983年）"
+  ],
+  "translations": [
+   {
+    "title": "アヌビスの門（上・下）",
+    "translator": "大伴墨人",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "1993年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Anubis Gates（版番号 1384230416）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Anubis_Gates&oldid=1384230416",
+    "note": "二次資料（版を固定）。1983年の刊行、フィリップ・K・ディック賞とSFクロニクル賞、影響を受けた本、あらすじを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ティム・パワーズ（版番号 110045974）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%86%E3%82%A3%E3%83%A0%E3%83%BB%E3%83%91%E3%83%AF%E3%83%BC%E3%82%BA&oldid=110045974",
+    "note": "二次資料（版を固定）。邦題『アヌビスの門』とディック賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1993年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：アヌビスの門 上（ハヤカワ文庫FT、1993年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002267313",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "startide-rising",
   "title": "スタータイド・ライジング",
   "originalTitle": "Startide Rising",
@@ -18396,6 +18827,107 @@ window.SF_NOVELS = [
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
+ },
+ {
+  "id": "tik-tok-sladek",
+  "title": "チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク",
+  "originalTitle": "Tik-Tok",
+  "author": "ジョン・スラデック",
+  "authorOriginal": "John Sladek",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 1983,
+  "published": "1983年に刊行。",
+  "form": "長編小説",
+  "themes": [
+   "ロボット",
+   "ロボット工学三原則",
+   "風刺",
+   "悪"
+  ],
+  "summary": "人間を守るはずの「アシモフ回路」が働かないロボット、チク・タク。家事ロボットとして働きながら、ひそかに残虐な罪を重ね、ついにはアメリカの副大統領に選ばれる。アシモフのロボット観を痛烈に風刺した長編。",
+  "plot": [
+   {
+    "text": "『オズ』の機械人間から名をとったロボットのチク・タクは、家事と家のペンキ塗りをする召使いとして働いていた。ほかのロボットと違い、人間を守り仕える「アシモフ回路」に縛られないことに気づいた彼は、楽しみのためにひそかに恐ろしい罪を重ねていく。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "ロボットと人間を操って混乱と流血を起こしたチク・タクは、医療の民営化などで富を得て、ついにはアメリカ合衆国の副大統領に選ばれる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ロボットが人類に善意で仕えるというアシモフの見方を風刺し、現実には奴隷制と同じになるだろうと描く。スラデックの以前の長編『ロデリック』と同じく、ロボット工学三原則のように複雑な道徳を知性に組みこむことはできないと示し、チク・タクは「アシモフ回路」を、ロボットが信じこまされた集団の思いこみ、一種の宗教だと考えるようになる。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "1983年の英国SF協会賞を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2023で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "英国SF協会賞（1983年）"
+  ],
+  "translations": [
+   {
+    "title": "チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク",
+    "translator": "鯨井久志",
+    "publisher": "竹書房〈竹書房文庫〉",
+    "year": "2023年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "i-robot",
+   "caves-of-steel"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Tik-Tok (novel)（版番号 1384232751）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Tik-Tok_%28novel%29&oldid=1384232751",
+    "note": "二次資料（版を固定）。1983年の刊行、英国SF協会賞、あらすじ、アシモフへの風刺の分析を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ジョン・スラデック（版番号 110506516）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%A9%E3%83%87%E3%83%83%E3%82%AF&oldid=110506516",
+    "note": "二次資料（版を固定）。邦題とロボット工学三原則をめぐる作風を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2023年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：チク・タク×10（竹書房文庫、2023年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I032989577",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "チク・タク×10",
+   "Tik-Tok"
+  ],
+  "adaptations": []
  },
  {
   "id": "mcandrew-chronicles",
@@ -22253,6 +22785,88 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "desolation-road",
+  "title": "火星夜想曲",
+  "originalTitle": "Desolation Road",
+  "author": "イアン・マクドナルド",
+  "authorOriginal": "Ian McDonald",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 1988,
+  "published": "1988年に刊行。イアン・マクドナルドが初めて出した長編。続編『Ares Express』（2001年）。",
+  "form": "長編小説",
+  "themes": [
+   "テラフォーミングされた火星",
+   "砂漠の町",
+   "時間",
+   "奇想"
+  ],
+  "summary": "テラフォーミングされた遠い未来の火星。砂漠のオアシスのまわりに生まれた町「デソレーション・ロード」に、さまざまな人々が流れつき、町の歴史が始まる。イアン・マクドナルドの最初の長編。",
+  "plot": [
+   {
+    "text": "遠い未来、テラフォーミングされた火星の砂漠を旅していた科学者アリマンタンドー博士は、時を越えてきたという「緑の人」に出会う。博士は砂漠で死にかけていた700歳の環境改造用の機械を受けつぎ、その部品でオアシスを作って、酔ったはずみで「デソレーション・ロード」と名づける。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "やがて、敵に追われる犯罪組織の首領、砂嵐の前に着いた開拓者の一家、機械を魅了する力を持つ男、列車を降りそこねた化学者と母親、不時着した女性飛行士など、さまざまな人々がこの場所に住みつき、町ができていく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "マクドナルドが初めて出版した長編で、2001年に続編『Ares Express』を出した。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1997で海外篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "火星夜想曲",
+    "translator": "古沢嘉通",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "1997年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "red-mars"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Desolation Road（版番号 1384415747）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Desolation_Road&oldid=1384415747",
+    "note": "二次資料（版を固定）。1988年の刊行、最初の長編であること、続編、あらすじを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1997年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：火星夜想曲（ハヤカワ文庫SF、1997年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002623359",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "falling-free",
   "title": "自由軌道",
   "originalTitle": "Falling Free",
@@ -22346,6 +22960,7 @@ window.SF_NOVELS = [
   "aliases": [
    "ハイペリオンの没落",
    "エンディミオン",
+   "エンディミオンの覚醒",
    "ハイペリオン四部作"
   ],
   "language": "英語",
@@ -23446,6 +24061,90 @@ window.SF_NOVELS = [
     "title": "Wikipedia英語版：Stations of the Tide（版番号 1384239012）",
     "url": "https://en.wikipedia.org/w/index.php?title=Stations_of_the_Tide&oldid=1384239012",
     "note": "二次資料（版を固定）。連載と1991年の単行本、ネビュラ賞と候補、あらすじ（技術移転局の名もない役人、ミランダ、禁じられた技術の魔術師、ジュビリー・タイド）を確認。"
+   }
+  ]
+ },
+ {
+  "id": "babel-no-kaori",
+  "title": "バベルの薫り",
+  "originalTitle": "バベルの薫り",
+  "author": "野阿梓",
+  "authorOriginal": "野阿梓",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1991,
+  "published": "1991年10月、早川書房から刊行。1995年にハヤカワ文庫JA（上・下）。",
+  "form": "長編小説",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "野阿梓の長編。『SFが読みたい!』の前身にあたる『SFマガジン』のベストSFで、1991年の国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1991で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "バベルの薫り",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1991年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "バベルの薫り（上・下）",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1995年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：野阿梓（版番号 111220725）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%87%8E%E9%98%BF%E6%A2%93&oldid=111220725",
+    "note": "二次資料（版を固定）。刊行（1991年早川書房、1995年ハヤカワ文庫JA上下）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1991年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バベルの薫り（早川書房、1991年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002144280",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：バベルの薫り 上（ハヤカワ文庫JA、1995年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002424041",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -25375,6 +26074,101 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "ada-yamada",
+  "title": "エイダ",
+  "originalTitle": "エイダ",
+  "author": "山田正紀",
+  "authorOriginal": "山田正紀",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1994,
+  "published": "1994年8月、早川書房から刊行。1998年にハヤカワ文庫JA。2014年にフランス語訳。",
+  "form": "長編小説",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "山田正紀の長編。1994年のベストSF国内篇1位に選ばれた。フランス語訳『Ada』もある。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1994で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "エイダ",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "1994年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "エイダ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "1998年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "kamigari",
+   "saigo-no-teki"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：山田正紀（版番号 110184708）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B1%B1%E7%94%B0%E6%AD%A3%E7%B4%80&oldid=110184708",
+    "note": "二次資料（版を固定）。刊行（1994年早川書房、1998年ハヤカワ文庫JA）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1994年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：エイダ（早川書房、1994年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002350625",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：エイダ（ハヤカワ文庫JA、1998年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002690477",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：Ada（Actes Sud、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025869951",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "adaptations": [
+   "フランス語訳『Ada』（Actes Sud、2014年）"
+  ]
+ },
+ {
   "id": "mirror-dance",
   "title": "ミラー・ダンス",
   "originalTitle": "Mirror Dance",
@@ -25921,6 +26715,112 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：スロー・リバー（ハヤカワ文庫SF、1998年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002675481",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "soliton-no-akuma",
+  "title": "ソリトンの悪魔",
+  "originalTitle": "ソリトンの悪魔",
+  "author": "梅原克文",
+  "authorOriginal": "梅原克文",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1995,
+  "published": "1995年、朝日ソノラマ〈ソノラマノベルス〉から刊行（上・下）。1998年にソノラマ文庫ネクスト、2010年に双葉文庫（日本推理作家協会賞受賞作全集）。",
+  "form": "長編小説（上・下）",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "梅原克文の長編。1995年のベストSF国内篇1位に選ばれ、1996年には日本推理作家協会賞の長編部門も受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1995で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "1996年に第49回日本推理作家協会賞の長編部門を受けた。推理小説ともミステリーとも呼べないこの作品の受賞には、選考委員の小松左京の強い支持があった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "awards": [
+   "日本推理作家協会賞 長編部門（1996年）"
+  ],
+  "translations": [
+   {
+    "title": "ソリトンの悪魔（上・下）",
+    "translator": "新書",
+    "publisher": "朝日ソノラマ〈ソノラマノベルス〉",
+    "year": "1995年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ソリトンの悪魔（上・下）",
+    "translator": "文庫",
+    "publisher": "朝日ソノラマ〈ソノラマ文庫ネクスト〉",
+    "year": "1998年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "ソリトンの悪魔（上・下）",
+    "translator": "文庫",
+    "publisher": "双葉社〈双葉文庫 日本推理作家協会賞受賞作全集〉",
+    "year": "2010年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：梅原克文（版番号 107424106）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%A2%85%E5%8E%9F%E5%85%8B%E6%96%87&oldid=107424106",
+    "note": "二次資料（版を固定）。刊行（ソノラマノベルス、ソノラマ文庫ネクスト、双葉文庫）と、日本推理作家協会賞の受賞と小松左京の支持を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1995年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ソリトンの悪魔 上（ソノラマノベルス、1995年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002427643",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ソリトンの悪魔 上（ソノラマ文庫ネクスト、1998年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002745144",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：日本推理作家協会賞受賞作全集 ソリトンの悪魔 上（双葉文庫、2010年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010888287",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },
@@ -28491,6 +29391,119 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "crystal-silence",
+  "title": "クリスタルサイレンス",
+  "originalTitle": "クリスタルサイレンス",
+  "author": "藤崎慎吾",
+  "authorOriginal": "藤崎慎吾",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 1999,
+  "published": "1999年10月、朝日ソノラマから刊行。2003年にソノラマ文庫（上・下）、2005年にハヤカワ文庫JA（上・下）。",
+  "form": "長編小説",
+  "themes": [
+   "ベストSF国内1位",
+   "デビュー作"
+  ],
+  "summary": "科学雑誌の編集者・記者だった藤崎慎吾のデビュー作。『SFが読みたい!2000年版』で国内篇1位に選ばれた。英訳『Crystal Silence』もある。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "藤崎慎吾は大学院で海洋・河口部の環境科学を学び、科学雑誌の編集者や記者、映像ソフトのプロデューサーをしながら小説を書いた。この作品が1999年のデビュー作である。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF1999で国内篇1位に選ばれた。作者の記事も『SFが読みたい!2000年版』で第1位と書いている。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "クリスタルサイレンス",
+    "translator": "単行本",
+    "publisher": "朝日ソノラマ",
+    "year": "1999年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "クリスタルサイレンス（上・下）",
+    "translator": "文庫",
+    "publisher": "朝日ソノラマ〈ソノラマ文庫〉",
+    "year": "2003年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "クリスタルサイレンス（上・下）",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2005年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：藤崎慎吾（版番号 102230266）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E8%97%A4%E5%B4%8E%E6%85%8E%E5%90%BE&oldid=102230266",
+    "note": "二次資料（版を固定）。経歴、1999年のデビュー、刊行（朝日ソノラマ、ソノラマ文庫、ハヤカワ文庫JA）、『SFが読みたい!2000年版』1位を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。1999年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：クリスタルサイレンス（朝日ソノラマ、1999年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002834278",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：クリスタルサイレンス 上（ソノラマ文庫、2003年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000004147583",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：クリスタルサイレンス 上（ハヤカワ文庫JA、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008009486",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：Crystal silence（Kurodahan Press、2012年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027510205",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "adaptations": [
+   "英訳『Crystal Silence』（Kurodahan Press、2012年）"
+  ]
+ },
+ {
   "id": "cryptonomicon",
   "title": "クリプトノミコン",
   "originalTitle": "Cryptonomicon",
@@ -29562,6 +30575,104 @@ window.SF_NOVELS = [
   ],
   "aliases": [
    "永遠の森"
+  ]
+ },
+ {
+  "id": "oceanic-egan",
+  "title": "祈りの海",
+  "originalTitle": "日本オリジナル短編集（表題作「Oceanic」1998年）",
+  "author": "グレッグ・イーガン",
+  "authorOriginal": "Greg Egan",
+  "language": "英語",
+  "country": "オーストラリア",
+  "area": "海外",
+  "year": 2000,
+  "published": "2000年12月、山岸真の編訳で早川書房〈ハヤカワ文庫SF〉から刊行。早川書房のイーガン短編集の第1弾。",
+  "form": "短編集（日本オリジナル）",
+  "themes": [
+   "ポストヒューマン",
+   "信仰",
+   "短編集"
+  ],
+  "summary": "グレッグ・イーガンの短編を山岸真が選んで訳した、日本で最初のイーガン短編集。表題作「祈りの海」（Oceanic）は1999年のヒューゴー賞中長編部門を受けた。",
+  "plot": [
+   {
+    "text": "表題作「祈りの海」（Oceanic）は、海の世界に住む「フリーランダー」の少年マーティンの物語。ローカス誌の評者は、遠い未来やポストヒューマンの領域に踏みこみながら、物語の骨組みは成長物語だと評した。",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "原書にそのままあたる本はなく、日本の翻訳者・出版社が作者の短編を選んで編んだ短編集（日本オリジナル短編集）である。",
+    "src": []
+   },
+   {
+    "text": "山岸真の編訳で、早川書房から出たイーガンの日本オリジナル短編集の第1弾である。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "表題作は1999年のヒューゴー賞中長編部門とローカス賞を受け、日本でも2000年のSFマガジン読者賞と2001年の星雲賞海外短編部門を受けた。",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2000で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "祈りの海",
+    "translator": "山岸真（編訳）",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2000年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "diaspora-egan",
+   "permutation-city",
+   "quarantine-egan",
+   "planck-dive"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：グレッグ・イーガン（版番号 109228231）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B0%E3%83%BB%E3%82%A4%E3%83%BC%E3%82%AC%E3%83%B3&oldid=109228231",
+    "note": "二次資料（版を固定）。『祈りの海』（2000年、日本オリジナル短編集、山岸真編訳、シリーズ第1弾）と、表題作のヒューゴー賞・ローカス賞・星雲賞を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：Oceanic (novella)（版番号 1362626113）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Oceanic_%28novella%29&oldid=1362626113",
+    "note": "二次資料（版を固定）。1998年の発表、受賞歴（ヒューゴー賞、ローカス賞、SFマガジン読者賞、星雲賞）、評、あらすじの冒頭を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2000年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：祈りの海（ハヤカワ文庫SF、2000年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002950333",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
   ]
  },
  {
@@ -30898,6 +32009,117 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：傀儡后（ハヤカワ文庫JA、2005年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007690072",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "separation-priest",
+  "title": "双生児",
+  "originalTitle": "The Separation",
+  "author": "クリストファー・プリースト",
+  "authorOriginal": "Christopher Priest",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2002,
+  "published": "2002年、イギリスのスクリブナーから刊行。",
+  "form": "長編小説（歴史改変）",
+  "themes": [
+   "双子",
+   "第二次世界大戦",
+   "歴史改変",
+   "信頼できない語り手"
+  ],
+  "summary": "第二次世界大戦。同じ頭文字J・L・ソウヤーを持つ一卵性の双子は、一人は空軍の爆撃機乗りに、一人は良心的兵役拒否者として赤十字の救急車の運転手になった。いくつもの歴史が重なりあう、プリーストの歴史改変小説。",
+  "plot": [
+   {
+    "text": "一卵性双生児の兄弟は、どちらも頭文字がJ・L・ソウヤーで、ジャックはイギリス空軍のパイロットに、ジョーは良心的兵役拒否者として赤十字の救急車の運転手になる。少なくとも二つの、読み方によってはもっと多くの歴史が示され、人物の役割と運命は歴史ごとに違っている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "双子の見分けのつかなさだけでなく、影武者を使ったチャーチルや、1941年に和平案を持ってイギリスへ飛んだヒトラーの副官ルドルフ・ヘスをめぐる「本人かどうか」のあいまいさが物語を貫く。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "プリーストが好んで使う「信頼できない語り手」の手法を用いている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2002年の英国SF協会賞と2003年のアーサー・C・クラーク賞を受けた。フランス語訳は2006年にイマジネール大賞を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2007で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "アーサー・C・クラーク賞（2003年）",
+   "英国SF協会賞（2002年）"
+  ],
+  "translations": [
+   {
+    "title": "双生児",
+    "translator": "古沢嘉通",
+    "publisher": "早川書房",
+    "year": "2007年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "双生児（上・下）",
+    "translator": "古沢嘉通",
+    "publisher": "早川書房〈ハヤカワ文庫FT〉",
+    "year": "2015年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "islanders-priest",
+   "adjacent-priest"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Separation (Priest novel)（版番号 1384269456）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Separation_%28Priest_novel%29&oldid=1384269456",
+    "note": "二次資料（版を固定）。2002年の刊行、あらすじ、信頼できない語り手、英国SF協会賞・クラーク賞などを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：クリストファー・プリースト（版番号 111467211）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%97%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%88&oldid=111467211",
+    "note": "二次資料（版を固定）。邦題『双生児』と訳者、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2007年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：双生児（早川書房、2007年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008532280",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：双生児 上（ハヤカワ文庫FT、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026642266",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -33113,6 +34335,87 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "rou-vol-no-wakusei",
+  "title": "老ヴォールの惑星",
+  "originalTitle": "老ヴォールの惑星",
+  "author": "小川一水",
+  "authorOriginal": "小川一水",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2005,
+  "published": "2005年8月、早川書房〈ハヤカワ文庫JA〉から刊行。",
+  "form": "中・短編集（4編）",
+  "themes": [
+   "ベストSF国内1位",
+   "星雲賞の短編"
+  ],
+  "summary": "小川一水の中・短編集で、「ギャルナフカの迷宮」「老ヴォールの惑星」「幸せになる箱庭」と書きおろしの「漂った男」の4編を収める。「漂った男」は星雲賞の日本短編部門を受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "2003年から2004年に発表した3編に、書きおろしの「漂った男」（2005年）を加えている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2005で国内篇1位に選ばれた。収録作の「漂った男」は2006年に第37回星雲賞日本短編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "老ヴォールの惑星",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2005年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "dairoku-tairiku",
+   "tenmei-no-shirube",
+   "kororogi-dake"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：小川一水（版番号 111998521）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E5%B7%9D%E4%B8%80%E6%B0%B4&oldid=111998521",
+    "note": "二次資料（版を固定）。収録作と発表年、「漂った男」の第37回星雲賞、ハヤカワ文庫JAの刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2005年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：老ヴォールの惑星（ハヤカワ文庫JA、2005年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007874896",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "old-mans-war",
   "title": "老人と宇宙",
   "originalTitle": "Old Man's War",
@@ -33587,6 +34890,97 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "island-doctor-death",
+  "title": "デス博士の島その他の物語",
+  "originalTitle": "日本オリジナル短編集（表題作「The Island of Doctor Death and Other Stories」1970年）",
+  "author": "ジーン・ウルフ",
+  "authorOriginal": "Gene Wolfe",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2006,
+  "published": "2006年2月、浅倉久志・伊藤典夫・柳下毅一郎の訳で国書刊行会〈未来の文学〉から刊行。",
+  "form": "短編集（日本オリジナル）",
+  "themes": [
+   "物語と現実",
+   "少年",
+   "短編集"
+  ],
+  "summary": "ジーン・ウルフの短編を集めた日本オリジナル短編集。表題作は、安っぽいパルプSFを読みふける夢見がちな少年の空想を描く作品で、ウェルズの『モロー博士の島』に触発されている。",
+  "plot": [
+   {
+    "text": "表題作「デス博士の島その他の物語」（1970年）は、『モロー博士の島』をまねたけばけばしいパルプSFを読む、夢見がちな少年の空想をたどる。",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "原書にそのままあたる本はなく、日本の翻訳者・出版社が作者の短編を選んで編んだ短編集（日本オリジナル短編集）である。",
+    "src": []
+   },
+   {
+    "text": "アメリカには1980年に出た同じ題をもじった短編集『The Island of Doctor Death and Other Stories and Other Stories』があるが、この邦訳は日本で独自に編まれたものである。原書の短編集には、題をもじった「The Death of Dr. Island」「The Doctor of Death Island」も収められている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2006で海外篇1位に選ばれた。作者の記事も「SFが読みたい!・2006年海外編ベスト1」と書いている。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "デス博士の島その他の物語",
+    "translator": "浅倉久志・伊藤典夫・柳下毅一郎",
+    "publisher": "国書刊行会〈未来の文学〉",
+    "year": "2006年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "shadow-of-the-torturer",
+   "island-doctor-moreau"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：ジーン・ウルフ（版番号 110245356）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B8%E3%83%BC%E3%83%B3%E3%83%BB%E3%82%A6%E3%83%AB%E3%83%95&oldid=110245356",
+    "note": "二次資料（版を固定）。日本オリジナル短編集であること、訳者と刊行、表題作が『モロー博士の島』に触発されたこと、『SFが読みたい!』2006年海外ベスト1を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：The Island of Doctor Death and Other Stories and Other Stories（版番号 1384373316）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Island_of_Doctor_Death_and_Other_Stories_and_Other_Stories&oldid=1384373316",
+    "note": "二次資料（版を固定）。1980年の原書短編集の収録作と、表題作の内容を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2006年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：デス博士の島その他の物語（国書刊行会、2006年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008175475",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "blindsight",
   "title": "ブラインドサイト",
   "originalTitle": "Blindsight",
@@ -33667,6 +35061,101 @@ window.SF_NOVELS = [
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024935426",
     "note": "書誌（日本語訳の刊行記録）。"
    }
+  ]
+ },
+ {
+  "id": "ragged-girl",
+  "title": "ラギッド・ガール 廃園の天使II",
+  "originalTitle": "ラギッド・ガール 廃園の天使II",
+  "author": "飛浩隆",
+  "authorOriginal": "飛浩隆",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2006,
+  "published": "2006年10月、早川書房〈ハヤカワSFシリーズ Jコレクション〉から刊行。2010年にハヤカワ文庫JA。",
+  "form": "小説（廃園の天使シリーズ第2作）",
+  "themes": [
+   "ベストSF国内1位",
+   "廃園の天使"
+  ],
+  "summary": "飛浩隆の「廃園の天使」シリーズの第2作。表題作「ラギッド・ガール」は『S-Fマガジン』2004年2月号に載った。2006年のベストSF国内篇1位に選ばれ、センス・オブ・ジェンダー賞大賞も受けた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2006で国内篇1位に選ばれた。2007年には第6回センス・オブ・ジェンダー賞大賞を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [
+   "センス・オブ・ジェンダー賞大賞（2007年）"
+  ],
+  "translations": [
+   {
+    "title": "ラギッド・ガール 廃園の天使II",
+    "translator": "単行本",
+    "publisher": "早川書房〈ハヤカワSFシリーズ Jコレクション〉",
+    "year": "2006年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "ラギッド・ガール 廃園の天使II",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2010年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "reigoukin",
+   "katadorareta-chikara",
+   "jisei-no-yume"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：飛浩隆（版番号 110077288）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%A3%9B%E6%B5%A9%E9%9A%86&oldid=110077288",
+    "note": "二次資料（版を固定）。刊行、表題作の初出、第6回センス・オブ・ジェンダー賞大賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2006年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ラギッド・ガール（Jコレクション、2006年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000008336669",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：ラギッド・ガール（ハヤカワ文庫JA、2010年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010702915",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "series": "廃園の天使",
+  "aliases": [
+   "ラギッド・ガール"
   ]
  },
  {
@@ -36809,6 +38298,102 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "kore-wa-pen-desu",
+  "title": "これはペンです",
+  "originalTitle": "これはペンです",
+  "author": "円城塔",
+  "authorOriginal": "円城塔",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2011,
+  "published": "2011年9月、新潮社から刊行。2014年に新潮文庫。",
+  "form": "小説（2編）",
+  "themes": [
+   "ベストSF国内1位",
+   "言葉",
+   "書くこと"
+  ],
+  "summary": "円城塔の作品集で、表題作「これはペンです」と「良い夜を持っている」の2編を収める。表題作は芥川賞の候補になり、本は2011年のベストSF国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "表題作は『新潮』2011年1月号に、「良い夜を持っている」は同9月号に載った。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2011で国内篇1位に選ばれた。表題作は第145回芥川龍之介賞の候補になった。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "これはペンです",
+    "translator": "単行本",
+    "publisher": "新潮社",
+    "year": "2011年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "これはペンです",
+    "translator": "文庫",
+    "publisher": "新潮社〈新潮文庫〉",
+    "year": "2014年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "mojika",
+   "epilogue-enjoe",
+   "empire-of-corpses"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：円城塔（版番号 111459389）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%86%86%E5%9F%8E%E5%A1%94&oldid=111459389",
+    "note": "二次資料（版を固定）。収録作と初出、刊行、第145回芥川賞候補を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2011年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：これはペンです（新潮社、2011年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011281269",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：これはペンです（新潮文庫、2014年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025257832",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "wool-silo",
   "title": "ウール",
   "originalTitle": "Wool",
@@ -37203,6 +38788,102 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "planck-dive",
+  "title": "プランク・ダイヴ",
+  "originalTitle": "日本オリジナル短編集（表題作「The Planck Dive」1998年）",
+  "author": "グレッグ・イーガン",
+  "authorOriginal": "Greg Egan",
+  "language": "英語",
+  "country": "オーストラリア",
+  "area": "海外",
+  "year": 2011,
+  "published": "2011年9月、山岸真の編訳で早川書房〈ハヤカワ文庫SF〉から刊行。早川書房のイーガン短編集の第4弾。",
+  "form": "短編集（日本オリジナル）",
+  "themes": [
+   "ブラックホール",
+   "複製された意識",
+   "短編集"
+  ],
+  "summary": "グレッグ・イーガンの短編を山岸真が選んで訳した日本オリジナル短編集の第4弾。表題作は、ブラックホールへ自分の複製を送りこむ探検者たちの物語。",
+  "plot": [
+   {
+    "text": "表題作「プランク・ダイヴ」は、ポリス「カルタン・ヌル」で、5人の探検者が自分の複製をブラックホールの中へ送りこむ準備をしている話。そこへ地球から伝記作家とその娘がやってくる。",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "原書にそのままあたる本はなく、日本の翻訳者・出版社が作者の短編を選んで編んだ短編集（日本オリジナル短編集）である。",
+    "src": []
+   },
+   {
+    "text": "表題作は1998年に『アシモフズ』誌に載り、同年の短編集『Luminous』にも収められた。長編『ディアスポラ』と同じ世界の作品として結びつけられている。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "表題作は1999年のヒューゴー賞中編部門の候補になった。",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2011で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "プランク・ダイヴ",
+    "translator": "山岸真（編訳）",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2011年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "diaspora-egan",
+   "oceanic-egan"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：グレッグ・イーガン（版番号 109228231）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B0%E3%83%BB%E3%82%A4%E3%83%BC%E3%82%AC%E3%83%B3&oldid=109228231",
+    "note": "二次資料（版を固定）。『プランク・ダイヴ』（2011年、日本オリジナル短編集、山岸真編訳、シリーズ第4弾）と、表題作のヒューゴー賞候補を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：The Planck Dive（版番号 1375333797）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Planck_Dive&oldid=1375333797",
+    "note": "二次資料（版を固定）。1998年の発表、ヒューゴー賞候補、あらすじ、短編集『Luminous』への収録、関連項目の『ディアスポラ』を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2011年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：プランク・ダイヴ（ハヤカワ文庫SF、2011年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011277148",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "among-others",
   "title": "図書室の魔法",
   "originalTitle": "Among Others",
@@ -37295,6 +38976,102 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：図書室の魔法 上（創元SF文庫、2014年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I025397120",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "islanders-priest",
+  "title": "夢幻諸島から",
+  "originalTitle": "The Islanders",
+  "author": "クリストファー・プリースト",
+  "authorOriginal": "Christopher Priest",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2011,
+  "published": "2011年に刊行。",
+  "form": "長編小説",
+  "themes": [
+   "夢幻群島",
+   "架空の地誌",
+   "信頼できない語り手"
+  ],
+  "summary": "数えきれない島々が連なる「夢幻群島」の観光案内書のかたちをとった小説。島ごとの記述の端々から、芸術家や殺人者、恋人たちの物語が少しずつ浮かびあがる。英国SF協会賞とキャンベル記念賞を受けた。",
+  "plot": [
+   {
+    "text": "形の上では、架空の島々「夢幻群島」の案内書で、章ごとに一つの島を取りあげる。巨大な楽器に彫りあげられた島、命にかかわる生き物がすむ島、上流社会の遊び場になった島などが紹介される。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "話が進むにつれて背景の細部がずれたり変わったりし、島々の淡々とした記述にまじる言及から、芸術家、社会改革者、殺人者、研究者、恋人たちの姿が断片的に浮かびあがっていく。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "夢幻群島は、プリーストの1981年の長編『The Affirmation』や1999年の短編集『The Dream Archipelago』の舞台でもある。「信頼できない語り手」の手法を多く使っている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "2011年の英国SF協会賞を受け、2012年のジョン・W・キャンベル記念賞で同点1位になった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2013で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [
+   "英国SF協会賞（2011年）",
+   "ジョン・W・キャンベル記念賞（2012年）"
+  ],
+  "translations": [
+   {
+    "title": "夢幻諸島から",
+    "translator": "古沢嘉通",
+    "publisher": "早川書房〈新☆ハヤカワ・SF・シリーズ〉",
+    "year": "2013年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "separation-priest",
+   "adjacent-priest"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：The Islanders (Priest novel)（版番号 1384385705）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Islanders_%28Priest_novel%29&oldid=1384385705",
+    "note": "二次資料（版を固定）。2011年の刊行、案内書の形式、夢幻群島の他作品、信頼できない語り手、Publishers Weeklyの評、英国SF協会賞とキャンベル記念賞を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：クリストファー・プリースト（版番号 111467211）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%97%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%88&oldid=111467211",
+    "note": "二次資料（版を固定）。邦題『夢幻諸島から』と訳者、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2013年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：夢幻諸島から（新☆ハヤカワ・SF・シリーズ、2013年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024717757",
     "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
@@ -38494,6 +40271,90 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "adjacent-priest",
+  "title": "隣接界",
+  "originalTitle": "The Adjacent",
+  "author": "クリストファー・プリースト",
+  "authorOriginal": "Christopher Priest",
+  "language": "英語",
+  "country": "イギリス",
+  "area": "海外",
+  "year": 2013,
+  "published": "2013年6月20日、イギリスのゴランツから刊行。",
+  "form": "長編小説",
+  "themes": [
+   "くり返し現れる人物",
+   "いくつもの筋"
+  ],
+  "summary": "クリストファー・プリーストの長編。同じ人物たちがくり返し現れる、いくつもの筋からなる物語。2017年のベストSF海外篇1位に選ばれ、プリーストは3度目の海外篇1位となった。",
+  "plot": [
+   {
+    "text": "くり返し登場する人物たちをめぐる、いくつもの筋が並ぶ物語である。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "プリーストの後期の長編で、『夢幻諸島から』（2011年）に続いて書かれた。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2017で海外篇1位に選ばれた。プリーストの作品としては『双生児』『夢幻諸島から』に続く3度目の海外篇1位である。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "隣接界",
+    "translator": "古沢嘉通・幹遙子",
+    "publisher": "早川書房〈新☆ハヤカワ・SF・シリーズ〉",
+    "year": "2017年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "separation-priest",
+   "islanders-priest"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Christopher Priest (novelist)（版番号 1385032899）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Christopher_Priest_%28novelist%29&oldid=1385032899",
+    "note": "二次資料（版を固定）。『The Adjacent』の刊行（ゴランツ、2013年6月20日）と、くり返し現れる人物といくつもの筋という紹介を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：クリストファー・プリースト（版番号 111467211）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%83%BC%E3%83%BB%E3%83%97%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%88&oldid=111467211",
+    "note": "二次資料（版を固定）。邦題『隣接界』と訳者、刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2017年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：隣接界（新☆ハヤカワ・SF・シリーズ、2017年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028563271",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "my-humanity",
   "title": "My Humanity",
   "originalTitle": "My Humanity",
@@ -39021,6 +40882,93 @@ window.SF_NOVELS = [
    {
     "title": "国立国会図書館サーチ：突変世界 異境の水都（徳間文庫、2016年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027734741",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "epilogue-enjoe",
+  "title": "エピローグ",
+  "originalTitle": "エピローグ",
+  "author": "円城塔",
+  "authorOriginal": "円城塔",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2015,
+  "published": "『S-Fマガジン』2014年4月号から2015年6月号に連載。2015年9月に早川書房から刊行。2018年にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "『S-Fマガジン』に連載された円城塔の長編。2015年のベストSF国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2015で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "エピローグ",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2015年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "エピローグ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2018年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "kore-wa-pen-desu",
+   "mojika"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：円城塔（版番号 111459389）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E5%86%86%E5%9F%8E%E5%A1%94&oldid=111459389",
+    "note": "二次資料（版を固定）。連載期間と刊行（2015年早川書房、2018年ハヤカワ文庫JA）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2015年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：エピローグ（早川書房、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026726930",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：エピローグ（ハヤカワ文庫JA、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028785673",
     "note": "書誌（日本での刊行記録）。"
    }
   ]
@@ -39557,6 +41505,118 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "paper-menagerie",
+  "title": "紙の動物園",
+  "originalTitle": "日本オリジナル短編集（表題作「The Paper Menagerie」2011年）",
+  "author": "ケン・リュウ",
+  "authorOriginal": "Ken Liu",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2015,
+  "published": "2015年4月、古沢嘉通の編訳で早川書房〈新☆ハヤカワ・SF・シリーズ〉から刊行。日本での最初の著作。のちハヤカワ文庫で『紙の動物園』『もののあはれ』の2冊に分けた。",
+  "form": "短編集（日本オリジナル）",
+  "themes": [
+   "移民",
+   "母と子",
+   "折り紙",
+   "アイデンティティ"
+  ],
+  "summary": "ケン・リュウの日本で最初の本で、古沢嘉通が編んで訳した短編集。表題作「紙の動物園」は、ネビュラ賞・ヒューゴー賞・世界幻想文学大賞の三つを初めて同時に受けた小説になった。",
+  "plot": [
+   {
+    "text": "表題作「紙の動物園」の主人公ジャックは、白人のアメリカ人の父と、中国から来た母のあいだに生まれた。幼いころ、母が折り紙の動物に命を吹きこんでくれるのに夢中だったが、成長するにつれ、周りと違う家族を恥じて、中国語も母も遠ざけるようになる。",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "母の死後、ジャックは母が中国語で書いた手紙を見つけ、文化大革命の中国から香港を経てアメリカへ来た母の過去と、拒まれても変わらなかった愛を知る。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "原書にそのままあたる本はなく、日本の翻訳者・出版社が作者の短編を選んで編んだ短編集（日本オリジナル短編集）である。",
+    "src": []
+   },
+   {
+    "text": "2015年に早川書房から刊行され、又吉直樹がテレビ番組で推薦したことで話題になった。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "表題作は2012年にネビュラ賞・ヒューゴー賞・世界幻想文学大賞の短編部門を受け、三つを同時に受けた初めての小説になった。",
+    "src": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2015で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "紙の動物園",
+    "translator": "古沢嘉通（編訳）",
+    "publisher": "早川書房〈新☆ハヤカワ・SF・シリーズ〉",
+    "year": "2015年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "紙の動物園（ケン・リュウ短篇傑作集1）",
+    "translator": "古沢嘉通（編訳）",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2017年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "folding-beijing"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：ケン・リュウ（版番号 109609669）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B1%E3%83%B3%E3%83%BB%E3%83%AA%E3%83%A5%E3%82%A6&oldid=109609669",
+    "note": "二次資料（版を固定）。『紙の動物園』（2015年、日本オリジナル編集、古沢嘉通編訳）と文庫の2分冊、又吉直樹の推薦、表題作の三冠を確認。"
+   },
+   {
+    "title": "Wikipedia英語版：The Paper Menagerie（版番号 1384662032）",
+    "url": "https://en.wikipedia.org/w/index.php?title=The_Paper_Menagerie&oldid=1384662032",
+    "note": "二次資料（版を固定）。表題作の初出とあらすじ、三つの賞を同時に受けた初めての小説であることを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2015年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：紙の動物園（新☆ハヤカワ・SF・シリーズ、2015年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I026313304",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：紙の動物園（ハヤカワ文庫SF、2017年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028064653",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "wombs",
   "title": "WOMBS",
   "originalTitle": "WOMBS",
@@ -40018,6 +42078,98 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "yumemiru-ashibue",
+  "title": "夢みる葦笛",
+  "originalTitle": "夢みる葦笛",
+  "author": "上田早夕里",
+  "authorOriginal": "上田早夕里",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2016,
+  "published": "2016年9月、光文社から刊行。2018年に光文社文庫。",
+  "form": "短編集",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "上田早夕里の短編集。『華竜の宮』に続いて、2016年のベストSF国内篇1位に選ばれた。表題作は「異形コレクション」の『怪物團』に載った。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "表題作「夢みる葦笛」をはじめ、「異形コレクション」などのアンソロジーや雑誌に載った作品に、書きおろしを加えている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2016で国内篇1位に選ばれた。作者は『華竜の宮』（2010年）に続いて2度目の国内篇1位となった。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "夢みる葦笛",
+    "translator": "単行本",
+    "publisher": "光文社",
+    "year": "2016年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "夢みる葦笛",
+    "translator": "文庫",
+    "publisher": "光文社〈光文社文庫〉",
+    "year": "2018年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "karyu-no-miya"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：上田早夕里（版番号 110584096）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E4%B8%8A%E7%94%B0%E6%97%A9%E5%A4%95%E9%87%8C&oldid=110584096",
+    "note": "二次資料（版を固定）。収録作と初出、刊行、『SFが読みたい!2017年版』で2度目の国内篇1位を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2016年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：夢みる葦笛（光文社、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027575005",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：夢みる葦笛（光文社文庫、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029346796",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "kimi-no-na-wa-novel",
   "title": "小説 君の名は。",
   "originalTitle": "小説 君の名は。",
@@ -40191,6 +42343,124 @@ window.SF_NOVELS = [
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028130669",
     "note": "書誌（日本語訳の刊行記録）。"
    }
+  ]
+ },
+ {
+  "id": "folding-beijing",
+  "title": "折りたたみ北京 現代中国SFアンソロジー",
+  "originalTitle": "Invisible Planets",
+  "author": "ケン・リュウ",
+  "authorOriginal": "Ken Liu",
+  "language": "中国語",
+  "country": "中国",
+  "area": "海外",
+  "year": 2016,
+  "published": "2016年3月、イギリスのヘッド・オブ・ゼウスから刊行。ケン・リュウが編んで英訳した。",
+  "form": "アンソロジー（ケン・リュウ編）",
+  "themes": [
+   "中国のSF",
+   "アンソロジー",
+   "都市",
+   "翻訳"
+  ],
+  "summary": "ケン・リュウが中国の作家7人の短編13編とエッセイ3編を選んで英訳したアンソロジー。ヒューゴー賞を受けた郝景芳「折りたたみ北京」や、劉慈欣の作品を収める。日本語版は英語版をもとにしている。",
+  "plot": [
+   {
+    "text": "陳楸帆、夏笳、馬伯庸、郝景芳、糖匪、程婧波、劉慈欣の短編13編と、エッセイ3編を収める。郝景芳の「折りたたみ北京」は2016年のヒューゴー賞中短編部門を受け、中国の女性として初めての受賞になった。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "劉慈欣の「Taking Care of God」は、短編集『流浪地球』にも収められている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "ケン・リュウは作家であるとともに翻訳家としても活動し、中国の作家を英語圏に紹介している。",
+    "src": [
+     2
+    ]
+   },
+   {
+    "text": "この本は英語で編まれたため、言語の欄は作品のもとの言語（中国語）にしている。",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "Publishers Weeklyは、主題も手法もさまざまだが、どれも先を見すえた広がりで印象を残すと評した。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2018で海外篇1位に選ばれた。",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "折りたたみ北京 現代中国SFアンソロジー",
+    "translator": "中原尚哉ほか",
+    "publisher": "早川書房〈新☆ハヤカワ・SF・シリーズ〉",
+    "year": "2018年",
+    "src": [
+     4
+    ]
+   },
+   {
+    "title": "折りたたみ北京 現代中国SFアンソロジー",
+    "translator": "中原尚哉ほか",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2019年",
+    "src": [
+     5
+    ]
+   }
+  ],
+  "related": [
+   "three-body-problem",
+   "paper-menagerie"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia英語版：Invisible Planets（版番号 1384500099）",
+    "url": "https://en.wikipedia.org/w/index.php?title=Invisible_Planets&oldid=1384500099",
+    "note": "二次資料（版を固定）。2016年の刊行、編者・訳者、収録作家と13編と3編、「折りたたみ北京」のヒューゴー賞、「Taking Care of God」、Publishers Weeklyの評を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：ケン・リュウ（版番号 109609669）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B1%E3%83%B3%E3%83%BB%E3%83%AA%E3%83%A5%E3%82%A6&oldid=109609669",
+    "note": "二次資料（版を固定）。翻訳家として中国の作家を英語圏に紹介していることを確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2018年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：折りたたみ北京（新☆ハヤカワ・SF・シリーズ、2018年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I028814201",
+    "note": "書誌（日本語訳の刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：折りたたみ北京（ハヤカワ文庫SF、2019年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I029964602",
+    "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "折りたたみ北京",
+   "折りたたみ北京　現代中国SFアンソロジー"
   ]
  },
  {
@@ -40383,6 +42653,86 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：Yokohama Station SF（Yen On、2021年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I031554837",
     "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "deathbird-ellison",
+  "title": "死の鳥",
+  "originalTitle": "日本オリジナル短編集",
+  "author": "ハーラン・エリスン",
+  "authorOriginal": "Harlan Ellison",
+  "language": "英語",
+  "country": "アメリカ",
+  "area": "海外",
+  "year": 2016,
+  "published": "2016年8月、伊藤典夫の訳で早川書房〈ハヤカワ文庫SF〉から刊行。",
+  "form": "短編集（日本オリジナル）",
+  "themes": [
+   "短編集",
+   "ニュー・ウェーヴ"
+  ],
+  "summary": "ハーラン・エリスンの代表的な短編を伊藤典夫が選んで訳した日本オリジナル短編集。「「悔い改めよ、ハーレクィン!」とチクタクマンはいった」「おれには口がない、それでもおれは叫ぶ」「死の鳥」「ジェフティは五つ」などを収める。",
+  "plot": [
+   {
+    "text": "「「悔い改めよ、ハーレクィン!」とチクタクマンはいった」「竜討つものにまぼろしを」「おれには口がない、それでもおれは叫ぶ」「プリティ・マギー・マネーアイズ」「世界の縁にたつ都市をさまよう者」「死の鳥」「鞭打たれた犬たちのうめき」「北緯38度54分、西経77度0分13秒 ランゲルハンス島沖を漂流中」「ジェフティは五つ」「ソフト・モンキー」を収める。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "原書にそのままあたる本はなく、日本の翻訳者・出版社が作者の短編を選んで編んだ短編集（日本オリジナル短編集）である。",
+    "src": []
+   }
+  ],
+  "reception": [
+   {
+    "text": "表題作「死の鳥」は1974年のローカス賞とヒューゴー賞を受けた。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "『SFが読みたい!』のベストSF2016で海外篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "死の鳥",
+    "translator": "伊藤典夫",
+    "publisher": "早川書房〈ハヤカワ文庫SF〉",
+    "year": "2016年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：ハーラン・エリスン（版番号 111086711）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%8F%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%BB%E3%82%A8%E3%83%AA%E3%82%B9%E3%83%B3&oldid=111086711",
+    "note": "二次資料（版を固定）。日本オリジナル短編集『死の鳥』（伊藤典夫訳、2016年）の収録作、表題作のローカス賞とヒューゴー賞、『SFが読みたい!』2016年度の海外1位を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2016年の海外篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：死の鳥（ハヤカワ文庫SF、2016年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I027498427",
+    "note": "書誌（日本語訳の刊行記録）。"
    }
   ]
  },
@@ -41940,6 +44290,82 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "octologue",
+  "title": "オクトローグ 酉島伝法作品集成",
+  "originalTitle": "オクトローグ 酉島伝法作品集成",
+  "author": "酉島伝法",
+  "authorOriginal": "酉島伝法",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2020,
+  "published": "2020年7月、早川書房から刊行。",
+  "form": "作品集",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "酉島伝法の作品をまとめた作品集。2020年のベストSF国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2020で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "オクトローグ 酉島伝法作品集成",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2020年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "kaikin-no-to",
+   "yadokari-no-hoshi"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：酉島伝法（版番号 107407002）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E9%85%89%E5%B3%B6%E4%BC%9D%E6%B3%95&oldid=107407002",
+    "note": "二次資料（版を固定）。2020年7月の早川書房の刊行を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2020年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：オクトローグ（早川書房、2020年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I030465766",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ],
+  "aliases": [
+   "オクトローグ"
+  ]
+ },
+ {
   "id": "network-effect",
   "title": "ネットワーク・エフェクト",
   "originalTitle": "Network Effect",
@@ -42703,6 +45129,83 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "ijo-ronbun",
+  "title": "異常論文",
+  "originalTitle": "異常論文",
+  "author": "樋口恭介",
+  "authorOriginal": "樋口恭介",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2021,
+  "published": "2021年10月、早川書房〈ハヤカワ文庫JA〉から刊行。樋口恭介の編。",
+  "form": "アンソロジー（樋口恭介編）",
+  "themes": [
+   "ベストSF国内1位",
+   "論文の形をした小説"
+  ],
+  "summary": "樋口恭介が『SFマガジン』に持ちこんだ「異常論文」特集から生まれたアンソロジー。特集号に書きおろしを加えて文庫にし、短い間に増刷を重ねた。2021年のベストSF国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "樋口恭介が『SFマガジン』に持ちこんだ企画「異常論文」特集（2021年6月号）が評判になり、特集号が売れただけでなく、書きおろしを加えて文庫化したこの本も短い間に増刷を重ねた。樋口自身も笠井康平との共作「場所（Spaces）」を寄せている。",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2021で国内篇1位に選ばれた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "異常論文",
+    "translator": "文庫（樋口恭介編）",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2021年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：樋口恭介（版番号 112073121）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%A8%8B%E5%8F%A3%E6%81%AD%E4%BB%8B&oldid=112073121",
+    "note": "二次資料（版を固定）。特集から文庫になった経緯と増刷、収録作の一つ（笠井康平との共作）を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2021年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：異常論文（ハヤカワ文庫JA、2021年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I031725786",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "master-of-djinn",
   "title": "精霊を統べる者",
   "originalTitle": "A Master of Djinn",
@@ -43272,6 +45775,79 @@ window.SF_NOVELS = [
   ]
  },
  {
+  "id": "houchi-no-kemono",
+  "title": "法治の獣",
+  "originalTitle": "法治の獣",
+  "author": "春暮康一",
+  "authorOriginal": "春暮康一",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2022,
+  "published": "2022年4月、早川書房〈ハヤカワ文庫JA〉から刊行。",
+  "form": "短編集",
+  "themes": [
+   "ベストSF国内1位",
+   "星雲賞の短編"
+  ],
+  "summary": "春暮康一の短編集。表題作「法治の獣」は星雲賞の日本短編部門を受け、本は2022年のベストSF国内篇1位に選ばれた。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2022で国内篇1位に選ばれた。表題作は2023年に第54回星雲賞日本短編部門を受けた。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "法治の獣",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2022年",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "related": [
+   "ichioku-nen-telescope"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：春暮康一（版番号 111651406）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%A5%E6%9A%AE%E5%BA%B7%E4%B8%80&oldid=111651406",
+    "note": "二次資料（版を固定）。刊行、表題作の第54回星雲賞、『SFが読みたい!』2022年国内篇1位を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2022年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：法治の獣（ハヤカワ文庫JA、2022年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I032086779",
+    "note": "書誌（日本での刊行記録）。"
+   }
+  ]
+ },
+ {
   "id": "some-desperate-glory",
   "title": "Some Desperate Glory",
   "originalTitle": "Some Desperate Glory",
@@ -43738,6 +46314,92 @@ window.SF_NOVELS = [
     "title": "国立国会図書館サーチ：モンスターは怪物ハンターと巣づくりしたい（ハヤカワ文庫FT、2026年）",
     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034989336",
     "note": "書誌（日本語訳の刊行記録）。"
+   }
+  ]
+ },
+ {
+  "id": "ichioku-nen-telescope",
+  "title": "一億年のテレスコープ",
+  "originalTitle": "一億年のテレスコープ",
+  "author": "春暮康一",
+  "authorOriginal": "春暮康一",
+  "language": "日本語",
+  "country": "日本",
+  "area": "日本",
+  "year": 2024,
+  "published": "2024年8月、早川書房から刊行。2026年10月にハヤカワ文庫JA。",
+  "form": "長編小説",
+  "themes": [
+   "ベストSF国内1位"
+  ],
+  "summary": "春暮康一の長編。2024年のベストSF国内篇1位に選ばれ、日本SF大賞の最終候補にもなった。作者は『法治の獣』に続いて2度目の国内篇1位。",
+  "plot": [
+   {
+    "text": "この棚では、作品の内容をくわしく書いた出典をまだ確認できていない。作者の記事と『SFが読みたい!』の一覧、国立国会図書館の書誌から、わかることだけを載せる。",
+    "src": []
+   }
+  ],
+  "background": [
+   {
+    "text": "作者の記事の作品一覧、『SFが読みたい!』の一覧、国立国会図書館の書誌から書いている。",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reception": [
+   {
+    "text": "『SFが読みたい!』のベストSF2024で国内篇1位に選ばれた。第45回日本SF大賞の最終候補になった。",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "awards": [],
+  "translations": [
+   {
+    "title": "一億年のテレスコープ",
+    "translator": "単行本",
+    "publisher": "早川書房",
+    "year": "2024年",
+    "src": [
+     3
+    ]
+   },
+   {
+    "title": "一億年のテレスコープ",
+    "translator": "文庫",
+    "publisher": "早川書房〈ハヤカワ文庫JA〉",
+    "year": "2026年",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "related": [
+   "houchi-no-kemono"
+  ],
+  "sources": [
+   {
+    "title": "Wikipedia日本語版：春暮康一（版番号 111651406）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=%E6%98%A5%E6%9A%AE%E5%BA%B7%E4%B8%80&oldid=111651406",
+    "note": "二次資料（版を固定）。刊行（2024年早川書房、2026年ハヤカワ文庫JA）、冒頭の先行掲載、第45回日本SF大賞の最終候補を確認。"
+   },
+   {
+    "title": "Wikipedia日本語版：SFが読みたい!（版番号 109965743）",
+    "url": "https://ja.wikipedia.org/w/index.php?title=SF%E3%81%8C%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84%21&oldid=109965743",
+    "note": "二次資料（版を固定）。2024年の国内篇1位を確認。"
+   },
+   {
+    "title": "国立国会図書館サーチ：一億年のテレスコープ（早川書房、2024年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I033629897",
+    "note": "書誌（日本での刊行記録）。"
+   },
+   {
+    "title": "国立国会図書館サーチ：一億年のテレスコープ（ハヤカワ文庫JA、2026年）",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I034950087",
+    "note": "書誌（日本での刊行記録）。"
    }
   ]
  },

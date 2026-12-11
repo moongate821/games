@@ -16,7 +16,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "バベルの薫り",
     "author": "野阿梓",
-    "year": "1991年"
+    "year": "1991年",
+    "id": "babel-no-kaori"
    },
    {
     "rank": 1,
@@ -36,13 +37,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "エイダ",
     "author": "山田正紀",
-    "year": "1994年"
+    "year": "1994年",
+    "id": "ada-yamada"
    },
    {
     "rank": 1,
     "title": "ソリトンの悪魔",
     "author": "梅原克文",
-    "year": "1995年"
+    "year": "1995年",
+    "id": "soliton-no-akuma"
    },
    {
     "rank": 1,
@@ -69,7 +72,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "クリスタルサイレンス",
     "author": "藤崎慎吾",
-    "year": "1999年"
+    "year": "1999年",
+    "id": "crystal-silence"
    },
    {
     "rank": 1,
@@ -110,13 +114,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "老ヴォールの惑星",
     "author": "小川一水",
-    "year": "2005年"
+    "year": "2005年",
+    "id": "rou-vol-no-wakusei"
    },
    {
     "rank": 1,
     "title": "ラギッド・ガール 廃園の天使II",
     "author": "飛浩隆",
-    "year": "2006年"
+    "year": "2006年",
+    "id": "ragged-girl"
    },
    {
     "rank": 1,
@@ -150,7 +156,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "これはペンです",
     "author": "円城塔",
-    "year": "2011年"
+    "year": "2011年",
+    "id": "kore-wa-pen-desu"
    },
    {
     "rank": 1,
@@ -177,13 +184,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "エピローグ",
     "author": "円城塔",
-    "year": "2015年"
+    "year": "2015年",
+    "id": "epilogue-enjoe"
    },
    {
     "rank": 1,
     "title": "夢みる葦笛",
     "author": "上田早夕里",
-    "year": "2016年"
+    "year": "2016年",
+    "id": "yumemiru-ashibue"
    },
    {
     "rank": 1,
@@ -210,19 +219,22 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "オクトローグ 酉島伝法作品集成",
     "author": "酉島伝法",
-    "year": "2020年"
+    "year": "2020年",
+    "id": "octologue"
    },
    {
     "rank": 1,
     "title": "異常論文",
     "author": "樋口恭介・編",
-    "year": "2021年"
+    "year": "2021年",
+    "id": "ijo-ronbun"
    },
    {
     "rank": 1,
     "title": "法治の獣",
     "author": "春暮康一",
-    "year": "2022年"
+    "year": "2022年",
+    "id": "houchi-no-kemono"
    },
    {
     "rank": 1,
@@ -235,7 +247,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "一億年のテレスコープ",
     "author": "春暮康一",
-    "year": "2024年"
+    "year": "2024年",
+    "id": "ichioku-nen-telescope"
    }
   ]
  },
@@ -249,13 +262,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "フィーヴァードリーム",
     "author": "ジョージ・R・R・マーティン",
-    "year": "1990年"
+    "year": "1990年",
+    "id": "fevre-dream"
    },
    {
     "rank": 1,
     "title": "故郷から10000光年",
     "author": "ジェイムズ・ティプトリー・ジュニア",
-    "year": "1991年"
+    "year": "1991年",
+    "id": "ten-thousand-ly"
    },
    {
     "rank": 1,
@@ -268,13 +283,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "アヌビスの門",
     "author": "ティム・パワーズ",
-    "year": "1993年"
+    "year": "1993年",
+    "id": "anubis-gates"
    },
    {
     "rank": 1,
     "title": "シェイヨルという名の星",
     "author": "コードウェイナー・スミス",
-    "year": "1994年"
+    "year": "1994年",
+    "id": "shayol"
    },
    {
     "rank": 1,
@@ -287,13 +304,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "つぎの岩につづく",
     "author": "R・A・ラファティ",
-    "year": "1996年"
+    "year": "1996年",
+    "id": "tsugi-no-iwa"
    },
    {
     "rank": 1,
     "title": "火星夜想曲",
     "author": "イアン・マクドナルド",
-    "year": "1997年"
+    "year": "1997年",
+    "id": "desolation-road"
    },
    {
     "rank": 1,
@@ -313,13 +332,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "エンディミオンの覚醒",
     "author": "ダン・シモンズ",
-    "year": "2000年"
+    "year": "2000年",
+    "id": "hyperion"
    },
    {
     "rank": 1,
     "title": "祈りの海",
     "author": "グレッグ・イーガン",
-    "year": "2001年"
+    "year": "2001年",
+    "id": "oceanic-egan"
    },
    {
     "rank": 1,
@@ -353,13 +374,15 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "デス博士の島その他の物語",
     "author": "ジーン・ウルフ",
-    "year": "2006年"
+    "year": "2006年",
+    "id": "island-doctor-death"
    },
    {
     "rank": 1,
     "title": "双生児",
     "author": "クリストファー・プリースト",
-    "year": "2007年"
+    "year": "2007年",
+    "id": "separation-priest"
    },
    {
     "rank": 1,
@@ -386,7 +409,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "プランク・ダイヴ",
     "author": "グレッグ・イーガン",
-    "year": "2011年"
+    "year": "2011年",
+    "id": "planck-dive"
    },
    {
     "rank": 1,
@@ -399,7 +423,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "夢幻諸島から",
     "author": "クリストファー・プリースト",
-    "year": "2013年"
+    "year": "2013年",
+    "id": "islanders-priest"
    },
    {
     "rank": 1,
@@ -412,25 +437,29 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "紙の動物園",
     "author": "ケン・リュウ",
-    "year": "2015年"
+    "year": "2015年",
+    "id": "paper-menagerie"
    },
    {
     "rank": 1,
     "title": "死の鳥",
     "author": "ハーラン・エリスン",
-    "year": "2016年"
+    "year": "2016年",
+    "id": "deathbird-ellison"
    },
    {
     "rank": 1,
     "title": "隣接界",
     "author": "クリストファー・プリースト",
-    "year": "2017年"
+    "year": "2017年",
+    "id": "adjacent-priest"
    },
    {
     "rank": 1,
     "title": "折りたたみ北京　現代中国SFアンソロジー",
     "author": "ケン・リュウ編",
-    "year": "2018年"
+    "year": "2018年",
+    "id": "folding-beijing"
    },
    {
     "rank": 1,
@@ -464,7 +493,8 @@ window.SF_RANKINGS = [
     "rank": 1,
     "title": "チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク・チク・タク",
     "author": "ジョン・スラデック",
-    "year": "2023年"
+    "year": "2023年",
+    "id": "tik-tok-sladek"
    },
    {
     "rank": 1,
