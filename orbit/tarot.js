@@ -79,112 +79,183 @@ window.orbitTarot = (() => {
 暮らしを整える力が人を支える|世話を優先して自分が後回しになる|自分の食事や休憩の時間を守る
 長く続く仕組みを育てられる|数字や所有にこだわりすぎている|続けるための手間を見積もる`.split("\n").map(s=>s.split("|"));
  const suitNames=["杖・意志と情熱","杯・感情と人間関係","剣・思考と言葉","金貨・生活と仕事"];
- const path=d=>'<path d="'+d+'"/>';
- const ring=(r,x=0,y=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
- const at=(shape,x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+shape+'</g>';
- const repeat=(count,shape)=>Array.from({length:count},(_,i)=>at(shape,0,0,1,i*360/count)).join("");
- const spark=path("M0 -32L5 -6L22 -22L6 -5L32 0L6 5L22 22L5 6L0 32L-5 6L-22 22L-6 5L-32 0L-6 -5L-22 -22L-5 -6Z");
- const moon=path("M10 -25A26 26 0 1 0 22 17Q-17 16 10 -25Z");
- const crown=path("M-28 -13L-14 0L0 -20L14 0L28 -13L21 15H-21ZM-20 9H20");
- const cup=path("M-25 -22H25Q22 5 0 6Q-22 5 -25 -22ZM0 6V21L-14 25H14L0 21M-22 -15H22");
- const suits=[path("M-3 30V-22L0 -31L3 -22V30ZM3 0Q24 0 22 -21Q5 -20 3 0M-3 14Q-23 14 -21 -5Q-3 -4 -3 14"),cup,path("M0 29V12M-16 12H16M-5 10V-14L0 -31L5 -14V10M0 -20V6M-4 27H4"),ring(26)+path("M0 -22L13 18L-21 -7H21L-13 18Z")];
- const lamp=path("M-12 -12L0 -24L12 -12V14H-12ZM-12 -12H12M0 14V22")+at(spark,0,0,.29);
- const key=ring(8,0,-19)+path("M0 -11V29H10V24H0M0 17H9");
- const signs=[
- path("M-24 29L16 -17M-15 18Q-24 -20 24 -29Q30 12 -15 18M-15 7L0 1L5 -18M-9 12L14 5"),
- suits.map((s,i)=>at(s,i%2?16:-16,i<2?-16:16,.46)).join(""),
- at(moon,0,-14,.52)+path("M0 6Q-12 -2 -24 2V21Q-10 18 0 27Q10 18 24 21V2Q12 -2 0 6V27"),
- ring(23,0,-7)+path("M0 28V-18M-12 -6L0 8L14 -8M-15 28H15")+ring(4,-12,-11)+ring(4,13,-12)+ring(4,6,2),
- at(crown,0,-12,.85)+path("M-27 23L-11 7L4 23M-5 15L9 4L28 23"),
- at(key,0,0,1,44)+at(key,0,0,1,-44),
- ring(18,-11)+ring(18,11)+at(spark,0,-25,.28),
- ring(20,-6,6)+at(repeat(8,path("M0 0V20")),-6,6)+path("M-5 5L24 -24H9M24 -24V-9"),
- path("M0 0C37 -52 42 52 0 0S-42 52 0 0Z")+at(spark,0,-23,.26),
- at(lamp,0,-10,.8)+path("M-26 21L-15 6L0 24L12 8L28 21"),
- ring(28)+ring(22)+ring(7)+repeat(8,path("M0 7V22")),
- path("M0 -25V24M-11 24H11M-26 -14H26M-18 -14L-29 7H-7ZM18 -14L7 7H29ZM-29 7Q-18 21 -7 7M7 7Q18 21 29 7"),
- at(lamp,0,4,1,180)+path("M0 -30V-18M-16 -30H16"),
- at(suits[0],0,14,.58)+path("M-24 -24Q-4 -26 -5 -8Q-22 -6 -24 -24ZM12 -14Q12 -29 24 -24Q24 -8 12 -14"),
- at(cup,-14,-15,.53,30)+at(cup,14,15,.53)+path("M0 -11Q-2 7 11 8"),
- ring(14)+repeat(4,path("M0 10C-11 10 -11 31 0 31S11 10 0 10Z")),
- path("M-18 24L-14 -8H12L18 24ZM12 -31L-6 -14H3L-6 1L19 -19H10ZM-5 24V12H5V24"),
- spark,moon+at(spark,14,-8,.31),
- ring(16)+repeat(12,path("M0 -20L3 -24L0 -31L-3 -24Z")),
- path("M-21 14Q-14 7 -14 -6A14 14 0 1 1 14 -6Q14 7 21 14ZM-6 14Q0 30 6 14M21 -15Q29 -6 22 3M-21 -15Q-29 -6 -22 3")+ring(4,0,-24),
- at(spark,0,0,.56)+repeat(12,path("M0 -23Q-8 -29 0 -32Q8 -29 0 -23Z"))
- ];
- const courts=[path("M-18 10L0 -10L18 10ZM0 -10V-20L16 -16L0 -12"),path("M-18 16V-18H18V16L0 27ZM-10 10L10 -10M-6 -10H10V6"),ring(12)+repeat(8,ring(6,0,-18)),crown];
- const roman="0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI".split(" ");
- function illustration(n){
-   const suit=Math.floor((n-22)/14),rank=(n-22)%14;
-   const back=n<0;
-   let label="",art="";
-   if(back) art=repeat(12,ring(19,0,-14))+spark+ring(38);
-   else if(n<22){label=roman[n];art=ring(36)+signs[n]}
-   else{
-     label="A 2 3 4 5 6 7 8 9 10 P N Q K".split(" ")[rank];
-     const icon=suits[suit];
-     if(rank===0) art=ring(36)+icon;
-     else if(rank>=10) art=at(courts[rank-10],0,-24,.75)+at(icon,0,18,.7);
-     else {
-       const rows=Math.floor((rank+1)/2);
-       for(let i=0;i<rows;i++)for(const x of [-21,21])art+=at(icon,x,(i-(rows-1)/2)*Math.min(40,84/Math.max(1,rows-1)),rows>=4?.29:.43);
-       if(rank%2===0)art+=at(icon,0,0,.29);
-     }
+ const D=window.ORBIT_TAROT_DATA||{cards:[]};
+ const SUITS=["ワンド","カップ","ソード","ペンタクル"], RANKS="エース 2 3 4 5 6 7 8 9 10 ペイジ ナイト クイーン キング".split(" ");
+ const MAJORS="愚者 魔術師 女教皇 女帝 皇帝 教皇 恋人 戦車 力 隠者 運命の輪 正義 吊るされた男 死神 節制 悪魔 塔 星 月 太陽 審判 世界".split(" ");
+ const ROMAN="0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI".split(" ");
+ const ELEMENT_NOTE={火:"行動と情熱",水:"感情と人間関係",風:"思考と言葉",地:"お金や暮らしなど現実面"};
+ const YN={Y:"はい寄り",N:"いいえ寄り","?":"どちらとも言えない（条件次第）"};
+ const LAYOUT={
+   choice:{cols:"1fr 1fr 1fr",cells:[[4,2],[3,1],[3,3],[1,1],[1,3]]},
+   hexagram:{cols:"1fr 1fr 1fr",cells:[[1,2],[4,3],[4,1],[5,2],[2,3],[2,1],[3,2]]},
+   celtic:{cols:"1fr 1fr 1fr .3fr 1fr",cells:[[4,2],[4,2],[2,2],[6,2],[4,1],[4,3],[7,5],[5,5],[3,5],[1,5]]}
+ };
+ const nameOf=n=>n<22?MAJORS[n]:SUITS[Math.floor((n-22)/14)]+"の"+RANKS[(n-22)%14];
+ function picture(n){
+   const image=document.createElement("img");
+   image.src="art/tarot/"+String(n).padStart(2,"0")+".webp";
+   image.alt=n===78?"":nameOf(n);
+   image.decoding="async";
+   image.draggable=false;
+   return image;
+ }
+ function meaning(n){
+   const suit=Math.floor((n-22)/14);
+   const [motif,up,down,action]=n<22?major[n]:[suitNames[suit],...minor[n-22]];
+   return {motif,up,down,action,suit,d:D.cards[n]||{}};
+ }
+ function topicOrder(topic){
+   const all={love:["恋愛","love"],work:["仕事","work"],money:["金運","money"]};
+   return (topic==="work"?["work","money","love"]:["love","work","money"]).map(k=>all[k]);
+ }
+ function readingParts(n,rev,topic){
+   const el=makeElement, m=meaning(n), d=m.d, side=rev?"Down":"Up";
+   const topics=el("dl","tc-topics");
+   for(const [label,key] of topicOrder(topic))topics.append(el("dt","",label),el("dd","",(d[key+side]||"")+"。"));
+   const yn=rev?{Y:"?",N:"N","?":"N"}[d.yn]:d.yn;
+   return [
+     el("strong","tc-kw","キーワード　"+(rev?d.kwDown:d.kwUp)),
+     el("p","",(rev?m.down:m.up)+"。"),
+     topics,
+     el("p","tc-action","今日の一歩　"+m.action+"。"),
+     el("p","tc-yn","Yes / No の傾向　"+(YN[yn]||"―")),
+     el("p","tc-other",(rev?"正位置":"逆位置")+"の場合　"+(rev?m.up:m.down)+"。"),
+     el("small","tc-corr",(d.line||"")+(d.element?"　／　元素 "+d.element:""))
+   ];
+ }
+ function header(n){
+   const m=meaning(n);
+   return (n<22?"大アルカナ "+ROMAN[n]+"　":"小アルカナ　")+m.motif;
+ }
+ function summary(cards,focus,select){
+   const el=makeElement, box=el("section","tc-summary"), count={火:0,水:0,風:0,地:0};
+   let majors=0,courts=0,reversed=0;
+   for(const c of cards){
+     if(c.n<22)majors++;
+     else{count[["火","水","風","地"][Math.floor((c.n-22)/14)]]++;if((c.n-22)%14>=10)courts++}
+     if(c.rev)reversed++;
    }
-   return '<svg aria-hidden="true" viewBox="-55 -90 110 180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="-51" y="-86" width="102" height="172" rx="6" stroke-width=".7"/><rect x="-47" y="-82" width="94" height="164" rx="4" stroke-width=".45"/>'+
-    [1,-1].map(k=>at(spark,39,73*k,.18)+at(spark,-39,73*k,.18)+at(path("M-39 0Q0 -29 39 0"),0,-48*k,.98,k===1?0:180)).join("")+
-    '<g opacity=".52" stroke-width=".7">'+repeat(24,path("M0 38V43"))+'</g>'+art+at(spark,0,71,.25)+
-    '<text x="0" y="-66" fill="currentColor" stroke="none" font-size="12" text-anchor="middle">'+label+'</text></svg>';
+   const total=cards.length, lines=[];
+   if(majors*2>=total)lines.push("大アルカナが"+majors+"枚と多く、人生の節目に関わる大きな流れの中にいます。");
+   else lines.push("小アルカナが中心で、日々の選択や工夫で変えられる場面が多い展開です。");
+   const top=Object.entries(count).sort((a,b)=>b[1]-a[1]);
+   if(top[0][1]>=2&&top[0][1]>top[1][1])lines.push(top[0][0]+"の札（"+["ワンド","カップ","ソード","ペンタクル"][["火","水","風","地"].indexOf(top[0][0])]+"）が目立ちます。テーマは"+ELEMENT_NOTE[top[0][0]]+"です。");
+   const missing=Object.entries(count).filter(([,v])=>!v).map(([k])=>k);
+   if(total>=5&&missing.length&&missing.length<4)lines.push(missing.map(k=>k+"（"+ELEMENT_NOTE[k]+"）").join("、")+"の札がありません。見落としている視点かもしれません。");
+   if(courts>=2)lines.push("人物札が"+courts+"枚。周りの人の関わりが鍵になります。");
+   if(reversed*2>total)lines.push("逆位置が多めです。力が内側にこもりやすい時期なので、焦らず整えることから。");
+   lines.push("全体の鍵は「"+cards[focus].role+"」の"+cards[focus].name+"（"+(cards[focus].rev?"逆":"正")+"位置）です。");
+   box.append(el("h3","","展開全体の読み方"),
+     el("p","tc-count","大アルカナ "+majors+"枚　／　ワンド "+count.火+"・カップ "+count.水+"・ソード "+count.風+"・ペンタクル "+count.地+"　／　人物札 "+courts+"枚　／　逆位置 "+reversed+"枚"));
+   for(const line of lines)box.append(el("p","",line));
+   const list=el("ol","tc-list");
+   cards.forEach((c,i)=>{
+     const item=el("li"), button=el("button","",c.role+"　"+c.name+"（"+(c.rev?"逆":"正")+"）");
+     button.type="button";
+     button.onclick=()=>select(i);
+     item.append(button);
+     list.append(item);
+   });
+   box.append(list);
+   return box;
+ }
+ function gallery(topic){
+   const el=makeElement, fold=el("details","tc-gallery"), grid=el("div","tc-gal"), note=el("article","tc-note tc-gnote");
+   fold.append(el("summary","","78枚のカード事典を開く"));
+   fold.ontoggle=()=>{
+     if(!fold.open||grid.childElementCount)return;
+     for(let n=0;n<78;n++){
+       const button=el("button","tc-thumb");
+       button.type="button";
+       button.append(picture(n),el("span","",nameOf(n)));
+       button.querySelector("img").loading="lazy";
+       button.onclick=()=>{
+         grid.querySelectorAll("[aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
+         button.setAttribute("aria-pressed","true");
+         const art=el("div","tc-gart");
+         art.append(picture(n));
+         note.replaceChildren(art,el("small","",header(n)),el("h3","",nameOf(n)),el("h4","","正位置"),...readingParts(n,false,topic).slice(0,3),el("h4","","逆位置"),...readingParts(n,true,topic).slice(0,3),el("p","tc-action","今日の一歩　"+meaning(n).action+"。"),el("small","tc-corr",(D.cards[n]?.line||"")+"　／　元素 "+(D.cards[n]?.element||"―")));
+         note.classList.add("tc-active");
+         note.scrollIntoView({block:"nearest",behavior:"smooth"});
+       };
+       grid.append(button);
+     }
+   };
+   fold.append(grid,note);
+   return fold;
  }
  function mount(root,result){
    root.dealObserver?.disconnect();
+   root.resizeObserver?.disconnect();
    root.classList.remove("tc-wait","tc-deal");
    root.replaceChildren();
    root.hidden=!result;
    if(!result)return;
-   const el=makeElement, cards=result.cards, triple=cards.length===3;
-   const roles=triple?["現状","課題","助言"]:["今日の一枚"];
-   const intro=triple?["今の状況に重ねて読むと","向き合う課題として読むと","次の一歩を考えるなら"]:["問いに重ねて読むと"];
-   const status=el("p","tc-status"), row=el("div","tc-row"), notes=el("div","tc-notes");
+   const el=makeElement, cards=result.cards, multi=cards.length>1;
+   const layout=result.layout||(cards.length===3?"3":"1");
+   const focus=result.focus??cards.length-1;
+   const fallback=cards.length===3?[["現状","いま置かれている状況"],["課題","向き合うべきこと"],["助言","次の一歩のヒント"]]:[["今日の一枚","問いに対する、今のメッセージ"]];
+   cards.forEach((c,i)=>{c.role=c.role||fallback[i]?.[0]||"第"+(i+1)+"の札";c.hint=c.hint||fallback[i]?.[1]||""});
+   const board=LAYOUT[layout]||layout==="horoscope";
+   const status=el("p","tc-status"), row=el("div",board?"tc-board tc-"+layout:"tc-row"), notes=el("div","tc-notes"), sum=el("div","tc-sumbox");
    const all=el("button","tc-all","すべてめくる");
    all.type="button";
    status.setAttribute("aria-live","polite");
-   root.append(el("div","tc-kicker","✧　TAROT　/　"+(triple?"THREE CARDS":"ONE CARD")),status,row,all,notes);
+   root.append(el("div","tc-kicker","✧　TAROT　/　"+(result.spreadName||(multi?"THREE CARDS":"ONE CARD"))),status,row,all,sum,notes,gallery(result.topic));
    let active=cards.findIndex(c=>c.open);
    const entries=cards.map((c,i)=>{
-     const button=el("button","tc-card"),face=el("span","tc-face"),name=el("span","tc-name");
+     const button=el("button","tc-card"),face=el("span","tc-face"),name=el("span","tc-name"),back=el("span"),front=el("span");
      button.type="button";
-     button.style.setProperty("--i",i);
-     const suit=Math.floor((c.n-22)/14);
+     button.title=c.role;
+     button.style.setProperty("--i",board?i*.45:i);
      face.classList.toggle("tc-rev",c.rev);
-     face.style.setProperty("--tone",["#83402d","#275576","#494872","#426143"][suit]||"#684062");
-     face.innerHTML='<span>'+illustration(-1)+'</span><span>'+illustration(c.n)+'</span>';
-     button.append(el("span","tc-role",roles[i]),face,name);
+     back.append(picture(78));
+     front.append(picture(c.n));
+     face.append(back,front);
+     button.append(el("span","tc-role",board?String(i+1):c.role),face,name);
+     if(LAYOUT[layout]){
+       const [r,col]=LAYOUT[layout].cells[i];
+       button.style.gridArea=r+" / "+col+" / span 2";
+       if(layout==="celtic"&&i===1)button.classList.add("tc-cross");
+     }
+     if(layout==="horoscope"){
+       const center=i===12, angle=(180+i*30)*Math.PI/180;
+       button.style.left=(center?50:50+39*Math.cos(angle))+"%";
+       button.style.top=(center?50:50-36*Math.sin(angle))+"%";
+       if(center)button.classList.add("tc-center");
+     }
      row.append(button);
-     const [motif,up,down,action]=c.n<22?major[c.n]:[suitNames[suit],...minor[c.n-22]];
      const panel=el("article","tc-note");
-     panel.append(el("small","",roles[i]+"　／　"+(c.n<22?"大アルカナ　":"小アルカナ　")+motif),
-       el("h3","",c.name+"（"+(c.rev?"逆":"正")+"位置）"),
-       el("strong","","鍵となる言葉　"+c.word),
-       el("p","",intro[i]+"、"+(c.rev?down:up)+"。"),
-       el("p","tc-action","今日の一歩　"+action+"。"),
-       el("p","tc-other",(c.rev?"正位置":"逆位置")+"の場合　"+(c.rev?up:down)+"。"));
+     panel.append(el("small","",(multi?(i+1)+". "+c.role+"　／　":"")+header(c.n)),
+       el("h3","",c.name+"（"+(c.rev?"逆":"正")+"位置）"));
+     if(c.hint)panel.append(el("p","tc-hint","この位置が示すもの　"+c.hint));
+     panel.append(...readingParts(c.n,c.rev,result.topic));
      notes.append(panel);
      button.onclick=()=>{c.open=true;active=i;refresh()};
      return {button,name,panel};
    });
+   if(LAYOUT[layout]){
+     const cols=LAYOUT[layout].cols.split(" ").length;
+     row.style.gridTemplateColumns=LAYOUT[layout].cols;
+     const fit=()=>{const unit=row.clientWidth/LAYOUT[layout].cols.split(" ").reduce((s,v)=>s+parseFloat(v),0);row.style.gridAutoRows=(unit*.9*1.726/2)+"px"};
+     fit();
+     if("ResizeObserver" in window){root.resizeObserver=new ResizeObserver(fit);root.resizeObserver.observe(row)}
+     row.dataset.cols=cols;
+   }
+   function select(i){cards[i].open=true;active=i;refresh();entries[i].panel.scrollIntoView({block:"nearest",behavior:"smooth"})}
    function refresh(){
-     const count=cards.filter(c=>c.open).length;
-     status.textContent=count===cards.length?(triple?"札を選ぶと、下の解説が切り替わります":"あなたの一枚"):"好きな札を押してめくってください　"+count+" / "+cards.length;
-     all.hidden=!triple||count===cards.length;
+     const count=cards.filter(c=>c.open).length, done=count===cards.length;
+     status.textContent=done?(multi?"札を選ぶと、下の解説が切り替わります":"あなたの一枚"):"好きな札を押してめくってください　"+count+" / "+cards.length;
+     all.hidden=!multi||done;
      entries.forEach(({button,name,panel},i)=>{
        const c=cards[i];
        button.classList.toggle("tc-open",!!c.open);
        button.setAttribute("aria-pressed",String(active===i));
+       button.setAttribute("aria-label",(board?(i+1)+" "+c.role+" ":"")+(c.open?c.name+"（"+(c.rev?"逆":"正")+"）":"めくる"));
        name.textContent=c.open?c.name+"（"+(c.rev?"逆":"正")+"）":"めくる";
        panel.classList.toggle("tc-active",active===i);
      });
+     if(done&&multi&&!sum.childElementCount)sum.append(summary(cards,focus,select));
    }
    all.onclick=()=>{active=cards.findIndex(c=>!c.open);cards.forEach(c=>c.open=true);refresh();entries[active].button.focus({preventScroll:true})};
    refresh();
@@ -195,10 +266,10 @@ window.orbitTarot = (() => {
          root.classList.replace("tc-wait","tc-deal");
          observer.disconnect();
        }
-     },{threshold:0.35});
+     },{threshold:0.2});
      root.dealObserver=observer;
      observer.observe(row);
    }
  }
- return {mount};
+ return {mount,nameOf};
 })();

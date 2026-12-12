@@ -39,7 +39,7 @@ const HEXAGRAMS = [
 const CATALOG = [
   ["数秘術","cross","数字を通じて生年月日や名前の象徴を読む。現在は生年月日のみ。","numerology"],
   ["西洋占星術","west","天体配置を読む占術。現在は日付による12星座の簡易判定のみ。","zodiac"],
-  ["タロット","west","カードの象徴と配置から問いを考える。現在は大アルカナ22枚の1枚引き。","tarot"],
+  ["タロット","west","カードの象徴と配置から問いを考える。全78枚と8種の展開法、逆位置、恋愛・仕事・金運別の解説に対応。","tarot"],
   ["易","east","陰陽の六爻から卦を立てる。現在は三枚銭法による本卦・之卦。","iching"],
   ["四柱推命","east","生年月日と出生時刻を干支に置き換え、命式と運の流れを読む。"],
   ["紫微斗数","east","出生情報から命盤を作り、星と宮の配置を読む。"],
@@ -313,18 +313,32 @@ const suits = ["ワンド","カップ","ソード","ペンタクル"];
 const ranks = "エース 2 3 4 5 6 7 8 9 10 ペイジ ナイト クイーン キング".split(" ");
 const minor = ["着火 構想 展望 祝福 競争 勝利 防衛 急展開 粘り 重荷 好奇心 挑戦 自信 統率","芽生え 交流 乾杯 倦怠 喪失 思い出 空想 旅立ち 満足 団らん 感受性 誘い 共感 寛容","決断 葛藤 心痛 休息 衝突 移行 策略 束縛 不安 終幕 観察 速断 自立 判断","機会 両立 協働 保持 欠乏 分配 辛抱 熟練 自立 継承 学習 堅実 育成 経営"];
 const majorWords="自由 創造 直感 豊かさ 責任 伝統 選択 前進 忍耐 探求 転機 公平 視点の転換 区切り 調和 執着 崩壊 希望 迷い 喜び 再出発 完成".split(" ");
-function spread(size,reverse,draw=randomInt){
- const pool=Array.from({length:size===22?22:78},(_,i)=>i);
- const cards=Array.from({length:size===3?3:1},(_,position)=>{
+const HOUSES="自分自身・第一印象|お金・持ち物|学び・身近な人との会話|家庭・心の基盤|恋愛・楽しみ・創造|健康・日々の仕事|パートナー・対人関係|深い絆・受け継ぐもの|旅・理想・専門的な学び|社会的な立場・仕事の評価|友人・仲間・将来の希望|隠れた気持ち・癒し".split("|");
+const SPREADS={
+ "1":["ワンオラクル",[["今日の一枚","問いに対する、今のメッセージ"]]],
+ "3":["スリーカード（現状・課題・助言）",[["現状","いま置かれている状況"],["課題","向き合うべきこと"],["助言","次の一歩のヒント"]]],
+ "time":["スリーカード（過去・現在・未来）",[["過去","ここに至った背景"],["現在","いまの状態"],["未来","このまま進んだ先の流れ"]]],
+ "choice":["二者択一",[["現状","いまの自分の状態"],["Aの近未来","Aを選んだ場合の当面の展開"],["Bの近未来","Bを選んだ場合の当面の展開"],["Aの結果","Aを選んだ場合の行き着く先"],["Bの結果","Bを選んだ場合の行き着く先"]]],
+ "hexagram":["ヘキサグラム",[["過去","これまでの経緯"],["現在","いまの状況"],["近未来","これから起こりやすいこと"],["対策","取るとよい行動"],["周囲","相手や周りの状況"],["本心","自分の本当の気持ち"],["最終結果","全体の行き着く先"]]],
+ "celtic":["ケルト十字",[["現状","問題の中心"],["障害","交差する課題、または助け"],["顕在意識","自覚している目標"],["潜在意識","根底にある気持ち"],["過去","最近の過去"],["近未来","まもなく訪れる流れ"],["本人の立場","自分の姿勢"],["周囲","環境や周りの人"],["願望と恐れ","望みと不安"],["最終結果","行き着く先"]]],
+ "horoscope":["ホロスコープ",HOUSES.map((h,i)=>["第"+(i+1)+"ハウス",h]).concat([["総合","全体を貫くテーマ"]])],
+ "22":["大アルカナ1枚",[["今日の一枚","問いに対する、今のメッセージ"]]]
+};
+function spread(size,reverse,draw=randomInt,topic){
+ const key=SPREADS[String(size)]?String(size):"3", [spreadName,positions]=SPREADS[key];
+ const pool=Array.from({length:key==="22"?22:78},(_,i)=>i);
+ const focus=key==="choice"?0:positions.length-1;
+ const cards=positions.map(([role,hint],position)=>{
    const n=pool.splice(draw(pool.length),1)[0], suit=Math.floor((n-22)/14), r=(n-22)%14;
-   const [name,key]=n<22?TAROT[n]:[suits[suit]+"の"+ranks[r],keys[Number(["00521734065020","01156546012117","07656455665057","07136153315313"][suit][r])]];
+   const [name,key2]=n<22?TAROT[n]:[suits[suit]+"の"+ranks[r],keys[Number(["00521734065020","01156546012117","07656455665057","07136153315313"][suit][r])]];
    const word=n<22?majorWords[n]:minor[suit].split(" ")[r];
    const rev=reverse && draw(2);
-   const theme=rev?({begin:"reflect",reflect:"begin",express:"reflect",connect:"balance",ground:"change",change:"ground",release:"balance",balance:"begin"})[key]:key;
-   const line=(size===3?["現状","課題","助言"][position]+"　":"")+name+(rev?"（逆位置）":"（正位置）");
-   return {n,name,word,rev:!!rev,line,theme,body:line+"\n"+(rev?"「"+word+"」の不足や行き過ぎを見直して。":position===1?"「"+word+"」とどう向き合うかが課題です。":"鍵は「"+word+"」。")+THEMES[theme].action};
+   const theme=rev?({begin:"reflect",reflect:"begin",express:"reflect",connect:"balance",ground:"change",change:"ground",release:"balance",balance:"begin"})[key2]:key2;
+   const line=(positions.length>1?role+"　":"")+name+(rev?"（逆位置）":"（正位置）");
+   return {n,name,word,rev:!!rev,line,role,hint,theme,body:line+"\n"+(rev?"「"+word+"」の不足や行き過ぎを見直して。":key==="3"&&position===1?"「"+word+"」とどう向き合うかが課題です。":"鍵は「"+word+"」。")+THEMES[theme].action};
  });
- return {cards,lookup:cards.map(c=>c.n),method:"タロット",title:cards.at(-1).line,symbol:"✧",theme:cards.at(-1).theme,text:cards.map(c=>c.body).join("\n\n"),detail:(size===22?"大アルカナ22枚":"大アルカナ22枚と小アルカナ56枚")+"から重複なし。"+(reverse?"逆位置は各50％。":"正位置のみ。")+"総合鑑定には最後の札を使用。"};
+ const text=positions.length<=3?cards.map(c=>c.body).join("\n\n"):cards.map(c=>c.line).join("\n")+"\n\n"+cards[focus].body;
+ return {cards,layout:key,spreadName,topic,focus,lookup:cards.map(c=>c.n),method:"タロット",title:cards[focus].line,symbol:"✧",theme:cards[focus].theme,text,detail:spreadName+"（"+cards.length+"枚）。"+(key==="22"?"大アルカナ22枚":"大アルカナ22枚と小アルカナ56枚")+"から重複なし。"+(reverse?"逆位置は各50％。":"正位置のみ。")+"総合鑑定には「"+cards[focus].role+"」の札を使用。"};
 }
 function lots(type,draw=randomInt){
  const pick=list=>list.split(" ")[draw(list.split(" ").length)];
@@ -346,7 +360,7 @@ function lots(type,draw=randomInt){
  if(type==="oracle")return entry("オラクルカード","✴","朝の靴 糸電話 白い便箋 根の深い木 風見鶏 静かな湖 落葉 天秤".split(" ").slice(0,8)[i],i,"出かける前に靴をそろえよう。|糸を張りすぎると声は届かない。|最初の一行は自分のために。|目に見えない根も育っている。|風向きが変われば帆の向きも変えよう。|波が静まると湖底が見える。|枝が軽くなれば光が差し込む。|休む時間にも重みがある。".split("|")[i],"本作オリジナルの8枚から1枚。");
  return entry("おみくじ","福",pick("大吉 吉 中吉 小吉 末吉"),i,"願い事は初めの一歩から。|待ち人にはこちらから便りを。|学びは人に話すと深まる。|探し物はいつもの場所を整えて。|旅は寄り道に楽しみあり。|迷い事は一晩おいて。|古い約束を見直すと吉。|交友は聞くことと話すこと半々に。".split("|")[i],"本作独自のくじ。吉運5種と助言8種を別々に抽選。");
 }
-const additions={四柱推命:["bazi","年・月・日・時の干支と日主。日本標準時で計算。"],九星気学:["nine","立春の日付で生年を区切り、本命星を読む。"],ルーン占い:["rune","24文字の中から1文字を引く。"],ルノルマンカード:["len","36枚から2枚を引き、主題と補足を読む。"],トランプ占い:["playing","52枚から1枚を引き、マークと数字を読む。"],オラクルカード:["oracle","本作独自の8枚から1枚を引く。"],おみくじ:["lot","吉運と短い助言を引く本作独自のくじ。"],タロット:["tarot","全78枚に対応。1枚引き、3枚引き、逆位置を選択。"]};
+const additions={四柱推命:["bazi","年・月・日・時の干支と日主。日本標準時で計算。"],九星気学:["nine","立春の日付で生年を区切り、本命星を読む。"],ルーン占い:["rune","24文字の中から1文字を引く。"],ルノルマンカード:["len","36枚から2枚を引き、主題と補足を読む。"],トランプ占い:["playing","52枚から1枚を引き、マークと数字を読む。"],オラクルカード:["oracle","本作独自の8枚から1枚を引く。"],おみくじ:["lot","吉運と短い助言を引く本作独自のくじ。"],タロット:["tarot","全78枚に対応。ワンオラクルからケルト十字・ホロスコープまで8種の展開法と逆位置を選択。"]};
 const skyEngine=typeof module==="undefined"?Astronomy:require("./astronomy.browser.min.js");
 const signs="牡羊 牡牛 双子 蟹 獅子 乙女 天秤 蠍 射手 山羊 水瓶 魚".split(" ");
 const signKeys=[0,3,2,1,2,3,7,5,4,3,4,1];
@@ -563,7 +577,7 @@ function initialize() {
     if(count===1&&enabled("tarot"))tarotFold.open=true;
     else if(tarotFold.dataset.single==="true")tarotFold.open=false;
     tarotFold.dataset.single=String(count===1&&enabled("tarot"));
-    tarotFold.querySelector("summary").textContent="タロット設定 ・ "+(byId("spread").value==="3"?"3枚":"1枚")+(byId("reverse").checked?" ・ 逆位置あり":"");
+    tarotFold.querySelector("summary").textContent="タロット設定 ・ "+byId("spread").selectedOptions[0].textContent+(byId("reverse").checked?" ・ 逆位置あり":"");
     byId("quick-read").hidden=count<2||ready===0||(!fields&&!enabled("voyage"));
     byId("quick-read").textContent="今の入力で"+ready+"種類を占う ↓";
     submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
@@ -643,7 +657,7 @@ function initialize() {
       zodiac:()=>natal(ctx.birth,ctx.clock),
       bazi:()=>pillars(parseBirth(ctx.birth),ctx.clock),
       nine:()=>nine(parseBirth(ctx.birth)),
-      tarot:()=>spread(demo?3:Number(byId("spread").value),!demo&&byId("reverse").checked),
+      tarot:()=>spread(demo?3:byId("spread").value,!demo&&byId("reverse").checked,undefined,ctx.topic),
       iching:()=>iching()
     };
     const results=[],cards=[],pending=new Map();
@@ -775,4 +789,4 @@ function initialize() {
   renderAtlas();
 }
 if (typeof document !== "undefined") initialize();
-if (typeof module !== "undefined") module.exports = {more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
+if (typeof module !== "undefined") module.exports = {SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
