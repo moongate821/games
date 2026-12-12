@@ -109,3 +109,108 @@
 @media screen{
  #results:has(.tc-card:not(.tc-open)):has(.result-card:only-child) :is(#synthesis,#result-cards){display:none}
 }
+
+/* Compact reading controls */
+#reading{padding-block:40px}
+#reading-form{padding:22px;border-radius:18px}
+#reading-form :is(select,input[type=date],input[type=time],textarea){margin:0;width:100%;min-width:0;max-width:100%;padding:9px 10px;font-size:16px;min-height:43px;border-radius:8px}
+#reading-form summary,#atlas-more>summary{cursor:pointer;color:#355856;font-size:14px;padding:10px 0}
+#custom-methods,#ask,#extra-panel{border-bottom:1px solid var(--line)}
+#chosen-count{float:right;font-size:12px;background:#e7eee6;padding:2px 9px;border-radius:20px}
+#custom-methods .method-choices{max-height:45vh;overflow:auto;overscroll-behavior:contain;padding:3px}
+#dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+#dates>div{min-width:0;margin:10px 0 0}
+#dates label,#reading-form>label{font-size:13px;font-weight:600;display:block;margin:0 0 5px}
+#dates summary{font-size:12px;padding:5px 0}
+#birth-help{display:none}
+#reading-form label[for=topic],#tarotOptions{margin-top:10px}
+#tarotOptions{margin-bottom:6px}
+#tarotOptions label{display:block;margin:5px 0}
+#needs,#reading-form .privacy{font-size:12px;margin:8px 0;line-height:1.6}
+#form-error:empty{display:none}
+#reading-form .submit{margin-top:8px;min-height:46px}
+#quick-read{margin:0;padding:5px 0;font-size:13px}
+#jumpLabel{margin:20px auto;max-width:700px}
+#jump{width:100%;font-size:16px}
+#atlas-more>summary{border-block:1px solid var(--line);padding:14px}
+#atlas-more[open]>summary{margin-bottom:16px}
+@media screen{
+ .result-grid .fold-result{display:none}
+ #result-cards.single-view{grid-template-columns:minmax(0,1fr);max-width:700px;margin-inline:auto}
+ .hero{min-height:0;padding-block:36px}
+}
+@media screen and (max-width:760px){
+ .hero{padding-block:24px;gap:12px}
+ .hero .orbit-art,.hero .intro,.ribbon,.section-heading>:is(h2,.eyebrow,.edition,p){display:none}
+ .hero h1{font-size:30px;margin:12px 0 18px}
+ #reading{padding-block:18px;gap:10px}
+ #reading-form{padding:15px}
+ #reading .section-heading{position:static}
+ #reading #demo{margin:0;padding:8px 14px;min-height:38px;font-size:13px;width:100%}
+ #dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #schedule{grid-column:1/-1}
+ #dates>div:only-child{grid-column:1/-1}
+ #dates label{font-size:12px}
+ #reading-form #dates input{padding-inline:4px;font-size:14px}
+ #reading-form .presets button{padding:7px 10px}
+}
+
+#reading-form #clockInput{margin-bottom:0}
+#reading-form .submit,#reading #demo{padding-block:12px;min-height:44px;height:auto}
+#reading-form #tarot-fold[data-single=true]>summary{display:none}
+#reading-form #tarot-fold:not([hidden])[data-single=true]:not([open])>summary{display:list-item}
+#reading-form #tarot-fold{margin-bottom:0}
+#reading-form #tarot-fold summary{padding-block:8px}
+#reading-form .privacy{margin-bottom:0}
+#reading-form #dates>div:not([hidden]):only-of-type{grid-column:1/-1}
+@media(max-width:760px){
+ #reading #demo{background:transparent;color:var(--ink);border:1px solid #adbdb4;border-radius:10px}
+ #dates:not(:has(#clockInput:not([hidden]))) #schedule{grid-column:auto}
+ #dates:not(:has(#birth-box:not([hidden]))) #schedule{grid-column:1/-1}
+}
+
+.scene{clear:both;text-align:center;margin:12px 0}
+.scene-go{border-radius:28px;border:1px solid #507669;padding:10px 20px;color:#234840;background:#f4f6ef;cursor:pointer;font-size:14px}
+.scene-tray:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;color:#efd79a;background:radial-gradient(ellipse at top,#2d5854,#132f31);padding:20px 10px;border-radius:16px;margin-bottom:12px}
+.scene-note:not(:empty){font-size:14px;line-height:1.7;margin:10px 0}
+.scene .text-button{margin:8px}
+.piece{white-space:pre-line;display:inline-grid;place-items:center;font-family:Georgia,"Yu Mincho",serif;line-height:1.65;font-size:17px}
+.tile,.die,.coin,.slip{color:#423122;background:linear-gradient(135deg,#fffdf2,#efddb2);border:4px double #b8985b;box-shadow:0 5px 12px #0003;border-radius:10px}
+.tile{width:min(39%,125px);min-height:128px;padding:8px;font-size:15px;font-weight:bold}
+.tile.back{background:repeating-linear-gradient(45deg,#17283e 0 6px,#243b50 6px 8px);font-size:32px;color:#fcdd9e}
+.scene-playing .tile{font-size:30px}
+.red{color:#af3131}
+.die{width:82px;height:82px;font-weight:600}
+.coin{border-radius:50%;width:45px;height:45px;background:#e4bf75;margin:0 5px}
+.slip{border-color:#a94739;writing-mode:vertical-rl;letter-spacing:6px;padding:15px;color:#9e382a;font-size:22px;border-radius:0}
+.stone{background:radial-gradient(ellipse at top left,#fcf7e5,#b3ada4);color:#263938;font-size:54px;width:92px;height:110px;box-shadow:inset -5px -6px 8px #0003;border-radius:49% 45% 50% 40%}
+.block{background:linear-gradient(#cb4c36,#902b21);color:#fff4d2;width:94px;height:52px;border-radius:80% 80% 12% 12%;box-shadow:0 6px #69291e}
+.block.round{background:radial-gradient(ellipse at top,#ee8060,#85160f);transform:rotate(180deg)}
+.scene-iching .scene-tray{flex-direction:column-reverse;gap:4px}
+.yao{font:bold 15px monospace;white-space:pre}
+.marks{font-size:16px;white-space:pre;line-height:1.7;min-width:50px}
+.scene-dilog .scene-tray:not([hidden]){display:grid;grid-template-columns:repeat(4,36px);gap:8px}
+.shell{border-radius:50%;width:28px;height:37px;background:#f5ead0;color:#573d35}
+.orb{width:82px;height:82px;border:1px solid #e8d18c;border-radius:50%;font-size:30px;box-shadow:0 0 0 6px #fff1;overflow:hidden}
+@media screen{
+ .result-card.sealed .scene~*,.result-card.sealed>.symbol,#results:has(.result-card.sealed:only-child) #synthesis{display:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .piece.flip{animation:turn-piece .55s ease-out}
+ .piece.roll,.coin{animation:toss .56s ease-out both;animation-delay:calc(var(--j,0)*35ms)}
+ .piece.rise,.yao:last-child{animation:unfold .5s ease-out}
+ .orb{animation:orbit-show .85s ease-out}
+ .scene-pend .orb{transform-origin:center -20px;animation:swing 1.4s ease-out}
+ .scene-note:not(:empty){animation:unfold .4s ease-out}
+}
+@keyframes turn-piece{from{transform:perspective(300px) rotateY(-95deg)}}
+@keyframes toss{from{translate:0 -22px;rotate:240deg;opacity:.4}70%{translate:0 4px}85%{translate:0 -4px}}
+@keyframes unfold{from{opacity:0;translate:0 -12px;clip-path:inset(0 0 95% 0)}to{clip-path:inset(0)}}
+@keyframes orbit-show{from{transform:rotate(-160deg) scale(.45);opacity:.1}}
+@keyframes swing{0%{rotate:-28deg}30%{rotate:22deg}65%{rotate:-12deg}85%{rotate:6deg}}
+@media print{.scene{display:none!important}}
+
+.scene-lot .slip{min-height:130px;font-size:25px}
+.scene-tray .tile{font-size:17px;white-space:pre-line}
+.scene-tray .tile.back,.scene-playing .tile{font-size:30px}
+#result-cards+#synthesis{margin-top:18px}

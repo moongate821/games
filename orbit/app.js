@@ -112,12 +112,13 @@ function hexagramNumber(lines) {
   return HEXAGRAM_TABLE[TRIGRAM_BITS.indexOf(lower)][TRIGRAM_BITS.indexOf(upper)];
 }
 function iching(draw = randomInt) {
-  const lines = Array.from({length:6}, () => 6 + draw(2) + draw(2) + draw(2));
+  const tosses = Array.from({length:6}, () => [2+draw(2),2+draw(2),2+draw(2)]);
+  const lines=tosses.map(([a,b,c])=>a+b+c);
   const number = hexagramNumber(lines);
   const changed = hexagramNumber(lines.map(value => value === 6 ? 7 : value === 9 ? 8 : value));
   const moving = lines.flatMap((value,index) => value === 6 || value === 9 ? [index+1] : []);
   const [title, theme] = HEXAGRAMS[number-1];
-  return {lookup:[number,changed],method:"易〈三枚銭法・64卦〉",symbol:String.fromCodePoint(0x4dc0 + number-1),title:`第${number}卦 · ${title}`,theme,text:`本卦「${title}」を「${THEMES[theme].label}」という視点から考えます。${moving.length ? `変爻は下から${moving.join("・")}爻。之卦は第${changed}卦「${HEXAGRAMS[changed-1][0]}」です。` : "変爻はありません。本卦のテーマをゆっくり振り返ってみましょう。"}`,detail:`方式：コイン3枚（各2点または3点）の合計を下から6回記録。今回の値：${lines.join("・")}。6＝老陰、7＝少陽、8＝少陰、9＝老陽。6と9を反転して之卦を算出。卦番号は文王卦序。卦のテーマは独自の簡略解釈で、卦辞・爻辞の翻訳や複数変爻の詳細な判断は含みません。`};
+  return {lines,tosses,lookup:[number,changed],method:"易〈三枚銭法・64卦〉",symbol:String.fromCodePoint(0x4dc0 + number-1),title:`第${number}卦 · ${title}`,theme,text:`本卦「${title}」を「${THEMES[theme].label}」という視点から考えます。${moving.length ? `変爻は下から${moving.join("・")}爻。之卦は第${changed}卦「${HEXAGRAMS[changed-1][0]}」です。` : "変爻はありません。本卦のテーマをゆっくり振り返ってみましょう。"}`,detail:`方式：コイン3枚（各2点または3点）の合計を下から6回記録。今回の値：${lines.join("・")}。6＝老陰、7＝少陽、8＝少陰、9＝老陽。6と9を反転して之卦を算出。卦番号は文王卦序。卦のテーマは独自の簡略解釈で、卦辞・爻辞の翻訳や複数変爻の詳細な判断は含みません。`};
 }
 
 function makeElement(tag, className, value) {
@@ -154,6 +155,104 @@ function methodArt(id){
   frame.append(img);
   return frame;
 }
+// Each scene reveals the original reading, including when more fields are filled in.
+function readingScene(card,id,r){
+ if(id==="tarot")return;
+ const el=makeElement;
+ const prompts={
+  numerology:["数字をたどる","7日間のうち、今の自分に合う言葉の日を選び、予定を一つ置いてみましょう。"],
+  zodiac:["星を巡る","星座の特徴が自然に出るのは、誰とどんな時間を過ごすときですか。"],
+  bazi:["柱を読む","日干の特徴を、普段の仕事の進め方に当てはめてみましょう。"],
+  zi:["宮を巡る","いま一番気になる宮と、そこで大切にしたいことを一つ選んでみましょう。"],
+  san:["星を読む","無理をせずに発揮できる強みを、最近の経験から探しましょう。"],
+  nine:["九星を巡る","予定を立てるときに繰り返しがちな癖はありますか。"],
+  suku:["宿を読む","気の合う人との間で、自分が自然に引き受ける役割は何ですか。"],
+  liu:["時を読む","今すぐ動く場合と一日待つ場合で、準備できることを比べましょう。"],
+  qi:["方位を巡る","場所や通る道を少し変えると、始めやすくなることはありますか。"],
+  plum:["卦を開く","本卦と之卦でどこが変わりましたか。現状から変えたい部分と重ねてみましょう。"],
+  feng:["空間を見直す","選んだ場所を一か所だけ整え、過ごしやすさを比べましょう。"],
+  name5:["画数を読む","名前の響きから受ける印象と、画数の解釈を見比べましょう。"],
+  jy:["月を巡る","気分が落ち着く時間帯や習慣を一つ思い出しましょう。"],
+  pra:["問いを照らす","問いを立てた瞬間、最初に浮かんだ答えを思い出してください。"],
+  nadi:["記憶をひらく","その転機の前後で、変わらずに残ったものは何ですか。"],
+  coffee:["カップを回す","カップの向きを変えたとき、同じ模様に別の形が見えますか。"],
+  tea:["茶葉を眺める","葉が集まった場所と空白のどちらに目が向きますか。"],
+  palm:["線をたどる","反対の手の知能線と見比べて、形の違いを探してみましょう。"],
+  face:["表情を映す","力を抜いたときと笑ったときの印象を比べましょう。"],
+  dream:["夢をひらく","夢の場面で一番強かった感情を一語で記してみましょう。"],
+  pend:["動きを振り返る","振り子が動く前、どんな答えを期待していましたか。"],
+  crystal:["像を照らす","最初に浮かんだ形に短い名前を付けてみましょう。"],
+  maya:["暦を巡る","この日の象徴を、日々の中で繰り返す習慣と重ねてみましょう。"],
+  voyage:["航路をたどる","選んだ持ち物を、目的地でどんなふうに使いたいですか。"]
+ };
+ const help=prompts[id];
+ const names={iching:"銭を投げる",len:"カードをめくる",oracle:"カードをめくる",playing:"カードをめくる",rune:"石を返す",lot:"おみくじを開く",mo:"賽を振る",blocks:"筊杯を投げる",geo:"図形を結ぶ",sik:"種を並べる",ifa:"二列を描く",fa:"二列を描く",dilog:"貝を投げる"};
+ if(!names[id]&&!help)return;
+ const stage=el("div","scene scene-"+id),tray=el("div","scene-tray"),note=el("div","scene-note"),button=el("button","scene-go");
+ const total=id==="iching"?6:["len","mo"].includes(id)?2:1;
+ button.type="button";
+ note.setAttribute("aria-live","polite");
+ stage.append(tray,note,button);
+ card.querySelector(".method-name").after(stage);
+ const skip=el("button","text-button","まとめて開く");
+ skip.type="button";
+ if(total>1)stage.append(skip);
+ function piece(text,kind=""){
+   const node=el("span","piece "+kind,text);
+   node.style.setProperty("--j",tray.childElementCount);
+   tray.append(node);
+   return node;
+ }
+ function draw(){
+   const n=r.revealed||0,done=n===total;
+   card.classList.toggle("sealed",!help&&!done);
+   tray.replaceChildren();
+   button.textContent=done?(help?"ヒントを閉じる":"同じ結果を最初から"):help?help[0]+" ・ ヒント":names[id]+(total>1?"　"+(n+1)+" / "+total:"");
+   skip.hidden=done;
+   note.textContent="";
+   if(help){
+     tray.hidden=!done;
+     if(done){piece(r.symbol,"orb");note.textContent=help[1]}
+     return;
+   }
+   if(id==="iching"){
+     for(const v of r.lines.slice(0,n)){
+       piece((v%2?"━━━━━":"━━　━━")+"　"+v+([6,9].includes(v)?" 変":"　"),"yao");
+     }
+     const coins=el("div","coins");
+     for(const value of n?r.tosses[n-1]:["銭","銭","銭"])coins.append(el("span","piece coin",value));
+     tray.prepend(coins);
+     note.textContent=n?"第"+n+"爻　"+["老陰","少陽","少陰","老陽"][r.lines[n-1]-6]+"（"+r.lines[n-1]+"）":"下から順に六爻を作ります";
+   }else if(id==="len"){
+     const icons="🏇 🍀 ⛵ 🏠 🌳 ☁ 🐍 ⚰ 💐 🌾 🪢 🐦 🧒 🦊 🐻 ⭐ 🐦 🐕 🗼 🌷 ⛰ 🛤 🐭 ♥ 💍 📖 ✉ 🎩 👒 ⚜ ☀ ☽ 🔑 🐟 ⚓ ✝".split(" ");
+     r.lookup.forEach((k,i)=>piece(i<n?icons[k]+"\n"+(k+1)+" "+r.title.split(" ＋ ")[i]:"✦","tile "+(i<n?"flip":"back")));
+     note.textContent=["左が主題、右が補足です",r.text.split("。")[0]+"。",r.text][n];
+   }else if(id==="mo"){
+     r.title.split(" ・ ").forEach((word,i)=>piece(i<n?word:"◇","die "+(i<n?"roll":"")));
+   }else if(id==="blocks"){
+     for(let i=0;i<2;i++)piece(done?(i<r.lookup?"丸":"平"):"筊","block "+(done?"roll":"")+(done&&i<r.lookup?" round":""));
+   }else if(id==="lot")piece(done?r.title:"御神籤","slip "+(done?"rise":""));
+   else if(id==="rune")piece(done?r.symbol:"✦","stone "+(done?"flip":""));
+   else if(id==="oracle"||id==="playing"){
+     const playing=id==="playing";
+     const icon=playing?r.symbol:({"朝の靴":"👞","糸電話":"☎","白い便箋":"✉","根の深い木":"🌳","風見鶏":"🐓","静かな湖":"≈","落葉":"🍂","天秤":"⚖"})[r.title];
+     piece(done?icon+"\n"+(playing?r.title.split(" ")[0]:r.title):"✦","tile "+(done?"flip":"back")+(playing&&"♥♦".includes(icon)?" red":""));
+   }else if(id==="dilog"){
+     const shells=r.text.split("\n")[0].split(" ");
+     shells.forEach(x=>piece(done?x:"○","shell "+(done?"roll":"")));
+   }else if(id==="ifa"||id==="fa"){
+     piece(done?r.text.split("\n").slice(0,4).join("\n"):"┊　　　┊","marks "+(done?"rise":""));
+   }else{
+     const geo=id==="geo",codes=geo?Array.from(r.detail.matchAll(/　([01]{4}) /g),m=>m[1]).slice(-3):Array.from(r.detail.matchAll(/列 ([12]{4})/g),m=>m[1]).slice(-2);
+     codes.forEach((code,i)=>piece((geo?["右証","左証","判事"]:["第15列","第16列"])[i]+"\n"+(done?[...code].map(x=>x==="1"?"●":"● ●").join("\n"):"◇"),"marks "+(done?"rise":"")));
+   }
+   if(done&&!note.textContent)note.textContent=r.title;
+ }
+ button.onclick=()=>{r.revealed=((r.revealed||0)+1)%(total+1);draw()};
+ skip.onclick=()=>{r.revealed=total;draw();button.focus({preventScroll:true})};
+ draw();
+}
+
 function renderCard(result,id) {
   const card = makeElement("article", "result-card");
   card.append(methodArt(id),makeElement("span", "symbol", result.symbol), makeElement("p", "method-name", result.method), makeElement("h3", "", result.title), makeElement("p", "", result.text));
@@ -177,6 +276,7 @@ function renderCard(result,id) {
   const details = makeElement("details");
   details.append(makeElement("summary", "", "使った方法・計算と収録範囲"), makeElement("p", "", result.detail));
   card.append(details);
+  readingScene(card,id,result);
   return card;
 }
 const CalendarSolar = typeof module === "undefined" ? Solar : require("./lunar.js").Solar;
@@ -437,7 +537,8 @@ function initialize() {
     birthInput.required=enabled("voyage")||needs("birth")||["numerology","zodiac","bazi","nine"].some(enabled);
     birthInput.disabled=!birthInput.required;
     document.getElementById("clockInput").hidden=!clock.required&&!enabled("san")&&!enabled("bazi")&&!enabled("zodiac");
-    document.getElementById("tarotOptions").hidden=!enabled("tarot");
+    const tarotFold=byId("tarot-fold");
+    tarotFold.hidden=!enabled("tarot");
     const notes=[];
     if(birthInput.required)notes.push("生年月日");
     if(clock.required)notes.push("出生時刻");
@@ -447,10 +548,23 @@ function initialize() {
     if(fields)notes.push("下の追加項目（"+fields+"種類）");
     document.getElementById("needs").textContent=notes.length?"必要な入力　"+notes.join("・"):"追加の入力は不要です。";
     const chosen=selectedIds(),count=chosen.length;
+    menu.value=count===available.length?"all":count===1?chosen[0]:
+      count===basicIds.length&&chosen.every(id=>basicIds.includes(id))?"basic":"custom";
+    byId("chosen-count").textContent=count+"種類を選択中";
+    byId("birth-box").hidden=birthInput.disabled;
+    const panel=byId("extra-panel");
+    panel.hidden=!fields;
+    panel.querySelector("summary").textContent="占術別の追加入力（"+fields+"種類）";
+    if(fields===1&&count===1)panel.open=true;
+    byId("needs").hidden=count<2&&(!notes.length||!!fields);
     const ready=chosen.filter(id=>missing(id).length===0).length;
     if(count>1)byId("needs").textContent=ready+" / "+count+"種類が鑑定できます。"+(ready<count?" 未入力の占術は後から追加できます。":"");
     const caption=ready<count&&ready?"入力済みの"+ready+"種類を占う":count?count+"種類の結果を見る":"占術を選んでください";
-    byId("quick-read").hidden=count<2||ready===0;
+    if(count===1&&enabled("tarot"))tarotFold.open=true;
+    else if(tarotFold.dataset.single==="true")tarotFold.open=false;
+    tarotFold.dataset.single=String(count===1&&enabled("tarot"));
+    tarotFold.querySelector("summary").textContent="タロット設定 ・ "+(byId("spread").value==="3"?"3枚":"1枚")+(byId("reverse").checked?" ・ 逆位置あり":"");
+    byId("quick-read").hidden=count<2||ready===0||(!fields&&!enabled("voyage"));
     byId("quick-read").textContent="今の入力で"+ready+"種類を占う ↓";
     submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
   }
@@ -466,6 +580,24 @@ function initialize() {
   };
   form.addEventListener("change", updateSubmit);
   const byId=id=>document.getElementById(id);
+  const menu=byId("method-menu"), custom=byId("custom-methods");
+  const basicIds=Array.from(form.querySelectorAll("[name=method]:checked"),el=>el.value);
+  for(const [region,label] of Object.entries(REGIONS)){
+    const group=makeElement("optgroup");
+    group.label=label;
+    for(const item of available.filter(x=>x.region===region))
+      group.append(new Option(item.name+(item.mode==="文化体験"?"（文化体験）":""),item.method));
+    if(group.children.length)menu.append(group);
+  }
+  menu.onchange=()=>{
+    const mode=menu.value;
+    custom.open=mode==="custom";
+    if(custom.open)return;
+    for(const input of form.querySelectorAll("[name=method]"))
+      input.checked=mode==="all"||(mode==="basic"?basicIds.includes(input.value):mode===input.value);
+  };
+  byId("question").oninput=()=>byId("ask").querySelector("summary").textContent=
+    byId("question").value.trim()?"相談内容を編集（入力済み）":"相談内容を入力（任意）";
   const selectedIds=()=>Array.from(form.querySelectorAll('[name=method]:checked'),el=>el.value);
   const names=new Map(available.map(x=>[x.method,x.name]));
   const requirements={
@@ -483,6 +615,8 @@ function initialize() {
     });
   }
   function moveTo(input){
+    const fold=input.closest("details");
+    if(fold)fold.open=true;
     input.focus({preventScroll:true});
     input.scrollIntoView({block:"center"});
   }
@@ -579,14 +713,17 @@ function initialize() {
     byId("result-cards").replaceChildren(...cards);
       const jump=document.getElementById("jump");
       jump.parentElement.hidden=results.length<2;
-      jump.replaceChildren(new Option("占術を選んで移動",""),...results.map((r,i)=>new Option(r.method,String(i))));
-      jump.onchange=()=>{
-        if(jump.value==="")return;
-        const card=document.getElementById("result-cards").children[Number(jump.value)];
-        card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
-        jump.value="";
-      };
+      jump.replaceChildren(...results.map((r,i)=>new Option(r.method,String(i))),new Option("すべての結果を並べる","all"));
+      function selectResult(){
+        cards.forEach((card,i)=>card.classList.toggle("fold-result",jump.value!=="all"&&i!==Number(jump.value)));
+        byId("result-cards").classList.toggle("single-view",jump.value!=="all");
+      }
+      jump.onchange=selectResult;
+      selectResult();
       orbitTarot.mount(byId("tarot-table"),results.find(r=>r.method==="タロット"));
+      const synthesis=byId("synthesis");
+      if(results.length===1)byId("result-cards").after(synthesis);
+      else byId("jumpLabel").before(synthesis);
       renderSynthesis(results, ctx.topic);
 
       section.hidden = false;
@@ -597,13 +734,14 @@ function initialize() {
   form.addEventListener("submit",event=>{event.preventDefault();runReading()});
   byId("demo").onclick=()=>runReading(true);
   byId("back-input").onclick=()=>form.scrollIntoView({block:"start"});
-  form.addEventListener("input",updateSubmit);
+  form.addEventListener("input",e=>{if(e.target!==menu)updateSubmit()});
   window.addEventListener("pageshow",updateSubmit);
   document.getElementById("print").addEventListener("click", () => window.print());
   let region = "all";
   const search = document.getElementById("search");
   function renderAtlas() {
     const query = search.value.trim().normalize("NFKC").toLowerCase();
+    if(query||region!=="all")byId("atlas-more").open=true;
     const visible = CATALOG.filter(item => (region === "all" || item.region === region) && `${item.name} ${item.description} ${REGIONS[item.region]}`.normalize("NFKC").toLowerCase().includes(query));
     document.getElementById("atlas-count").textContent = `${CATALOG.length}件のうち ${visible.length}件を表示 · うち文化体験 ${visible.filter(i=>i.mode==="文化体験").length}件`;
     document.getElementById("atlas-grid").replaceChildren(...visible.map(item => {
