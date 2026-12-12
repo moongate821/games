@@ -406,7 +406,7 @@ function initialize() {
   const today = new Date();
   birthInput.max = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
   const form = document.getElementById("reading-form");
-  const submit = form.querySelector("button[type=submit]");
+  const submit = form.querySelector(".submit");
   for(const item of available){
     const input=makeElement("input");
     input.type="checkbox"; input.name="method"; input.value=item.method;
@@ -446,31 +446,131 @@ function initialize() {
     if(enabled("voyage"))notes.push("旅の持ち物");
     if(fields)notes.push("下の追加項目（"+fields+"種類）");
     document.getElementById("needs").textContent=notes.length?"必要な入力　"+notes.join("・"):"追加の入力は不要です。";
-    const count = form.querySelectorAll('input[name="method"]:checked').length;
-    submit.replaceChildren(document.createTextNode(count ? `${count}種類の結果を見る ` : "占術を選んでください "), makeElement("span", "", "✧"));
+    const chosen=selectedIds(),count=chosen.length;
+    const ready=chosen.filter(id=>missing(id).length===0).length;
+    if(count>1)byId("needs").textContent=ready+" / "+count+"種類が鑑定できます。"+(ready<count?" 未入力の占術は後から追加できます。":"");
+    const caption=ready<count&&ready?"入力済みの"+ready+"種類を占う":count?count+"種類の結果を見る":"占術を選んでください";
+    byId("quick-read").hidden=count<2||ready===0;
+    byId("quick-read").textContent="今の入力で"+ready+"種類を占う ↓";
+    submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
   }
   document.getElementById("star-start").onclick=()=>{
     for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value==="voyage";
     updateSubmit();
   };
   form.addEventListener("change", updateSubmit);
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const error = document.getElementById("form-error");
-    error.textContent = "";
-    try {
-      const parsed = birthInput.required ? parseBirth(birthInput.value) : null;
-      const selected = [...form.querySelectorAll('input[name="method"]:checked')].map(input => input.value);
-      if (!selected.length) throw new Error("占術を1つ以上選んでください。");
-      const methods = {voyage:()=>voyage(birthInput.value,target.value,Number(form.elements.sign.value),document.getElementById("topic").value),geo:()=>geomancy(),blocks:()=>blocks(),plum:()=>plum(target.value,time.value),
-      numerology:()=>timedNumber(birthInput.value,target.value),zodiac:()=>natal(birthInput.value,document.getElementById("clock").value), bazi:()=>pillars(parsed,document.getElementById("clock").value),nine:()=>nine(parsed),tarot:()=>spread(Number(document.getElementById("spread").value),document.getElementById("reverse").checked), iching:() => iching()};
-      const ctx={birth:birthInput.value,clock:clock.value,date:target.value,time:time.value};
-      for(const node of form.querySelectorAll("#extras input,#extras select"))ctx[node.id]=node.value;
-      const results = selected.map(method => more[method]?more[method].read(ctx):methods[method]?.() ?? lots(method));
-      const topic = document.getElementById("topic");
-      const question = document.getElementById("question").value.trim();
-      document.getElementById("reading-context").textContent = `${parsed?birthInput.value+" 生まれ ／":""} ${topic.selectedOptions[0].textContent}${question ? ` ／ あなたの問い：「${question}」` : ""}`;
-      document.getElementById("result-cards").replaceChildren(...results.map((r,i)=>renderCard(r,selected[i])));
+  const byId=id=>document.getElementById(id);
+  const selectedIds=()=>Array.from(form.querySelectorAll('[name=method]:checked'),el=>el.value);
+  const names=new Map(available.map(x=>[x.method,x.name]));
+  const requirements={
+    numerology:["birth","targetDate"],zodiac:["birth"],bazi:["birth"],nine:["birth"],
+    voyage:["birth","targetDate","sign"],plum:["targetDate","plumTime"]
+  };
+  for(const [id,spec] of Object.entries(more)){
+    requirements[id]=[...spec.needs.split(" ").filter(Boolean).flatMap(k=>k==="target"?["targetDate","plumTime"]:[k]),...spec.fields.map(f=>f[0])];
+  }
+  const field=k=>k==="sign"?form.querySelector('[name=sign]'):byId(k);
+  function missing(id){
+    return (requirements[id]||[]).filter(k=>{
+      const input=field(k);
+      return !input.validity.valid||!input.value.trim();
+    });
+  }
+  function moveTo(input){
+    input.focus({preventScroll:true});
+    input.scrollIntoView({block:"center"});
+  }
+  const labels={birth:"生年月日",clock:"出生時刻",targetDate:"占いたい日",plumTime:"問いを立てる時刻",sign:"旅の持ち物",family:"姓の画数",given:"名の画数",leaf:"転機の種類",memory:"転機のひとこと"};
+  const getLabel=k=>labels[k]||field(k).closest("fieldset").querySelector("legend").textContent;
+  const previous=new Map();
+  let continuing=false;
+  function runReading(demo=false){
+    const error=byId("form-error"),section=byId("results");
+    section.hidden=true;
+    error.textContent="";
+    const ids=demo?available.map(x=>x.method):selectedIds();
+    if(!ids.length){error.textContent="占術を1つ以上選んでください。";return}
+    const topic=byId("topic");
+    const ctx=demo?{birth:"1990-01-01",clock:"12:15",date:jst.slice(0,10),time:"12:00",sign:1,topic:"general"}:
+      {birth:birthInput.value,clock:clock.value,date:target.value,time:time.value,sign:Number(form.elements.sign.value),topic:topic.value};
+    for(const node of form.querySelectorAll("#extras input,#extras select")){
+      ctx[node.id]=demo?({family:"3 5",given:"4 9",memory:"初めての引っ越し"}[node.id]||"0"):node.value;
+    }
+    const methods={
+      voyage:()=>voyage(ctx.birth,ctx.date,ctx.sign,ctx.topic),
+      geo:()=>geomancy(),blocks:()=>blocks(),plum:()=>plum(ctx.date,ctx.time),
+      numerology:()=>timedNumber(ctx.birth,ctx.date),
+      zodiac:()=>natal(ctx.birth,ctx.clock),
+      bazi:()=>pillars(parseBirth(ctx.birth),ctx.clock),
+      nine:()=>nine(parseBirth(ctx.birth)),
+      tarot:()=>spread(demo?3:Number(byId("spread").value),!demo&&byId("reverse").checked),
+      iching:()=>iching()
+    };
+    const results=[],cards=[],pending=new Map();
+    function defer(key,msg,id){
+      if(!pending.has(key))pending.set(key,{msg,items:[]});
+      pending.get(key).items.push(names.get(id));
+    }
+    const randomIds=["geo","blocks","tarot","iching","lot","oracle","rune","len","playing","sik","ifa","fa","mo","dilog"];
+    const signature=JSON.stringify([ctx.birth,ctx.topic,byId("question").value,byId("spread").value,byId("reverse").checked]);
+    if(!continuing||demo||previous.get("signature")!==signature)previous.clear();
+    previous.set("signature",signature);
+    for(const id of ids){
+      const gaps=demo?[]:missing(id);
+      if(gaps.length){
+        for(const k of gaps)defer(k,getLabel(k)+(field(k).validity.rangeOverflow||field(k).validity.rangeUnderflow?"を確認":"を入力"),id);
+        continue;
+      }
+      try{
+        const result=previous.get(id)??(more[id]?more[id].read(ctx):methods[id]?.()??lots(id));
+        const card=renderCard(result,id);
+        card.dataset.method=id;
+        cards.push(card);
+        results.push(result);
+        if(randomIds.includes(id))previous.set(id,result);
+      }catch(e){
+        if(id==="name5")defer("family","画数を1文字ずつ空白で区切って入力（例 3 5）",id);
+        else{
+          console.error(id,e);
+          defer("retry","計算できませんでした。入力を確認して再度お試しください",id);
+        }
+      }
+    }
+    continuing=!demo&&pending.size>0&&results.length>0;
+    if(!results.length){
+      const [k,info]=pending.entries().next().value;
+      error.textContent=info.msg+"。";
+      if(k!=="retry"){
+        const input=field(k);
+        moveTo(input);
+        input.setCustomValidity(info.msg+"。");
+        input.reportValidity();
+        input.setCustomValidity("");
+      }
+      return;
+    }
+    byId("result-title").textContent=demo?"全38種類の見本":"今回の道しるべ";
+    const question=demo?"":byId("question").value.trim();
+    byId("reading-context").textContent=demo?
+      "見本用の架空の入力（1990年1月1日 12:15生まれ・帆船）を使用しています。ご自身の入力は変更していません。":
+      [birthInput.required&&birthInput.validity.valid?ctx.birth+" 生まれ":"",topic.selectedOptions[0].textContent,question?"あなたの問い「"+question+"」":""].filter(Boolean).join(" ／ ");
+    const panel=byId("pending");
+    panel.replaceChildren();
+    panel.hidden=!pending.size;
+    if(pending.size){
+      panel.append(makeElement("strong","",ids.length+"種類のうち"+results.length+"種類を表示しました。"));
+      const details=makeElement("details");
+      details.append(makeElement("summary","", "残り"+(ids.length-results.length)+"種類に必要な入力を見る"));
+      for(const [k,info] of pending){
+        const button=makeElement("button","text-button",info.msg+" ↗");
+        button.type="button";
+        button.onclick=()=>moveTo(k==="retry"?submit:field(k));
+        details.append(button,makeElement("p","small",info.items.join("・")));
+      }
+      panel.append(details);
+    }
+    byId("back-input").textContent=demo?"自分の情報で占う ↑":"入力に戻る ↑";
+    byId("result-cards").replaceChildren(...cards);
       const jump=document.getElementById("jump");
       jump.parentElement.hidden=results.length<2;
       jump.replaceChildren(new Option("占術を選んで移動",""),...results.map((r,i)=>new Option(r.method,String(i))));
@@ -480,13 +580,18 @@ function initialize() {
         card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
         jump.value="";
       };
-      renderSynthesis(results, topic.value);
-      const section = document.getElementById("results");
+      renderSynthesis(results, ctx.topic);
+
       section.hidden = false;
       section.focus({preventScroll:true});
       section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
-    } catch (failure) { error.textContent = failure.message; }
-  });
+  }
+  form.noValidate=true;
+  form.addEventListener("submit",event=>{event.preventDefault();runReading()});
+  byId("demo").onclick=()=>runReading(true);
+  byId("back-input").onclick=()=>form.scrollIntoView({block:"start"});
+  form.addEventListener("input",updateSubmit);
+  window.addEventListener("pageshow",updateSubmit);
   document.getElementById("print").addEventListener("click", () => window.print());
   let region = "all";
   const search = document.getElementById("search");
@@ -503,9 +608,9 @@ function initialize() {
         link.onclick=()=>{
           for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value===item.method;
           updateSubmit();
-          form.scrollIntoView({block:"start"});
-          const first=form.querySelector("input:required:enabled,select:required:enabled")||submit;
-          first.focus({preventScroll:true});
+          const gaps=missing(item.method);
+          if(gaps.length)moveTo(field(gaps[0]));
+          else runReading();
         };
         card.append(link);
       }

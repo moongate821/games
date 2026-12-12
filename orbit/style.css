@@ -68,3 +68,12 @@
 .voyage-map{clear:both;display:block;background:#092e30;width:100%;border-radius:8px;margin:12px 0 5px;print-color-adjust:exact}
 .result-card .route-key{text-align:center;color:#765126;font-size:12px}
 @media(max-width:580px){.orbit-art{margin-top:10px}.sign-options label{min-width:0}}
+
+#demo{margin-top:18px;gap:12px;padding:12px 16px}
+#pending{padding:18px;background:var(--paper);border-left:3px solid var(--gold);margin:18px 0}
+#pending summary{margin-top:8px;color:#795220}
+#pending button,#back-input{font-size:13px}
+#pending p{margin:4px 0 8px}
+#needs{font-weight:600;color:var(--ink)}
+@media print{#back-input,#pending details{display:none}}
+#quick-read{margin:0 0 14px;font-size:14px;color:#704810;border-color:#ac8557}
