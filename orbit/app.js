@@ -111,14 +111,17 @@ function hexagramNumber(lines) {
   const upper = bits[3] + bits[4]*2 + bits[5]*4;
   return HEXAGRAM_TABLE[TRIGRAM_BITS.indexOf(lower)][TRIGRAM_BITS.indexOf(upper)];
 }
-function iching(draw = randomInt) {
-  const tosses = Array.from({length:6}, () => [2+draw(2),2+draw(2),2+draw(2)]);
-  const lines=tosses.map(([a,b,c])=>a+b+c);
+// 筮竹法（大衍の数）の確率：老陰1/16・少陽5/16・少陰7/16・老陽3/16。
+const YARROW=[6,7,7,7,7,7,8,8,8,8,8,8,8,9,9,9];
+function iching(draw = randomInt, cast = "coin", topic) {
+  const yarrow = cast === "yarrow";
+  const tosses = yarrow ? null : Array.from({length:6}, () => [2+draw(2),2+draw(2),2+draw(2)]);
+  const lines = yarrow ? Array.from({length:6}, () => YARROW[draw(16)]) : tosses.map(([a,b,c])=>a+b+c);
   const number = hexagramNumber(lines);
   const changed = hexagramNumber(lines.map(value => value === 6 ? 7 : value === 9 ? 8 : value));
   const moving = lines.flatMap((value,index) => value === 6 || value === 9 ? [index+1] : []);
   const [title, theme] = HEXAGRAMS[number-1];
-  return {lines,tosses,lookup:[number,changed],method:"易〈三枚銭法・64卦〉",symbol:String.fromCodePoint(0x4dc0 + number-1),title:`第${number}卦 · ${title}`,theme,text:`本卦「${title}」を「${THEMES[theme].label}」という視点から考えます。${moving.length ? `変爻は下から${moving.join("・")}爻。之卦は第${changed}卦「${HEXAGRAMS[changed-1][0]}」です。` : "変爻はありません。本卦のテーマをゆっくり振り返ってみましょう。"}`,detail:`方式：コイン3枚（各2点または3点）の合計を下から6回記録。今回の値：${lines.join("・")}。6＝老陰、7＝少陽、8＝少陰、9＝老陽。6と9を反転して之卦を算出。卦番号は文王卦序。卦のテーマは独自の簡略解釈で、卦辞・爻辞の翻訳や複数変爻の詳細な判断は含みません。`};
+  return {deck:"iching",castName:yarrow?"筮竹法（大衍の数の確率）":"三枚銭法",topic,lines,tosses,lookup:[number,changed],method:yarrow?"易〈筮竹法・64卦〉":"易〈三枚銭法・64卦〉",symbol:String.fromCodePoint(0x4dc0 + number-1),title:`第${number}卦 · ${title}`,theme,text:`本卦「${title}」を「${THEMES[theme].label}」という視点から考えます。${moving.length ? `変爻は下から${moving.join("・")}爻。之卦は第${changed}卦「${HEXAGRAMS[changed-1][0]}」です。` : "変爻はありません。本卦のテーマをゆっくり振り返ってみましょう。"}`,detail:`方式：${yarrow?"筮竹法。49本の筮竹を三度分ける大衍の数と同じ確率（老陰1/16・少陽5/16・少陰7/16・老陽3/16）で、各爻を端末の乱数で決定":"コイン3枚（各2点または3点）の合計"}を下から6回記録。今回の値：${lines.join("・")}。6＝老陰、7＝少陽、8＝少陰、9＝老陽。6と9を反転して之卦を算出。卦番号は文王卦序。下の易の画面に卦辞・大象・爻辞の原文（維基文庫『周易』）と、朱子『易学啓蒙』の変爻の読み方を載せています。現代語の読みは本作独自の解釈です。`};
 }
 
 function makeElement(tag, className, value) {
@@ -186,7 +189,7 @@ function readingScene(card,id,r){
   voyage:["航路をたどる","選んだ持ち物を、目的地でどんなふうに使いたいですか。"]
  };
  const help=prompts[id];
- const names={iching:"銭を投げる",oracle:"カードをめくる",playing:"カードをめくる",lot:"おみくじを開く",mo:"賽を振る",blocks:"筊杯を投げる",geo:"図形を結ぶ",sik:"種を並べる",ifa:"二列を描く",fa:"二列を描く",dilog:"貝を投げる"};
+ const names={iching:r.tosses===null?"筮竹を分ける":"銭を投げる",oracle:"カードをめくる",playing:"カードをめくる",lot:"おみくじを開く",mo:"賽を振る",blocks:"筊杯を投げる",geo:"図形を結ぶ",sik:"種を並べる",ifa:"二列を描く",fa:"二列を描く",dilog:"貝を投げる"};
  if(!names[id]&&!help)return;
  const stage=el("div","scene scene-"+id),tray=el("div","scene-tray"),note=el("div","scene-note"),button=el("button","scene-go");
  const total=id==="iching"?6:id==="mo"?2:1;
@@ -220,7 +223,7 @@ function readingScene(card,id,r){
        piece((v%2?"━━━━━":"━━　━━")+"　"+v+([6,9].includes(v)?" 変":"　"),"yao");
      }
      const coins=el("div","coins");
-     for(const value of n?r.tosses[n-1]:["銭","銭","銭"])coins.append(el("span","piece coin",value));
+     for(const value of n?(r.tosses?r.tosses[n-1]:["蓍"]):r.tosses?["銭","銭","銭"]:["筮"])coins.append(el("span","piece coin",value));
      tray.prepend(coins);
      note.textContent=n?"第"+n+"爻　"+["老陰","少陽","少陰","老陽"][r.lines[n-1]-6]+"（"+r.lines[n-1]+"）":"下から順に六爻を作ります";
    }else if(id==="len"){
@@ -511,7 +514,7 @@ function plum(date,time){
  const pattern=TRIGRAM_BITS[(total-1)%8]+8*TRIGRAM_BITS[(base-1)%8];
  const lookup=n=>hexagramNumber(Array.from({length:6},(_,i)=>(n>>i)&1));
  const a=lookup(pattern),b=lookup(pattern^(1<<moving));
- return {lookup:[a,b],method:"梅花心易",symbol:String.fromCodePoint(0x4dbf+a),title:HEXAGRAMS[a-1][0],theme:HEXAGRAMS[a-1][1],
+ return {deck:"plum",castName:"梅花心易・時間起卦",lines:Array.from({length:6},(_,i)=>((pattern>>i)&1?7:8)+(i===moving?((pattern>>i)&1?2:-2):0)),lookup:[a,b],method:"梅花心易",symbol:String.fromCodePoint(0x4dbf+a),title:HEXAGRAMS[a-1][0],theme:HEXAGRAMS[a-1][1],
  text:date+" "+time+" の時間起卦。第"+(moving+1)+"爻が動き、"+HEXAGRAMS[b-1][0]+"へ。変化の先で意識したいのは「"+THEMES[HEXAGRAMS[b-1][1]].label+"」です。",
  detail:"中国農暦で同じ暦日を参照。閏月は同じ月数、日付は0時に更新。年支数 "+(l.getYearZhiIndex()+1)+" ＋月 "+Math.abs(l.getMonth())+" ＋日 "+l.getDay()+" ＝ "+base+"。時支数 "+hour+" を加えて "+total+"。前後の値を8で割った余りで上卦・下卦、後者を6で割った余りで動爻を決定。余り0は末尾。"};
 }
@@ -596,6 +599,9 @@ function initialize() {
     birthInput.required=enabled("voyage")||needs("birth")||["numerology","zodiac","bazi","nine"].some(enabled);
     birthInput.disabled=!birthInput.required;
     document.getElementById("clockInput").hidden=!clock.required&&!enabled("san")&&!enabled("bazi")&&!enabled("zodiac");
+    const ichingFold=byId("iching-fold");
+    ichingFold.hidden=!enabled("iching");
+    ichingFold.querySelector("summary").textContent="易の設定 ・ "+byId("ichingCast").selectedOptions[0].textContent;
     const tarotFold=byId("tarot-fold");
     tarotFold.hidden=!enabled("tarot");
     for(const [deck,label,extra] of [["len","ルノルマン設定",()=>byId("lenSig").selectedOptions[0].textContent],["rune","ルーン設定",()=>byId("runeReverse").checked?"逆位置あり":""]]){
@@ -703,13 +709,13 @@ function initialize() {
     }
     const methods={
       voyage:()=>voyage(ctx.birth,ctx.date,ctx.sign,ctx.topic),
-      geo:()=>geomancy(),blocks:()=>blocks(),plum:()=>plum(ctx.date,ctx.time),
+      geo:()=>geomancy(),blocks:()=>blocks(),plum:()=>Object.assign(plum(ctx.date,ctx.time),{topic:ctx.topic}),
       numerology:()=>timedNumber(ctx.birth,ctx.date),
       zodiac:()=>natal(ctx.birth,ctx.clock),
       bazi:()=>pillars(parseBirth(ctx.birth),ctx.clock),
       nine:()=>nine(parseBirth(ctx.birth)),
       tarot:()=>spread(demo?3:byId("spread").value,!demo&&byId("reverse").checked,undefined,ctx.topic),
-      iching:()=>iching(),
+      iching:()=>iching(undefined,demo?"coin":byId("ichingCast").value,ctx.topic),
       len:()=>lenSpread(demo?3:byId("lenSpread").value,undefined,ctx.topic,Number(byId("lenSig").value)),
       rune:()=>runeSpread(demo?3:byId("runeSpread").value,!demo&&byId("runeReverse").checked,undefined,ctx.topic)
     };
@@ -719,7 +725,7 @@ function initialize() {
       pending.get(key).items.push(names.get(id));
     }
     const randomIds=["geo","blocks","tarot","iching","lot","oracle","rune","len","playing","sik","ifa","fa","mo","dilog"];
-    const signature=JSON.stringify([ctx.birth,ctx.topic,byId("question").value,byId("spread").value,byId("reverse").checked,byId("lenSpread").value,byId("lenSig").value,byId("runeSpread").value,byId("runeReverse").checked]);
+    const signature=JSON.stringify([ctx.birth,ctx.topic,byId("question").value,byId("spread").value,byId("reverse").checked,byId("lenSpread").value,byId("lenSig").value,byId("runeSpread").value,byId("runeReverse").checked,byId("ichingCast").value]);
     if(!continuing||demo||previous.get("signature")!==signature)previous.clear();
     previous.set("signature",signature);
     for(const id of ids){
@@ -789,6 +795,7 @@ function initialize() {
       selectResult();
       orbitTarot.mount(byId("tarot-table"),results.find(r=>r.method==="タロット"));
       for(const deck of ["len","rune"])orbitDeck.mount(byId(deck+"-table"),results.find(r=>r.deck===deck));
+      for(const deck of ["iching","plum"])orbitIching.mount(byId(deck+"-table"),results.find(r=>r.deck===deck));
       const synthesis=byId("synthesis");
       if(results.length===1)byId("result-cards").after(synthesis);
       else byId("jumpLabel").before(synthesis);
