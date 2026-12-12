@@ -29,11 +29,12 @@ function getGuide(id,r,d){
   notes.push("問いかけは本作独自の読みです。ウェイト系の順序で8番を力、11番を正義としています。逆位置でもスートの元素は同じです。");
   break;
  case "len":
-  k.forEach((n,i)=>{
+  (r.layout==="gt"?[r.sig]:k).forEach((n,i)=>{
    const [no,name,card,meaning]=d.len[n];
-   lines.push((i?"補足":"主題")+"　"+no+" "+name+"（"+card+"）は「"+meaning+"」。");
+   const role=r.layout==="gt"?"主役":r.cards?r.cards[i].role:i?"補足":"主題";
+   lines.push(role+"　"+no+" "+name+"（"+card+"）は「"+meaning+"」。");
   });
-  notes.push("左の札が示す場面を、右の札のキーワードで具体化してみましょう。括弧内は札に描かれるトランプです。");
+  notes.push("前の札が示す場面を、後ろの札のキーワードで具体化してみましょう。括弧内は札に描かれるトランプです。");
   break;
  case "playing":{
   const [suit,mark,element,,area]=d.suit[[0,2,1,3]["♣♥♠♦".indexOf(r.symbol)]];
@@ -41,9 +42,14 @@ function getGuide(id,r,d){
   notes.push("クラブとダイヤの対応が逆になる流派もあります。");refs.push(...d.sources.tarot);break;
  }
  case "rune":{
-  const [,glyph,name,origin,sound,group]=d.rune.find(a=>a[1]===r.symbol);
-  lines.push(glyph+" は"+group+"アットの文字。再構成名は "+name.replace("?","")+(name.startsWith("?")?"（異説あり）":"")+"。"+(origin==="不明"?"原義は不明です。":"原義は「"+origin+"」です。"));
-  notes.push("音価の目安　"+sound+"\nアットは8文字ずつのまとまりです。歴史上の語義と、現代の占いで用いる象徴は異なる場合があります。");break;
+  const glyphs=r.cards&&r.deck==="rune"?r.cards.map(c=>"ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ".split("")[c.n]):[r.symbol];
+  const sounds=[];
+  for(const g of glyphs){
+   const [,glyph,name,origin,sound,group]=d.rune.find(a=>a[1]===g);
+   lines.push(glyph+" は"+group+"アットの文字。再構成名は "+name.replace("?","")+(name.startsWith("?")?"（異説あり）":"")+"。"+(origin==="不明"?"原義は不明です。":"原義は「"+origin+"」です。"));
+   sounds.push(glyph+" "+sound);
+  }
+  notes.push("音価の目安　"+sounds.join("、")+"\nアットは8文字ずつのまとまりです。歴史上の語義と、現代の占いで用いる象徴は異なる場合があります。");break;
  }
  case "zodiac":
   r.lookup.forEach((indexes,i)=>indexes.forEach(index=>{

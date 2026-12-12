@@ -186,10 +186,10 @@ function readingScene(card,id,r){
   voyage:["航路をたどる","選んだ持ち物を、目的地でどんなふうに使いたいですか。"]
  };
  const help=prompts[id];
- const names={iching:"銭を投げる",len:"カードをめくる",oracle:"カードをめくる",playing:"カードをめくる",rune:"石を返す",lot:"おみくじを開く",mo:"賽を振る",blocks:"筊杯を投げる",geo:"図形を結ぶ",sik:"種を並べる",ifa:"二列を描く",fa:"二列を描く",dilog:"貝を投げる"};
+ const names={iching:"銭を投げる",oracle:"カードをめくる",playing:"カードをめくる",lot:"おみくじを開く",mo:"賽を振る",blocks:"筊杯を投げる",geo:"図形を結ぶ",sik:"種を並べる",ifa:"二列を描く",fa:"二列を描く",dilog:"貝を投げる"};
  if(!names[id]&&!help)return;
  const stage=el("div","scene scene-"+id),tray=el("div","scene-tray"),note=el("div","scene-note"),button=el("button","scene-go");
- const total=id==="iching"?6:["len","mo"].includes(id)?2:1;
+ const total=id==="iching"?6:id==="mo"?2:1;
  button.type="button";
  note.setAttribute("aria-live","polite");
  stage.append(tray,note,button);
@@ -339,6 +339,51 @@ function spread(size,reverse,draw=randomInt,topic){
  });
  const text=positions.length<=3?cards.map(c=>c.body).join("\n\n"):cards.map(c=>c.line).join("\n")+"\n\n"+cards[focus].body;
  return {cards,layout:key,spreadName,topic,focus,lookup:cards.map(c=>c.n),method:"タロット",title:cards[focus].line,symbol:"✧",theme:cards[focus].theme,text,detail:spreadName+"（"+cards.length+"枚）。"+(key==="22"?"大アルカナ22枚":"大アルカナ22枚と小アルカナ56枚")+"から重複なし。"+(reverse?"逆位置は各50％。":"正位置のみ。")+"総合鑑定には「"+cards[focus].role+"」の札を使用。"};
+}
+// ルノルマンとルーンの展開（画面は deck.js）
+const LEN_NAMES="騎士 クローバー 船 家 木 雲 蛇 棺 花束 鎌 鞭 鳥 子ども 狐 熊 星 コウノトリ 犬 塔 庭園 山 道 ネズミ ハート 指輪 本 手紙 紳士 淑女 百合 太陽 月 鍵 魚 錨 十字架".split(" ");
+const LEN_KW="知らせ 小さな幸運 旅 家庭 成長 迷い 回り道 終わり 好意 決断 衝突 会話 始まり 用心 力 希望 変化 友情 組織 集まり 障害 選択 消耗 愛情 約束 秘密 文書 男性 女性 平穏 成功 感情 解決 豊かさ 安定 責任".split(" ");
+const RUNE_GLYPHS=Array.from("ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ");
+const RUNE_NAMES="フェフ ウルズ スリサズ アンスズ ライドー ケナズ ゲボ ウンジョー ハガラズ ナウシズ イサ ヤラ エイワズ ペルスロ アルギズ ソウェイル ティワズ ベルカナ エワズ マンナズ ラグズ イングワズ ダガズ オシラ".split(" ");
+const RUNE_KW="財産 生命力 守り 言葉 旅 ひらめき 贈り物 喜び 突然の変化 必要 停止 収穫 忍耐 秘密 守護 太陽 勇気 成長 協力 人 直感 種 夜明け 故郷".split(" ");
+const RUNE_SYM=[6,8,9,10,11,12,15,21,22];
+const grid9=(rows,cols,hint)=>rows.flatMap(r=>cols.map(c=>[r[0]+"・"+c[0],hint(r,c)]));
+const LEN_SPREADS={
+ "2":["2枚引き（主題＋補足）",[["主題","問いの中心にある出来事"],["補足","主題を具体的に説明するもの"]],0],
+ "3":["3枚ライン",[["始まり","状況の出発点"],["中心","問いの核心"],["行方","この先の展開"]],1],
+ "5":["5枚ライン",[["過去","ここに至る背景"],["近い過去","最近の流れ"],["中心","問いの核心"],["近い未来","次に起こること"],["未来","行き着く先"]],2],
+ "9":["9枚ボックス",grid9([["意識","自覚していること"],["現実","いま起きていること"],["土台","心の奥や足元にあること"]],[["過去"],["現在"],["未来"]],(r,c)=>"「"+r[1]+"」の、"+c[0]+"の姿").map((x,i)=>i===4?["中心","問いの核心"]:x),4],
+ "gt":["グラン・タブロー（36枚）",LEN_NAMES.map((n,i)=>[(i+1)+" "+n+"の家","「"+LEN_KW[i]+"」に関わる場面"]),-1]
+};
+const RUNE_SPREADS={
+ "1":["オーディンの一石",[["今日のルーン","問いへの答え・今のメッセージ"]],0],
+ "3":["ノルンの三石",[["ウルズ（過去）","今に至る背景"],["ヴェルザンディ（現在）","いま起きていること"],["スクルド（未来）","このまま進んだ先"]],2],
+ "5":["五石の十字",[["現在","問いの中心"],["過去","影響している背景"],["未来","これからの流れ"],["土台","受け入れるべきこと・根っこ"],["助け","力を貸してくれるもの・行方"]],4],
+ "9":["九石の展開",grid9([["過去","過去"],["現在","現在"],["未来","未来"]],[["心","の気持ち"],["状況","の状況"],["行動","にとるべき行動"]],(r,c)=>r[0]+c[1]),4]
+};
+function lenSpread(size,draw=randomInt,topic,sig=28){
+ const key=LEN_SPREADS[String(size)]?String(size):"3",[spreadName,positions,f]=LEN_SPREADS[key];
+ const pool=Array.from({length:36},(_,i)=>i);
+ const cards=positions.map(([role,hint])=>({n:pool.splice(draw(pool.length),1)[0],role,hint,rev:false}));
+ const focus=key==="gt"?cards.findIndex(c=>c.n===sig):f;
+ const c=cards[focus], word=n=>LEN_NAMES[n]+"（"+LEN_KW[n]+"）";
+ const lines=key==="gt"?["主役の札「"+LEN_NAMES[sig]+"」は"+(focus+1)+"番目、「"+LEN_NAMES[focus]+"の家」にあります。","周りの札と家の意味を合わせて読みます。"]:cards.map(x=>x.role+"　"+word(x.n));
+ return {deck:"len",cards,layout:key,spreadName,topic,focus,sig,lookup:cards.map(x=>x.n),method:"ルノルマンカード",symbol:"◇",
+  title:key==="gt"?"グラン・タブロー ・ "+LEN_NAMES[sig]+"は"+LEN_NAMES[focus]+"の家":cards.map(x=>LEN_NAMES[x.n]).join(" ＋ "),
+  theme:keys[Number("004335561675053241515461352117250337"[key==="gt"?focus:c.n])],
+  text:lines.join("\n")+(key==="gt"?"":"\n\n鍵になるのは「"+c.role+"」の"+word(c.n)+"です。"),
+  detail:spreadName+"。36枚から重複なしで"+cards.length+"枚。ルノルマンは逆位置を使わず、隣り合う札の組み合わせで読みます（前の札が名詞、後ろの札が形容）。"+(key==="gt"?"8枚×4段＋4枚。各位置に1〜36番の「家」を重ね、主役の札（"+LEN_NAMES[sig]+"）の位置と周りの札を読みます。総合鑑定には主役の札がある家を使用。":"総合鑑定には「"+c.role+"」の札を使用。")};
+}
+function runeSpread(size,reverse,draw=randomInt,topic){
+ const key=RUNE_SPREADS[String(size)]?String(size):"3",[spreadName,positions,focus]=RUNE_SPREADS[key];
+ const pool=Array.from({length:24},(_,i)=>i);
+ const cards=positions.map(([role,hint])=>{const n=pool.splice(draw(pool.length),1)[0];return {n,role,hint,rev:!!(reverse&&!RUNE_SYM.includes(n)&&draw(2))}});
+ const label=x=>RUNE_GLYPHS[x.n]+" "+RUNE_NAMES[x.n]+(RUNE_SYM.includes(x.n)?"":x.rev?"（逆）":"（正）");
+ const c=cards[focus];
+ return {deck:"rune",cards,layout:key,spreadName,topic,focus,lookup:cards.map(x=>x.n),method:"ルーン占い",symbol:RUNE_GLYPHS[c.n],
+  title:cards.length===1?label(c):label(c)+" ほか"+(cards.length-1)+"石",theme:keys[Number("300242124356355271115340"[c.n])],
+  text:cards.map(x=>(cards.length>1?x.role+"　":"")+label(x)+"："+RUNE_KW[x.n]+(x.rev?"の滞り":"")).join("\n"),
+  detail:spreadName+"。エルダー・フサルク24文字から重複なしで"+cards.length+"石。"+(reverse?"逆位置（メルカナ）は各50％。上下対称の9文字には逆位置がありません。":"正位置のみ。")+"白紙のルーン（ウィルド）は近代の追加のため含めません。総合鑑定には「"+c.role+"」の石を使用。"};
 }
 function lots(type,draw=randomInt){
  const pick=list=>list.split(" ")[draw(list.split(" ").length)];
@@ -553,6 +598,12 @@ function initialize() {
     document.getElementById("clockInput").hidden=!clock.required&&!enabled("san")&&!enabled("bazi")&&!enabled("zodiac");
     const tarotFold=byId("tarot-fold");
     tarotFold.hidden=!enabled("tarot");
+    for(const [deck,label,extra] of [["len","ルノルマン設定",()=>byId("lenSig").selectedOptions[0].textContent],["rune","ルーン設定",()=>byId("runeReverse").checked?"逆位置あり":""]]){
+      const fold=byId(deck+"-fold");
+      fold.hidden=!enabled(deck);
+      if(selectedIds().length===1&&enabled(deck))fold.open=true;
+      fold.querySelector("summary").textContent=[label,byId(deck+"Spread").selectedOptions[0].textContent,extra()].filter(Boolean).join(" ・ ");
+    }
     const notes=[];
     if(birthInput.required)notes.push("生年月日");
     if(clock.required)notes.push("出生時刻");
@@ -658,7 +709,9 @@ function initialize() {
       bazi:()=>pillars(parseBirth(ctx.birth),ctx.clock),
       nine:()=>nine(parseBirth(ctx.birth)),
       tarot:()=>spread(demo?3:byId("spread").value,!demo&&byId("reverse").checked,undefined,ctx.topic),
-      iching:()=>iching()
+      iching:()=>iching(),
+      len:()=>lenSpread(demo?3:byId("lenSpread").value,undefined,ctx.topic,Number(byId("lenSig").value)),
+      rune:()=>runeSpread(demo?3:byId("runeSpread").value,!demo&&byId("runeReverse").checked,undefined,ctx.topic)
     };
     const results=[],cards=[],pending=new Map();
     function defer(key,msg,id){
@@ -666,7 +719,7 @@ function initialize() {
       pending.get(key).items.push(names.get(id));
     }
     const randomIds=["geo","blocks","tarot","iching","lot","oracle","rune","len","playing","sik","ifa","fa","mo","dilog"];
-    const signature=JSON.stringify([ctx.birth,ctx.topic,byId("question").value,byId("spread").value,byId("reverse").checked]);
+    const signature=JSON.stringify([ctx.birth,ctx.topic,byId("question").value,byId("spread").value,byId("reverse").checked,byId("lenSpread").value,byId("lenSig").value,byId("runeSpread").value,byId("runeReverse").checked]);
     if(!continuing||demo||previous.get("signature")!==signature)previous.clear();
     previous.set("signature",signature);
     for(const id of ids){
@@ -735,6 +788,7 @@ function initialize() {
       jump.onchange=selectResult;
       selectResult();
       orbitTarot.mount(byId("tarot-table"),results.find(r=>r.method==="タロット"));
+      for(const deck of ["len","rune"])orbitDeck.mount(byId(deck+"-table"),results.find(r=>r.deck===deck));
       const synthesis=byId("synthesis");
       if(results.length===1)byId("result-cards").after(synthesis);
       else byId("jumpLabel").before(synthesis);
@@ -789,4 +843,4 @@ function initialize() {
   renderAtlas();
 }
 if (typeof document !== "undefined") initialize();
-if (typeof module !== "undefined") module.exports = {SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
+if (typeof module !== "undefined") module.exports = {LEN_SPREADS,RUNE_SPREADS,lenSpread,runeSpread,SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
