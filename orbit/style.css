@@ -77,3 +77,35 @@
 #needs{font-weight:600;color:var(--ink)}
 @media print{#back-input,#pending details{display:none}}
 #quick-read{margin:0 0 14px;font-size:14px;color:#704810;border-color:#ac8557}
+
+/* Tarot table */
+#tarot-table{margin:24px auto;padding:28px 4%;border-radius:20px;background:radial-gradient(ellipse at top,#285550,#102929 85%);color:#fff9e9;text-align:center}
+.tc-kicker,.tc-role{font:600 14px Georgia,serif;color:#efd297;letter-spacing:.14em}
+.tc-status{font-size:14px;margin:10px 0 20px}
+.tc-row{display:flex;gap:5%;justify-content:center;max-width:655px;margin:auto}
+.tc-card{width:30%;max-width:157px;display:flex;flex-direction:column;align-items:center;gap:10px;appearance:none;font:inherit;color:inherit;background:none;padding:0;border:0;cursor:pointer;perspective:900px}
+.tc-face{width:94%;aspect-ratio:11/18;display:block;position:relative;transform-style:preserve-3d;transition:transform .55s}
+.tc-face span{display:block;position:absolute;inset:0;backface-visibility:hidden;border-radius:8%;box-shadow:0 8px 16px #0004;background:linear-gradient(140deg,#203d52,#101c32);color:#f0ce88}
+.tc-face span+span{transform:rotateY(180deg);background:radial-gradient(#fffae9,#eed8ab);color:var(--tone)}
+.tc-face svg{display:block;width:100%;height:100%}
+.tc-rev span+span svg{transform:rotate(180deg)}
+.tc-open .tc-face{transform:rotateY(180deg)}
+.tc-card[aria-pressed=true] .tc-face span+span,.tc-card:hover .tc-face span:first-child{box-shadow:0 0 0 2px #f7ce86,0 0 22px #ebb97675}
+.tc-name{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.tc-all{margin-top:16px;border-radius:30px;padding:9px 26px;border:1px solid #efd297;color:#efd297;background:none;cursor:pointer}
+.tc-note{display:none;text-align:left;margin:20px auto 0;border-radius:14px;padding:22px 5%;max-width:660px;background:#fffaf0;color:#243b39;font-size:15px;line-height:1.8}
+.tc-active{display:block}
+.tc-note h3{font:600 22px serif;margin:8px 0}
+.tc-note small,.tc-other{color:#59675f}
+.tc-note p{margin:7px 0}
+.tc-action{border-left:3px solid #bb9459;padding-left:12px}
+.tc-other{border-top:1px solid #dfd9ca;font-size:14px;padding-top:9px}
+@media(prefers-reduced-motion:no-preference){.tc-wait .tc-card{opacity:0}.tc-deal .tc-card{animation:deal .52s calc(var(--i)*.16s) backwards ease-out}
+@keyframes deal{from{opacity:0;transform:translate(calc((1 - var(--i))*90%), -30px) rotate(-10deg)}}}
+@media(prefers-reduced-motion:reduce){.tc-face{transition:none}}
+@media(max-width:600px){#tarot-table{padding:20px 3%}.tc-row{gap:3%}.tc-name,.tc-status{font-size:12px}.tc-note h3{font-size:18px}.tc-card:only-child{width:48%}.tc-note{font-size:14px}}
+@media print{#tarot-table{background:white;padding:0}.tc-note{display:block;break-inside:avoid}.tc-row,.tc-kicker,.tc-status,.tc-all{display:none!important}}
+
+@media screen{
+ #results:has(.tc-card:not(.tc-open)):has(.result-card:only-child) :is(#synthesis,#result-cards){display:none}
+}

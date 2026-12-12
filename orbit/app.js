@@ -222,9 +222,9 @@ function spread(size,reverse,draw=randomInt){
    const rev=reverse && draw(2);
    const theme=rev?({begin:"reflect",reflect:"begin",express:"reflect",connect:"balance",ground:"change",change:"ground",release:"balance",balance:"begin"})[key]:key;
    const line=(size===3?["現状","課題","助言"][position]+"　":"")+name+(rev?"（逆位置）":"（正位置）");
-   return {n,line,theme,body:line+"\n"+(rev?"「"+word+"」の不足や行き過ぎを見直して。":position===1?"「"+word+"」とどう向き合うかが課題です。":"鍵は「"+word+"」。")+THEMES[theme].action};
+   return {n,name,word,rev:!!rev,line,theme,body:line+"\n"+(rev?"「"+word+"」の不足や行き過ぎを見直して。":position===1?"「"+word+"」とどう向き合うかが課題です。":"鍵は「"+word+"」。")+THEMES[theme].action};
  });
- return {lookup:cards.map(c=>c.n),method:"タロット",title:cards.at(-1).line,symbol:"✧",theme:cards.at(-1).theme,text:cards.map(c=>c.body).join("\n\n"),detail:(size===22?"大アルカナ22枚":"大アルカナ22枚と小アルカナ56枚")+"から重複なし。"+(reverse?"逆位置は各50％。":"正位置のみ。")+"総合鑑定には最後の札を使用。"};
+ return {cards,lookup:cards.map(c=>c.n),method:"タロット",title:cards.at(-1).line,symbol:"✧",theme:cards.at(-1).theme,text:cards.map(c=>c.body).join("\n\n"),detail:(size===22?"大アルカナ22枚":"大アルカナ22枚と小アルカナ56枚")+"から重複なし。"+(reverse?"逆位置は各50％。":"正位置のみ。")+"総合鑑定には最後の札を使用。"};
 }
 function lots(type,draw=randomInt){
  const pick=list=>list.split(" ")[draw(list.split(" ").length)];
@@ -454,6 +454,12 @@ function initialize() {
     byId("quick-read").textContent="今の入力で"+ready+"種類を占う ↓";
     submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
   }
+  document.getElementById("tarot-start").onclick=()=>{
+    for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value==="tarot";
+    updateSubmit();
+    byId("spread").focus({preventScroll:true});
+    byId("tarotOptions").scrollIntoView({block:"center"});
+  };
   document.getElementById("star-start").onclick=()=>{
     for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value==="voyage";
     updateSubmit();
@@ -580,6 +586,7 @@ function initialize() {
         card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
         jump.value="";
       };
+      orbitTarot.mount(byId("tarot-table"),results.find(r=>r.method==="タロット"));
       renderSynthesis(results, ctx.topic);
 
       section.hidden = false;
