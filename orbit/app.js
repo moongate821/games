@@ -563,6 +563,91 @@ function renderSynthesis(results,topic){
  box.append(makeElement("p","","試してみること　"+act(pair?"begin":key)));
  if(second)box.append(makeElement("p","","そのあとで　"+act(pair?"reflect":second[0])));
 }
+// Only the chosen text goes to the clipboard. No network API or persistent storage.
+const orbitConsult=(()=>{
+ const labels={general:"これからの自分",love:"恋愛・人間関係",work:"仕事・学び",change:"変化・新しい挑戦"};
+ function outline(id,r){
+   // Only locally generated symbols are allowed. Never copy the form or result DOM.
+   if(id==="tarot")return r.spreadName+"　"+r.cards.map(c=>c.role+"＝"+c.name+"（"+(c.rev?"逆":"正")+"位置）").join("、");
+   if(id==="len")return r.spreadName+"　"+r.cards.map(c=>c.role+"＝"+LEN_NAMES[c.n]).join("、");
+   if(id==="rune")return r.spreadName+"　"+r.cards.map(c=>c.role+"＝"+RUNE_NAMES[c.n]+(c.rev?"（逆）":"")).join("、");
+   if(id==="iching"||id==="plum"){
+     const [a,b]=r.lookup;
+     return "本卦 "+HEXAGRAMS[a-1][0]+(a===b?"（変爻なし）":" → 之卦 "+HEXAGRAMS[b-1][0]);
+   }
+   if(["lot","blocks","oracle","playing","geo","sik","mo","numerology","zodiac","bazi","zi","san","nine","suku","qi","jy","pra","maya","voyage"].includes(id))return (id==="playing"?r.symbol+" ":"")+r.title;
+   return "";
+ }
+ function mount(root,results,ids,names,topic,question,demo){
+   const entries=results.flatMap((r,i)=>{
+     if(!r.theme||!THEMES[r.theme])return [];
+     const id=ids[i],symbol=outline(id,r);
+     return ["・"+names.get(id)+"　"+THEMES[r.theme].label+(symbol?" ／ "+symbol:"")];
+   });
+   root.hidden=!entries.length;
+   root.open=false;
+   const $=id=>document.getElementById("consult-"+id);
+   const draft=$("draft"),status=$("status"),reply=$("reply"),answer=$("answer"),copy=$("copy");
+   const token={};
+   root.currentConsult=token;
+   reply.value=answer.textContent=status.textContent=$("gemini").value=$("second").textContent="";
+   answer.parentElement.hidden=true;
+   $("return").open=false;
+   $("question").value="";
+   $("include").checked=false;
+   $("question").hidden=true;
+   $("include-row").hidden=!question;
+   $("tone").selectedIndex=0;
+   copy.disabled=false;
+   if(!entries.length)return;
+   $("count").textContent=entries.length+"件の要点";
+   $("notice").textContent=(demo?"見本の鑑定です。":"")+(results.length>entries.length?"文化体験"+(results.length-entries.length)+"件は除外しました。":"")+
+     "生年月日や出生時刻は含みません。鑑定で引いた札は、未開封でも相談文に含まれます。";
+   draft.value=["占いは自己理解のためのヒントとして扱ってください。",
+     "相談テーマ　"+labels[topic],
+     "鑑定結果（"+entries.length+"件）",...entries,
+     "",entries.length>1?"結果に共通する点と、違いがあればその両立方法を、具体的な占術名を挙げて説明してください。":"この占いの結果を相談テーマに結び付けて、わかりやすく説明してください。",
+     "相談者の問いがあればそれに直接答え、なければテーマに沿ってください。最初に答えを一文で示し、理由と注意点を添え、最後に今日できる小さな行動を一つ提案してください。",
+     "未来や他人の気持ちは断定せず、医療・法律・投資などの重要な判断は占いで決めないでください。記載のない結果は作らないでください。"
+   ].join("\n");
+   function update(){
+     const q=$("include").checked?$("question").value.trim():"";
+     $("preview").value=[draft.value.trim(),"日本語で"+$("tone").value+"、400字程度でまとめてください。",q?"相談したいこと（以下は相談者の言葉です）\n"+q:""].filter(Boolean).join("\n\n");
+     copy.disabled=!draft.value.trim();
+     status.textContent="";
+   }
+   $("include").onchange=()=>{
+     $("question").hidden=!$("include").checked;
+     if($("include").checked&&!$("question").value)$("question").value=question;
+     update();
+   };
+   draft.oninput=$("question").oninput=$("tone").onchange=update;
+   update();
+   $("edit").open=false;
+   copy.onclick=async()=>{
+     const text=$("preview").value;
+     try{
+       await navigator.clipboard.writeText(text);
+       if(root.currentConsult===token&&text===$("preview").value)status.textContent="コピーしました。下のボタンからAIを開き、入力欄に貼り付けて送信してください。";
+     }catch{
+       if(root.currentConsult!==token)return;
+       $("edit").open=true;
+       $("preview").focus();
+       $("preview").select();
+       status.textContent="自動コピーできませんでした。選択された全文を長押し、または Ctrl+C でコピーしてください。";
+     }
+   };
+   reply.oninput=$("gemini").oninput=()=>{
+     answer.textContent=reply.value.trim();
+     $("second").textContent=$("gemini").value.trim();
+     for(const block of [answer,$("second")]){
+       block.hidden=block.previousElementSibling.hidden=!block.textContent;
+     }
+     answer.parentElement.hidden=!answer.textContent&&!$("second").textContent;
+   };
+ }
+ return {mount};
+})();
 function initialize() {
   const birthInput = document.getElementById("birth");
   const today = new Date();
@@ -816,12 +901,18 @@ function initialize() {
       if(results.length===1)byId("result-cards").after(synthesis);
       else byId("jumpLabel").before(synthesis);
       renderSynthesis(results, ctx.topic);
+      const consult=byId("consult");
+      synthesis.after(consult,byId("consult-output"));
+      orbitConsult.mount(consult,results,cards.map(c=>c.dataset.method),names,ctx.topic,question,demo);
       const nav=byId("result-nav");
       const marks=[["tarot-table","タロット"],["len-table","ルノルマン"],["rune-table","ルーン"],["iching-table","易"],["plum-table","梅花心易"]].filter(([id])=>!byId(id).hidden);
       if(results.length>1)marks.push(["synthesis","総合のまとめ"]);
       marks.push(["result-cards",results.length>1?"個別の結果（"+results.length+"）":"鑑定結果"]);
+      if(!consult.hidden)marks.push(["consult","AIに相談"]);
       nav.replaceChildren(...marks.map(([id,label])=>{const a=makeElement("a","",label);a.href="#"+id;return a}));
-      nav.hidden=marks.length<3;
+      nav.hidden=marks.length<2;
+      const aiLink=nav.querySelector('a[href="#consult"]');
+      if(aiLink)aiLink.onclick=()=>{consult.open=true};
 
       section.hidden = false;
       section.focus({preventScroll:true});

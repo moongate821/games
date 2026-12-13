@@ -534,3 +534,25 @@ footer p,footer small{font-size:12px}
  .launchers a{font-size:clamp(11px,3.2vw,14px)}
  .launchers .method-art{width:clamp(44px,13vw,62px)}
 }
+
+/* Optional AI consultation. Only the pasted reply appears in print. */
+#consult,#consult-output{margin:20px auto;border:1px solid #bbccbf;background:#fffcf5;border-radius:16px;max-width:760px;overflow-wrap:anywhere}
+#consult>summary{cursor:pointer;color:#fff6de;background:#193f3e;border-radius:15px;padding:16px 18px;font-size:16px;line-height:1.7}
+#consult[open]>summary{border-radius:15px 15px 0 0}
+#consult-count{display:inline-block;color:#f4d89c;font-size:13px;margin-left:12px}
+.consult-body,#consult-output{padding:18px clamp(14px,4vw,30px);font-size:15px;line-height:1.75}
+.consult-body p{margin:0 0 12px}
+.consult-body label,.consult-next{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
+.consult-body :is(select,textarea){margin:0 0 6px;font:inherit;font-size:16px;border:1px solid #859c92;border-radius:8px;background:white;padding:10px;width:100%;max-width:100%;color:#193f3e}
+.consult-body summary{cursor:pointer;padding:10px 0;color:#24504d;text-decoration:underline;text-underline-offset:4px}
+.consult-body .consult-small{font-size:13px;color:#52635f}
+#consult-copy,.consult-links a{border:1px solid #2c5b55;color:#20423c;border-radius:10px;display:block;text-align:center;padding:12px 6px;cursor:pointer;font-weight:bold;font-size:16px;text-decoration:none}
+#consult-copy{background:#1b4c46;color:white;width:100%}
+#consult-copy:disabled{opacity:.6;cursor:default}
+#consult-status:not(:empty){padding:10px 12px;background:#edf2e8;color:#1c4840;font-weight:bold;font-size:14px}
+.consult-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.consult-links a:hover{background:#edf2e8}
+#consult-answer,#consult-second{white-space:pre-wrap}
+#consult-output h3:not(:first-child){border-top:1px solid #bbccbf;padding-top:16px}
+#consult-output h3{font-size:18px}
+@media print{#consult{display:none!important}#consult-output{border:none;padding:0;break-inside:auto}}
