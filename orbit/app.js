@@ -627,10 +627,15 @@ function initialize() {
     panel.hidden=!fields;
     panel.querySelector("summary").textContent="占術別の追加入力（"+fields+"種類）";
     if(fields===1&&count===1)panel.open=true;
-    byId("needs").hidden=count<2&&(!notes.length||!!fields);
     const ready=chosen.filter(id=>missing(id).length===0).length;
-    if(count>1)byId("needs").textContent=ready+" / "+count+"種類が鑑定できます。"+(ready<count?" 未入力の占術は後から追加できます。":"");
-    const caption=ready<count&&ready?"入力済みの"+ready+"種類を占う":count?count+"種類の結果を見る":"占術を選んでください";
+    byId("needs").hidden=count<2||ready===count;
+    if(count>1)byId("needs").textContent="現在の入力で "+ready+" / "+count+" 種類を鑑定できます";
+    byId("clock-hint").textContent=clock.required?(count===1?"必須":"一部で必要"):"任意";
+    byId("lenSig").hidden=byId("lenSpread").value!=="gt";
+    form.querySelector('label[for="lenSig"]').hidden=byId("lenSig").hidden;
+    byId("method-info").textContent=menu.value==="basic"?"基本6種　"+chosen.map(i=>names.get(i)).join("・"):count===1?available.find(x=>x.method===chosen[0]).description:count===0?"占いを1つ以上選んでください。":count<=6?chosen.map(i=>names.get(i)).join("・"):count+"種類を選択中。入力できた分から鑑定できます。";
+    byId("ready-info").textContent=count>1&&ready<count?(birthInput.required&&!birthInput.value?"生年月日を入力すると、鑑定できる占いが増えます。":"残り"+(count-ready)+"種類の入力はあとから追加できます。"):"";
+    const caption=count===1?({tarot:"カードを配る",len:"絵札を並べる",rune:"ルーンを引く",lot:"おみくじを引く",iching:"易を始める"}[chosen[0]]||"この内容で占う"):ready<count&&ready?"入力済みの"+ready+"種類を占う":count?count+"種類の結果を見る":"占術を選んでください";
     if(count===1&&enabled("tarot"))tarotFold.open=true;
     else if(tarotFold.dataset.single==="true")tarotFold.open=false;
     tarotFold.dataset.single=String(count===1&&enabled("tarot"));
@@ -652,6 +657,17 @@ function initialize() {
   form.addEventListener("change", updateSubmit);
   const byId=id=>document.getElementById(id);
   const menu=byId("method-menu"), custom=byId("custom-methods");
+  for(const link of document.querySelectorAll("[data-pick]")){
+    const id=link.dataset.pick;
+    if(id!=="basic")link.prepend(methodArt(id));
+    link.onclick=()=>{
+      menu.value=id;
+      menu.dispatchEvent(new Event("change",{bubbles:true}));
+    };
+  }
+  document.querySelectorAll('a[href="#atlas"]').forEach(link=>link.addEventListener("click",()=>{
+    byId("atlas-more").open=true;
+  }));
   const basicIds=Array.from(form.querySelectorAll("[name=method]:checked"),el=>el.value);
   for(const [region,label] of Object.entries(REGIONS)){
     const group=makeElement("optgroup");
@@ -762,7 +778,7 @@ function initialize() {
       }
       return;
     }
-    byId("result-title").textContent=demo?"全38種類の見本":"今回の道しるべ";
+    byId("result-title").textContent=demo?"全38種類の見本":results.length===1?results[0].method.split("〈")[0]+"の鑑定":"総合鑑定の結果";
     const question=demo?"":byId("question").value.trim();
     byId("reading-context").textContent=demo?
       "見本用の架空の入力（1990年1月1日 12:15生まれ・帆船）を使用しています。ご自身の入力は変更していません。":
@@ -829,7 +845,7 @@ function initialize() {
       const card = makeElement("article", "atlas-card");
       card.append(methodArt(item.method),makeElement("span", `status${item.method ? " ready" : ""}`, item.mode || "簡易鑑定"), makeElement("h3", "", item.name), makeElement("p", "", item.description), makeElement("small", "", REGIONS[item.region]));
       if(item.method){
-        const link=makeElement("button","text-button","この体験を選ぶ ↗");
+        const link=makeElement("button","text-button","この占いを試す ↗");
         link.type="button";
         link.onclick=()=>{
           for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value===item.method;

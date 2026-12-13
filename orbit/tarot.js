@@ -99,6 +99,23 @@ window.orbitTarot = (() => {
    image.draggable=false;
    return image;
  }
+ // Numeric aid is derived from the card ID, independently of the illustration.
+ function pips(n){
+   const suit=Math.floor((n-22)/14), rank=(n-22)%14+1;
+   if(n<22||rank>10)return document.createDocumentFragment();
+   const bar=makeElement("div","tc-pips");
+   bar.append(makeElement("b","",["杖","杯","剣","金貨"][suit]+" × "+rank));
+   const marks=makeElement("span");
+   const shape=[
+     "M7 19L13 2M10 10Q18 9 17 4Q12 5 10 10M9 14Q4 13 4 8Q9 9 9 14",
+     "M3 3H17Q17 12 10 12Q3 12 3 3ZM10 12V18M6 18H14M4 6H16",
+     "M8 13V5L10 1L12 5V13M5 13H15M10 13V19M8 18H12",
+     "M10 2A8 8 0 1 0 10.01 2ZM10 5L13 14L5 8H15L7 14Z"
+   ][suit];
+   marks.innerHTML=('<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="'+shape+'"/></svg>').repeat(rank);
+   bar.append(marks);
+   return bar;
+ }
  function meaning(n){
    const suit=Math.floor((n-22)/14);
    const [motif,up,down,action]=n<22?major[n]:[suitNames[suit],...minor[n-22]];
@@ -174,7 +191,7 @@ window.orbitTarot = (() => {
          button.setAttribute("aria-pressed","true");
          const art=el("div","tc-gart");
          art.append(picture(n));
-         note.replaceChildren(art,el("small","",header(n)),el("h3","",nameOf(n)),el("h4","","正位置"),...readingParts(n,false,topic).slice(0,3),el("h4","","逆位置"),...readingParts(n,true,topic).slice(0,3),el("p","tc-action","今日の一歩　"+meaning(n).action+"。"),el("small","tc-corr",(D.cards[n]?.line||"")+"　／　元素 "+(D.cards[n]?.element||"―")));
+         note.replaceChildren(art,el("small","",header(n)),el("h3","",nameOf(n)),pips(n),el("h4","","正位置"),...readingParts(n,false,topic).slice(0,3),el("h4","","逆位置"),...readingParts(n,true,topic).slice(0,3),el("p","tc-action","今日の一歩　"+meaning(n).action+"。"),el("small","tc-corr",(D.cards[n]?.line||"")+"　／　元素 "+(D.cards[n]?.element||"―")));
          note.classList.add("tc-active");
          note.scrollIntoView({block:"nearest",behavior:"smooth"});
        };
@@ -201,7 +218,29 @@ window.orbitTarot = (() => {
    const all=el("button","tc-all","すべてめくる");
    all.type="button";
    status.setAttribute("aria-live","polite");
-   root.append(el("div","tc-kicker","✧　TAROT　/　"+(result.spreadName||(multi?"THREE CARDS":"ONE CARD"))),status,row,all,sum,notes,gallery(result.topic));
+   root.append(el("div","tc-kicker","✧　TAROT　/　"+(result.spreadName||(multi?"THREE CARDS":"ONE CARD"))),status,row,all,notes,sum,gallery(result.topic));
+   const picks=[];
+   if(board){
+     const controls=el("div","tc-pick");
+     if(layout==="celtic"){
+       controls.append(el("small","","重なった2枚はここから選べます"));
+       cards.slice(0,2).forEach((c,i)=>{
+         const pick=el("button");
+         pick.type="button";
+         pick.onclick=()=>entries[i].button.click();
+         picks.push(pick);
+         controls.append(pick);
+       });
+     }else{
+       const choose=el("select");
+       choose.setAttribute("aria-label","位置を選んで札を開く");
+       choose.add(new Option("位置から札を選ぶ",""));
+       cards.forEach((c,i)=>choose.add(new Option((i+1)+"　"+c.role,String(i))));
+       choose.onchange=()=>{if(choose.value!=="")entries[Number(choose.value)].button.click()};
+       controls.append(choose);
+     }
+     row.after(controls);
+   }
    let active=cards.findIndex(c=>c.open);
    const entries=cards.map((c,i)=>{
      const button=el("button","tc-card"),face=el("span","tc-face"),name=el("span","tc-name"),back=el("span"),front=el("span");
@@ -229,7 +268,7 @@ window.orbitTarot = (() => {
      panel.append(el("small","",(multi?(i+1)+". "+c.role+"　／　":"")+header(c.n)),
        el("h3","",c.name+"（"+(c.rev?"逆":"正")+"位置）"));
      if(c.hint)panel.append(el("p","tc-hint","この位置が示すもの　"+c.hint));
-     panel.append(...readingParts(c.n,c.rev,result.topic));
+     panel.append(pips(c.n),...readingParts(c.n,c.rev,result.topic));
      notes.append(panel);
      button.onclick=()=>{c.open=true;active=i;refresh()};
      return {button,name,panel};
@@ -237,9 +276,10 @@ window.orbitTarot = (() => {
    if(LAYOUT[layout]){
      const cols=LAYOUT[layout].cols.split(" ").length;
      row.style.gridTemplateColumns=LAYOUT[layout].cols;
-     const fit=()=>{const unit=row.clientWidth/LAYOUT[layout].cols.split(" ").reduce((s,v)=>s+parseFloat(v),0);row.style.gridAutoRows=(unit*.9*1.726/2)+"px"};
-     fit();
-     if("ResizeObserver" in window){root.resizeObserver=new ResizeObserver(fit);root.resizeObserver.observe(row)}
+     const units=LAYOUT[layout].cols.split(" ").reduce((sum,v)=>sum+parseFloat(v),0);
+     const rows=1+Math.max(...LAYOUT[layout].cells.map(([r])=>r));
+     row.style.aspectRatio=units+" / "+(rows*.9*1.726/2);
+     row.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
      row.dataset.cols=cols;
    }
    function select(i){cards[i].open=true;active=i;refresh();entries[i].panel.scrollIntoView({block:"nearest",behavior:"smooth"})}
@@ -247,6 +287,12 @@ window.orbitTarot = (() => {
      const count=cards.filter(c=>c.open).length, done=count===cards.length;
      status.textContent=done?(multi?"札を選ぶと、下の解説が切り替わります":"あなたの一枚"):"好きな札を押してめくってください　"+count+" / "+cards.length;
      all.hidden=!multi||done;
+     picks.forEach((pick,i)=>{
+       pick.textContent=(i+1)+"　"+cards[i].role+(cards[i].open?"を読む":"をめくる");
+       pick.setAttribute("aria-pressed",String(active===i));
+     });
+     const chooser=root.querySelector(".tc-pick select");
+     if(chooser)chooser.value=active<0?"":String(active);
      entries.forEach(({button,name,panel},i)=>{
        const c=cards[i];
        button.classList.toggle("tc-open",!!c.open);
