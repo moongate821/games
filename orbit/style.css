@@ -556,3 +556,19 @@ footer p,footer small{font-size:12px}
 #consult-output h3:not(:first-child){border-top:1px solid #bbccbf;padding-top:16px}
 #consult-output h3{font-size:18px}
 @media print{#consult{display:none!important}#consult-output{border:none;padding:0;break-inside:auto}}
+
+/* Optional target day */
+#reading-form #dates #schedule{grid-column:1/-1;border-top:1px solid var(--line);padding:8px 0 2px}
+#reading-form #dates #date-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px;font-size:15px;margin:0}
+#use-date{accent-color:#1e4947;width:20px;height:20px;margin:0}
+#date-options:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;margin-top:6px}
+#reading-form #date-options label{min-width:0;font-size:13px;margin:0}
+#reading-form #date-options :is(input,select){display:block;height:48px;width:100%;margin:4px 0 0;border:1px solid #98aba1;border-radius:8px;padding:6px;font-size:16px;background:#fff;color:#203e3a}
+#date-info{margin:6px 0 0;line-height:1.6;color:#486257;font-size:13px}
+#date-info:empty{display:none}
+@media(max-width:600px){
+ #date-options:not([hidden]){grid-template-columns:minmax(0,0.9fr) minmax(0,1.15fr);gap:8px}
+ #reading-form #dates #date-options :is(input,select){font-size:14px;padding-inline:3px}
+ #date-options #plumLabel{grid-column:1/-1}
+}
+@media(max-width:360px){#date-options:not([hidden]){grid-template-columns:minmax(0,1fr)}}

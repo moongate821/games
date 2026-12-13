@@ -578,7 +578,7 @@ const orbitConsult=(()=>{
    if(["lot","blocks","oracle","playing","geo","sik","mo","numerology","zodiac","bazi","zi","san","nine","suku","qi","jy","pra","maya","voyage"].includes(id))return (id==="playing"?r.symbol+" ":"")+r.title;
    return "";
  }
- function mount(root,results,ids,names,topic,question,demo){
+ function mount(root,results,ids,names,topic,question,demo,when){
    const entries=results.flatMap((r,i)=>{
      if(!r.theme||!THEMES[r.theme])return [];
      const id=ids[i],symbol=outline(id,r);
@@ -604,7 +604,7 @@ const orbitConsult=(()=>{
    $("notice").textContent=(demo?"見本の鑑定です。":"")+(results.length>entries.length?"文化体験"+(results.length-entries.length)+"件は除外しました。":"")+
      "生年月日や出生時刻は含みません。鑑定で引いた札は、未開封でも相談文に含まれます。";
    draft.value=["占いは自己理解のためのヒントとして扱ってください。",
-     "相談テーマ　"+labels[topic],
+     "相談テーマ　"+labels[topic]+(when?" ／ 相談の対象日　"+when:""),
      "鑑定結果（"+entries.length+"件）",...entries,
      "",entries.length>1?"結果に共通する点と、違いがあればその両立方法を、具体的な占術名を挙げて説明してください。":"この占いの結果を相談テーマに結び付けて、わかりやすく説明してください。",
      "相談者の問いがあればそれに直接答え、なければテーマに沿ってください。最初に答えを一文で示し、理由と注意点を添え、最後に今日できる小さな行動を一つ提案してください。",
@@ -648,6 +648,23 @@ const orbitConsult=(()=>{
  }
  return {mount};
 })();
+// All shortcuts use the Japanese calendar day, regardless of the device timezone.
+function japanNow(ms=Date.now()){
+  const iso=new Date(ms+9*3600000).toISOString();
+  return {date:iso.slice(0,10),time:iso.slice(11,16)};
+}
+function targetFromPreset(today,code){
+  const d=new Date(today+"T00:00:00Z");
+  const offset=Number(code.slice(1));
+  if(code.startsWith("d"))d.setUTCDate(d.getUTCDate()+offset);
+  else if(code.startsWith("m")){
+    const day=d.getUTCDate();
+    d.setUTCMonth(d.getUTCMonth()+offset,1);
+    const end=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+    d.setUTCDate(Math.min(day,end));
+  }else throw new Error("日付の指定を確認してください");
+  return d.toISOString().slice(0,10);
+}
 function initialize() {
   const birthInput = document.getElementById("birth");
   const today = new Date();
@@ -664,9 +681,18 @@ function initialize() {
   }
   const enabled=id=>form.querySelector('input[value="'+id+'"]').checked;
   const target=document.getElementById("targetDate"), time=document.getElementById("plumTime");
-  const jst=new Date(Date.now()+9*3600000).toISOString();
-  target.value=jst.slice(0,10);
-  time.value=jst.slice(11,16);
+  const useDate=document.getElementById("use-date"),preset=document.getElementById("date-preset");
+  let datePreference=null;
+  function syncDate(now=japanNow()){
+    if(preset.value!=="custom")target.value=targetFromPreset(now.date,preset.value);
+  }
+  syncDate();
+  time.value=japanNow().time;
+  useDate.oninput=useDate.onchange=()=>{datePreference=useDate.checked;if(useDate.checked)syncDate()};
+  preset.onchange=()=>{datePreference=true;syncDate();if(preset.value==="custom")target.focus()};
+  target.oninput=()=>{datePreference=true;preset.value="custom"};
+  target.onchange=()=>{datePreference=true;preset.value="custom"};
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncDate()});
   const showFields=bindMore(form);
   const clock=document.getElementById("clock");
   function updateSubmit() {
@@ -675,12 +701,28 @@ function initialize() {
     signsPanel.disabled=signsPanel.hidden=!enabled("voyage");
     const needs=key=>Object.entries(more).some(([id,spec])=>enabled(id)&&spec.needs.includes(key));
     clock.required=needs("clock");
-    target.required=enabled("voyage")||needs("target")||enabled("plum")||enabled("numerology");
-    target.disabled=!target.required;
-    document.getElementById("schedule").hidden=target.disabled;
-    time.required=needs("target")||enabled("plum");
+    const needsTime=needs("target")||enabled("plum");
+    const dateBased=needsTime||enabled("voyage")||enabled("numerology");
+    byId("schedule").hidden=!selectedIds().length;
+    if(datePreference===null)useDate.checked=dateBased;
+    const dated=useDate.checked;
+    byId("date-options").hidden=!dated;
+    preset.disabled=target.disabled=!dated;
+    target.required=dated;
+    time.required=dated&&needsTime;
     time.disabled=!time.required;
-    document.getElementById("plumLabel").hidden=time.disabled;
+    byId("plumLabel").hidden=time.disabled;
+    const hints=[];
+    if(dated){
+      if(enabled("numerology"))hints.push("数秘術はこの日から7日間を表示します。");
+      if(enabled("voyage"))hints.push("星渡り占いはこの日を目的日にします。");
+      if(needsTime)hints.push("日時を使う占いは指定した日本日時で読みます。");
+      if(!dateBased)hints.push("相談の対象日として表示します。抽選や計算には使いません。");
+    }else{
+      if(enabled("numerology"))hints.push("数秘術は生年月日だけで読みます。");
+      if(enabled("voyage")||needsTime)hints.push("日時が必要な占いには現在の日本日時を使います。");
+    }
+    byId("date-info").textContent=hints.join("");
     birthInput.required=enabled("voyage")||needs("birth")||["numerology","zodiac","bazi","nine"].some(enabled);
     birthInput.disabled=!birthInput.required;
     document.getElementById("clockInput").hidden=!clock.required&&!enabled("san")&&!enabled("bazi")&&!enabled("zodiac");
@@ -698,7 +740,7 @@ function initialize() {
     const notes=[];
     if(birthInput.required)notes.push("生年月日");
     if(clock.required)notes.push("出生時刻");
-    if(target.required)notes.push(time.required?"占いたい日時":"占いたい日");
+    if(target.required&&dateBased)notes.push(time.required?"占いたい日時":"占いたい日");
     const fields=form.querySelectorAll("#extras fieldset:not([hidden])").length;
     if(enabled("voyage"))notes.push("旅の持ち物");
     if(fields)notes.push("下の追加項目（"+fields+"種類）");
@@ -727,7 +769,7 @@ function initialize() {
     tarotFold.querySelector("summary").textContent="タロット設定 ・ "+byId("spread").selectedOptions[0].textContent+(byId("reverse").checked?" ・ 逆位置あり":"");
     byId("quick-read").hidden=count<2||ready===0||(!fields&&!enabled("voyage"));
     byId("quick-read").textContent="今の入力で"+ready+"種類を占う ↓";
-    submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
+    if(submit.firstChild?.textContent!==caption)submit.replaceChildren(document.createTextNode(caption), makeElement("span", "", "✧"));
   }
   document.getElementById("tarot-start").onclick=()=>{
     for(const input of form.querySelectorAll('[name=method]'))input.checked=input.value==="tarot";
@@ -783,6 +825,7 @@ function initialize() {
   function missing(id){
     return (requirements[id]||[]).filter(k=>{
       const input=field(k);
+      if(!useDate.checked&&(k==="targetDate"||k==="plumTime"))return false;
       return !input.validity.valid||!input.value.trim();
     });
   }
@@ -803,15 +846,27 @@ function initialize() {
     const ids=demo?available.map(x=>x.method):selectedIds();
     if(!ids.length){error.textContent="占術を1つ以上選んでください。";return}
     const topic=byId("topic");
-    const ctx=demo?{birth:"1990-01-01",clock:"12:15",date:jst.slice(0,10),time:"12:00",sign:1,topic:"general"}:
-      {birth:birthInput.value,clock:clock.value,date:target.value,time:time.value,sign:Number(form.elements.sign.value),topic:topic.value};
+    const now=japanNow();
+    const dated=!demo&&useDate.checked;
+    if(dated){
+      syncDate(now);
+      if(!target.validity.valid||!target.value){
+        error.textContent="占いたい日を入力するか、日付指定のチェックを外してください。";
+        moveTo(target);
+        target.reportValidity();
+        return;
+      }
+    }
+    const when=dated&&preset.value!=="custom"?preset.selectedOptions[0].textContent:"";
+    const ctx=demo?{birth:"1990-01-01",clock:"12:15",date:now.date,time:"12:00",sign:1,topic:"general"}:
+      {birth:birthInput.value,clock:clock.value,date:dated?target.value:now.date,time:dated?time.value:now.time,sign:Number(form.elements.sign.value),topic:topic.value};
     for(const node of form.querySelectorAll("#extras input,#extras select")){
       ctx[node.id]=demo?({family:"3 5",given:"4 9",memory:"初めての引っ越し"}[node.id]||"0"):node.value;
     }
     const methods={
       voyage:()=>voyage(ctx.birth,ctx.date,ctx.sign,ctx.topic),
       geo:()=>geomancy(),blocks:()=>blocks(),plum:()=>Object.assign(plum(ctx.date,ctx.time),{topic:ctx.topic}),
-      numerology:()=>timedNumber(ctx.birth,ctx.date),
+      numerology:()=>demo||dated?timedNumber(ctx.birth,ctx.date):numerology(ctx.birth),
       zodiac:()=>natal(ctx.birth,ctx.clock),
       bazi:()=>pillars(parseBirth(ctx.birth),ctx.clock),
       nine:()=>nine(parseBirth(ctx.birth)),
@@ -867,7 +922,7 @@ function initialize() {
     const question=demo?"":byId("question").value.trim();
     byId("reading-context").textContent=demo?
       "見本用の架空の入力（1990年1月1日 12:15生まれ・帆船）を使用しています。ご自身の入力は変更していません。":
-      [birthInput.required&&birthInput.validity.valid?ctx.birth+" 生まれ":"",topic.selectedOptions[0].textContent,question?"あなたの問い「"+question+"」":""].filter(Boolean).join(" ／ ");
+      [birthInput.required&&birthInput.validity.valid?ctx.birth+" 生まれ":"",dated?"対象日　"+ctx.date+(when?"（"+when+"）":"")+(time.required&&ctx.time?" "+ctx.time+" JST":""):"",topic.selectedOptions[0].textContent,question?"あなたの問い「"+question+"」":""].filter(Boolean).join(" ／ ");
     const panel=byId("pending");
     panel.replaceChildren();
     panel.hidden=!pending.size;
@@ -903,7 +958,7 @@ function initialize() {
       renderSynthesis(results, ctx.topic);
       const consult=byId("consult");
       synthesis.after(consult,byId("consult-output"));
-      orbitConsult.mount(consult,results,cards.map(c=>c.dataset.method),names,ctx.topic,question,demo);
+      orbitConsult.mount(consult,results,cards.map(c=>c.dataset.method),names,ctx.topic,question,demo,when);
       const nav=byId("result-nav");
       const marks=[["tarot-table","タロット"],["len-table","ルノルマン"],["rune-table","ルーン"],["iching-table","易"],["plum-table","梅花心易"]].filter(([id])=>!byId(id).hidden);
       if(results.length>1)marks.push(["synthesis","総合のまとめ"]);
@@ -923,7 +978,7 @@ function initialize() {
   byId("demo").onclick=()=>runReading(true);
   byId("back-input").onclick=()=>form.scrollIntoView({block:"start"});
   form.addEventListener("input",e=>{if(e.target!==menu)updateSubmit()});
-  window.addEventListener("pageshow",updateSubmit);
+  window.addEventListener("pageshow",()=>{syncDate();updateSubmit()});
   document.getElementById("print").addEventListener("click", () => window.print());
   let region = "all";
   const search = document.getElementById("search");
@@ -963,7 +1018,7 @@ function initialize() {
   renderAtlas();
 }
 if (typeof document !== "undefined") initialize();
-if (typeof module !== "undefined") module.exports = {LEN_SPREADS,RUNE_SPREADS,lenSpread,runeSpread,SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
+if (typeof module !== "undefined") module.exports = {japanNow,targetFromPreset,LEN_SPREADS,RUNE_SPREADS,lenSpread,runeSpread,SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
 if(typeof document!=="undefined"){
  const top=document.getElementById("to-top");
  if(top){
