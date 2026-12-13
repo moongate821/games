@@ -149,7 +149,7 @@ window.orbitIching=(()=>{
      head.append(el("small","",label),el("b","","第"+n+"卦　"+fullName(n)),el("span","",d.kw));
      head.onclick=()=>select("gua:"+n);
      const host=el("div","ic-fig");
-     box.append(host,head,el("p","ic-tri","上 "+triText(tri(d.bits,3))+"　下 "+triText(tri(d.bits,0))));
+     box.append(host,head,(()=>{const t=el("p","ic-tri");t.append(el("span","","上 "+triText(tri(d.bits,3))),el("span","","下 "+triText(tri(d.bits,0))));return t})());
      sides.push({n,vals,host,head});
      pair.append(box);
    }

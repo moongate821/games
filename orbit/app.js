@@ -800,6 +800,12 @@ function initialize() {
       if(results.length===1)byId("result-cards").after(synthesis);
       else byId("jumpLabel").before(synthesis);
       renderSynthesis(results, ctx.topic);
+      const nav=byId("result-nav");
+      const marks=[["tarot-table","タロット"],["len-table","ルノルマン"],["rune-table","ルーン"],["iching-table","易"],["plum-table","梅花心易"]].filter(([id])=>!byId(id).hidden);
+      if(results.length>1)marks.push(["synthesis","総合のまとめ"]);
+      marks.push(["result-cards",results.length>1?"個別の結果（"+results.length+"）":"鑑定結果"]);
+      nav.replaceChildren(...marks.map(([id,label])=>{const a=makeElement("a","",label);a.href="#"+id;return a}));
+      nav.hidden=marks.length<3;
 
       section.hidden = false;
       section.focus({preventScroll:true});
@@ -851,3 +857,10 @@ function initialize() {
 }
 if (typeof document !== "undefined") initialize();
 if (typeof module !== "undefined") module.exports = {LEN_SPREADS,RUNE_SPREADS,lenSpread,runeSpread,SPREADS,more,natal,geomancy,cycle,plum,blocks,pillars,nine,spread,lots,available,parseBirth,numerology,tarot,iching,hexagramNumber,HEXAGRAM_TABLE,HEXAGRAMS,CATALOG};
+if(typeof document!=="undefined"){
+ const top=document.getElementById("to-top");
+ if(top){
+   let ticking=false;
+   addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.hidden=scrollY<1400;ticking=false})},{passive:true});
+ }
+}

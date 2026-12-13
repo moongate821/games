@@ -348,3 +348,70 @@ button.ic-line:focus-visible{outline:2px solid #efd297;outline-offset:3px}
 @keyframes icrise{from{opacity:0;transform:scaleX(.2)}}
 @media(max-width:600px){.ic-pair{gap:2%}.ic-name b{font-size:15px}.ic-arrow{font-size:20px}.ic-tri{font-size:11px}.ic-mark{width:16px;height:16px;font-size:12px}}
 @media print{.ic-table{background:white;color:#000}.ic-hex{border-color:#999}.ic-line i{background:#333;box-shadow:none}.ic-name,.ic-tri{color:#000}}
+/* ===== 第13版 UI改修レイヤー：読みやすさ・押しやすさ・アクセシビリティ ===== */
+:root{--muted:#58655f;--gold-ink:#83602e;color-scheme:light}
+/* 日本語の改行を文節単位に、見出しは行の長さをそろえる */
+body{word-break:auto-phrase;line-break:strict;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,.tc-kicker,.ic-name b,.tc-role{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.tc-kicker,.tc-role,.tc-gallery summary,.week strong,.eyebrow{font-variant-numeric:lining-nums}
+img,svg,video{max-width:100%}
+/* 文字が小さすぎる・薄すぎる箇所 */
+.eyebrow{font-size:12px;color:var(--gold-ink)}
+.hero-note,.field-help,.small,.result-footnote,#reading-context{font-size:12.5px;color:var(--muted)}
+.edition{font-size:11.5px;color:var(--muted)}
+.optional{font-size:11.5px}
+.brand small{font-size:12px}
+.brand-icon{color:#9a733f}
+.status{font-size:12px}
+.atlas-card small{font-size:12px;color:var(--gold-ink)}
+.atlas-card .text-button,.result-top .text-button,#print{font-size:13px}
+.text-button{min-height:44px}
+.art-caption,.art-caption small{font-size:12px}
+.orbit-label{font-size:11px;color:var(--gold-ink)}
+.week{font-size:12px}.week small{font-size:11px}
+.tc-note small,.tc-corr{font-size:12.5px}
+.tc-thumb span{font-size:12px}
+.ic-tri{font-size:12px}
+summary{min-height:24px}
+/* 押せる範囲（スマホで44px目安） */
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+details>summary{padding-block:max(10px,var(--sum-pad,0px))}
+button.ic-line::before{content:"";position:absolute;inset:-7px -4px}
+.tc-list button{display:block;padding:3px 0}
+.tc-list li{margin-bottom:4px}
+/* フォーカス表示を暗い背景でも見えるように */
+:where(.deck-table,#tarot-table,.tc-summary) :focus-visible{outline:3px solid #f7d58f;outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b08a49;outline-offset:2px}
+/* スマホ：入力欄でズームしない16px、見出しの字間を詰める */
+@media(max-width:600px){
+ input,select,textarea{font-size:16px}
+ .tc-kicker{letter-spacing:.06em;font-size:13px;line-height:1.6}
+ .tc-role{letter-spacing:.04em;font-size:13px}
+ nav a{font-size:13px}
+ .ic-name b{font-size:15px}
+ .ic-name span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.atlas-grid .atlas-card .status{font-size:12px}
+.hero-copy a.button,a.button{font-size:13px}
+.result-card details p,.result-card details li{font-size:13px;line-height:1.8}
+.week div small{font-size:12px}
+details label .optional{font-size:12px}
+@media(max-width:370px){nav a{padding-inline:2px;font-size:12px}.brand small{display:none}}
+footer p,footer small{font-size:12px}
+.ribbon{font-size:12.5px;flex-wrap:wrap;row-gap:6px}
+@media(max-width:600px){.ribbon{font-size:12px;letter-spacing:0;gap:8px 14px}}
+.orbit-label{font-size:12px}
+.section-heading .edition{font-size:12px}
+.section details>p,.section details li,.section details summary{font-size:13px}
+.section details li a{display:inline-block;padding-block:4px}
+.result-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.result-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;text-decoration:none}
+.result-nav a:hover{border-color:var(--gold);color:var(--gold-ink)}
+#tarot-table,.deck-table,#synthesis,#result-cards{scroll-margin-top:16px}
+.to-top{position:fixed;right:16px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:#f3e4c4;font-size:20px;text-decoration:none;box-shadow:0 6px 18px #0004}
+.to-top[hidden]{display:none}
+@media print{.result-nav,.to-top{display:none!important}}
+.ic-tri{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px}.ic-tri span{white-space:nowrap}
+.tc-row .tc-role{min-height:2.8em;display:flex;align-items:flex-end;justify-content:center;line-height:1.4}
