@@ -618,3 +618,25 @@ footer p,footer small{font-size:12px}
 #synthesis .syn-context+.syn-bridge{margin-top:6px}
 #synthesis .syn-day{display:grid;gap:3px;line-height:1.7;padding:10px 12px;border-radius:10px;background:#edf4f0;font-size:14px}
 .syn-timing{border-bottom:1px solid #cfd8ce}
+
+/* ORBIT soundtrack */
+#bgm-open,#bgm-quick,#bgm-panel button{cursor:pointer;border:1px solid #ae86517a;border-radius:24px;background:var(--paper);color:var(--dark);font:bold 14px sans-serif;min-height:44px;min-width:44px;padding:0 12px}
+.header nav{display:flex;align-items:center}
+#bgm-quick,#bgm-panel #bgm-play{background:var(--dark);color:#ffdf9e}
+#bgm-quick{position:fixed;bottom:18px;left:12px;z-index:20;font-size:19px;box-shadow:0 3px 12px #10292929}
+#bgm-panel{width:min(360px,94vw);border:1px solid var(--gold);padding:24px;background:var(--paper);color:var(--ink);border-radius:22px;text-align:center;box-shadow:0 18px 64px #10292938}
+#bgm-panel::backdrop{background:#10292994}
+#bgm-panel small{font-size:12px;color:#695231;letter-spacing:.06em}
+#bgm-panel h2{font:600 24px serif;margin:8px 0 18px}
+#bgm-panel #bgm-close{position:absolute;right:6px;top:6px;border:0;font-size:22px;background:none}
+#bgm-panel select{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:white}
+.bgm-controls,#bgm-panel label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;font-size:14px}
+.bgm-controls{margin:16px 0 8px}
+#bgm-panel #bgm-play{flex:1;padding:0 3px}
+#bgm-panel input{accent-color:var(--dark);width:18px;height:18px;margin:0;padding:0}
+#bgm-panel #bgm-volume{flex:1;min-width:60px}
+#bgm-value{width:42px}
+#bgm-status{border-top:1px solid var(--line);margin:10px 0;padding-top:12px;font-size:14px;font-weight:bold}
+@media(max-width:600px){.header nav{gap:7px}#bgm-open{font-size:12px;padding:0 7px}.header .brand small{display:none}}
+@media(max-width:360px){.header nav{gap:3px}.header nav a{font-size:12px}.header .brand-icon{display:none}}
+@media print{#bgm-panel,#bgm-quick{display:none!important}}
