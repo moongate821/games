@@ -90,10 +90,64 @@
     }
     if(part===1 && slot===arp.length-2) note(t,freq(root+2),step*2,.067,"pluck");
   }
+  const tracks=window.orbitSongs, vocal=el("vocal"), player=el("audio");
+  const library=el("library"), keys=el("keys"), trackInfo=el("info");
+  let vocalMode=false, file="";
+  tracks.forEach(([id,name],i)=>vocal.add(new Option(String(i+1).padStart(2,"0")+"　"+name,i)));
+
+  function mode(useVoice,index){
+    pause();
+    vocalMode=useVoice;
+    library.setAttribute("aria-pressed",String(useVoice));
+    keys.setAttribute("aria-pressed",String(!useVoice));
+    el("instrument").hidden=useVoice;
+    el("record").hidden=!useVoice;
+    el("auto").parentElement.hidden=useVoice;
+    el("hint").textContent=useVoice?"歌入り8曲を順に再生。各曲の初回再生時に約2MBを読み込みます。":"インスト10曲を順に再生。パネルを閉じても音楽は続きます。";
+    if(index!==undefined)vocal.selectedIndex=index;
+    display();
+  }
+  function clock(seconds){
+    return Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
+  }
+  function progress(){
+    const same=tracks[vocal.selectedIndex][0]===file;
+    const total=same&&isFinite(player.duration)?player.duration:0;
+    el("seek").disabled=!total;
+    el("seek").max=total||1;
+    el("seek").value=total?player.currentTime:0;
+    el("time").textContent=clock(total?player.currentTime:0)+" / "+clock(total);
+  }
+  el("seek").oninput=()=>player.currentTime=Number(el("seek").value);
+  player.ontimeupdate=player.ondurationchange=progress;
+  player.onended=()=>{if(vocalMode&&active)change(el("repeat").checked?0:1)};
+  player.onerror=()=>{
+    if(vocalMode&&file){
+      pause();
+      file="";
+      el("status").textContent="曲を読み込めませんでした。接続を確認するか、インストをお試しください。";
+    }
+  };
+  keys.onclick=()=>{if(vocalMode){mode(false);follow(selected)}};
+  library.onclick=()=>{if(!vocalMode)mode(true)};
+  vocal.onchange=()=>change(0);
+  function recommend(theme){
+    const i=tracks.findIndex(t=>t[3]===theme);
+    if(i<0)return;
+    if(!vocalMode||vocal.selectedIndex!==i)mode(true,i);
+    panel.showModal();
+  }
   function display(){
     play.textContent=active?"Ⅱ 一時停止":"▶ 再生";
-    el("open").textContent=active?"♫ 再生中":"♪ BGM";
+    el("open").textContent=active?"♫ 再生中":"♪ 音楽";
     el("quick").hidden=!active;
+    if(vocalMode){
+      const [id,name,genre,theme,note]=tracks[vocal.selectedIndex];
+      trackInfo.textContent=genre+"　／　"+THEMES[theme].label+"\n"+note;
+      progress();
+      el("status").textContent=(active?"再生中　":file===id&&player.currentTime?"一時停止中　":"")+name;
+      return;
+    }
     el("status").textContent=(active?"再生中　":pos?"一時停止中　":"")+songs[pick.selectedIndex].name;
   }
   function schedule(){
@@ -111,6 +165,7 @@
   }
   function pause(){
     generation++;
+    player.pause();
     clearInterval(timer);
     if(bus){
       const old=bus;
@@ -125,6 +180,19 @@
   }
   async function start(){
     pause();
+    if(vocalMode){
+      const id=tracks[vocal.selectedIndex][0], token=generation;
+      if(file!==id){file=id;player.src="songs/"+id+".mp3"}
+      player.volume=Number(volume.value)/100;
+      active=true;display();
+      try{await player.play()}catch{
+        if(token===generation){
+          pause();file="";
+          el("status").textContent="再生できません。通信と音声設定をご確認ください。";
+        }
+      }
+      return;
+    }
     if(!window.AudioContext && !window.webkitAudioContext){
       el("status").textContent="このブラウザは音楽再生に未対応です。ChromeやSafariでお試しください。";
       return;
@@ -148,6 +216,12 @@
     }
   }
   function change(delta){
+    if(vocalMode){
+      vocal.selectedIndex=(vocal.selectedIndex+delta+tracks.length)%tracks.length;
+      if(file===tracks[vocal.selectedIndex][0])player.currentTime=0;
+      if(active) start(); else display();
+      return;
+    }
     pick.selectedIndex=(pick.selectedIndex+delta+songs.length)%songs.length;
     pos=0;
     if(active) start(); else display();
@@ -155,13 +229,13 @@
   let selected="all";
   function follow(id){
     selected=id;
-    if(!el("auto").checked)return;
+    if(vocalMode||!el("auto").checked)return;
     const region=CATALOG.find(m=>m.method===id)?.region;
     const index=({all:0,tarot:1,len:2,rune:3,iching:4,plum:4,numerology:5,lot:7,coffee:8,tea:8,dream:9,geo:6,playing:2,crystal:5,maya:7,voyage:0,zodiac:7})[id]
       ?? ({east:4,west:2,south:6,original:0,cross:5})[region] ?? 9;
     if(pick.selectedIndex!==index){pick.selectedIndex=index;change(0)}
   }
-  window.orbitMusic={follow};
+  window.orbitMusic={follow,recommend,pause};
   el("auto").onchange=()=>follow(selected);
   pick.onchange=()=>change(0);
   el("prev").onclick=()=>change(-1);
@@ -169,6 +243,7 @@
   play.onclick=()=>active?pause():start();
   volume.oninput=()=>{
     el("value").textContent=volume.value+"%";
+    player.volume=Number(volume.value)/100;
     if(master) master.gain.setTargetAtTime(level(),ctx.currentTime,.025);
   };
   el("open").onclick=el("quick").onclick=()=>panel.showModal();

@@ -35,7 +35,7 @@ function stop(){
  speech?.cancel();
  document.querySelectorAll(".voice19").forEach(b=>b.textContent="読み上げ");
 }
-function controls(title,read){
+function controls(title,read,theme){
  const row=el("div","","actions19"), msg=el("small"), memo=el("textarea");
  memo.placeholder="ひとことメモ（任意）"; memo.maxLength=500;memo.rows=2;
  memo.setAttribute("aria-label","日記のメモ");
@@ -45,6 +45,7 @@ function controls(title,read){
    stop(); if(playing)return;
    const local=speech.getVoices().find(v=>v.localService&&v.lang.startsWith("ja"));
    if(!local&&!confirm("端末内の日本語音声が見つかりません。標準音声では鑑定文が音声サービスに送られる場合があります。読み上げますか？"))return;
+   window.orbitMusic?.pause?.();
    const id=speechId, chunks=read().match(/[^。！？\n]{1,110}[。！？]?/gu)||[];
    speak.textContent="停止"; msg.textContent="";
    function next(){
@@ -62,7 +63,7 @@ function controls(title,read){
  const save=button("日記に保存",()=>{
    const items=load(key,[]);
    const stamp=japanNow();
-   const item={title,date:stamp.date+" "+stamp.time,text:read(),memo:memo.value};
+   const item={title,theme,date:stamp.date+" "+stamp.time,text:read(),memo:memo.value};
    if(items.length>=100){msg.textContent="日記は100件までです。不要な記録を削除してください。";return}
    if(store(key,[item,...items])){msg.textContent="このブラウザに保存しました。";save.disabled=true}
    else msg.textContent="保存できません。ブラウザの保存設定や空き容量をご確認ください。";
@@ -70,25 +71,82 @@ function controls(title,read){
  memo.oninput=()=>save.disabled=false;
  const detail=el("details");detail.append(el("summary","日記に記録"),el("small","鑑定の要約とメモをこのブラウザに保存します。共有端末ではご注意ください。"),memo,save);
  msg.setAttribute("role","status");
+ const song=themeButton(theme);
+ if(song)row.append(song);
  row.append(speak,detail,msg);
  return row;
+}
+function themeButton(theme){
+ const track=window.orbitSongs?.find(t=>t[3]===theme);
+ if(!track)return null;
+ const b=button("♫　"+track[1]+"　›",()=>{stop();window.orbitMusic.recommend(theme)});
+ b.className="theme-track";
+ b.title=track[4];return b;
 }
 function journal(){
  body.replaceChildren();
  const items=load(key,[]);
- body.append(el("p",items.length?items.length+" / 100 件　このブラウザだけの記録です。":"まだ記録がありません。鑑定後に「日記に記録」を開いて保存できます。"));
- items.forEach((item,i)=>{
-   const d=el("details"),status=el("small"),memo=el("textarea");
+ if(!items.length){body.append(el("p","まだ記録がありません。鑑定後に「日記に記録」を開いて保存できます。"));return}
+ const search=el("input"), month=el("select"), star=el("input"), result=el("div"), stat=el("div","","diary-stat");
+ search.type="search";search.placeholder="タイトル・鑑定文・メモから検索";
+ search.setAttribute("aria-label","日記を検索");
+ month.setAttribute("aria-label","記録した月");
+ month.add(new Option("すべての月",""));
+ for(const m of new Set(items.map(i=>i.date.slice(0,7)).sort().reverse()))month.add(new Option(m,m));
+ star.type="checkbox";
+ body.append(search,month,field("★ お気に入りだけ",star),stat,result);
+ const records=items.map((item,i)=>{
+   const d=el("details"),status=el("small"),memo=el("textarea"),head=el("summary");
    memo.value=item.memo;memo.maxLength=500;
-   function edit(remove){
-     if(remove&&!confirm("この記録を削除しますか？"))return;
-     const updated=items.slice();
-     if(remove)updated.splice(i,1);else updated[i]={...item,memo:memo.value};
-     if(store(key,updated))journal();else status.textContent="保存できませんでした。";
+   const favorite=button("",()=>edit("star"));
+   function refresh(){
+     head.textContent=(item.star?"★ ":"")+item.date+"　"+item.title;
+     favorite.textContent=item.star?"★ お気に入り解除":"☆ お気に入り";
+     favorite.setAttribute("aria-pressed",String(!!item.star));
    }
-   d.append(el("summary",item.date+"　"+item.title),el("p",item.text),field("メモ",memo),button("更新",()=>edit(false)),button("削除",()=>edit(true)),status);
-   body.append(d);
+   function edit(op){
+     if(op==="delete"&&!confirm("この記録を削除しますか？"))return;
+     if(JSON.stringify(load(key,[]))!==JSON.stringify(items)){
+       status.textContent="別の画面で日記が更新されました。開き直してください。";return;
+     }
+     const updated=items.slice();
+     if(op==="delete")updated.splice(i,1);
+     else updated[i]=op==="star"?{...item,star:!item.star}:{...item,memo:memo.value};
+     if(!store(key,updated)){status.textContent="保存できませんでした。";return}
+     if(op==="delete"){journal();return}
+     Object.assign(item,updated[i]);refresh();filter();
+     status.textContent="更新しました。";
+   }
+   refresh();
+   d.append(head,el("p",item.text));
+   const song=themeButton(item.theme);
+   if(song)d.append(song);
+   d.append(field("メモ",memo),favorite,button("更新",()=>edit("update")),button("削除",()=>edit("delete")),status);
+   result.append(d);
+   return d;
  });
+ function filter(){
+   const term=search.value.trim().normalize("NFKC").toLowerCase();
+   const counts=new Map();let count=0;
+   items.forEach((item,i)=>{
+     const matches=item.date.startsWith(month.value)&&(!star.checked||item.star)
+       && [item.title,item.text,item.memo,item.date,THEMES[item.theme]?.label].join(" ").normalize("NFKC").toLowerCase().includes(term);
+     records[i].hidden=!matches;
+     if(!matches)return;
+     count++;
+     if(THEMES[item.theme])counts.set(item.theme,(counts.get(item.theme)||0)+1);
+   });
+   stat.replaceChildren(el("strong",count+" 件表示　／　保存 "+items.length+" 件（上限100件）"));
+   if(counts.size){
+     stat.append(el("p","記録したテーマの上位3つ"));
+     for(const [k,n] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,3)){
+       const line=el("div",THEMES[k].label+"　"+n+"件");
+       line.style.setProperty("--share",n/count*100+"%");stat.append(line);
+     }
+   }else if(!count)stat.append(el("p","条件に合う日記はありません。"));
+ }
+ search.oninput=month.onchange=star.onchange=filter;
+ filter();
 }
 function daily(){
  const today=japanNow().date;
@@ -104,7 +162,7 @@ function daily(){
    face.src="art/tarot/"+String(c).padStart(2,"0")+".webp";face.alt=name;
    draw.remove(); effect();
    const text=m.up+"。\n今日の一歩　"+m.action+"。";
-   body.append(el("h3",name+"　／　"+m.d.kwUp),el("p",text),controls("守護カード・"+name,()=>today+"　"+name+"。"+text));
+   body.append(el("h3",name+"　／　"+m.d.kwUp),el("p",text),controls("守護カード・"+name,()=>today+"　"+name+"。"+text,spread(1,false,()=>c).cards[0].theme));
  });
  face.className="guard19";
  body.append(el("p",today+"　日本時間の午前0時に更新。全78枚から正位置で1枚、同じブラウザでは今日いっぱい同じ札です。"),face,draw);
@@ -154,7 +212,7 @@ function year(){
          const theme=THEMES[info.key];
          const line=date+"　個人日 "+info.day+"・"+info.word;
          const text=theme.text+"\n"+theme.action;
-         note.replaceChildren(el("h3",line),el("p",text),controls(date+"・"+info.word,()=>title+"。"+line+"。"+text));
+         note.replaceChildren(el("h3",line),el("p",text),controls(date+"・"+info.word,()=>title+"。"+line+"。"+text,info.key));
        });
        b.append(el("small",info.word));grid.append(b);
        if(day===d)b.click();
@@ -191,7 +249,7 @@ function pair(){
    section("結婚　暮らしの相談",parallel?"共通の鍵は「"+THEMES[x.theme].label+"」。似ているからこそ、暗黙の了解にしている家事や休日の過ごし方を一度書き出しましょう。":
      "あなたの「"+THEMES[x.theme].label+"」と相手の「"+THEMES[y.theme].label+"」を両立するには、共通の予定と個人で使う時間を分けて考えましょう。");
    section("ふたりへの提案",wishes[x.e]+(same?"":"と"+wishes[y.e])+"について、互いに一つずつ伝え合ってみましょう。");
-   out.append(el("small","日本時間正午の太陽星座と数秘術を組み合わせた独自の読み方です。"+(x.border||y.border?"星座の切替日を含むため、出生時刻で結果が変わります。":"")+"相手の本心や将来を断定するものではありません。"),controls("ふたりの相性",()=>lines.join("\n")));
+   out.append(el("small","日本時間正午の太陽星座と数秘術を組み合わせた独自の読み方です。"+(x.border||y.border?"星座の切替日を含むため、出生時刻で結果が変わります。":"")+"相手の本心や将来を断定するものではありません。"),controls("ふたりの相性",()=>lines.join("\n"),"connect"));
  });
 }
 let audio;
@@ -227,7 +285,7 @@ function settings(){
  body.append(field("鑑定にひとこと添える案内役",chooser),sample,
    check("カードの効果音","orbit.fx",false,on=>{if(on)effect(true)}),
    check("流れ星を表示","orbit.stars",true,on=>$("meteors").hidden=!on),
-   el("small","端末の「視差効果を減らす」などの設定を優先します。BGMの自動選曲は画面上部の「♪ BGM」から設定できます。"),
+   el("small","端末の「視差効果を減らす」などの設定を優先します。BGMの自動選曲は画面上部の「♪ 音楽」から設定できます。"),
    el("h3","ホーム画面に追加"),offline);
  if(location.protocol==="file:"){
    const a=el("a","公開版を開く ↗"); a.href="https://moongate821.github.io/games/orbit/";
@@ -262,7 +320,7 @@ window.orbitPlus={effect,reading(results,ids,report,demo){
    const [icon,name,,say]=guides[guide];
    const intro=first?say(THEMES[first.key]):"文化体験の中で、気になった象徴を一つ選んでみましょう。";
    const text=()=>[title,intro,...report.ranked.map(g=>THEMES[g.key].label+"　"+g.items.map(i=>i.method).join("・")),...results.map(r=>r.method+"　"+(r.title||"")+"。"+(r.text||""))].join("\n");
-   host.replaceChildren(el("strong",icon+"　"+name),el("p",intro),controls(title,text));
+   host.replaceChildren(el("strong",icon+"　"+name),el("p",intro),controls(title,text,first?.key));
  };
  current();
 }};

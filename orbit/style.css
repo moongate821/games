@@ -680,3 +680,20 @@ footer p,footer small{font-size:12px}
 .shuffle19:after{content:"";display:block;width:72px;height:116px;margin:auto;background:url(art/tarot/78.webp) center/cover;border-radius:7px;box-shadow:5px 2px #c7ad7b,10px 5px #163438,-5px 2px #c7ad7b,-10px 5px #163438}
 @media(max-width:540px){.orbit-tools{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.orbit-tools button{grid-column:span 2;font-size:12px;padding:5px 1px}.orbit-tools button:nth-child(n+4){grid-column:span 3}#studio{padding-inline:12px}}
 @media print{.actions19,.shuffle19{display:none!important}}
+
+/* 第20版 */
+#sound-tabs{display:flex;gap:5px;margin:12px 0}
+#bgm-panel #sound-tabs button{flex:1;padding:4px;font-size:13px}
+#sound-tabs button[aria-pressed=true],#studio .theme-track,.actions19 .theme-track{background:#143e3d;color:#ffedbf}
+#bgm-info{white-space:pre-line;text-align:left;font-size:14px;line-height:1.65;margin:12px 0;padding:12px;border-radius:12px;background:#f0eee2}
+#bgm-panel #bgm-seek{width:100%}
+#bgm-panel label[hidden],#studio details[hidden]{display:none}
+#studio .theme-track,.actions19 .theme-track{display:block;flex-basis:100%;text-align:left}
+#studio .diary-stat{padding:14px 12px;background:#f1eee5;border-radius:12px;font-size:14px}
+#studio .diary-stat p{font-size:13px;margin:8px 0}
+.diary-stat div{padding:3px 8px;margin:6px 0;background:linear-gradient(to right,#d1dfd3 var(--share),transparent var(--share));border-radius:6px}
+#studio details button{margin:4px 4px 0 0}
+@media(max-width:360px){#bgm-panel{padding:22px 14px}#bgm-panel h2{font-size:21px;margin-bottom:10px}}
+
+#orbit-update:not([hidden]){display:block;margin:12px auto;padding:10px;background:#143e3d;color:white;max-width:94%;border-radius:12px;cursor:pointer}
+#sound-tabs #bgm-library[aria-pressed=true],#sound-tabs #bgm-keys[aria-pressed=true]{background:#143e3d;color:#ffedbf}
