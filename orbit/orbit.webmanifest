@@ -1,0 +1,7 @@
+{
+  "id":"./", "name":"ORBIT 世界の占い", "short_name":"ORBIT",
+  "start_url":"./", "scope":"./", "display":"standalone", "lang":"ja",
+  "background_color":"#f6f3eb", "theme_color":"#143e3d",
+  "icons":[{"src":"orbit-192.png","sizes":"192x192","type":"image/png"},
+           {"src":"orbit-512.png","sizes":"512x512","type":"image/png"}]
+}

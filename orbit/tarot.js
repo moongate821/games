@@ -282,7 +282,7 @@ window.orbitTarot = (() => {
      row.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
      row.dataset.cols=cols;
    }
-   function select(i){cards[i].open=true;active=i;refresh();entries[i].panel.scrollIntoView({block:"nearest",behavior:"smooth"})}
+   function select(i){if(!cards[i].open)window.orbitPlus?.effect();cards[i].open=true;active=i;refresh();entries[i].panel.scrollIntoView({block:"nearest",behavior:"smooth"})}
    function refresh(){
      const count=cards.filter(c=>c.open).length, done=count===cards.length;
      status.textContent=done?(multi?"札を選ぶと、下の解説が切り替わります":"あなたの一枚"):"好きな札を押してめくってください　"+count+" / "+cards.length;
@@ -303,12 +303,14 @@ window.orbitTarot = (() => {
      });
      if(done&&multi&&!sum.childElementCount)sum.append(summary(cards,focus,select));
    }
-   all.onclick=()=>{active=cards.findIndex(c=>!c.open);cards.forEach(c=>c.open=true);refresh();entries[active].button.focus({preventScroll:true})};
+   all.onclick=()=>{window.orbitPlus?.effect();active=cards.findIndex(c=>!c.open);cards.forEach(c=>c.open=true);refresh();entries[active].button.focus({preventScroll:true})};
    refresh();
    if(active<0 && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
      root.classList.add("tc-wait");
      const observer=new IntersectionObserver(([entry])=>{
        if(entry.isIntersecting && row.isConnected){
+         row.before(el("span","shuffle19"));
+         window.orbitPlus?.effect(true);
          root.classList.replace("tc-wait","tc-deal");
          observer.disconnect();
        }
@@ -317,5 +319,5 @@ window.orbitTarot = (() => {
      observer.observe(row);
    }
  }
- return {mount,nameOf};
+ return {mount,nameOf,meaning};
 })();

@@ -640,3 +640,43 @@ footer p,footer small{font-size:12px}
 @media(max-width:600px){.header nav{gap:7px}#bgm-open{font-size:12px;padding:0 7px}.header .brand small{display:none}}
 @media(max-width:360px){.header nav{gap:3px}.header nav a{font-size:12px}.header .brand-icon{display:none}}
 @media print{#bgm-panel,#bgm-quick{display:none!important}}
+
+.orbit-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto}
+.orbit-tools button,#studio button,.actions19 button,.actions19 summary{background:var(--paper);border:1px solid #ae865176;color:var(--dark);border-radius:22px;padding:8px 16px;min-height:44px;font:600 14px/1.5 sans-serif;cursor:pointer}
+.orbit-tools button:first-child,#studio form button,#studio button[aria-pressed=true],.actions19 button:hover,.orbit-tools button:hover{background:#143e3d;color:#ffedbf}
+#studio{border:1px solid var(--gold);border-radius:20px;padding:0 22px 24px;width:min(540px,95vw);max-height:88dvh;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
+#studio::backdrop{background:#0d2428a6}
+.studio-head{display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
+.studio-head h2{font:600 22px serif;margin:0}
+#studio-close{font-size:19px!important}
+#studio-body p,#reading-tools p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.8;margin:10px 0}
+#studio h3{font-size:17px;margin:18px 0 6px}
+#studio label,#studio small,.actions19 small{display:block;font-size:14px;line-height:1.65;margin:10px 0}
+#studio input:not([type=checkbox]),#studio select,#studio textarea,.actions19 textarea{appearance:none;display:block;width:100%;min-width:0;min-height:44px;padding:9px;margin:6px 0;background:white;color:var(--ink);border:1px solid #adbdb5;border-radius:9px;font-size:16px}
+#studio input[type=checkbox]{accent-color:var(--dark);width:20px;height:20px;vertical-align:middle;margin-left:12px}
+#studio details{padding:10px 0;border-bottom:1px solid var(--line)}
+#studio summary{cursor:pointer}
+.guard19{display:block;width:min(175px,44vw);border-radius:10px;margin:14px auto;box-shadow:0 6px 18px #16232236}
+.guard19+button{text-align:center;display:block;margin:auto}
+.months19,.days19{display:grid;gap:4px;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center}
+.days19{grid-template-columns:repeat(7,minmax(0,1fr))}
+#studio :is(.days19,.months19) button{padding:4px 0;border-radius:9px;min-width:0}
+#studio :is(.days19,.months19) small{font:12px/1.5 sans-serif;margin:0}
+#reading-tools{padding:14px 18px;margin:12px 0;background:#f0eee2;border-left:3px solid var(--gold);border-radius:4px 16px 16px 4px}
+.actions19{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.actions19 details[open],.actions19 small:not(:empty){flex-basis:100%}
+.actions19 small:empty{display:none}
+#meteors{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #meteors i{position:absolute;top:0;left:56%;height:2px;width:110px;background:linear-gradient(90deg,#fff4ca,transparent);animation:meteor19 9s infinite both}
+ #meteors i:nth-child(2){left:90%;animation-delay:3s}
+ #meteors i:nth-child(3){left:38%;animation-delay:6s}
+ @keyframes meteor19{0%{opacity:0;transform:rotate(-32deg)}4%{opacity:.85}16%,100%{opacity:0;transform:translate(-270px,165px) rotate(-32deg)}}
+ #tarot-table.tc-deal .tc-card{animation-delay:calc(.72s + var(--i)*.16s)}
+ #tarot-table.tc-deal .shuffle19{animation:mix19 .72s both}
+ @keyframes mix19{0%,100%{opacity:0}12%,85%{opacity:1}30%,70%{transform:translateX(-28px) rotate(-12deg)}50%{transform:translateX(28px) rotate(12deg)}}
+}
+.shuffle19{display:block;opacity:0;position:relative;height:0;pointer-events:none;z-index:5}
+.shuffle19:after{content:"";display:block;width:72px;height:116px;margin:auto;background:url(art/tarot/78.webp) center/cover;border-radius:7px;box-shadow:5px 2px #c7ad7b,10px 5px #163438,-5px 2px #c7ad7b,-10px 5px #163438}
+@media(max-width:540px){.orbit-tools{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.orbit-tools button{grid-column:span 2;font-size:12px;padding:5px 1px}.orbit-tools button:nth-child(n+4){grid-column:span 3}#studio{padding-inline:12px}}
+@media print{.actions19,.shuffle19{display:none!important}}

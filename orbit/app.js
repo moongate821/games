@@ -942,7 +942,9 @@ function initialize() {
       const consult=byId("consult");
       synthesis.after(consult,byId("consult-output"));
       const onPair=orbitConsult.mount(consult,results,methodIds,names,ctx.topic,question,demo,when);
-      OrbitSynthesis.render(synthesis,OrbitSynthesis.analyze(results,methodIds),ctx.topic,index=>{
+      const report=OrbitSynthesis.analyze(results,methodIds);
+      window.orbitPlus?.reading(results,methodIds,report,demo);
+      OrbitSynthesis.render(synthesis,report,ctx.topic,index=>{
         jump.value=String(index);
         selectResult();
         const card=cards[index];

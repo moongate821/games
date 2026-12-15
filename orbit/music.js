@@ -152,6 +152,17 @@
     pos=0;
     if(active) start(); else display();
   }
+  let selected="all";
+  function follow(id){
+    selected=id;
+    if(!el("auto").checked)return;
+    const region=CATALOG.find(m=>m.method===id)?.region;
+    const index=({all:0,tarot:1,len:2,rune:3,iching:4,plum:4,numerology:5,lot:7,coffee:8,tea:8,dream:9,geo:6,playing:2,crystal:5,maya:7,voyage:0,zodiac:7})[id]
+      ?? ({east:4,west:2,south:6,original:0,cross:5})[region] ?? 9;
+    if(pick.selectedIndex!==index){pick.selectedIndex=index;change(0)}
+  }
+  window.orbitMusic={follow};
+  el("auto").onchange=()=>follow(selected);
   pick.onchange=()=>change(0);
   el("prev").onclick=()=>change(-1);
   el("next").onclick=()=>change(1);
