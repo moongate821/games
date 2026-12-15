@@ -572,3 +572,49 @@ footer p,footer small{font-size:12px}
  #date-options #plumLabel{grid-column:1/-1}
 }
 @media(max-width:360px){#date-options:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+/* 17: side-by-side readings */
+#synthesis.syn-rich{border:1px solid #cfdbcf;background:#fffdf7;border-radius:20px;overflow:hidden;max-width:900px;margin:26px auto;padding:0 clamp(16px,4vw,36px) 18px;--syn-edge:clamp(16px,4vw,36px)}
+#synthesis .syn-head{background:linear-gradient(110deg,#163b3a,#255953);color:#fff1cf;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 calc(-1 * var(--syn-edge)) 22px;padding:15px var(--syn-edge);font-weight:700;letter-spacing:.05em}
+.syn-head small{color:#fff1cf;font-size:14px;font-weight:500}
+#synthesis .syn-title{font:600 clamp(21px,3vw,29px)/1.5 "Yu Mincho",serif;margin:0 0 6px;color:#163d3b}
+#synthesis .syn-overview{font-size:15px;color:#45615a;line-height:1.8;margin:0 0 18px}
+.syn-choices,.syn-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.syn-choices label{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:700;color:#4e615a;font-size:14px}
+#synthesis .syn-choices select{margin:0;padding:9px;border-radius:9px;border:1px solid #afc2b8;background:white;color:#183e39;width:100%;min-width:0;font-size:16px;min-height:46px}
+.syn-clue{border-radius:12px;padding:14px 16px;background:#eaf2ed;color:#24524a}
+.syn-clue:nth-child(2){background:#f8eedb;color:#744c24}
+.syn-clue:only-child{grid-column:1/-1}
+#synthesis .syn-clue p{color:#283e3a;margin:5px 0;font-size:14px;line-height:1.6}
+#synthesis .syn-bridge{font-size:16px;line-height:1.95;margin:18px 0}
+.syn-plan{border-block:1px solid #cfd8ce;padding:9px 0;margin-bottom:10px}
+.syn-plan div{display:grid;grid-template-columns:7em 1fr;gap:8px;padding:6px 0;font-size:15px;line-height:1.7}
+.syn-plan strong{color:#795226}
+.syn-more summary{padding:12px 0;cursor:pointer;color:#215550;font-weight:600;font-size:15px}
+.syn-cluster{padding:12px 0}
+.syn-meter{height:6px;border-radius:4px;overflow:hidden;background:#e0e8e1;margin:6px 0}
+.syn-meter span{display:block;height:100%;background:#32736b}
+.syn-link{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border:0;border-bottom:1px solid #dbe2d9;padding:8px 0;cursor:pointer;color:#204743;background:transparent;font-size:15px;text-align:left}
+.syn-link:hover{background:#edf5ee}
+.syn-link span{text-align:right}
+.syn-link small{font-size:13px}
+#synthesis .syn-foot{font-size:13px;color:#4e615a}
+@media(max-width:600px){
+ .syn-choices,.syn-clues{grid-template-columns:1fr;gap:8px}
+ .syn-choices label{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;font-size:13px}
+ .syn-plan div{grid-template-columns:1fr;gap:0}
+ .syn-clue{padding:10px 12px}
+ .syn-link{align-items:start;flex-direction:column;gap:3px}
+ .syn-link span{text-align:left}
+}
+@media print{
+ #synthesis.syn-rich{break-inside:auto;overflow:visible}
+ #synthesis .syn-head,#synthesis .syn-head small{color:#213e38}
+ .syn-choices{display:none}
+ .syn-plan,.syn-clues,.syn-cluster{break-inside:avoid}
+}
+
+#synthesis .syn-context{font-size:15px;margin:12px 0 6px;line-height:1.8;color:#30534e}
+#synthesis .syn-context+.syn-bridge{margin-top:6px}
+#synthesis .syn-day{display:grid;gap:3px;line-height:1.7;padding:10px 12px;border-radius:10px;background:#edf4f0;font-size:14px}
+.syn-timing{border-bottom:1px solid #cfd8ce}

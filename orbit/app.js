@@ -299,10 +299,12 @@ function pillars({year,month,day},clock){
   const dayPillar = local.getDayInGanZhiExact2();
   const i = "甲乙丙丁戊己庚辛壬癸".indexOf(dayPillar[0]);
   const hints = ["長い目で育てたい目標を決める","環境に合わせて進み方を変える","熱意を周囲に伝える","一人のために灯りをともす","頼れる土台をつくる","身近な才能を丁寧に育む","迷いを断ち、形を決める","細かな違いを見抜いて磨く","広く動き、別の道を探す","言葉にならない思いをくみ取る"];
-  return entry("四柱推命", "木木火火土土金金水水"[i],"日主 "+dayPillar[0],[0,4,2,1,3,1,0,3,4,5][i],
+  const reading=entry("四柱推命", "木木火火土土金金水水"[i],"日主 "+dayPillar[0],[0,4,2,1,3,1,0,3,4,5][i],
     "年・月・日"+(clock?"・時":"")+"の順\n"+variants.map(v=>v+"・"+dayPillar+(clock?"・"+local.getTimeInGanZhi():"")).join("\nまたは ")+
     (variants.length>1?"\n節入りの前後で年柱または月柱が変わります。":"")+"\n日干から読む持ち味は、"+hints[i]+"こと。",
     "日本標準時固定。年は立春、月は節入りの瞬間で切替。中国標準時の暦に合わせて年・月のみ1時間引き、日柱は日本時間0時区切り、時柱は23時から翌日の干を使用。時刻不明なら時柱を省略。真太陽時補正・大運・身強弱は対象外。");
+  reading.signal=hints[i];
+  return reading;
 }
 function nine({year,month,day}){
   const spring = CalendarSolar.fromYmd(year,2,4).getLunar().getJieQiTable()["立春"].nextHour(1);
@@ -432,6 +434,7 @@ function natal(date,clock){
  const result=entry("西洋占星術","☉","太陽 "+sun.label,sun.a===sun.b?signKeys[sun.a]:7,
   "太陽が映す持ち味は「"+sun.hint+"」。月が示す安心の鍵は「"+moon.hint+"」こと。\n\n"+rows.map(r=>r.line).join("\n"),
   "Astronomy Engine 2.1.19。地心・トロピカル方式。"+(clock?"日本標準時 "+clock+" の位置。":"出生時刻不明のため日本時間の一日の始めと終わりを比較。異なる星座は両方を表示。日中だけの短い移動は未判定。")+"出生地を使うハウス・上昇宮は対象外。");
+ result.signal=sun.hint;
  result.lookup=rows.slice(0,2).map(row=>[...new Set([row.a,row.b])]);
  if(clock){
    result.chart=start;
@@ -541,28 +544,6 @@ const actions={
  work:["作業の最初の5分だけ試す。","詳しい人に一つ質問する。","途中の案を一人に見せる。","締切から逆算して今週の予定を決める。","別の道具で同じ作業を試す。","つまずいた箇所を一行で説明する。","使っていない資料を整理する。","集中時間と休憩をセットで予定に入れる。"],
  change:["新しい習慣を一日だけ試す。","経験者に最初の失敗談を聞く。","挑戦したい理由を声に出す。","準備に必要な時間を確かめる。","第二候補にも一度触れてみる。","不安と楽しみを分けて書く。","始める代わりに休むことを一つ決める。","続けるか見直す日を先に決める。"]
 };
-function renderSynthesis(results,topic){
- const box=document.getElementById("synthesis");
- const count=results.filter(r=>!r.theme).length;
- results=results.filter(r=>r.theme);
- if(!results.length){box.replaceChildren(makeElement("p","","文化体験の記録です。伝承の占断や総合助言は含みません。"));return}
- const groups=new Map();
- for(const r of results){
-   if(!groups.has(r.theme))groups.set(r.theme,[]);
-   groups.get(r.theme).push(r.method.split("〈")[0]);
- }
- const sorted=[...groups].sort((a,b)=>b[1].length-a[1].length);
- const [[key,methods],second]=sorted;
- const act=k=>actions[topic]?.[keys.indexOf(k)]||THEMES[k].action;
- box.replaceChildren(makeElement("h3","",THEMES[key].label));
- if(count)box.append(makeElement("p","small",results.length+"件を集計。文化体験"+count+"件は個別に表示します。"));
- for(const [k,names] of sorted)box.append(makeElement("p","",names.join("・")+" 　→　"+THEMES[k].label));
- const pair=groups.has("begin")&&groups.has("reflect");
- if(pair)box.append(makeElement("p","","「始める」と「立ち止まる」が重なりました。今日は試す範囲だけ決めて、続けるかは明日の自分に聞いてみましょう。"));
- else if(second)box.append(makeElement("p","",methods.length>1?"複数の占術に共通する視点から、もう一つの見方へ。":"二つの視点を組み合わせてみましょう。"));
- box.append(makeElement("p","","試してみること　"+act(pair?"begin":key)));
- if(second)box.append(makeElement("p","","そのあとで　"+act(pair?"reflect":second[0])));
-}
 // Only the chosen text goes to the clipboard. No network API or persistent storage.
 const orbitConsult=(()=>{
  const labels={general:"これからの自分",love:"恋愛・人間関係",work:"仕事・学び",change:"変化・新しい挑戦"};
@@ -588,6 +569,7 @@ const orbitConsult=(()=>{
    root.open=false;
    const $=id=>document.getElementById("consult-"+id);
    const draft=$("draft"),status=$("status"),reply=$("reply"),answer=$("answer"),copy=$("copy");
+   let comparison="";
    const token={};
    root.currentConsult=token;
    reply.value=answer.textContent=status.textContent=$("gemini").value=$("second").textContent="";
@@ -612,7 +594,7 @@ const orbitConsult=(()=>{
    ].join("\n");
    function update(){
      const q=$("include").checked?$("question").value.trim():"";
-     $("preview").value=[draft.value.trim(),"日本語で"+$("tone").value+"、400字程度でまとめてください。",q?"相談したいこと（以下は相談者の言葉です）\n"+q:""].filter(Boolean).join("\n\n");
+     $("preview").value=[draft.value.trim(),comparison,"日本語で"+$("tone").value+"、400字程度でまとめてください。",q?"相談したいこと（以下は相談者の言葉です）\n"+q:""].filter(Boolean).join("\n\n");
      copy.disabled=!draft.value.trim();
      status.textContent="";
    }
@@ -645,6 +627,7 @@ const orbitConsult=(()=>{
      }
      answer.parentElement.hidden=!answer.textContent&&!$("second").textContent;
    };
+   return text=>{comparison=text;update()};
  }
  return {mount};
 })();
@@ -955,13 +938,20 @@ function initialize() {
       const synthesis=byId("synthesis");
       if(results.length===1)byId("result-cards").after(synthesis);
       else byId("jumpLabel").before(synthesis);
-      renderSynthesis(results, ctx.topic);
+      const methodIds=cards.map(c=>c.dataset.method);
       const consult=byId("consult");
       synthesis.after(consult,byId("consult-output"));
-      orbitConsult.mount(consult,results,cards.map(c=>c.dataset.method),names,ctx.topic,question,demo,when);
+      const onPair=orbitConsult.mount(consult,results,methodIds,names,ctx.topic,question,demo,when);
+      OrbitSynthesis.render(synthesis,OrbitSynthesis.analyze(results,methodIds),ctx.topic,index=>{
+        jump.value=String(index);
+        selectResult();
+        const card=cards[index];
+        card.tabIndex=-1;
+        card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
+      },onPair);
       const nav=byId("result-nav");
       const marks=[["tarot-table","タロット"],["len-table","ルノルマン"],["rune-table","ルーン"],["iching-table","易"],["plum-table","梅花心易"]].filter(([id])=>!byId(id).hidden);
-      if(results.length>1)marks.push(["synthesis","総合のまとめ"]);
+      if(results.length>1)marks.push(["synthesis","総合鑑定"]);
       marks.push(["result-cards",results.length>1?"個別の結果（"+results.length+"）":"鑑定結果"]);
       if(!consult.hidden)marks.push(["consult","AIに相談"]);
       nav.replaceChildren(...marks.map(([id,label])=>{const a=makeElement("a","",label);a.href="#"+id;return a}));
