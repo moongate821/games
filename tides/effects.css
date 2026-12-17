@@ -1,0 +1,22 @@
+.lane.won{border-color:#6fe9f9}.lane.lost{border-color:#ed987e}.lane.even{border-color:#acabb7}.lane.won .tide{background:#166972;color:#ecffff}.lane.lost .tide{background:#833d30;color:#fff2df}
+html:not(.still) .flipped{position:relative;animation:surface .48s var(--lag) both}
+html:not(.still) .flipped .tide{animation:lightUp .8s var(--lag) both}
+html:not(.still) .aura:after{content:'✧　✦　✧　✦　✧';position:absolute;left:0;right:0;bottom:35%;font-size:22px;pointer-events:none;color:#fff3ae;text-shadow:0 0 8px #ffdb5c;animation:ascend 1.35s var(--lag) both}
+html:not(.still) .pick.chosen .card{animation:glint .48s}
+html:not(.still) .pick.dim{animation:submerge .4s}
+html:not(.still) dialog[open]{animation:openUp .25s}
+html:not(.still) .deal .pick{animation:deal .33s ease-out backwards}
+html:not(.still) .deal>div:nth-child(2) .pick{animation-delay:.04s}
+html:not(.still) .deal>div:nth-child(3) .pick{animation-delay:.08s}
+html:not(.still) .deal>div:nth-child(4) .pick{animation-delay:.12s}
+html:not(.still) .deal>div:nth-child(5) .pick{animation-delay:.16s}
+@keyframes deal{from{opacity:0;transform:translateY(14px) rotate(3deg)}}
+@keyframes openUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes surface{from{opacity:.4;transform:perspective(900px) rotateX(28deg)}}
+@keyframes lightUp{45%{filter:brightness(1.8);transform:scale(1.08)}}
+@keyframes ascend{0%{opacity:0;transform:scale(.35)}35%{opacity:1}100%{opacity:0;transform:scale(1.4) translateY(-75px)}}
+@keyframes submerge{50%{transform:translateY(12px);filter:sepia(1) hue-rotate(160deg)}}
+@keyframes glint{40%{filter:brightness(1.45)}}
+.still *,.still *:after{animation:none!important;transition:none!important}
+@media(max-width:480px){header b{letter-spacing:0;font-size:14px}header nav button{font-size:11px;padding:6px 4px}.game header nav{gap:3px}}
+.fleetTools{position:sticky;top:0;z-index:1;background:#061a2bf7;padding:8px 0}.close{z-index:3}.fleetTools input{width:65%;background:#17314a;color:white;padding:8px;border:1px solid #bfac81}.fleetTools input::placeholder{color:#d6e2eb}#chosenFlags{display:flex;gap:5px;align-items:center;margin-top:6px;flex-wrap:wrap}#chosenFlags button{font-size:13px;padding:7px}.flags button{scroll-margin-top:146px}.hand .card div{overflow-wrap:anywhere}.game .pick{height:100%}.hand>div{display:flex;flex-direction:column;align-items:center}.sink{white-space:nowrap}.game .hand .pick{height:auto;flex:1}.hand .card{display:flex;flex-direction:column;text-align:left}.card .serial{margin-top:auto}.hand .card i{flex-shrink:0}

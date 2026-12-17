@@ -1,0 +1,62 @@
+/* v0.6 ドラフト戦「潮の市」 Claude Code */
+/* タイトルのドラフト戦ボタン（challenge.css の .moreModes と同じ見た目） */
+.dfModes{display:flex;justify-content:center;margin:0 auto 10px}
+.dfModes button{min-width:390px;color:#ffdf9e;font-weight:bold;background:linear-gradient(120deg,#0d253eea,#07182aec);border-color:#f6d695aa}
+.dfFlags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.dfFlags>button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:8px;gap:6px}
+.dfFlags>button>i{border-radius:4px}
+.dfFlags b{display:block;font-size:17px;color:#ffe2a8}
+.dfFlags span{display:block;font-size:13px}
+.dfFlags em{display:block;font-style:normal;font-size:11px;color:#9fd9ec;line-height:1.5;margin-top:4px}
+.dfOffer{grid-template-columns:repeat(3,1fr);margin:12px 0}
+.dfOffer .count{flex-direction:column;gap:2px}
+.dfOffer .count small{color:#bfefff;font-size:12px}
+.dfPicked{display:flex;flex-wrap:wrap;gap:5px}
+.dfPicked button{padding:3px 9px;font-size:13px}
+.dfPicked b{color:#ffda79;margin-left:4px}
+.dfZoomCard{width:min(200px,60%);margin:10px auto}
+.dfEnd{font-size:14px;line-height:1.6;word-break:break-all}
+@media(max-width:800px){
+ .dfFlags{gap:5px}
+ .dfFlags>button{padding:5px}
+ .dfFlags b{font-size:14px}
+ .dfFlags span{font-size:11px}
+ .dfFlags em{font-size:10px}
+ .dfOffer{gap:5px}
+ .dfOffer .card strong{font-size:12px}
+ .dfOffer .card div{font-size:10.5px}
+}
+@media(max-width:700px){.dfModes{margin-bottom:4px}.dfModes button{min-width:0;flex:1;padding:7px 4px;font-size:13px}}
+
+/* 潮の市の入口と選択中の表示 */
+.home .dfModes{margin:0 auto 10px}
+.home .dfEntry{position:relative;border-color:#78d6ce;background:linear-gradient(105deg,#092535,#14505c 50%,#092535);letter-spacing:.12em;color:#fff0bb;box-shadow:inset 0 0 0 3px #071d3080,0 2px 12px #05132766}
+.dfEntry:before,.dfEntry:after{content:"✧";position:absolute;top:50%;transform:translateY(-50%);color:#98ebe2}.dfEntry:before{left:14px}.dfEntry:after{right:14px}
+.marketLink{border-top:1px solid #a88d585e;margin-top:15px;padding-top:12px;text-align:center;color:#c6d4dc;font-size:14px}
+.pairButton{color:#abede5;border-color:#61aaad}.marketGate{text-align:center;padding:30px 0 14px}.marketGate button{margin:4px}
+.pairLabel{color:#8fe7e0;display:block}
+.draftGauge{width:100%;height:5px;display:block;border:none;margin:-5px 0 12px;accent-color:#ffd680}
+.draftGauge::-webkit-progress-bar{background:#214353;border-radius:5px}
+.draftGauge::-webkit-progress-value{background:linear-gradient(90deg,#79d6d9,#ffe696);border-radius:5px}
+.dfOrigin{text-align:center;color:#bfe8ff;font-size:13px}
+.dfOffer>div{min-width:0}.dfOffer .count button{min-height:34px}.dfOffer .card{width:100%}
+#draftRoom h2{margin:8px 0 12px}.dfOffer .card div{min-height:3em}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .dfOffer .card,html:not(.still) .dfFlags i{animation:marketIn .24s ease-out backwards}
+ html:not(.still) .dfOffer>div:nth-child(2) .card{animation-delay:.045s}
+ html:not(.still) .dfOffer>div:nth-child(3) .card{animation-delay:.09s}
+ @keyframes marketIn{from{opacity:.3;transform:translateY(6px) rotate(-2deg)}}
+}
+@media(max-width:700px){
+ .dfOrigin{font-size:11px;line-height:1.3;min-height:2.6em;display:grid;place-items:center}
+ .dfOffer .card strong,.dfOffer .card div,.dfOffer .card small{margin:3px 1px}
+ .dfOffer .card div{font-size:11.5px;line-height:1.45}
+ .dfOffer .count{gap:4px}.dfOffer .count button{padding:7px 6px;width:95%;font-size:15px}
+ .dfOffer .count small{font-size:11px}.dfOffer .card em{width:23px;height:23px;font-size:16px}
+ #draftRoom h2{font-size:19px;line-height:1.45;clear:both}
+ #draftRoom code,.dfEnd{overflow-wrap:anywhere}
+ .marketLink{font-size:12px}.marketLink button{padding:7px 10px}
+ .dfFlags{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dfFlags>button{min-width:0}
+}
+@media(max-height:560px){.home .dfModes{margin-bottom:4px}.home .dfEntry{min-width:0;width:100%;padding:4px 12px;font-size:12px}}
