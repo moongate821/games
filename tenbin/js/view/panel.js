@@ -7,11 +7,12 @@ function unitInfoHtml(u) {
   const col = u.team === 'player' ? '#8fb8ff' : '#ff9a8a';
   const st = u.st;
   const status = Object.keys(u.status).map((k) => `${STATUS[k] ? STATUS[k].name : k}(${u.status[k]})`).join(' ');
-  return `<div class="name" style="color:${col}">${u.name}</div>
+  const portrait=Art.image('face/'+u.memberId)||Art.image('unit/'+(u.art||c.art||u.cls));
+  return `<div class="warCard">${portrait?'<img alt="" src="'+portrait.src+'">':'<span></span>'}<div><div class="name" style="color:${col}">${u.name}</div>
     <div>Lv${u.lv} ${c.name}　属性：${ELEM_NAME[u.elem] || '無'}　${status}</div>
     <div>HP ${u.hp}/${st.hp}</div><div class="bar"><div style="width:${u.hp / st.hp * 100}%;background:#5fd36a"></div></div>
     <div>MP ${u.mp}/${st.mp}</div><div class="bar"><div style="width:${u.mp / st.mp * 100}%;background:#5a9bff"></div></div>
-    <div class="stats"><span>物攻 ${st.atk}</span><span>魔攻 ${st.mag}</span><span>素早 ${st.spd}</span>
+    </div></div><div class="stats"><span>物攻 ${st.atk}</span><span>魔攻 ${st.mag}</span><span>素早 ${st.spd}</span>
     <span>物防 ${st.def}</span><span>魔防 ${st.mdef}</span><span>WT ${Math.max(0, Math.round(u.wt))}</span>
     <span>移動 ${st.move}</span><span>跳躍 ${st.jump}</span></div>`;
 }

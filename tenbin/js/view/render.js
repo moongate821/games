@@ -106,6 +106,57 @@ function persuasionHint(enemy){
   }
   return hint;
 }
+// 段差の向きを視点に合わせる。地表の模様は座標で固定。
+function terraceDetail(t,x,y,occupied){
+  if(Camera.z<1.18||!Gimmick.isLit(t.x,t.y))return;
+  const seed=t.x*43+t.y*71;
+  const green=t.t==='g'||t.t==='f';
+  ctx.save();ctx.translate(x,y);
+  if(green||t.t==='w'){
+    const water=t.t==='w';
+    fillPoly(diamond(0,0),water?'#008ece60':seed%3?'#6fae2529':'#dae85226');
+    if(water){
+      const time=reduceMotion.matches?0:performance.now()*.002;
+      for(let i=0;i<6;i++){
+        const d=Math.sin(time+i+seed);
+        ctx.fillStyle=i%2?'#a2f3ffd9':'#066f99ae';
+        ctx.fillRect((seed+i*13)%26-15+d*3,i*3-8,5+d*3,1);
+      }
+    }
+  }
+  for(const side of [-1,1]){
+    const [vx,vy]=[[1,0],[0,-1],[-1,0],[0,1]][(S.rot+(side===1?0:3))%4];
+    const nx=t.x+vx,ny=t.y+vy;
+    const near=nx>=0&&ny>=0&&nx<N&&ny<N?tile(nx,ny):null;
+    const drop=t.h-(near?.h??-1);
+    if(drop<=0)continue;
+    ctx.save();ctx.transform(side,-.5,0,1,0,16);
+    const depth=Math.min(30,drop*HZ,t.h*HZ+BASE);
+    const cliff=ctx.createLinearGradient(0,0,0,depth);
+    cliff.addColorStop(0,'#160f1cd4');cliff.addColorStop(.4,'#cb83512b');cliff.addColorStop(1,'#24162c82');
+    ctx.fillStyle=cliff;ctx.fillRect(0,0,32,depth);
+    ctx.fillStyle=green?'#667933':'#c7a87b';ctx.fillRect(0,-1,32,2);
+    ctx.fillStyle=green?'#c5d767':'#ffe2a2';ctx.fillRect(0,-1,32,.65);
+    if(green){
+      for(let j=0;j<12;j++){
+        const a=1+j*2.6,h=2+(seed+j*7)%6;
+        if(!occupied&&!t.prop&&j>1&&j<11){
+          fillPoly([[a-1,0],[a-2,-h],[a,-2],[a+1,-h-1],[a+1,0]],j%3?'#748d38':'#afad43');
+          ctx.fillStyle='#eada78';ctx.fillRect(a,-h,1,1.6);
+        }
+        if((seed+j*7+side*3)%9>2)continue;
+        const len=Math.min(depth-1,h*2);
+        ctx.fillStyle='#283921';ctx.fillRect(a,0,.8,len);
+        for(let n=1;n<len;n+=2){
+          const k=n%4===1?1:-1;
+          fillPoly([[a,n],[a+k*3,n-1],[a+k,n+2]],n%4===1?'#628c44':'#91ae4e');
+        }
+      }
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
 function drawTile(t,behind=[],occupied=false,rescue=null) {
   const [cx, cy] = proj(t.x, t.y, t.h);
   const T = TERRAIN[t.t];
@@ -113,6 +164,23 @@ function drawTile(t,behind=[],occupied=false,rescue=null) {
   // 側面
   fillPoly([[cx - TW / 2, cy], [cx, cy + TH / 2], [cx, cy + TH / 2 + depth], [cx - TW / 2, cy + depth]], shade(T.side, 1.0), 'rgba(0,0,0,0.25)');
   fillPoly([[cx + TW / 2, cy], [cx, cy + TH / 2], [cx, cy + TH / 2 + depth], [cx + TW / 2, cy + depth]], shade(T.side, 0.75), 'rgba(0,0,0,0.25)');
+  // 段丘の断面。見える石段に目地と縁の光を入れる。
+  if(t.h>0){
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.transform(side,-.5,0,1,cx,cy+TH/2);
+      for(let row=0;row<depth;row+=8){
+        const joint=4+(row*7+t.x*5+t.y*11)%23;
+        ctx.fillStyle='#190e1870';ctx.fillRect(0,row,32,1);
+        ctx.fillRect(joint,row,1,Math.min(depth-row,8));
+        ctx.fillStyle=row?'#ffdfaa32':'#ffe1a76b';
+        ctx.fillRect(0,row+1,32,1);
+        ctx.fillRect(joint+1,row+1,1,Math.min(4,depth-row-1));
+        ctx.fillStyle='#28132540';ctx.fillRect(joint+2,row+3,3,1);
+      }
+      ctx.restore();
+    }
+  }
   // 上面（高さで少し明るく）
   fillPoly(diamond(cx, cy), shade(T.top, 0.85 + t.h * 0.06), 'rgba(0,0,0,0.3)');
   const textured=Art.tile(t,cx,cy);
@@ -123,6 +191,7 @@ function drawTile(t,behind=[],occupied=false,rescue=null) {
   if (!textured&&t.t === 'r') {
     fillPoly([[cx - 14, cy + 2], [cx - 6, cy - 18], [cx + 8, cy - 14], [cx + 15, cy + 3], [cx, cy + 8]], '#a19b94', 'rgba(0,0,0,0.4)');
   }
+  terraceDetail(t,cx,cy,occupied);
   const hasProp=Art.prop(t,cx,cy,behind,occupied);
   if(!Gimmick.isLit(t.x,t.y))fillPoly(diamond(cx,cy),'rgba(8,12,28,.68)');
   const symbol=t.crack?'亀裂':t.torch?'松明':t.nextH!=null?(S.water?(t.nextH>t.h?'浸水↑':'干出↓'):'次 ')+t.nextH:({b:'═',l:'梯',m:'♨',c:hasProp?'':'☒',e:'⇅',o:'≋'})[t.t];
@@ -218,6 +287,15 @@ function drawUnit(u,offset=0) {
   const p = u.anim || { x: u.x, y: u.y, h: tile(u.x, u.y).h };
   const [cx, cy] = proj(p.x, p.y, p.h);
   const isCur = S.current === u;
+  const enemy=u.team==='enemy';
+  ctx.save();
+  const rim=enemy?'#ff7347':isCur?'#dbff65':'#74f5bc';
+  ctx.translate(cx,cy);ctx.scale(.94,.94);
+  ctx.shadowColor=rim;ctx.shadowBlur=isCur?11:5;
+  ctx.lineWidth=isCur?2:1.25;
+  fillPoly(diamond(0,0),enemy?'#fc482d92':isCur?'#9af643bf':'#16c99577',rim);
+  ctx.scale(.87,.87);ctx.lineWidth=.6;ctx.shadowBlur=0;
+  fillPoly(diamond(0,0),null,'#fff6cc90');ctx.restore();
   // 向き
   const d = DIRS[u.dir];
   const [fx, fy] = proj(p.x + d[0] * 0.42, p.y + d[1] * 0.42, p.h);
@@ -236,7 +314,7 @@ function drawUnit(u,offset=0) {
     ctx.textAlign='center';
   }else if(sprite){
     const art=Art.sprite(sprite);
-    const width=art.width/2,height=art.height/2;
+    const width=art.width*.55,height=art.height*.55;
     ctx.translate(offset,0);
     ctx.save();
     const hue={mix_dune:105,mix_shell:170,mix_star:245}[u.cls];
@@ -244,13 +322,27 @@ function drawUnit(u,offset=0) {
       ctx.filter='hue-rotate('+hue+'deg) saturate(1.55)';
       ctx.shadowColor='#77ffdd';ctx.shadowBlur=5;
     }
+    const impact=Fx.queue.find(f=>f.type==='hit'&&f.target===u);
+    const moving=!reduceMotion.matches&&Game.state.options.effects!=='min';
+    if(impact&&moving&&impact.p<.38){
+      const force=Math.sin(impact.p*Math.PI/.38);
+      const [ax]=Fx.point(impact.unit);
+      ctx.translate(Math.sign(cx-ax)*force*6,-force*2);
+      ctx.filter='brightness('+(1+force*1.8)+')';
+    }
+    // 人型は待機絵と攻撃絵で利き側が逆。回転後の画面座標から向きを決める。
+    const cast=Fx.queue.find(f=>f.type==='skill'&&f.unit===u);
+    const targetX=cast?Fx.point({x:cast.tx,y:cast.ty})[0]:fx;
+    const base=CLASSES[u.cls]?.art||u.cls;
+    if(!u.art&&['archer','warrior','scout','engineer','hammer','paladin','priest','mage'].includes(base)){
+      const facesLeft=sprite.src.endsWith('_attack.png')||['priest','mage'].includes(base);
+      if(targetX!==cx&&facesLeft!==(targetX<cx)){
+        ctx.translate(2*cx,0);ctx.scale(-1,1);
+      }
+    }
     ctx.drawImage(art,cx-width/2,cy-height+3,width,height);
     ctx.restore();
     if(hue)fillPoly([[cx-20,cy-14],[cx-16,cy-8],[cx-20,cy-2],[cx-24,cy-8]],'#83ffe1','#122338');
-    ctx.fillStyle='#141722';
-    ctx.fillRect(cx-13,cy+1,26,5);
-    ctx.fillStyle=u.team==='player'?'#80cbff':'#ff9380';
-    ctx.fillRect(cx-12,cy+2,24,3);
     ctx.textAlign='center';
   }else{
     // 体
@@ -266,10 +358,24 @@ function drawUnit(u,offset=0) {
     ctx.fillText(u.contractBeast?'獣':CLASSES[u.cls].mark, cx, cy - 12);
   }
   // HPバー
-  const w=28,r=u.hp/u.st.hp,barY=cy-(sprite?67:52);
-  ctx.fillStyle='#10141c';ctx.fillRect(cx-w/2-1,barY-1,w+2,6);
-  ctx.fillStyle=r>.5?'#77e882':r>.25?'#e6c84a':'#e05a4a';
-  ctx.fillRect(cx-w/2,barY,w*r,4);
+  const w=29,r=clamp(u.hp/u.st.hp,0,1),barY=cy-(sprite?73:54);
+  ctx.save();
+  ctx.translate(cx-w/2+3,barY);
+  ctx.fillStyle='#211828';ctx.fillRect(-1,-1,w+2,6);
+  ctx.fillStyle=enemy?'#fa4153':'#75e875';ctx.fillRect(0,0,w*r,4);
+  ctx.fillStyle='#ffffff66';ctx.fillRect(0,0,w*r,1);
+  ctx.translate(-3,2);
+  fillPoly([[0,-6],[6,0],[0,6],[-6,0]],'#281827',isCur?'#ffda74':'#f2dab2');
+  const face=Art.ready('face/'+u.memberId)||sprite;
+  if(face){
+    ctx.clip();
+    if(face===sprite)ctx.drawImage(face,-13,-7,26,32);
+    else ctx.drawImage(face,-6,-5,12,12);
+  }else{
+    ctx.fillStyle=enemy?'#ff7364':'#81ffbc';ctx.font='bold 7px sans-serif';
+    ctx.fillText(CLASSES[u.cls].mark||'◆',0,2.5);
+  }
+  ctx.restore();
   const hint=persuasionHint(u);
   if(hint){
     ctx.save();
@@ -388,7 +494,44 @@ function drawGlint(t,now){
   fillPoly([[0,-14],[3,-3],[11,0],[3,3],[0,12],[-3,3],[-11,0],[-3,-3]],'#fff8bf','#80571e');
   ctx.restore();
 }
+// 近景で視界の外にいる仲間や敵を確認する。暗闇の情報は表示しない。
+function drawSurvey(){
+  if(Camera.z<1.45||S.mode!=='menu'||Fx.queue.length||S.scale)return;
+  const units=S.units.filter(u=>u.alive&&Gimmick.visible(u));
+  const w=canvas.clientWidth<650?178:145,h=w*.63;
+  const points=units.map(u=>{
+    const [x,y]=Fx.point(u);
+    return {u,x:x*Camera.z+Camera.x,y:y*Camera.z+Camera.y};
+  });
+  const left=[true,false].find(l=>!points.some(({x,y})=>
+    (l?x:canvas.width-x)<w+54&&y>canvas.height-h-58));
+  if(left===undefined)return;
+  ctx.save();
+  ctx.translate(left?12:canvas.width-w-12,canvas.height-h-38);
+  ctx.fillStyle='#0b1525db';ctx.strokeStyle='#ceb387';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.roundRect(0,0,w,h,10);ctx.fill();ctx.stroke();
+  ctx.translate(w/2,h/2);
+  const step=(w-22)/(2*N);
+  for(const t of S.tiles){
+    const [a,b]=rotXY(t.x,t.y);
+    const x=(a-b)*step,y=(a+b-N+1)*step*.55;
+    const tint=!Gimmick.isLit(t.x,t.y)?'#1d2838':t.t==='w'?'#317b9f':TERRAIN[t.t].block?'#313744':'#667060';
+    fillPoly([[x-step,y],[x,y-step*.55],[x+step,y],[x,y+step*.55]],tint);
+  }
+  for(const {u} of points){
+    const [a,b]=rotXY(u.x,u.y);
+    const x=(a-b)*step,y=(a+b-N+1)*step*.55;
+    ctx.fillStyle=u===S.current?'#ffe172':u.team==='enemy'?'#ff6356':'#67ffbe';
+    ctx.strokeStyle='#101829';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(x,y,4.4,0,2*Math.PI);ctx.fill();ctx.stroke();
+    if(u===S.current){
+      ctx.strokeStyle='#ffdf82';ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 function draw(now) {
+  Camera.layout();
   Scenery.paint(Battle.id||"P-2");
   Sky.paint(now,false);
   Fx.update(now);
@@ -442,6 +585,7 @@ function draw(now) {
   drawPopups(now);
   ctx.restore();
   Sky.paint(now,true);
+  drawSurvey();
   Fx.ribbon(now);
   if(seller)rescueBanner();
   const hint=sealHint();
@@ -450,7 +594,7 @@ function draw(now) {
     ctx.fillStyle='#ffe69b';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
     ctx.fillText(hint,canvas.width/2+70,canvas.height-14,canvas.width-172);ctx.restore();
   }
-  ctx.font = '12px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#0c1426cb';ctx.fillRect(4,canvas.height-26,128,23);ctx.fillStyle='#ece2ca';
+  ctx.font = '16px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#0c1426cb';ctx.fillRect(4,canvas.height-28,138,25);ctx.fillStyle='#ece2ca';
   ctx.fillText(['視点：北東', '視点：北西', '視点：南西（初期）', '視点：南東'][S.rot], 10, canvas.height - 10);
 
 }

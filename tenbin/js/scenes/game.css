@@ -378,3 +378,41 @@
  .logFilters div{flex:1}
  #scene .logFilters button{text-align:center;flex:auto}
 }
+
+/* 戦場の人物札と視点切替 */
+#battle #map{touch-action:none}
+#battle #info{background:linear-gradient(105deg,#162331,#26384d 60%,#141b2a);border:1px solid #977348;border-radius:7px;box-shadow:inset 0 0 0 3px #101724}
+.warCard{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center}
+.warCard img{width:84px;height:94px;object-fit:contain;background:radial-gradient(ellipse at 50% 80%,#967245,#222334 76%);border:1px solid #d7b47e;border-radius:38px 38px 4px 4px}
+#battle .warCard .name{font:700 19px serif;color:#ffe4ae!important}
+#battle .warCard .bar{height:6px;margin:2px 0;background:#080e1a}
+#battle #cameraControls .command{background:#252534;border:1px solid #886d4a;color:#ffdfa1;min-height:34px}
+@media(max-width:760px){
+ #battle #top{gap:5px;padding:6px;font-size:12px}
+ #battle #top button{font-size:12px;padding:5px}
+ #battle #side{padding:6px;gap:6px}
+ #battle #info{padding:8px 10px;font-size:12px}
+ #battle #info .stats{grid-template-columns:repeat(4,1fr);margin-top:5px}
+ #battle #cue{font-size:16px;width:max-content;max-width:90vw;padding:8px 12px}
+}
+
+#battle #cameraControls [aria-pressed=true]{background:linear-gradient(#78603e,#46321f);border-color:#ffdc8a;color:#fff2ca}
+#battle #cameraControls button{border-radius:5px}
+#battle #top{background:linear-gradient(#182536,#111924);border-bottom:1px solid #947447}
+#battle #menu:has(#b-move){display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#111c29;padding:8px}
+#battle #menu:has(#b-move) .hint{grid-column:1/-1;color:#eac486;margin:0}
+#battle #menu:has(#b-move) button{margin:0;min-height:41px;background:linear-gradient(#314257,#212f40);border-color:#475a70}
+#battle #menu:has(#b-move) button:hover:not(:disabled){border-color:#ffe299}
+#battle #menu:has(#b-move) #b-move{background:linear-gradient(#296274,#15444f);border-color:#57969c}
+#battle #menu:has(#b-move) #b-end{background:linear-gradient(#6c5033,#473220);border-color:#ae8959}
+#battle #menu:has(#b-move) #b-undo{font-size:12px}
+#battle .warCard .bar>div{box-shadow:inset 0 2px #ffffff47,inset 0 -1px #0005}
+@media(max-width:600px){
+ #battle #side{gap:4px;padding:4px 6px}
+ #battle #info{padding:7px 10px}
+ #battle .warCard{grid-template-columns:78px 1fr;gap:10px}
+ #battle .warCard img{width:78px;height:84px}
+ #battle #info .warCard .name{font-size:17px}
+ #battle #menu:has(#b-move){max-height:clamp(203px,31vh,330px);font-size:13px}
+ #battle #menu button .sub{font-size:10px;line-height:18px}
+}

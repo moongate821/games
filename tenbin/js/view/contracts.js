@@ -103,6 +103,29 @@ const Sigil={
     }
     c.restore();
   },
+  arrow(c,x,y,a,b,t){
+    if(t<0||t>1)return;
+    const arc=Math.min(48,Math.hypot(a-x,b-y)*.27);
+    const height=k=>y-30+(b-y)*k-4*arc*k*(1-k);
+    c.save();
+    c.shadowBlur=6;c.shadowColor='#ffad32';c.lineCap='round';
+    for(let i=0;i<9;i++){
+      const k=t-i*.025;
+      if(k<0)break;
+      c.globalAlpha=(1-i/9)*.85;
+      c.strokeStyle='#ffda71';c.lineWidth=2-i*.15;
+      c.beginPath();c.moveTo(x+(a-x)*k,height(k));
+      const last=Math.max(0,k-.025);
+      c.lineTo(x+(a-x)*last,height(last));c.stroke();
+    }
+    c.globalAlpha=1;
+    c.translate(x+(a-x)*t,height(t));
+    c.rotate(Math.atan2(b-y-4*arc*(1-2*t),a-x));
+    c.fillStyle='#ffebae';c.fillRect(-24,-1,23,2);
+    c.fillStyle='#fff';c.fill(new Path2D('M4 0 L-5 -3 L-4 0 L-5 3 Z'));
+    c.fillStyle='#f59130';c.fill(new Path2D('M-19 0 L-25 -3 L-29 -3 L-25 0 L-29 3 L-25 3 Z'));
+    c.restore();
+  },
   paint(c,sk,p,x,y,a,b,mode,points=[]){
     const rank=this.rank(sk),color=Invocation.color(sk)||this.colors[sk.element]||this.colors.none;
     const bright=Math.min(1,p*8,(1-p)*5),wave=Math.sin(p*Math.PI);
@@ -129,6 +152,9 @@ const Sigil={
       c.lineWidth=4*wave;
       if(sk.melee){
         c.beginPath();c.arc(a,b-22,33,2+p*4,2+p*4+wave*2.8);c.stroke();
+      }else if(!reduceMotion.matches&&[SKILLS.shoot,SKILLS.aimed,SKILLS.pin_shot,SKILLS.double_shot,SKILLS.sure_shot].some(s=>s?.name===sk.name)){
+        this.arrow(c,x,y,a,b,(p-.09)/.51);
+        if(sk.name===SKILLS.double_shot.name)this.arrow(c,x,y,a,b,(p-.31)/.51);
       }else{
         const v=Math.min(1,p*2);
         c.beginPath();c.moveTo(x,y-27);c.lineTo(x+(a-x)*v,y-27+(b-y)*v);c.stroke();
@@ -143,6 +169,9 @@ const Sigil={
         const t=clamp((p-(rank===4?.47:.27)-i*.018)*2.55,0,1);
         if(!t||t===1)return;
         c.save();c.translate(sx,sy);c.globalAlpha=Math.sin(t*Math.PI);c.lineWidth=3;
+        if(sk.name===SKILLS.tempest.name&&points.length>1){
+          c.globalAlpha*=.36;c.lineWidth=1.6;
+        }
         if(sk.element==='fire'){
           const heat=c.createLinearGradient(0,-100,0,0);
           heat.addColorStop(0,'#ff372800');heat.addColorStop(.5,'#ff6529');heat.addColorStop(1,'#fffda9');
