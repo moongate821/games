@@ -8,7 +8,7 @@ const Music = {
     id = BGM.alias[id] || id;
     if (!id || id === this.id || !BGM.tracks.includes(id)) return;
     this.id = id;
-    const old = this.el, next = new Audio(BGM.dir + id + '.mp3');
+    const old = this.el, next = new Audio(BGM.dir + id + '.mp3?v=d9ed8fc4496d');
     next.loop = !BGM.once.includes(id);
     next.volume = 0;
     this.el = next;
