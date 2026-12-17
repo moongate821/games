@@ -1,0 +1,55 @@
+'use strict';
+// 第1章 1-2（形式は js/data/battles/index.js）
+
+BATTLES['1-2'] = {
+  name: "第1章　採掘場",
+  goal: "傭兵グラドを倒すか、ロウを隣に立たせて説得せよ",
+  victory: {"type": "boss", "tag": "grad"},
+  heights: [
+    '444444444444',
+    '433333333334',
+    '432222222234',
+    '433111111234',
+    '433110001234',
+    '432100001234',
+    '432100001334',
+    '432100001334',
+    '432111111234',
+    '432222222234',
+    '433333333334',
+    '444444444444',
+  ],
+  terrain: [
+    'ssssssssssss',
+    'sdddddddddds',
+    'sdddddddddds',
+    'sdbdddddddds',
+    'sdbdrdddddds',
+    'sddddddddddr',
+    'sddddddddbdr',
+    'sddddddddbds',
+    'sdddddddddds',
+    'rddddbbdddds',
+    'sdddddddddds',
+    'ssssssssssss',
+  ],
+  rot: 2,
+  deploy: [[5, 0], [6, 0], [4, 0], [7, 0], [3, 0], [8, 0]],
+  deployDir: 1,
+  joinOnWin: ["grad"],
+  enemies: [
+    {"type": "grad", "lv": 9, "x": 6, "y": 6, "dir": 3, "tag": "grad", "boss": true},
+    {"type": "mercenary", "lv": 5, "x": 3, "y": 6, "dir": 3},
+    {"type": "miner", "lv": 6, "x": 5, "y": 8, "dir": 3},
+    {"type": "league_archer", "lv": 5, "x": 9, "y": 10, "dir": 3},
+    {"type": "league_archer", "lv": 5, "x": 2, "y": 10, "dir": 3},
+  ],
+  persuade: [
+    {"by": "rou", "target": "grad", "flag": "grad_trust", "join": "grad", "talk": [{"who": "ロウ", "text": "あんた、さっきから子どもの方には槌を向けねえな。"}, {"who": "グラド", "text": "……金の分は、もう働いた。"}, {"who": "ロウ", "text": "だったら俺たちと来いよ。払える金はねえけど、水なら一緒に取り返す。"}, {"who": "グラド", "text": "……坊主。面白い。"}]},
+  ],
+  events: [
+    {"id": "grad_in", "when": {"start": true}, "talk": [{"who": "グラド", "text": "雇い主の命令だ。ここは通さん。"}, {"who": "ハンナ", "text": "木の足場に二人で乗らないで。きしんだら、次で落ちるわよ。"}]},
+    {"id": "grad_low", "when": {"hpBelow": {"tag": "grad", "ratio": 0.5}}, "talk": [{"who": "グラド", "text": "……悪くない腕だ、坊主。"}, {"who": "シエナ", "text": "ロウ、あの人と話してみて。隣まで行けば、聞いてくれるかも。"}]},
+  ],
+  intro: "すり鉢状の採掘場。木の足場は2人乗ると崩れる。",
+};

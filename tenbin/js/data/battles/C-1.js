@@ -1,0 +1,61 @@
+'use strict';
+// 第2章 混沌ルート C-1（作業A15）。滝の横の水門番小屋。右下のレバーで、裂け目に橋が下りる（events の tiles）
+// ザーラが加勢（自動で戦い、勝敗に数えない）
+
+BATTLES['C-1'] = {
+  name: "第2章　水門番小屋",
+  goal: "第二水門のレバー（最上段の中央）にたどり着け",
+  victory: {"type": "reach", "tiles": [[5, 0], [6, 0]]},
+  heights: [
+    '444444444444',
+    '444444444444',
+    '443333333333',
+    '443333333333',
+    '003333333333',
+    '000000000000',
+    '002222222222',
+    '002222222222',
+    '001111111111',
+    '001111111111',
+    '000111111111',
+    '000111111111',
+  ],
+  terrain: [
+    'rrssssssssss',
+    'rrsscsssscss',
+    'rrssssssssss',
+    'rrssssssssss',
+    'rrssssssssss',
+    'wwxxxxxxxxxx',
+    'wwssssssssss',
+    'wwssssssssss',
+    'wwssssssssss',
+    'wwsscssssscs',
+    'wwwsssssssss',
+    'wwwsssssssss',
+  ],
+  props: [[0, 0, 'house2'], [1, 0, 'house'], [0, 2, 'tower'], [1, 2, 'none'], [1, 1, 'none'], [0, 1, 'none'], [0, 3, 'none'], [1, 3, 'none'], [0, 4, 'none'], [1, 4, 'none'], [4, 1, 'barrels'], [9, 1, 'barrels'], [4, 9, 'barrels'], [10, 9, 'barrels']],
+  rot: 2,
+  deploy: [[4, 11], [5, 11], [6, 11], [7, 11], [5, 10], [6, 10]],
+  deployDir: 3,
+  bgm: 'route_chaos',
+  enemies: [
+    {"type": "guard", "lv": 7, "x": 5, "y": 3, "dir": 1, "ai": "hold"},
+    {"type": "guard", "lv": 7, "x": 6, "y": 3, "dir": 1, "ai": "hold"},
+    {"type": "guard_archer", "lv": 7, "x": 3, "y": 2, "dir": 1},
+    {"type": "guard_archer", "lv": 7, "x": 9, "y": 2, "dir": 1},
+    {"type": "temple_priest", "lv": 7, "x": 3, "y": 1, "dir": 1},
+  ],
+  events: [
+    {"id": "start", "when": {"start": true}, "spawn": [{"member": "zara", "guest": true, "x": 6, "y": 9, "dir": 3}],
+     "talk": [
+      {"who": "ザーラ", "text": "見な、あの小屋の上が第二水門だ。レバー一本で、底段に水が落ちる。"},
+      {"who": "ミーネ", "text": "裂け目に橋はないよ。右下の柱に、橋を下ろすレバーがある。先にそっちだね。"},
+      {"who": "ロウ", "text": "右のレバーで橋を下ろして、上のレバーまで駆け上がる。行くぞ！"}]},
+    {"id": "bridge", "when": {"reach": {"tiles": [[11, 7], [10, 7], [11, 8]]}}, "tiles": [[5, 5, 3, "s"], [6, 5, 3, "s"]],
+     "talk": [{"who": "ザーラ", "text": "橋が下りた！ 上まで一気に押し上げな！"}]},
+    {"id": "reinforce", "when": {"round": 4}, "spawn": [{"type": "guard", "lv": 8, "x": 2, "y": 1, "dir": 1}],
+     "talk": [{"who": "衛兵", "text": "水門を渡すな！ 上に知らせろ！"}]},
+  ],
+  intro: "右下のレバーで橋を下ろし、最上段の水門のレバーへ。ザーラは自分で戦う。",
+};

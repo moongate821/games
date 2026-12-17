@@ -1,0 +1,40 @@
+#scene .itinerary{width:min(760px,86vw)}
+#scene article:has(.itinerary){margin:auto;padding:3vh 4vw 24px}
+#scene article:has(.itinerary) h1{font-size:clamp(25px,4vw,44px);margin:6px 0}
+.roadStatus{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#0b192ce6;border-top:1px solid #d8ae6a;padding:12px;font-weight:bold}
+.roadStatus b{font:14px sans-serif;color:#ffda92}
+#scene .roadMsg{font-size:16px;background:#0b1d32e8;margin:8px 0;padding:4px 14px}
+.atlas{position:relative;height:clamp(385px,55vh,490px);border:5px double #a5834f;box-shadow:0 8px 30px #09121ca8}
+.atlas canvas{width:100%;height:100%}
+#scene .atlas .pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.02em;font:bold clamp(14px,1.6vw,18px) "Yu Mincho",serif;padding:7px 10px;color:#4a3426;background:#f7e4b6;border:1px solid #876644;box-shadow:0 3px 7px #52351b44;border-radius:3px}
+#scene .atlas .current{border:3px double #ffe59e;background:#852f19;color:#fff0bd;padding:10px 16px;box-shadow:0 0 0 2px #772410,0 5px 12px #57260770;min-height:46px}
+#scene .atlas .current:is(:hover,:focus-visible){background:#af481e;outline:3px solid #fff7bc}
+#scene .atlas .passed{background:#205852;color:white}
+.atlas .passed:before{content:'✓ '}
+#scene .atlas .unused{opacity:.55}
+#scene .atlas .port{background:#302519;color:#ffdf9a;padding:4px 10px;font-size:15px}
+#scene article:has(.itinerary) nav,#scene article:has(.wares) nav{margin-top:14px;display:flex;flex-wrap:wrap;width:auto}
+#scene article:has(.wares) h1{font-size:clamp(24px,3vw,42px);margin:10px 0}
+#scene .sheet.wares{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;box-sizing:border-box}
+#scene .wares header{grid-column:1/-1}
+#scene .wares p{margin:0;line-height:1.6}
+#scene .wares .goods{display:grid;align-content:start;gap:5px;max-height:42vh;overflow:auto}
+#scene .wares .goods button{padding:9px 12px;font-size:15px}
+#scene .wares .goods button[aria-pressed=true]{border-color:#ffce76;background:#5f3e23}
+#scene .wares .detail{background:#192d43;padding:16px;color:#ffedcc;align-self:start;line-height:1.9}
+#scene .wares .detail button{display:block;margin:12px 0 4px;background:#59371c;border-color:#e4b977}
+#scene .wares button:disabled{opacity:.6;cursor:default}
+#scene .wares .tabs button:disabled{background:#715035;opacity:1}
+#scene .wares .tabs{margin:0}
+.wares .mats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.mats span,.spoils li{padding:4px 9px;background:#21354b;color:#f7d595}
+#scene .spoils{box-sizing:border-box}
+#scene .spoils ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+#scene .spoils li{padding:9px 14px;font-size:16px}
+@media(max-width:630px){
+  #scene .sheet.wares{grid-template-columns:1fr;padding:12px}
+  #scene .wares .goods{max-height:29vh}
+  #scene .atlas .current{padding:9px}
+  #scene .itinerary{width:91vw}
+  .roadStatus{font-size:14px}
+}

@@ -1,0 +1,97 @@
+'use strict';
+// 第2章　中立ルート「天秤の守り手」の台本（作業A15）。N-1〜N-4。形式は js/script/prologue.js の冒頭
+// 入口は chapter1.js の 1-4_after（label 'neutral2'）。伏線の回収：大天秤＝大堰の圧を逃がす装置、大堰のひび、放水計画
+
+SCRIPTS['N-1_after'] = [
+  { bg: 'border_gate', bgm: 'sorrow' },
+  { narr: '角笛が鳴り、守備隊の本隊が坂を駆け上がってきた。衛兵も同盟も、潮が引くように退いていく。' },
+  { show: 'bertrand', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'bertrand', text: '……ハンスは、私が隊に入れた男だった。十六の時から、関所の掃除をしていた。' },
+  { who: 'rou', text: '上の矢か、下の矢か、わからなかった。' },
+  { who: 'bertrand', text: 'どちらでも同じだ。どちらも「民のため」と言って、門の前の民を撃った。' },
+  { who: 'bertrand', text: '私は、争いを止めることが仕事だと思ってきた。だが止めるだけでは、また同じ日が来る。' },
+  { who: 'bertrand', text: '争いの根を見に行く。水門が開かない本当の理由を、この目で確かめる。' },
+  { show: 'johann', pos: 'left' },
+  { who: 'johann', text: 'それなら、まず大天秤じゃ。あの機関は荷を運ぶにしては力が強すぎる。何かを逃がしとる音がするわい。' },
+  { who: 'johann', text: '機関室の鍵は、わしが持っとる。……持っとったのが、ばれとらんといいがの。' },
+  { choice: [
+    { text: '大天秤を止めて中を調べる', align: { neutral: 1 }, goto: 'go' },
+    { text: '衛兵に見つかる前に、静かに忍び込もう', set: { 'f.n2_quiet': true }, align: { law: 1 }, goto: 'quiet' } ] },
+  { label: 'quiet' },
+  { who: 'rou', text: '騒ぎにしたくない。夜のうちに入るぞ。' },
+  { who: 'johann', text: 'ほう、慎重になったな、若いの。……だが機関室の番は眠らん。覚悟はしておけ。' },
+  { label: 'go' },
+  { set: { 'f.bertrand_resolve': true } },
+  { battle: 'N-2', win: 'N-2_after', lose: 'gameover' },
+];
+
+SCRIPTS['N-2_after'] = [
+  { bg: 'balance_engine', bgm: 'tension' },
+  { narr: 'レバーが倒れ、大天秤の歯車がゆっくりと止まった。その瞬間、機関室の床の下から、低い唸りが響いた。' },
+  { show: 'johann', pos: 'right' }, { show: 'teo', pos: 'left' },
+  { who: 'johann', text: '……止めたのに、圧が上がっとる。この管、上へ伸びとるぞ。天水湖の方じゃ。' },
+  { who: 'teo', text: 'わかった。大天秤は荷を上げ下ろしするための機械じゃない。天水湖の水の「圧」を、少しずつ逃がしてるんだ。' },
+  { who: 'teo', text: '「天秤が傾けば街が滅ぶ」……言い伝えのほうが正しかったんだよ。' },
+  { who: 'johann', text: 'いかん、すぐ戻すぞ！ 止めたままにしたら、上の何かが割れる！' },
+  { narr: 'ヨハンがレバーを戻すと、唸りは静まった。だが、歯車の軋みは前よりも大きい。' },
+  { show: 'bertrand', pos: 'left' },
+  { who: 'bertrand', text: '圧を逃がす先は、天水湖をせき止めている大堰か。……天水路の貯水槽から、大堰の根元が見えるはずだ。' },
+  { if: 'f.info_dam', who: 'teo', text: 'マルタさんが言ってたとおりだ。段は、何かを受け止めるために積まれた。……洪水を受け止めるためだったんだ。' },
+  { battle: 'N-3', win: 'N-3_after', lose: 'gameover' },
+];
+
+SCRIPTS['N-3_after'] = [
+  { bg: 'cistern', bgm: 'sorrow' },
+  { if: 'f.saw_crack', goto: 'saw' },
+  { narr: '戦いのあと、ロウたちは貯水槽の奥の壁を調べた。' },
+  { label: 'saw' },
+  { show: 'teo', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'teo', text: 'ひびは古い。何年も前から、少しずつ広がってる。水門を閉めたのは、大堰にかかる水を減らすためだ。' },
+  { who: 'rou', face: 'angry', text: 'じゃあ、底段の井戸が涸れたのは……天段が水を独り占めしたからじゃなくて……' },
+  { who: 'teo', text: '独り占めもしてる。でも、それだけじゃない。上は、大堰が割れるのを恐れてる。' },
+  { show: 'iris', pos: 'left' },
+  { who: 'iris', face: 'sad', text: '父は知っていたのです。知っていて、誰にも言わなかった。……民が混乱するから、と。' },
+  { who: 'iris', text: '学士院の書庫に、大堰の記録があるはずです。父が何を準備しているのか、それを見れば分かります。' },
+  { who: 'bertrand', text: '学士院長メルヴィンが通すとは思えんな。……行こう。力ずくでも、記録を見る。' },
+  { choice: [
+    { text: '底段の人たちにも、このことを伝える', set: { 'f.told_soko': true }, align: { chaos: 1 }, goto: 'tell' },
+    { text: '確かな記録を見るまで、黙っておく', set: { 'f.kept_secret': true }, align: { law: 1 }, goto: 'keep' } ] },
+  { label: 'tell' },
+  { who: 'rou', text: '隠すから、上と下が殺し合うんだ。親父とボッカには話しておく。' },
+  { who: 'bertrand', text: '……君らしいな。混乱は起きる。だが、それを止めるのも我々の仕事か。' },
+  { goto: 'next' },
+  { label: 'keep' },
+  { who: 'rou', text: '……今言えば、同盟は大堰ごと水門を壊しに行く。記録を見てからだ。' },
+  { who: 'iris', face: 'sad', text: '父と同じ理由で、黙るのですね。……いいえ、責めているのではありません。' },
+  { label: 'next' },
+  { battle: 'N-4', win: 'N-4_after', lose: 'gameover' },
+];
+
+SCRIPTS['N-4_after'] = [
+  { bg: 'archive', bgm: 'tension' },
+  { narr: '守護像が崩れ、学士院長は書架にもたれて膝をついた。' },
+  { show: 'sera', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'sera', text: 'はじめまして、底段の人たち。私はセラ。そこの先生に破門された、出来の悪い弟子よ。' },
+  { eventArt: 'ev_truth' },
+  { who: 'sera', text: '探しているのは、これでしょう？　大堰の点検記録。四十年分。最後の十年は、ひびの長さしか書いていないわ。' },
+  { show: 'teo', pos: 'left' },
+  { who: 'teo', text: 'それと……この命令書。「大堰に危険が迫った場合、第一水門より下層へ放水し、堰の圧を下げること」。' },
+  { eventArt: '' },
+  { who: 'rou', face: 'angry', text: '下層へ放水……底段に水を流すってことか。俺たちごと。' },
+  { who: 'sera', text: '天段の執政官、オルセインの署名入りよ。合理的ね。七つの段のうち、二つを沈めて五つを救う。' },
+  { show: 'iris', pos: 'left' },
+  { who: 'iris', face: 'angry', text: '……合理的なものですか！ 父上は、自分の街の人を、数で数えて……！' },
+  { show: 'bertrand', pos: 'left' },
+  { who: 'bertrand', text: 'そして同盟のザーラは、水門を力ずくで開けようとしている。大堰にこれ以上の圧がかかれば、上も下もない。' },
+  { who: 'sera', text: 'だから、私はあなたたちに付くわ。どちらにも付かない人たちにね。大堰の圧を、天秤で逃がしきる方法を探すの。' },
+  { who: 'sera', text: '天秤の針を合わせるのは、私の得意分野よ。……先生、記録はお借りしていきますね。' },
+  { narr: 'セラが仲間に加わった。' },
+  { if: 'f.told_soko', who: 'rou', text: '親父たちに知らせてある。底段の人を、高い段へ逃がす準備はできるはずだ。' },
+  { if: 'f.kept_secret', who: 'rou', text: '……もう黙ってられない。底段に知らせるぞ。逃げる時間が要る。' },
+  { set: { 'f.chapter2_done': true, 'f.knows_truth': true } },
+  { narr: 'その夜、天水湖の方角から、雷のような音が一度だけ響いた。' },
+  { narr: '第2章「天秤の守り手」　終' },
+  { goto: 'ch3' }, { label: 'ch3' }, // 第3章へ（js/script/chapter3.js）
+  ...CH3_INTRO['N'],
+  { battle: '3-1N', win: '3-1N_after', lose: 'gameover' },
+];

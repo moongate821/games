@@ -1,0 +1,220 @@
+'use strict';
+// 台本：第1章「渇きの段」（作業A7）。体験版の最後（分岐の選択）まで
+// 伏線：1-1 固着した水門／1-2 岩盤の継ぎ目／1-3 大天秤の異音／1-4 イリス「父は何かを恐れている」
+
+SCRIPTS['1-1_before'] = [
+  { bg: 'dry_canal', bgm: 'tension' },
+  { narr: '夜明け前。討伐隊の松明が、鍛冶通りへ下りてくるのが見えた。' },
+  { show: 'hanna', pos: 'left' },
+  { who: 'hanna', text: '通りには戻れないわ。親方は施療院の地下に隠した。私たちは、ここを離れる。' },
+  { show: 'siena', pos: 'right' },
+  { who: 'siena', text: '涸れ水路を下れば、採掘場に出られる。坑夫たちなら、匿ってくれるかもしれない。' },
+  { hide: 'hanna' }, { show: 'rou', pos: 'left' },
+  { who: 'rou', text: '水路か。水が通らなくなって、もう三年だな。' },
+  { narr: '干上がった溝の底を進むと、両岸の上で弓の弦が鳴った。' },
+  { battle: '1-1', win: '1-1_after', lose: 'gameover' },
+];
+
+SCRIPTS['1-1_after'] = [
+  { bg: 'dry_canal' },
+  { narr: '水路の果てに、苔むした巨大な水門があった。鉄の扉が、ぎしり、と低く鳴る。' },
+  { eventArt: 'ev_water' },
+  { narr: 'その瞬間、扉の隙間から水が噴き出し――すぐに止まった。' },
+  { who: 'rou', text: '水だ！ ……もう止まっちまった。' },
+  { eventArt: '' },
+  { show: 'teo', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'teo', text: '待って。この水門、閉められてるんじゃない。固着してるんだ。' },
+  { who: 'teo', text: '誰かが閂を下ろしたなら、こんな軋み方はしない。何か大きな力に押されて、歪んだまま動けなくなってる……そうじゃないかな。' },
+  { who: 'rou', text: '何の力だよ。' },
+  { who: 'teo', text: 'わからない。だから、知りたいんだ。' },
+  { set: { 'f.saw_stuck_gate': true } },
+  { hide: 'teo' },
+];
+
+SCRIPTS['1-2_before'] = [
+  { bg: 'quarry', bgm: 'tension' },
+  { narr: '採掘場。すり鉢状に掘り下げられた段々に、細い木の足場が渡されている。' },
+  { show: 'zara', pos: 'right' },
+  { who: 'zara', text: 'あんたが、下層門を破った鍛冶屋の息子かい。' },
+  { show: 'rou', pos: 'left' },
+  { who: 'rou', text: 'だったら何だ。' },
+  { who: 'zara', text: 'あたいはザーラ。この採掘場の坑夫頭さね。匿ってやってもいい。ただし、腕を見せてからだ。' },
+  { who: 'zara', text: 'グラド！ 雇い賃の分、この子らを試してやりな。' },
+  { hide: 'zara' }, { show: 'grad', pos: 'right' },
+  { who: 'grad', text: '……運が悪かったな、坊主。' },
+  { battle: '1-2', win: '1-2_after', lose: 'gameover' },
+];
+
+SCRIPTS['1-2_after'] = [
+  { bg: 'quarry' },
+  { show: 'grad', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { if: 'f.grad_trust', goto: 'trust' },
+  { who: 'grad', text: '……負けた。好きにしろ。' },
+  { who: 'rou', text: 'だったら一緒に来てくれ。あんたの槌は、こっちで使う。' },
+  { who: 'grad', text: '……ああ。' },
+  { goto: 'zara' },
+  { label: 'trust' },
+  { who: 'grad', text: '坊主。槌を向けた相手に手を差し出す奴は、初めて見た。' },
+  { who: 'grad', face: 'smile', text: '……払いは、水でいい。' },
+  { label: 'zara' },
+  { hide: 'grad' }, { show: 'zara', pos: 'right' },
+  { who: 'zara', face: 'smile', text: 'いい腕だ。気に入ったよ。あたいらは「解放同盟」。水門を、底段の手に取り戻す。' },
+  { who: 'zara', text: 'あんたらも来な。……答えは、急がなくていい。どうせ街のほうが、あんたらを放っておかないさね。' },
+  { hide: 'zara' }, { show: 'teo', pos: 'right' },
+  { narr: '採掘場のいちばん奥の岩盤を、テオがじっと見つめていた。' },
+  { who: 'teo', text: 'ロウ、これを見て。岩に、まっすぐな継ぎ目がある。' },
+  { who: 'teo', text: '自然の岩はこんな割れ方をしない。積んだんだよ。この段そのものが、人の手で造られたものなんだ。' },
+  { who: 'rou', text: '段を……造った？ 何のために。' },
+  { who: 'teo', text: 'それが、わからないんだ。' },
+  { set: { 'f.saw_seam': true } },
+  { hide: 'teo' },
+];
+
+SCRIPTS['1-3_before'] = [
+  { bg: 'lift_dock', bgm: 'tension' },
+  { narr: '討伐隊は採掘場まで迫っていた。逃げ道は一つ――境界段へ上がる、昇降機の発着場。' },
+  { show: 'johann', pos: 'right' },
+  { who: 'johann', text: 'なんじゃ、騒がしい。わしの昇降機に、乱暴に乗るでないぞ。' },
+  { show: 'rou', pos: 'left' },
+  { who: 'rou', text: '爺さん、上へ行きたいんだ！ 後ろから衛兵が来てる！' },
+  { who: 'johann', text: '上にも衛兵が陣取っとるわい。……ちっ。わしの台を血で汚すなら、せめて手早く済ませい。' },
+  { battle: '1-3', win: '1-3_after', lose: 'gameover' },
+];
+
+SCRIPTS['1-3_after'] = [
+  { bg: 'lift_dock' },
+  { show: 'bertrand', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'bertrand', text: '境界守備隊長、ベルトランだ。君たちが、下層門の件の……。' },
+  { who: 'bertrand', text: '捕らえろとは言われている。だが、私の部下はもう十分に血を見た。行け。この先の市場で、騒ぎを起こすな。' },
+  { who: 'rou', text: '……なんで見逃す。' },
+  { who: 'bertrand', text: '街を割らないためだ。君たちを吊るしても、井戸に水は戻らん。' },
+  { hide: 'bertrand' }, { show: 'johann', pos: 'right' },
+  { narr: '昇降機が止まったあとも、足もとの奥から、低い唸りが続いていた。' },
+  { who: 'johann', text: '聞こえるか、若いの。大天秤の機構音じゃ。四十年聞いてきたが、こんな音は初めてじゃ。' },
+  { who: 'johann', text: '揺れも年々大きくなっとる。上の連中は、点検の願いを一度も通さん。……わしも行くぞ。あの機械の具合を、この目で確かめたい。' },
+  { set: { 'f.heard_balance': true } },
+  { hide: 'johann' },
+];
+
+SCRIPTS['1-4_before'] = [
+  { bg: 'market', bgm: 'tension' },
+  { narr: '境界段の市場。底段では見なくなった果物が、屋台に並んでいた。' },
+  { show: 'siena', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'siena', text: '……弟たちは、林檎の味なんて覚えてない。' },
+  { narr: '人混みの中に、黒い外套がいくつも混じっていた。屋根の上で、何かが光る。' },
+  { who: 'rou', face: 'angry', text: '囲まれてる……！' },
+  { battle: '1-4', win: '1-4_after', lose: 'gameover' },
+];
+
+SCRIPTS['1-4_after'] = [
+  { bg: 'market' },
+  { show: 'iris', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'iris', text: '……お怪我は。私はイリス。天段の、執政官オルセインの娘です。' },
+  { who: 'rou', face: 'angry', text: '執政官の……！ じゃあ、さっきの連中はお前の父親の――' },
+  { who: 'iris', face: 'sad', text: 'はい。父の命令です。止められなかったことを、恥じています。' },
+  { who: 'iris', text: '父は……何かを恐れているのです。水門のことを聞くと、人が変わったように黙ってしまう。あんな父を、私は知りません。' },
+  { set: { 'f.iris_fear': true } },
+  { hide: 'iris' },
+  // 分岐直前の記録（提案1）：checkpoint の行で、シーン側が専用の記録を作る。「分岐からやり直す」はこの label から再生する
+  // ここから再生しても絵と曲が整うよう、背景・曲をこの位置で指定し直す
+  { label: 'branch' }, { checkpoint: 'ch1_branch' },
+  { bg: 'market', bgm: 'tension' },
+  { narr: 'その夜。市場の裏の倉庫に、三つの勢力の使いが集まった。' },
+  { show: 'zara', pos: 'right' },
+  { who: 'zara', text: 'ロウ。一緒に第二水門を奪いな。水は、上から奪い返すしかないさね。' },
+  { hide: 'zara' }, { show: 'iris', pos: 'right' },
+  { who: 'iris', text: '父と話をさせてください。秩序を壊さずに、中から変えたいのです。あなたたちの力を貸して。' },
+  { hide: 'iris' }, { show: 'bertrand', pos: 'right' },
+  { who: 'bertrand', text: 'どちらにも付くな。街が割れれば、いちばん先に死ぬのは底段の子どもだ。私と、両方を止めてくれ。' },
+  { hide: 'bertrand' }, { show: 'siena', pos: 'right' },
+  // 街で聞いた話（js/script/town.js の info_*）があると、選ぶ前に見えるものが増える
+  { if: 'f.info_dam', show: 'teo', pos: 'left' },
+  { if: 'f.info_dam', who: 'teo', text: 'マルタさんが言ってたよね。段は山を削ったんじゃなく、積んだものだって。……何かを受け止めるために。' },
+  { if: 'f.info_gate', who: 'rou', text: '親父も言ってた。水門は閉めたんじゃない、何かに押されて動かなくなったんだ、って。' },
+  { if: 'f.info_scale', who: 'teo', text: 'オイゲンさんの設計図の「圧」……大天秤は、荷物じゃなくて、何かの力を逃がしてるんじゃないかな。' },
+  { if: 'f.info_dam', who: 'teo', text: 'どの道を選んでも、水門の向こうを確かめないといけない。僕はそう思う。' },
+  { if: 'f.info_dam', hide: 'teo' },
+  { if: 'f.info_bertrand', who: 'rou', text: '（ヴィムが言ってた。隊長は、上と下の両方から撃たれる場所に、自分から立ってるって）' },
+  { if: 'f.info_grad', show: 'grad', pos: 'left' },
+  { if: 'f.info_grad', who: 'grad', text: '……坊主。どこへ行こうが、俺は付いていく。ガキを盾にする側じゃなけりゃな。' },
+  { if: 'f.info_grad', hide: 'grad' },
+  { who: 'siena', text: 'ロウ。……あんたが決めて。あたしは、ついていくから。' },
+  { eventArt: 'ev_branch' },
+  { narr: '三つの手が、ロウに差し出されていた。' },
+  { choice: [
+    { text: 'ザーラと水門を奪う', set: { 'f.route': 'chaos', 'f.route_chaos': true }, align: { chaos: 3 }, goto: 'chaos' },
+    { text: 'イリスと秩序の中で変える', set: { 'f.route': 'law', 'f.route_law': true }, align: { law: 3 }, goto: 'law' },
+    { text: 'ベルトランと両方を止める', set: { 'f.route': 'neutral', 'f.route_neutral': true }, align: { neutral: 3 }, goto: 'neutral' } ] },
+  { label: 'chaos' },
+  { who: 'rou', face: 'angry', text: '水を待つのは、もうやめだ。奪い返す。' },
+  { goto: 'end' },
+  { label: 'law' },
+  { who: 'rou', text: '……壊すだけじゃ、水は戻らない。あんたの父親に会わせてくれ。' },
+  { goto: 'end' },
+  { label: 'neutral' },
+  { who: 'rou', text: 'どっちが勝っても、誰かが沈む。だったら、俺は止める側に立つ。' },
+  { label: 'end' },
+  { eventArt: '' },
+  { hide: 'siena' },
+  { narr: '第1章「渇きの段」　終' },
+  // 第2章：中立ルートは js/script/chapter2_neutral.js（A15）。ほかの2ルートは制作中
+  { if: 'f.route_neutral', goto: 'neutral2' },
+  { if: 'f.route_chaos', goto: 'chaos2' },
+  { if: 'f.route_law', goto: 'law2' },
+  { end: true },
+  { label: 'neutral2' },
+  { narr: '第2章「天秤の守り手」' },
+  { bg: 'border_gate', bgm: 'route_neutral' },
+  { show: 'bertrand', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'bertrand', text: '来てくれたか、ロウ。……早速だが、悪い知らせだ。境界段の関所が、上と下から同時に狙われている。' },
+  { who: 'bertrand', text: '天段は「反乱者を通すな」と言い、同盟は「水門への道を開けろ」と言う。どちらも、関所を自分のものにしたいのだ。' },
+  { show: 'iris', pos: 'left' },
+  { who: 'iris', text: '私も行きます。父の衛兵が相手なら、私の顔で止まる者もいるかもしれません。' },
+  { who: 'rou', face: 'angry', text: '天段のお嬢様が、関所で泥をかぶる気か。' },
+  { who: 'iris', text: 'はい。泥をかぶらずに「中から変える」なんて、もう言えませんから。' },
+  { who: 'bertrand', text: '……頼もしいな。関所を8ラウンド持たせれば、守備隊の本隊が着く。それまで、誰も通すな。' },
+  { battle: 'N-1', win: 'N-1_after', lose: 'gameover' },
+  // 混沌ルートの入口（A15）
+  { label: 'chaos2' },
+  { narr: '第2章「底からの叫び」' },
+  { bg: 'league_den', bgm: 'route_chaos' },
+  { show: 'zara', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'zara', text: 'よく来たね、ロウ。あんたの親父さんの槌は、同盟の誰よりも重いって評判さね。' },
+  { who: 'zara', text: '第二水門の番小屋を落とす。水門の上のレバーを倒せば、底段の水路に水が戻る。三年ぶりにね。' },
+  { show: 'siena', pos: 'left' },
+  { who: 'siena', text: 'リコとナナに、桶いっぱいの水を見せてやれる。……行こう、ロウ。' },
+  { show: 'teo', pos: 'left' },
+  { who: 'teo', text: '……水門は、押されて動かないって話もある。開けたあと何が起きるか、僕は見ておきたい。' },
+  { who: 'zara', text: '学者さんは心配性だね。いいさ、見ときな。あたいらが天段の喉元に手をかける瞬間をね。' },
+  { battle: 'C-1', win: 'C-1_after', lose: 'gameover' },
+  // 秩序ルートの入口（A15）
+  { label: 'law2' },
+  { narr: '第2章「秩序の剣」' },
+  { bg: 'soko_forge', bgm: 'route_law' },
+  { show: 'iris', pos: 'right' }, { show: 'rou', pos: 'left' },
+  { who: 'iris', text: '父に会いました。……あなたたちを罪に問わない代わりに、同盟の武器庫を押さえよ、と。' },
+  { who: 'iris', text: '戦わずに済むなら、それがいちばんです。でも同盟は、鍛冶通りに武器を隠しています。' },
+  { who: 'rou', text: '鍛冶通り……俺の通りだ。' },
+  { show: 'siena', pos: 'left' },
+  { who: 'siena', face: 'angry', text: '本気なの、ロウ？ 天段の兵を連れて、弟たちの住む通りに踏み込むって？' },
+  { who: 'rou', text: '血を流させないために行くんだ。俺が行かなきゃ、衛兵が行く。' },
+  { who: 'siena', face: 'sad', text: '……分かってる。あんたは正しいのかもしれない。でも、あたしは底段を捨てられない。' },
+  { who: 'siena', text: 'あたしは、ここに残る。……ごめん、ロウ。' },
+  { hide: 'siena' },
+  { narr: 'シエナが隊を離れた。' },
+  { who: 'iris', face: 'sad', text: '……私のせいですね。' },
+  { who: 'rou', text: '違う。選んだのは俺だ。……行こう。夜のうちに終わらせる。' },
+  { battle: 'L-1', win: 'L-1_after', lose: 'gameover' },
+];
+
+SCRIPTS['gameover'] ??= [
+  { narr: 'ロウたちは力尽きた……。' },
+  { narr: '結果画面の「再挑戦」で、同じ戦いをやり直せます。' },
+  { end: true },
+];
+
+// 場面をつなぐ：戦闘後の場面 → 次の戦闘前の場面（台本は battle 命令で戦闘に入る）
+SCRIPTS['P-2_after'].push(...SCRIPTS['1-1_before']);
+SCRIPTS['1-1_after'].push(...SCRIPTS['1-2_before']);
+SCRIPTS['1-2_after'].push(...SCRIPTS['1-3_before']);
+SCRIPTS['1-3_after'].push(...SCRIPTS['1-4_before']);

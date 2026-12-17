@@ -1,0 +1,52 @@
+'use strict';
+// 第1章 1-1（形式は js/data/battles/index.js）
+
+BATTLES['1-1'] = {
+  name: "第1章　涸れ水路",
+  goal: "衛兵を全滅させよ",
+  victory: {"type": "annihilate"},
+  heights: [
+    '222210013333',
+    '222210013333',
+    '222210013333',
+    '222210013333',
+    '223210013333',
+    '222210013333',
+    '222210013433',
+    '222211013333',
+    '222210013333',
+    '232210013343',
+    '222210013333',
+    '222210013333',
+  ],
+  terrain: [
+    'ggssddddssgg',
+    'ggssddddssgg',
+    'gfssddddssfg',
+    'ffssddddssgf',
+    'ggrsddddssgg',
+    'gfssddddssgg',
+    'ggssddddsrgg',
+    'ggssdrddssgg',
+    'ggssddddssgg',
+    'grssddddssrg',
+    'ggssdwwdssgg',
+    'ggssdwwdssgg',
+  ],
+  props: [[0, 0, 'deadtree'], [11, 0, 'bush'], [0, 7, 'bush'], [11, 8, 'deadtree'], [0, 11, 'bush'], [11, 11, 'bush']],
+  rot: 2,
+  deploy: [[5, 0], [6, 0], [5, 1], [6, 1], [4, 0], [7, 0]],
+  deployDir: 1,
+  enemies: [
+    {"type": "garm", "lv": 5, "x": 6, "y": 8, "dir": 3, "tag": "garm", "boss": true},
+    {"type": "guard", "lv": 3, "x": 3, "y": 7, "dir": 3},
+    {"type": "guard", "lv": 3, "x": 8, "y": 6, "dir": 3},
+    {"type": "guard_archer", "lv": 3, "x": 1, "y": 8, "dir": 3},
+    {"type": "guard_archer", "lv": 3, "x": 10, "y": 7, "dir": 3},
+  ],
+  events: [
+    {"id": "garm_in", "when": {"start": true}, "talk": [{"who": "ガルム", "text": "底段のネズミが、溝の底を這ってきたか。両岸から射抜け。"}, {"who": "テオ", "text": "溝の中は四方から狙われる。順番表を見て、撃たれる前に岸へ上がろう。"}]},
+    {"id": "garm_out", "when": {"hpBelow": {"tag": "garm", "ratio": 0.3}}, "talk": [{"who": "ガルム", "text": "ちっ……覚えておけ、鍛冶屋の小僧。次は坂の上で待っている。"}], "leave": "garm", "flag": "garm_fled"},
+  ],
+  intro: "干上がった水路の底を抜けろ。両岸の弓手に注意。",
+};

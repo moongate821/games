@@ -1,0 +1,61 @@
+'use strict';
+// 第2章 混沌ルート C-3（作業A15）。天段の貴族の館の庭。生け垣（森）・池（水）・東屋（屋根）。衛兵長ガルムとの決着
+
+BATTLES['C-3'] = {
+  name: "第2章　天段庭園",
+  goal: "衛兵長ガルムを倒せ",
+  victory: {"type": "boss", "tag": "garm"},
+  heights: [
+    '222222222222',
+    '222222222222',
+    '221111111122',
+    '111111111111',
+    '111100001111',
+    '111100001111',
+    '111111111111',
+    '111122111111',
+    '111122111111',
+    '111111111111',
+    '000000000000',
+    '000000000000',
+  ],
+  terrain: [
+    'ssssssssssss',
+    'ssssssssssss',
+    'ssggggggggss',
+    'gfffggggfffg',
+    'ggggwwwwgggg',
+    'gfggwwwwggfg',
+    'ggggggggggff',
+    'gfggooggggff',
+    'gfggooggfggg',
+    'gggggggggggg',
+    'dddddddddddd',
+    'dddddddddddd',
+  ],
+  props: [[5, 4, 'statue'], [0, 0, 'lamp'], [11, 0, 'lamp'], [2, 2, 'bush'], [9, 2, 'bush']],
+  rot: 2,
+  deploy: [[4, 11], [5, 11], [6, 11], [7, 11], [5, 10], [6, 10], [4, 10], [7, 10]],
+  deployDir: 3,
+  bgm: 'boss',
+  enemies: [
+    {"type": "garm", "lv": 12, "x": 6, "y": 1, "dir": 1, "tag": "garm", "boss": true},
+    {"type": "heavy_guard", "lv": 11, "x": 4, "y": 2, "dir": 1},
+    {"type": "heavy_guard", "lv": 11, "x": 8, "y": 2, "dir": 1},
+    {"type": "guard_archer", "lv": 12, "x": 0, "y": 0, "dir": 1},
+    {"type": "guard_archer", "lv": 12, "x": 11, "y": 0, "dir": 1},
+    {"type": "temple_priest", "lv": 12, "x": 7, "y": 0, "dir": 1},
+  ],
+  events: [
+    {"id": "start", "when": {"start": true}, "talk": [
+      {"who": "ガルム", "text": "鍛冶屋の小僧。とうとう天段の庭まで泥を運んできたか。"},
+      {"who": "ガルム", "text": "ここは子どもらが遊ぶ庭だ。……貴様らの子どもと、何が違う。言ってみろ。"},
+      {"who": "ロウ", "face": "angry", "text": "違わねえよ。だから、うちの子どもにも水をよこせって言ってんだ！"},
+      {"who": "シエナ", "text": "ガルムの盾は正面じゃ割れない。生け垣に隠れて、横か後ろから。あたしが上から狙う。"}]},
+    {"id": "siena", "when": {"hpBelow": {"tag": "garm", "ratio": 0.6}}, "talk": [
+      {"who": "シエナ", "text": "……池の向こうに、子どもが隠れてる。天段の子だ。"},
+      {"who": "シエナ", "text": "撃たないで！ あの子たちは関係ない！ ……ロウ、終わらせよう、早く。"}]},
+    {"id": "reinforce", "when": {"round": 4}, "spawn": [{"type": "guard", "lv": 11, "x": 0, "y": 3, "dir": 0}]},
+  ],
+  intro: "生け垣の陰を使い、衛兵長ガルムを倒せ。盾は正面からの攻撃を半減する。",
+};
