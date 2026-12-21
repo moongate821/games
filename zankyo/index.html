@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/shell-192.png">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>残響の天秤迷宮</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000 !important; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; } /* iPhone の長押しメニュー・引っ張りを止める（Gemini 案956・968） */
+  body { display: flex; align-items: center; justify-content: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+  canvas#game { display: block; background: #000 !important; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #err { position: fixed; left: 0; top: 0; right: 0; display: none; white-space: pre-wrap; background: #400; color: #fff; font: 12px monospace; padding: 6px; z-index: 9; }
+</style>
+<link rel="stylesheet" href="view/notebook.css?v=e33170f20fb9">
+<link rel="stylesheet" href="view/eclipse.css?v=051f8d676e5f">
+<style>body:not([data-scene=title]) .shl-b,body:has(#folio[open]) .shl-b{display:none!important}</style></head>
+<body>
+<section id="gate" hidden aria-label="タイトル">
+  <div class="scenery"></div><div class="embers"></div>
+  <div class="gate-top"><div class="brand"><i data-icon="scale"></i> 四重迷宮</div><div class="gate-actions">
+    <button data-op="sound" aria-label="音声"></button><button data-op="settings" aria-label="設定" title="設定"></button></div></div>
+  <div class="gate-copy">
+    <div class="eyeline">THE ECHOING SCALES</div>
+    <h1>残響<span>の</span>天秤迷宮</h1>
+    <div class="filigree"><i></i>✦<i></i></div>
+    <p>塔を守るか、その記憶を解き放つか。</p>
+    <div class="gate-menu">
+      <button id="resume"><i data-icon="bookmark"></i><span>続きから<small></small></span><i data-icon="arrow"></i></button>
+      <button id="begin"><i data-icon="sword"></i><span>はじめから</span><i data-icon="arrow"></i></button>
+      <button data-op="guide"><i data-icon="book"></i><span>遊び方</span><i data-icon="arrow"></i></button>
+    </div>
+    <div id="replace" hidden><span>現在の保存を更新します。もう一度決定で開始。</span><button>戻る</button></div>
+  </div>
+  <div class="gate-foot"><span>測量　◇　調律　◇　視察　◇　封護</span><small>↑ ↓　選択　　 Z　決定　　 M　音声</small></div>
+</section>
+<div id="rail"><span>残響の天秤迷宮</span><button type="button" aria-haspopup="dialog"><i data-icon="book"></i>手帳 <kbd>J</kbd></button><button data-op="sound" aria-label="音声"></button><button data-op="settings" aria-label="設定" title="設定"></button></div>
+<dialog id="folio" aria-label="天秤の手帳"><header><b>天秤の手帳</b><button type="button">閉じる ×</button></header><nav aria-label="手帳の目次"></nav><main tabindex="0"></main></dialog>
+<div id="stage"><canvas aria-label="残響の天秤迷宮　ゲーム画面" id="game"  width="480" height="270"></canvas>
+  <section id="belt" hidden aria-label="体力と手札"></section>
+  <section id="speech" hidden aria-label="会話"></section>
+</div>
+<section id="loot" hidden aria-label="報酬の選択"></section>
+<div id="err"></div>
+<script src="data/balance.js?v=1a2f591c0f6e"></script>
+<script src="data/cards.js?v=6567e92a87a4"></script>
+<script src="data/enemies.js?v=ba17335f1a21"></script>
+<script src="data/items.js?v=7e1100270b7d"></script>
+<script src="data/story.js?v=d3a77ad7fe9b"></script>
+<script src="core/rng.js?v=dce9d7211a64"></script>
+<script src="core/state.js?v=5c0202db8afa"></script>
+<script src="core/path.js?v=d9c07a6398ff"></script>
+<script src="core/fov.js?v=7ec8dfc9168f"></script>
+<script src="core/reactions.js?v=1afccf9eecc3"></script>
+<script src="core/rules.js?v=ed4ce4b89f1f"></script>
+<script src="core/floorgen.js?v=3e7c51276112"></script>
+<script src="core/seals.js?v=31aa12615c93"></script>
+<script src="core/save.js?v=4325b902f353"></script>
+<script src="core/rewards.js?v=6faa22690a56"></script>
+<script src="ai/enemy_ai.js?v=73617d161773"></script>
+<script src="core/duel.js?v=abbadcd290e6"></script>
+<script src="core/defense.js?v=ca4890173ee2"></script>
+<script src="core/inspect.js?v=a8749ab6caa7"></script>
+<script src="ai/bot_player.js?v=d63da7b2010d"></script>
+<script src="ai/bot_duel.js?v=b4203f3c108d"></script>
+<script src="input/input.js?v=a7d9cfceaa9e"></script>
+<script src="assets/img/manifest.js?v=c2d34d3f44b1"></script>
+<script src="view/sprites.js?v=92a8f79dfa5f"></script>
+<script src="view/render2d.js?v=a6ceb1e7873c"></script>
+<script src="view/vfx.js?v=4eb39cc1eb3c"></script>
+<script src="view/bgm.js?v=baabdc941756"></script>
+<script src="view/sfx.js?v=b33430a582e7"></script>
+<script src="view/phonepad.js?v=ffe63cf38bd9"></script>
+<script src="modes/talk.js?v=3ef642f84829"></script>
+<script src="modes/m1_roguelike.js?v=7d66670f470a"></script>
+<script src="modes/m2_deck.js?v=66338ce237ec"></script>
+<script src="modes/m4_defense.js?v=57d16c9c1c07"></script>
+<script src="modes/m3_3d.js?v=afcf439ca52d"></script>
+<script type="module">import * as THREE from "./lib/three.module.js"; window.THREE = THREE; /* ③3D（r169・MIT）。読みこみは後から終わる */</script>
+<script src="view/notebook.js?v=9e8174d9e3bf"></script>
+<script src="view/eclipse-hud.js?v=0b2b75f921c2"></script>
+<script src="view/eclipse.js?v=be1017f66b76"></script>
+<script src="main.js?v=fc3027dfc048"></script>
+<script src="shell.js?v=e2458a1ce9bd"></script>
+</body>
+</html>
