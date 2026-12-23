@@ -293,7 +293,7 @@ window.SOURCE_AUDIT = {
     "全259作品・年鑑52,558行の全主張の真偽が完了したという意味ではない。"
   ],
   "almanacScope": {
-    "path": "C:\\Users\\moong\\Desktop\\game\\ゲームと神話の図書館\\almanac.js",
+    "path": "almanac.js",
     "sha256": "ACE25B93F817A66A392A02832876286BF6E7F805CFCADE200B1D5C2A6A501ED4",
     "totalRows": 52558,
     "sourceCount": 89,
