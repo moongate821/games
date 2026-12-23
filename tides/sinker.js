@@ -19,20 +19,19 @@ function cardGain(s,a,hand){
  sinkCache.set(hand,gains)
  return gains
 }
-function pickSink(s,a,m){
- if(sinker.mode==='rand')return m.sink
+function pickSink(s,a,m,mode=sinker.mode){
+ if(mode==='rand')return m.sink
  const hand=s.players[a].hand,gains=cardGain(s,a,hand)
  let pick=m.sink,low=Infinity
  hand.forEach((id,j)=>{
   if(j===m.i)return
-  const c=cards[id],v=sinker.mode==='eff'&&c.c>2&&!c.song?gains[j]/2:gains[j]
+  const c=cards[id],v=mode==='eff'&&c.c>2&&!c.song?gains[j]/2:gains[j]
   if(v<low){low=v;pick=j}
  })
  return pick
 }
 if(typeof module!=='undefined'){
- const {strategist,board,cards}=require('./engine.js')
+ const {board,cards}=require('./engine.js')
  Object.assign(globalThis,{board,cards})
- strategist.sink=pickSink
  module.exports={sinker,pickSink,cardGain}
-}else strategist.sink=pickSink
+}

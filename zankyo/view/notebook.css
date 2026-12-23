@@ -1,5 +1,5 @@
 /* 天秤の手帳。盤面の外に留め金を置き、開いている間だけ操作を引き受ける。 */
-body{flex-direction:column}body.phone{justify-content:flex-start}#game{flex:none}body.leftPad #phonepad{flex-direction:row-reverse}body:has(#folio[open]){touch-action:pan-y}
+body{flex-direction:column}body.phone{justify-content:flex-start}#game{flex:none}body.leftPad #phonepad{flex-direction:row-reverse}body:has(#folio[open]){touch-action:pan-y pinch-zoom}
 #rail,#folio{--gold:#efd49e;--dim:#c1b3a2;--ice:#a9d7df;--line:#514334;font:14px/1.6 system-ui,sans-serif;color:#eee6d9}
 #rail{height:38px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#19151c,#100f14);border-bottom:1px solid var(--line);box-sizing:border-box;flex:none}
 #rail span{padding-left:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--gold);font-size:13px}
@@ -7,7 +7,7 @@ body{flex-direction:column}body.phone{justify-content:flex-start}#game{flex:none
 #rail button{border-radius:0;white-space:nowrap;flex:none;min-height:36px;padding:4px 12px}
 #folio button:hover,#rail button:hover,#folio [aria-pressed=true]{background:#443224;border-color:#e9bd74;color:#fff3ce}
 #folio :focus-visible,#rail :focus-visible{outline:2px solid var(--ice);outline-offset:1px}
-#folio{padding:0;background:radial-gradient(ellipse at 10% 0%,#28212a,#111117 65%);width:min(960px,96vw);height:min(720px,93vh);max-height:94dvh;max-width:98vw;border:1px solid #94774c;box-shadow:0 24px 80px #0009;overflow:hidden;box-sizing:border-box;touch-action:pan-y}
+#folio{padding:0;background:radial-gradient(ellipse at 10% 0%,#28212a,#111117 65%);width:min(960px,96vw);height:min(720px,93vh);max-height:94dvh;max-width:98vw;border:1px solid #94774c;box-shadow:0 24px 80px #0009;overflow:hidden;box-sizing:border-box;touch-action:pan-y pinch-zoom}
 #folio::backdrop{background:#03030ae6}
 #folio[open]{display:flex;flex-direction:column}
 #folio header,#folio nav,#folio .tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -15,7 +15,7 @@ body{flex-direction:column}body.phone{justify-content:flex-start}#game{flex:none
 #folio header b{font:600 19px serif;letter-spacing:.14em}
 #folio nav{padding:8px 14px;border-bottom:1px solid var(--line);background:#0d0c1099;gap:5px}
 #folio nav button{flex:1;white-space:nowrap;padding:4px}
-#folio main{padding:12px 20px 32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#77614a #151116;touch-action:pan-y;min-height:0}
+#folio main{padding:12px 20px 32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#77614a #151116;touch-action:pan-y pinch-zoom;min-height:0}
 #folio h2,#folio h3{color:var(--gold);font-family:serif;margin:.35em 0 .55em}
 #folio h2{font-size:1.32em}#folio h3{font-size:1.08em}
 #folio p{margin:.35em 0 .7em}#folio small{color:var(--dim);font-size:.92em}

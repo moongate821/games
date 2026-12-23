@@ -5,7 +5,7 @@
   // 塔をまたいで残るもの（残響の結晶）。セーブとは別の枠
   EG.meta = {
     load() { try { return JSON.parse(localStorage.getItem('zankyo_meta_v1')) || { crystals: 0 }; } catch (e) { return { crystals: 0 }; } },
-    save(m) { try { localStorage.setItem('zankyo_meta_v1', JSON.stringify(m)); } catch (e) { } },
+    save(m) { try { localStorage.setItem('zankyo_meta_v1', JSON.stringify(m)); EG.meta.failed = false; return true; } catch (e) { EG.meta.failed = true; return false; } },
   };
   EG.save = {
     serialize(S) {
@@ -31,5 +31,24 @@
     } catch (e) { EG.save.failed=true; return false; } },
     read(suspend) { try { const t = localStorage.getItem(suspend ? KEY_SUSPEND : KEY); return t ? EG.save.deserialize(t) : null; } catch (e) { return null; } },
     clearSuspend() { try { localStorage.removeItem(KEY_SUSPEND); } catch (e) { } },
+    /* 控えの書き出し・読み込み（2026-12-23）。保存されている文字列をそのまま持ち出し、同じ形で戻す */
+    exportText() {
+      return JSON.stringify({ format: 'zankyo-backup', v: 1, save: localStorage.getItem(KEY), suspend: localStorage.getItem(KEY_SUSPEND), meta: localStorage.getItem('zankyo_meta_v1') });
+    },
+    importText(txt) { /* 壊れた控えは何も書かずに例外。途中で書けなければ元に戻して例外 */
+      const b = JSON.parse(txt);
+      if (!b || b.format !== 'zankyo-backup' || b.v !== 1) throw new Error('控えの形が違う');
+      const items = [[KEY, b.save], [KEY_SUSPEND, b.suspend], ['zankyo_meta_v1', b.meta]];
+      if (items.every(([, v]) => v == null)) throw new Error('控えの中身が空');
+      for (const [k, v] of items) {
+        if (v == null) continue;
+        if (typeof v !== 'string') throw new Error('控えの中身が壊れている');
+        if (k === 'zankyo_meta_v1') { const m = JSON.parse(v); if (!m || typeof m.crystals !== 'number') throw new Error('結晶の記録が壊れている'); }
+        else EG.save.deserialize(v);
+      }
+      const before = items.map(([k]) => [k, localStorage.getItem(k)]);
+      const put = list => { for (const [k, v] of list) { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } };
+      try { put(items); } catch (e) { put(before.map(([k]) => [k, null])); put(before); throw e; }
+    },
   };
 })();

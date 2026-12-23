@@ -22,6 +22,7 @@ function setupRoute(state,k){
  const c=chapters[k]
  state.lanes.forEach((l,x)=>{l.high=c.tide[x]==='1';l.light=Number(c.lights[x])})
  state.route={k,wins:[0,0,0],spell:0,high:0,rich:0,sweep:false}
+ if(typeof applyFoe==='function'&&foeOn)applyFoe(state,k) // 画面では foes.js の章の専用デッキを使う（比較の道具は自分で applyFoe を呼ぶ）
 }
 function routeCount(r,b){
  b.forEach((l,x)=>{
@@ -60,6 +61,7 @@ function chart(k=frontier(),pair=chapters[k].ally){
  <small id="manifest"></small>
  ${btn('おすすめに戻す','chart('+k+')')} ${btn('出航する','sail('+k+')','gold')}</div></div>`)
  routePair()
+ shown('chart',k)
 }
 function readPair(){return [...dialog.querySelectorAll('.crew select')].map(el=>+el.value)}
 function routePair(){
@@ -99,6 +101,7 @@ function conclusion(d){
  <small>${voyageMemory?'進捗を保存できないため、このページ内でのみ有効です。':win?'章の最高記録を保存しました。':'勝利で星を獲得できます。'}</small>
  ${win&&k<6?btn('次の章へ','returnMap('+(k+1)+')','gold'):''}
  ${btn('再戦','dialog.close();begin(side,s.mix,'+k+')')} ${btn('航路へ','returnMap('+k+')')} ${btn('全節のふり返り','study()')} ${btn('タイトル','dialog.close();home()')}</center>`)
+ shown('conclusion',d)
 }
 function returnMap(k){dialog.close();home();chart(k)}
 

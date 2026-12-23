@@ -347,7 +347,7 @@
     const save=E.save.read();
     stat(main,save?(save.cycle||1)+'周目　第'+save.chapter+'章　'+(save.atEnding?'結末':save.where==='hub'?'天秤の間':save.rewardSnapshot?'報酬':save.floorNo>E.CONST.FLOORS_PER_CHAPTER?'章の主':save.floorNo+'層'):'読み込める保存なし');
     note(main,'自動保存は層の開始・拠点・選択の確定時など。手帳を開くだけでは進行を保存しない。');
-    if(E.save.failed)el(main,'p','保存に失敗した。空き容量とブラウザの保存設定を確認してほしい。','warn');
+    if(E.save.failed||E.meta.failed)el(main,'p','保存に失敗した。空き容量とブラウザの保存設定を確認してほしい。','warn');
   }
   function settings(){
     heading('遊び方の設定');
@@ -372,6 +372,22 @@
     }
     const a=box(g,'全体の音');note(a,'音楽と効果音をまとめて消音。Mキーでも切り替えられる。');
     btn(a,E.BGM.muted?'消音中':'音あり',e=>{E.BGM.toggle();e.target.textContent=E.BGM.muted?'消音中':'音あり';});
+    const c=box(g,'セーブの控え');note(c,'進行・中断・残響の結晶をファイルに書き出す。読み込むと今の保存を置き換える。');
+    const msg=el(c,'p','','warn');
+    btn(c,'書き出す',()=>{
+      try{const url=URL.createObjectURL(new Blob([E.save.exportText()],{type:'application/json'}));
+        const link=document.createElement('a');link.href=url;link.download='zankyo_save.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        msg.textContent='書き出した。';}
+      catch{msg.textContent='書き出せなかった。';}
+    });
+    const file=el(c,'input');file.type='file';file.accept='.json,application/json';file.hidden=true;
+    btn(c,'読み込む',()=>file.click());
+    file.onchange=async()=>{
+      const f=file.files[0];file.value='';if(!f)return;
+      if(!confirm('今の保存を、この控えで置き換えます。'))return;
+      try{E.save.importText(await f.text());location.reload();}
+      catch(e){msg.textContent='読み込めなかった。今の保存は変えていない。（'+e.message+'）';}
+    };
   }
   const pages=[['状況',situation],['地図',atlas],['目録',album],['稽古',lab],['物語',story],['記録',log],['手引',guide],['設定',settings]];
   function apply(){
@@ -439,7 +455,7 @@
     }
     if(V.sealNotice?.until>performance.now())t='◆ 刻印を獲得　'+E.seals.goals[V.sealNotice.id][1];
     if(V.stairWarning)t='刻板が未回収　再入力で降りる';
-    if(E.save.failed)t='保存失敗　手帳の手引を確認';
+    if(E.save.failed||E.meta.failed)t='保存失敗　手帳の手引を確認';
     else if(Date.now()-E.save.last<1300)t+='　✓ 保存';
     if(line.textContent!==t)line.textContent=t;
   }};

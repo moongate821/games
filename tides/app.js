@@ -1,12 +1,16 @@
 const main=document.querySelector('main'),dialog=document.querySelector('dialog')
 let s,side,sel,sink,x,cpu,last,logs
+// 画面を描いた後の追記。level.js・draft.js がここに登録する
+const views={home:[],fleet:[],chart:[],conclusion:[],finish:[]}
+const shown=(name,...args)=>views[name].forEach(f=>f(...args))
 const art=id=>id>=64?voyageArt(id):'<i style="background-image:url(assets/cards'+(id>>4||'')+'.png);background-position:'+id%4*100/3+'% '+Math.floor(id%16/4)*100/3+'%"></i>'
 const btn=(label,fn,cls='',disabled=false)=>`<button class="${cls}" onclick="${fn}" ${disabled?'disabled':''}>${label}</button>`
-const nav=()=>btn("♫ 音","music.panel()")+btn('遊び方','help()')+btn('カード図鑑','library()')
+const nav=()=>btn("♫ 音","music.panel()")+btn('遊び方','help()')+btn('カード図鑑','library()')+btn('控え','backupMenu()')
 function home(){
  s=null;music.theme(0)
  main.innerHTML=`<section class="home"><nav>${nav()}</nav><div class="title"><small>✦　 G A R D E N　 O F　 T I D E S　 ✦</small><h1>潮葬の庭</h1><p>七つの灯が、沈んだ街を呼び戻す。</p></div>
  <footer><div class="moreModes">${btn("☀　日替わり航路","dailyMenu()")}${btn("◇　2人対戦","duelMenu()")}</div><div class="storyEntry">${btn("✦　七灯航路　／　物語戦","chart()","storyBtn")}</div>${btn("遠海の盟約　｜　上級戦　〉","fleet()","gold")}<div>──　基本戦 ・ 陣営を選択　──</div><div class="row">${teams.map((t,a)=>btn(art(a?13:1)+'<span><b>'+t+'</b>'+(a?'満潮と妨害で逆転する':'干潮と連携で攻める')+'</span> 〉','begin('+a+')','team t'+a)).join('')}</div></footer></section>`
+ shown('home')
 }
 function pop(html){
  dialog.innerHTML='<div class="close">'+btn('閉じる ×','dialog.close()')+'</div>'+html
@@ -31,7 +35,7 @@ function card(id){
  return `<div class="card ${c.rarity} t${(id>>3)%2}">${art(id)}<em>${c.c}</em>${seal(c)}<strong>${c.name}</strong><small>${c.p?'使い　戦力 '+c.p:c.song?'歌　合唱可':'術　瞬間'}</small><div>${c.text}</div><span class="serial">${c.serial}</span></div>`
 }
 function begin(a,mix=null,chapter=-1){music.theme(mix?2:1,chapter);side=a;s=start(a,mix,mix?decks.load(mix[0]):null);if(chapter>=0)setupRoute(s,chapter);s.frames=[];logs=[];next()}
-function next(){sel=sink=x=-1;last=null;if(s.route)seaChange(s,chapters[s.route.k]);cpu=(!s.mix||s.route?.k<2)?think(s,1):strategist(s,1);draw();document.querySelector(".hand").classList.add("deal");music.play("deal")}
+function next(){sel=sink=x=-1;last=null;if(s.level==null)s.level=s.mix?levelData.level:'normal';if(s.route)seaChange(s,chapters[s.route.k]);cpu=levelMove(s);draw();document.querySelector(".hand").classList.add("deal");music.play("deal")}
 function choose(i){sel=sel===i?-1:i;if(sink===i)sink=-1;draw();if(s.duel)return;if(sel>=0)callCard(cards[s.players[0].hand[i]]);else music.play("cancel")}
 function sub(i){sink=sink===i?-1:i;if(sel===i)sel=-1;draw();if(s.duel)return;music.play(sink>=0?"sink":"cancel")}
 function target(i){if(!s.duel)music.play("target");x=x===i?-1:i;draw()}
@@ -61,6 +65,7 @@ function finish(){
  let [p,q]=s.players,d=p.score-q.score
  if(s.route)return conclusion(d)
  pop(`<center><small>✦　終　章　✦</small><h2>${d>0?'勝利':d<0?'敗北':'引き分け'}　${p.score} 対 ${q.score}</h2><p>${!d?'暁門は閉じたまま。二つの歌だけが水面に残った。':s.mix?flags[(d>0?p:q).pair[0]]+'の旗が暁門に翻り、沈んだ街に再び朝が訪れた。':(d>0?p:q).team?'女王は灯の名を歌い、街の記憶を珊瑚に刻んだ。':'鐘が鳴り、街が浮かぶ。ミナの名前を呼ぶ懐かしい声がした。'}</p>${btn('全節のふり返り','study()')} ${btn('再戦' ,'dialog.close();begin(side,s.mix)','gold')} ${btn('陣営選択','dialog.close();home()')}</center>`)
+ shown('finish')
 }
 function leave(){if(s.route)return pop('<h2>航路に戻りますか？</h2>この対戦は終了します。突破済みの章の記録は残ります。 '+btn('航路へ','returnMap('+s.route.k+')'));pop('<h2>対戦を終了しますか？</h2>進行中の対戦は失われます。 '+btn('終了する','dialog.close();home()'))}
 function historyLog(){pop('<h2>航海記録</h2>戦力は'+seatName(0)+' 対 '+seatName(1)+(s.frames.length&&(!s.duel||s.done)?'　'+btn('全節のふり返り','study()'):'')+(logs.map(l=>'<p>'+l+'</p>').join('')||'<p>まだ決着した節はありません。</p>'))}

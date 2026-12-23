@@ -4,6 +4,7 @@ function flagName(i){return flags[i]+' ・ '+cards[captains[i]].name}
 function fleet(){
  pop('<h2>遠海の盟約　｜　上級戦</h2><p>異なる2旗を選択。主旗の船長だけが条件に合う使いに＋1。各旗12枚ずつで13灯を争います。</p><div class="fleetTools"><input type="search" placeholder="旗・船長・能力で検索" oninput="showFlags(this.value)"><div id="chosenFlags"></div></div><div class="flags"></div>')
  showFlags('')
+ shown('fleet')
 }
 function showFlags(q){
  const box=dialog.querySelector('.flags')

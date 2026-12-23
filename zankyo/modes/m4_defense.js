@@ -24,6 +24,7 @@
     V.ui.hubSaved = V.ui.hub; V.ui.mode = 'defPlace'; V.ui.cur = { x: D.core.x - 1, y: D.core.y }; V.ui.sel = 0; V.ui.speed = 1; V.ui.paused = false; V.ui.hl = null; V.ui.fold = false;
     if (EG.VFX) EG.VFX.clear();
     V.log = [];
+    if (S.chapter >= 5 && !(S.flags || {}).fallGuide) { S.flags = S.flags || {}; S.flags.fallGuide = true; say('天蓋の落盤：迎え撃つ間、波ごとに1回、崩せる。', '#ffd24a'); } /* 初回だけ（2026-12-23） */
     say('封護の部屋──第' + S.chapter + '章 第' + S.floorNo + '層の部屋を写した。' + (S.chapter >= 2 ? EG.DEF_PARTY_NAME[EG.defPartyKind(S)] : '冒険者の一団') + '（' + EG.defParty(S).map(j => EG.ADVENTURERS[j].name).join('・') + '）が核を狙ってくる。', '#e8c878');
     say(EG.input.device === 'touch' ? '下で罠と柵を選び、部屋のマスを叩いて置く（もう一度で外す）、右下の上のボタンで迎え撃つ' : EG.input.device === 'pad' ? '十字キーで場所、X・Y・RBで罠と柵、Aで置く／外す、LBで部屋を歩いて見る（3D）' : '矢印で場所、1〜4で罠と柵、Zで置く／外す、Rで部屋を歩いて見る（3D）、. で迎え撃つ', '#9a9080');
   };
@@ -225,6 +226,7 @@
     ctx.fillStyle = '#d8c090'; ctx.font = 'bold 10px ' + FONT; ctx.fillText('④ 封護　第' + V.S.chapter + '章', 5, 11);
     ctx.fillStyle='#91ddcb';ctx.font='bold 9px '+FONT;
     ctx.fillText(({defPlace:'配置',defWave:V.ui.paused?'一時停止中':'迎撃中',defReview:'戦評',defEnd:'終幕'})[V.ui.mode]||'',100,11);
+    if (V.ui.mode === 'defWave' && EG.defFallReady(V.S, D)) drawFallMark(ctx, time); /* 落盤が使える間の目印（2026-12-23） */
     drawHud(ctx, time);
     if (V.ui.mode === 'defReview') drawResult(ctx);
   };
@@ -276,6 +278,16 @@
     lines.forEach((l, i) => { ctx.fillText(l, x + 8, y + 34 + i * 14, w - 14); });
   }
 
+  function drawFallMark(ctx, time) {
+    const at = EG.defFallTarget(D); if (!at) return;
+    const [sx, sy] = toS(at.x - 1, at.y - 1), still = EG.prefs && EG.prefs.steady;
+    ctx.save();
+    ctx.globalAlpha = still || Math.floor(time / 300) % 2 ? 1 : 0.45;
+    ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2; ctx.strokeRect(sx + 1, sy + 1, TS * 3 - 2, TS * 3 - 2);
+    ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(8,19,28,0.85)'; ctx.fillRect(sx + 4, sy - 11, TS * 3 - 8, 11);
+    ctx.fillStyle = '#ffd24a'; ctx.font = 'bold 9px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('落盤可', sx + TS * 1.5, sy - 2);
+    ctx.restore(); ctx.textAlign = 'left';
+  }
   function drawHud(ctx, time) {
     const S = V.S, ui = V.ui;
     ctx.fillStyle = '#0c1821'; ctx.fillRect(0, HUD_Y, LW, LH - HUD_Y); ctx.fillStyle = '#8e754e'; ctx.fillRect(0, HUD_Y, LW, 1);

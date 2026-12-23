@@ -27,8 +27,5 @@ if(typeof module!=='undefined'){
  const {chapters}=require('./route.js'),{readCode}=require('./deck.js')
  Object.assign(globalThis,{chapters,readCode})
  module.exports={foeDecks,foeList,applyFoe}
-}else{
- const baseSetup=setupRoute
- setupRoute=function(s,k){baseSetup(s,k);if(foeOn)applyFoe(s,k)}
 }
 var foeOn=true // 比較・不具合時の切り替え用

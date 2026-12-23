@@ -149,7 +149,7 @@ function resolve(s,plans){
  let m=plans[a]
  if(m)for(let j of [m.i,m.sink])if(j>=0)p.pool.splice(p.pool.indexOf(p.hand[j]),1)
  if(m)p.hand=p.hand.filter((_,i)=>i!==m.i&&i!==m.sink)
- // v0.5 潮枯れ：s.handMax（手札の上限）と s.drawPer（1節に引く上限）。未設定なら従来どおり5枚まで補充
+ // 潮枯れ（手札の上限 handMax・1節に引く上限 drawPer）はゲーム本体では使わない。比較の道具 tools/lean.cjs 専用
  for(let n=0;p.deck.length&&p.hand.length<(s.handMax||5)&&n<(s.drawPer||99);n++)p.hand.push(p.deck.pop())
  })
  let [a,c]=s.players.map(p=>p.score)
@@ -196,7 +196,8 @@ function tally(b){
  for(let l of b)if(l.power[0]!==l.power[1])d[+(l.power[1]>l.power[0])]+=l.light
  return d
 }
-function strategist(s,a){
+// cpuOpts = {seaForesight(s,a,lanes), sinkPolicy(s,a,move)}。省くと海読みなし・沈める札はランダム（ai.js の cpuOpts() で作る）
+function strategist(s,a,{seaForesight=null,sinkPolicy=null}={}){
  const e=1-a,me=s.players[a],opp=s.players[e]
  // Only public, unspent cards are used for the opponent's possible plays.
  const publicState={...s,players:s.players.map((p,i)=>i===e?{...p,hand:[...new Set(p.pool)]}:p)}
@@ -208,8 +209,8 @@ function strategist(s,a){
  replies.push({n:null,w:.1})
  let best=null,top=-Infinity
  for(let m of [...options(s,a),null]){
- // v0.4.2 sinker.js が沈める札を選び直す。未設定なら従来どおりランダム
- if(m&&m.sink>=0&&strategist.sink)m={...m,sink:strategist.sink(s,a,m)}
+ // v0.4.2 沈める札を選び直す方針があれば使う
+ if(m&&m.sink>=0&&sinkPolicy)m={...m,sink:sinkPolicy(s,a,m)}
  let total=0,weight=0,worst=Infinity
  for(let {n,w} of replies){
  const b=board(publicState,plans(m,n)),d=tally(b)
@@ -220,8 +221,8 @@ function strategist(s,a){
  let winner=l.power[a]===l.power[e]?-1:l.power[a]>l.power[e]?a:e
  return {high:winner<0?l.high:!l.high,light:winner<0?Math.min(3,l.light+1):1,u:l.u.map((u,i)=>i===winner&&u?{id:u.id,f:u.f+1}:null)}
  })
- // 物語戦では foresight.js が次節の海の変化を lanes に反映し、島ごとの重みを返す（v0.4.1）
- const weigh=strategist.sea?.(s,a,lanes)
+ // 物語戦では海読みが次節の海の変化を lanes に反映し、島ごとの重みを返す（v0.4.1）
+ const weigh=seaForesight?.(s,a,lanes)
  const forecast=board({...publicState,lanes,players:publicState.players.map((p,i)=>({...p,score:p.score+d[i]}))},[])
  forecast.forEach((f,x)=>value+=.65*Math.tanh((f.power[a]-f.power[e])/3)*(weigh?.[x]??1))
  }

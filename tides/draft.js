@@ -196,24 +196,21 @@ function draftPlay(again=false){
  next()
 }
 if(typeof module==='undefined'){
-// 決着画面：level.js が包んだ finish をそのまま出し、再戦を「同じ構成で再戦」に替えて、ドラフトの記録と構成を足す
-const dfFinish=finish
-finish=function(){
- dfFinish()
+// 決着画面：level.js の追記の後に、再戦を「同じ構成で再戦」に替えて、ドラフトの記録と構成を足す
+views.finish.push(()=>{
  if(!s?.draft)return
  const d=s.players[0].score-s.players[1].score,lv=s.level||levelData.level
  if(!s.dfSaved&&dfRec.rec[lv]){s.dfSaved=true;dfRec.rec[lv][1]++;if(d>0)dfRec.rec[lv][0]++;try{localStorage.setItem(DRAFT_KEY,JSON.stringify(dfRec))}catch{}}
  for(const b of dialog.querySelectorAll('button'))if(b.textContent.trim()==='再戦'){b.textContent='同じ構成で再戦';b.setAttribute('onclick','dialog.close();draftPlay(true)')}
  dialog.querySelector('center')?.insertAdjacentHTML('beforeend',`<p class="dfEnd">ドラフト戦　${dfRecText()}<br>相手　${flagName(s.players[1].pair[0])} ＋ ${flags[s.players[1].pair[1]]}<br><small>あなた ${deckCode(s.players[0].pair,s.dfLists[0])}<br>CPU ${deckCode(s.players[1].pair,s.dfLists[1])}</small></p>${btn('新しくドラフト','draftMenu()','gold')}`)
-}
+})
 // タイトルの「日替わり航路・2人対戦」の下にボタンを足す
-const dfHome=home
 function dfEntry(){
  // challenge.py は .moreModes の最初と最後のボタンを押すので、同じ並びには入れず、すぐ下に別の行で置く
  const box=document.querySelector('.home .moreModes')
  if(box&&!document.querySelector('.home .dfEntry'))box.insertAdjacentHTML('afterend','<div class="dfModes">'+btn('⚓　ドラフト戦　潮の市','draftMenu()','dfEntry')+'</div>')
 }
-home=function(){dfHome();dfEntry()}
+views.home.push(dfEntry)
 dfEntry()
 }
 

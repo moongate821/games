@@ -8,16 +8,16 @@
 <link rel="apple-touch-icon" href="icons/shell-192.png">
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>残響の天秤迷宮</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000 !important; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; } /* iPhone の長押しメニュー・引っ張りを止める（Gemini 案956・968） */
+  html, body { margin: 0; height: 100%; background: #000 !important; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; } /* iPhone の長押しメニュー・引っ張りを止める（Gemini 案956・968） */
   body { display: flex; align-items: center; justify-content: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
-  canvas#game { display: block; background: #000 !important; image-rendering: pixelated; image-rendering: crisp-edges; }
+  canvas#game { touch-action: none; display: block; background: #000 !important; image-rendering: pixelated; image-rendering: crisp-edges; }
   #err { position: fixed; left: 0; top: 0; right: 0; display: none; white-space: pre-wrap; background: #400; color: #fff; font: 12px monospace; padding: 6px; z-index: 9; }
 </style>
-<link rel="stylesheet" href="view/notebook.css?v=e33170f20fb9">
+<link rel="stylesheet" href="view/notebook.css?v=12cfc7b87881">
 <link rel="stylesheet" href="view/eclipse.css?v=051f8d676e5f">
 <style>body:not([data-scene=title]) .shl-b,body:has(#folio[open]) .shl-b{display:none!important}</style></head>
 <body>
@@ -60,7 +60,7 @@
 <script src="core/rules.js?v=ed4ce4b89f1f"></script>
 <script src="core/floorgen.js?v=3e7c51276112"></script>
 <script src="core/seals.js?v=31aa12615c93"></script>
-<script src="core/save.js?v=4325b902f353"></script>
+<script src="core/save.js?v=679d6a7d4609"></script>
 <script src="core/rewards.js?v=6faa22690a56"></script>
 <script src="ai/enemy_ai.js?v=73617d161773"></script>
 <script src="core/duel.js?v=abbadcd290e6"></script>
@@ -79,10 +79,10 @@
 <script src="modes/talk.js?v=3ef642f84829"></script>
 <script src="modes/m1_roguelike.js?v=7d66670f470a"></script>
 <script src="modes/m2_deck.js?v=66338ce237ec"></script>
-<script src="modes/m4_defense.js?v=57d16c9c1c07"></script>
+<script src="modes/m4_defense.js?v=1c5651ffd853"></script>
 <script src="modes/m3_3d.js?v=afcf439ca52d"></script>
 <script type="module">import * as THREE from "./lib/three.module.js"; window.THREE = THREE; /* ③3D（r169・MIT）。読みこみは後から終わる */</script>
-<script src="view/notebook.js?v=9e8174d9e3bf"></script>
+<script src="view/notebook.js?v=f50382f924af"></script>
 <script src="view/eclipse-hud.js?v=0b2b75f921c2"></script>
 <script src="view/eclipse.js?v=be1017f66b76"></script>
 <script src="main.js?v=fc3027dfc048"></script>

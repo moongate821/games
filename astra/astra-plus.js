@@ -145,11 +145,13 @@ document.addEventListener('astra:refresh',e=>{ui.track=API.track.id;ui.mode=API.
 /* preview */
 ['曲の試聴(サビ付近から)','試聴の長さを選べる','試聴のフェードイン・アウト','曲を変えると試聴を止める'].forEach(t=>reg('試聴',t));
 let previewAudio=null,previewFor=null,previewTimer=null;
+// 曲は最大0.8倍。音源が 0 dBFS まで使っているので、判定音（1音 最大0.18）と重なっても上限を超えない余裕を取る（2026-12-23）
+function musicLevel(){return clamp(P.musicVolume,0,100)/100*.8;}
 function fadeTo(a,to,ms,done){const from=a.volume,t0=performance.now();const f=()=>{const k=clamp((performance.now()-t0)/ms,0,1);try{a.volume=from+(to-from)*k;}catch{}if(k<1)requestAnimationFrame(f);else done?.();};f();}
 function stopPreview(){clearTimeout(previewTimer);if(previewAudio){const a=previewAudio;previewAudio=null;if(P.previewFade&&!a.paused)fadeTo(a,0,300,()=>{a.pause();a.removeAttribute('src');});else{a.pause();a.removeAttribute('src');}}previewFor=null;previewBtn.textContent='▶ 試聴';previewBtn.setAttribute('aria-pressed','false');}
-previewBtn.addEventListener('click',async()=>{if(previewAudio){stopPreview();return;}const t=API.track;const a=new Audio(t.src);previewAudio=a;previewFor=t.id;a.volume=P.previewFade?0:P.musicVolume/100;previewBtn.textContent='■ 停止';previewBtn.setAttribute('aria-pressed','true');
+previewBtn.addEventListener('click',async()=>{if(previewAudio){stopPreview();return;}const t=API.track;const a=new Audio(t.src);previewAudio=a;previewFor=t.id;a.volume=P.previewFade?0:musicLevel();previewBtn.textContent='■ 停止';previewBtn.setAttribute('aria-pressed','true');
  a.addEventListener('loadedmetadata',()=>{try{a.currentTime=Math.max(0,(a.duration||t.duration)*.35);}catch{}},{once:true});
- try{await a.play();if(previewAudio!==a)return;if(P.previewFade)fadeTo(a,P.musicVolume/100,600);previewTimer=setTimeout(stopPreview,P.previewLength*1000);}catch{if(previewAudio===a){stopPreview();toast('試聴を再生できませんでした。');}}});
+ try{await a.play();if(previewAudio!==a)return;if(P.previewFade)fadeTo(a,musicLevel(),600);previewTimer=setTimeout(stopPreview,P.previewLength*1000);}catch{if(previewAudio===a){stopPreview();toast('試聴を再生できませんでした。');}}});
 
 /* keyboard on the home screen */
 ['選曲画面のキー操作: ↑↓で曲を移動','Home/Endで最初・最後の曲','Enterで演奏開始','Shift+EnterでAUTO観賞','1・2・3で難易度','Fでお気に入り','Rでランダム','Pで試聴','Lで歌詞','/で検索欄へ','?でキー操作一覧'].forEach(t=>reg('キー操作',t));
@@ -214,7 +216,7 @@ function renderTarget(){targetLine.textContent=P.challenge==='accuracy'?`目標�
 let ac=null;
 function audioCtx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();}catch{ac=null;}}if(ac?.state==='suspended')ac.resume().catch(()=>{});return ac;}
 function playHit(value){if(P.hitSound==='off'||value==='MISS'||API.session?.auto)return;const c=audioCtx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();const f={click:[1800,.03],bell:[1320,.18],soft:[660,.09]}[P.hitSound]||[1800,.03];o.type=P.hitSound==='soft'?'sine':P.hitSound==='bell'?'triangle':'square';o.frequency.value=value==='PERFECT'?f[0]:f[0]*.8;g.gain.setValueAtTime(P.hitVolume/100*.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+f[1]);o.connect(g).connect(c.destination);o.start(t);o.stop(t+f[1]+.02);}
-function applyVolume(){try{API.audio.volume=muted?0:clamp(P.musicVolume,0,100)/100;}catch{}}
+function applyVolume(){try{API.audio.volume=muted?0:musicLevel();}catch{}}
 let muted=false;
 document.addEventListener('keydown',e=>{
  if(!['playing','paused'].includes(API.state)||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
