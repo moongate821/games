@@ -1,7 +1,8 @@
 // 描画の土台：灯（ふつうの光）と 耳（音の波が線を光らせる）を、同じ場面から作る
 import * as T from '../lib/three.module.js'
 export {T}
-export const U={uEar:{value:0},uT:{value:0},uHeat:{value:0}}
+// uNear：迷宮を歩く時だけ1。灯に近すぎる柱が 白くとばないように、明るい色の石だけ 近い所の光を おさえる（全部に掛けると、暗い層まで2割 暗くなった）
+export const U={uNear:{value:0},uEar:{value:0},uT:{value:0},uHeat:{value:0}}
 export let R,cam,scene,over,lamp,near,hemi,W=1,H=1,Q=1
 const NW=14,wave=[],wA=[],wB=[],wC=[];for(let i=0;i<NW;i++){wave.push({a:99,l:0});wA.push(new T.Vector4());wB.push(new T.Vector4());wC.push(new T.Color())}
 let rt,hdr,b1,b2,b3,fs,quad,comp,fin,blur,plights=[];
@@ -60,8 +61,8 @@ export function draw(dt){U.uT.value+=dt;if(fl.k>0){fl.k=Math.max(0,fl.k-dt/fl.d)
  const bl=(a,b,x,y,th)=>{blur.uniforms.t.value=a.texture;blur.uniforms.o.value.set(x,y);blur.uniforms.th.value=th;pass(blur,b)},w=b1.width,h=b1.height;bl(hdr,b1,1.4/hdr.width,0,.75);bl(b1,b2,0,1.3/h,0);bl(b2,b1,1.3/w,0,0);bl(b1,b3,2/w,0,0);bl(b3,b3.t,0,1.5/b3.height,0);bl(b3.t,b3,1.5/b3.width,0,0);
  const f=fin.uniforms;f.t.value=hdr.texture;f.b1.value=b1.texture;f.b2.value=b3.texture;f.p.value.set(post.vig,post.sat,0,post.bloom);f.q.value.set(post.chroma,post.expo,post.dark,post.mono);pass(fin,null)}
 // ---- 材料：どれも「線の種類」を2枚目の絵に書く。kind 0壁 1敵 2宝 3罠 4水 5うつろ 6人や街の物
-export function M(o={},kind=0,x={}){const m=new T.MeshStandardMaterial({roughness:.92,metalness:0,...o});m.defines={...m.defines,KIND:kind+'.',...(x.dens?{DENS:x.dens.toFixed(2)}:{}),...(x.earOnly?{EARONLY:1}:{}),...(x.lampOnly?{LAMPONLY:1}:{}),...(x.haze?{HAZE:1}:{}),...(x.flat?{FLATN:1}:{}),...(x.grain?{GRAIN:1}:{}),NMIX:(x.nmix??.12).toFixed(3)};m.userData.x=x;
- m.onBeforeCompile=s=>{s.uniforms.uEar=U.uEar;s.uniforms.uT=U.uT;if(x.u)Object.assign(s.uniforms,x.u);
+export function M(o={},kind=0,x={}){const m=new T.MeshStandardMaterial({roughness:.92,metalness:0,...o});m.defines={...m.defines,KIND:kind+'.',...(x.dens?{DENS:x.dens.toFixed(2)}:{}),...(x.earOnly?{EARONLY:1}:{}),...(x.lampOnly?{LAMPONLY:1}:{}),...(x.haze?{HAZE:1}:{}),...(x.flat?{FLATN:1}:{}),PALE:x.pale?'1.':'0.',...(x.grain?{GRAIN:1}:{}),NMIX:(x.nmix??.12).toFixed(3)};m.userData.x=x;
+ m.onBeforeCompile=s=>{s.uniforms.uNear=U.uNear;s.uniforms.uEar=U.uEar;s.uniforms.uT=U.uT;if(x.u)Object.assign(s.uniforms,x.u);
   if(x.dens)s.vertexShader='attribute vec2 aOff;\n'+s.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
   #ifdef USE_INSTANCING
   {vec3 sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vec3 an=abs(normal);vec2 k=an.z>.6?sc.xy:an.x>.6?sc.zy:sc.xz;vec2 q=(uv-.5)*k;
@@ -78,14 +79,15 @@ export function M(o={},kind=0,x={}){const m=new T.MeshStandardMaterial({roughnes
   }
   #endif`);
   if(x.ve)s.vertexShader='uniform float uT;\n'+(x.vd||'')+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+x.ve);
-  s.fragmentShader='layout(location=1) out highp vec4 gN;\nuniform float uEar,uT;\n'+(x.fd||'')+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+  s.fragmentShader='layout(location=1) out highp vec4 gN;\nuniform float uEar,uT,uNear;\n'+(x.fd||'')+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
   #ifdef EARONLY
   if(uEar<.5)discard;
   #endif
   #ifdef LAMPONLY
   {float g=fract(sin(dot(floor(gl_FragCoord.xy/2.),vec2(12.98,78.2)))*43758.5);if(g<uEar*1.02)discard;}
   #endif`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
-  {float l=dot(reflectedLight.directDiffuse,vec3(.3,.59,.11));if(l>.34)reflectedLight.directDiffuse*=(.34+(1.-exp(-(l-.34)*1.1))*.36)/l;float h=dot(reflectedLight.directSpecular,vec3(.33));if(h>.5)reflectedLight.directSpecular*=(.5+(1.-exp(-(h-.5)))*.7)/h;}`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+(x.fe||'')).replace('#include <dithering_fragment>',`#include <dithering_fragment>
+  float vD=length(vViewPosition),nw=uNear*max(PALE,smoothstep(.11,.28,dot(diffuseColor.rgb,vec3(.3,.59,.11)))),nk=mix(1.,pow(clamp(vD/3.,.2,1.),1.25),nw),nt=mix(1.,smoothstep(1.2,3.4,vD),nw),kn=.34*mix(1.,.5+.5*smoothstep(1.2,3.4,vD),nw);reflectedLight.directDiffuse*=nk;reflectedLight.directSpecular*=nk;
+  {float l=dot(reflectedLight.directDiffuse,vec3(.3,.59,.11));if(l>kn)reflectedLight.directDiffuse*=(kn+(1.-exp(-(l-kn)*1.1))*.36*nt)/l;float h=dot(reflectedLight.directSpecular,vec3(.33));if(h>.5)reflectedLight.directSpecular*=(.5+(1.-exp(-(h-.5)))*.7)/h;}`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+(x.fe||'')).replace('#include <dithering_fragment>',`#include <dithering_fragment>
   #ifdef HAZE
   gl_FragColor.rgb*=.93+.07*sin(uT*4.+gl_FragCoord.y*.05);
   #endif
