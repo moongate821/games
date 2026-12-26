@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/shell-192.png">
+
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidemark（潮位記・作成中）</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a141b; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas#game { image-rendering: pixelated; image-rendering: crisp-edges; background: #0d1b24 !important; }
+</style>
+<link rel="icon" href="icons/shell-192.png"><style>.playing .shl-b{display:none!important}
+#pad{display:none}
+@media (any-pointer:coarse){
+ body{touch-action:none;user-select:none;-webkit-user-select:none;flex-direction:column;gap:10px}
+ #game{width:min(100vw,calc((100dvh - 168px)*16/9))!important;height:auto!important}
+ #pad{width:min(95vw,430px);display:flex;justify-content:space-between}
+ #pad section{display:grid;grid-template-columns:repeat(3,min(14vw,52px));grid-auto-rows:46px;gap:4px}
+ #pad button{touch-action:none;color:#ffedbb;background:#123047;border:1px solid #477681;border-radius:12px;font:bold 16px sans-serif;padding:0}
+ #pad button:active{background:#206572}
+ #pad [data-code=KeyZ]{background:#885123;grid-column:span 2}
+}
+@media (any-pointer:coarse) and (orientation:landscape){
+ #game{width:min(calc(100vw - 264px),177.77dvh)!important}
+ #pad{position:fixed;inset:auto 5px 10%;width:auto;pointer-events:none}
+ #pad section{grid-template-columns:repeat(3,38px);grid-auto-rows:42px;pointer-events:auto}
+}
+</style></head>
+<body>
+<canvas id="game" width="640" height="360"></canvas>
+<!-- 読む順：画像の目録 → データ → ルール → 描画 → 入力 → 本体。直したら ?v= を上げる -->
+<script src="data/manifest.js?v=8eac6caa6435"></script>
+<script src="data/ashihara.js?v=8d94b042b5b7"></script>
+<script src="data/interiors.js?v=6089d3bcc32a"></script>
+<script src="data/kazari.js?v=05f23ed54eb5"></script>
+<script src="data/kokuso.js?v=92f3670def7c"></script>
+<script src="data/ori.js?v=5287359e2fb7"></script>
+<script src="data/hi.js?v=2768494c8311"></script>
+<script src="data/ro.js?v=926f2f8dbaf5"></script>
+<script src="data/shio.js?v=a0f60db8e4c6"></script>
+<script src="data/ishi.js?v=3c15a05fc6bb"></script>
+<script src="data/items.js?v=74988db6f2c7"></script>
+<script src="data/story.js?v=0c5943119d9c"></script>
+<script src="data/story_ch2.js?v=7bb31a015000"></script>
+<script src="data/story_ch3.js?v=c2dab4945d4a"></script>
+<script src="data/story_ch4.js?v=f53be95105b0"></script>
+<script src="data/story_ch5.js?v=738cf2d780e8"></script>
+<script src="data/story_ch6.js?v=109688bcd75b"></script>
+<script src="data/story_ch7.js?v=ab828581adc0"></script>
+<script src="data/story_ch8.js?v=c9bcc725b10f"></script>
+<script src="data/music.js?v=e0e0e99fa564"></script>
+<script src="data/battle_data.js?v=c6e8ec528ece"></script>
+<script src="core/rng.js?v=86b45b9afdd2"></script>
+<script src="core/field.js?v=74072f4bee44"></script>
+<script src="core/story.js?v=c9af9d73ba58"></script>
+<script src="core/shop.js?v=ac4cdd8afb1c"></script>
+<script src="core/battle.js?v=d0f0d739bb4a"></script>
+<script src="core/save.js?v=6a7749fe9212"></script>
+<script src="data/art_files.js?v=4b8eb21864d6"></script>
+<script src="view/draw.js?v=c2fec1b325fc"></script>
+<script src="view/harbor_sky.js?v=a0a8cc8b9d5e"></script>
+<script src="view/ori_dress.js?v=6097e1676f6f"></script>
+<script src="view/dress.js?v=be66d692f632"></script>
+<script src="view/fieldart.js?v=1b008b24cbb0"></script>
+<script src="view/atmos.js?v=3c718f79a012"></script>
+<script src="view/ui.js?v=f13698e4b600"></script>
+<script src="view/enemy_portraits.js?v=ae87d7c19387"></script>
+<script src="view/battle_view.js?v=93cad76737da"></script>
+<script src="view/sound.js?v=410beb394cb6"></script>
+<script src="input/input.js?v=835cc5fc2f55"></script>
+<script src="data/ashihara_garden.js?v=231f08f93008"></script>
+<script src="data/hidden.js?v=069d7e7a683c"></script>
+<script src="data/atlas.js?v=eb83adfab13e"></script>
+<script src="data/lanterns.js?v=6489fec9f008"></script>
+<script src="data/ripples.js?v=68bb5173dabb"></script>
+<script src="view/lanterns.js?v=682ce002a7a3"></script>
+<script src="view/ripples.js?v=bfb743a22c12"></script>
+<script src="main.js?v=5a6ad5d4884e"></script>
+<script src="touch.js?v=072917de0a4c"></script><script src="shell.js?v=e2458a1ce9bd"></script>
+</body>
+</html>
