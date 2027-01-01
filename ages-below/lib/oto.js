@@ -36,7 +36,7 @@ function load(f) {
 function get(f) { return buf[f] || (buf[f] = bytes(f).then(function (b) { return new Promise(function (ok, ng) { ctx.decodeAudioData(b, ok, ng); }); }).catch(function (e) { delete buf[f]; console.warn('[OTO]', e.message || e); return null; })); }
 function init(url) {
   if (root.OTO_DATA) { list = root.OTO_DATA.list; again(); return Promise.resolve(list); }
-  base = url.replace(/[^\/]*$/, ''); return fetch(url).then(function (r) { return r.json(); }).then(function (j) { list = j; again(); return j; });
+  base = url.replace(/[^\/]*$/, ''); return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { list = j; again(); return j; });
 }
 function bgm(name, o) {
   o = o || {}; want = name ? { name: name, o: o } : null; if (!ctx || !list || ctx.state !== 'running') { if (!name) stop(o.fade); return; }
