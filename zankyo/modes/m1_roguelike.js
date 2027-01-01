@@ -450,7 +450,7 @@
     }
     if (cmd.c === 'help') { V.runDir=null; if (ui.mode === 'play' || ui.mode === 'aim') ui.help = true; else if (ui.mode === 'hub') EG.M2.hubCommand(V, { c: 'check' }); return; }
     if (cmd.c === 'copylog') { // 案1017：直近30行の記録を写す（作者が押した時だけ。不具合の報告用）
-      const S = V.S, txt = ['残響の天秤迷宮（作成中）の記録 ' + new Date().toLocaleString(), S ? ('第' + S.chapter + '章 第' + S.floorNo + '層 手番' + S.turn + ' 体力' + (S.player ? S.player.hp + '/' + S.player.hpMax : '') + ' 種' + S.seed) : ''].concat(V.hist || []).join('\n');
+      const S = V.S, txt = ['残響の天秤迷宮の記録 ' + new Date().toLocaleString(), S ? ('第' + S.chapter + '章 第' + S.floorNo + '層 手番' + S.turn + ' 体力' + (S.player ? S.player.hp + '/' + S.player.hpMax : '') + ' 種' + S.seed) : ''].concat(V.hist || []).join('\n');
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => say('直近の記録' + (V.hist || []).length + '行を写した（貼り付けて送れる）。', '#9fd0ff'), () => { try { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); say(ok ? '直近の記録を写した（貼り付けて送れる）。' : '写せなかった（ブラウザが許していない）。', ok ? '#9fd0ff' : '#ff8a7a'); } catch (er) { say('写せなかった。', '#ff8a7a'); } });
       return;
     }

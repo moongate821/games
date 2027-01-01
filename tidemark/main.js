@@ -1,7 +1,7 @@
 (function () {
   const TG = window.TG = window.TG || {};
   const F = TG.field, D = TG.draw, IN = TG.input, UI = TG.ui, SH = TG.shop;
-  const VERSION = 'v0.16（作成中）';
+  const VERSION = 'v0.16';
   const WALK_SEC = 0.22, RUN_SEC = 0.13;
   const M = TG.MONEY;
 
